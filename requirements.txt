@@ -1,0 +1,9 @@
+# Pinned 2026-12-16. Licences checked: all permit this use.
+python-pptx==1.0.2      # MIT
+lxml==6.2.1             # BSD-3-Clause
+latex2mathml==3.81.1    # MIT
+matplotlib==3.11.2      # Matplotlib licence (PSF-based, permissive)
+pydantic==2.14.4        # MIT
+pywin32==312            # PSF
+sympy==1.14.0           # BSD-3-Clause
+pillow==13.0.0          # MIT-CMU (HPND)

@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "spec_version": 1,
+  "course": {
+    "code": "Statics",
+    "title": "Engineering Mechanics - Statics",
+    "term": "2026-2027 Sem 2",
+    "instructor": "Engr. Chad"
+  },
+  "week": 4,
+  "title": "Equilibrium of a particle in two dimensions",
+  "minutes": 180,
+  "outcomes": [
+    "State the condition for the equilibrium of a particle.",
+    "Draw a complete free-body diagram of a particle.",
+    "Write and solve the two scalar equations of equilibrium for a coplanar force system.",
+    "Check a solution using a second equation or a limiting case."
+  ],
+  "sections": [
+    {"id": "intro", "title": "Title, outcomes, recap", "minutes": 10},
+    {"id": "concepts", "title": "Concepts", "minutes": 75},
+    {"id": "problems", "title": "Worked problems", "minutes": 70},
+    {"id": "quiz", "title": "Quiz", "minutes": 15},
+    {"id": "close", "title": "Summary and references", "minutes": 10}
+  ],
+  "slides": [
+    {
+      "id": "s01", "section": "intro", "layout": "title",
+      "title": "Equilibrium of a particle in two dimensions",
+      "notes": "Welcome. Today we move from describing forces to using them: if a particle is not accelerating, the forces on it must balance. By the end of the session you should be able to draw a free-body diagram and solve for two unknown forces.",
+      "minutes": 2
+    },
+    {
+      "id": "s02", "section": "intro", "layout": "content",
+      "title": "Learning outcomes",
+      "body": [
+        {"text": "State the condition for the equilibrium of a particle."},
+        {"text": "Draw a complete free-body diagram of a particle."},
+        {"text": "Write and solve the two scalar equations of equilibrium."},
+        {"text": "Check a solution using a second equation or a limiting case."}
+      ],
+      "notes": "Read the outcomes aloud. Point out that outcome 2, the free-body diagram, is the step most students skip, and the one that costs them the most marks.",
+      "minutes": 3
+    },
+    {
+      "id": "s03", "section": "intro", "layout": "content",
+      "title": "Recap: rectangular components of a force",
+      "body": [
+        {"text": "Any force in the x–y plane can be split into two perpendicular components.", "claim": "c1"},
+        {"eq": "F_x = F\\cos\\theta \\qquad F_y = F\\sin\\theta"},
+        {"text": "$\\theta$ is measured from the positive x axis; the direction fixes the signs.", "level": 1},
+        {"text": "We add forces by adding their components."}
+      ],
+      "notes": "Quick recap from Week 3. Ask a student for the components of a 100 N force at 30 degrees: 86.6 N and 50.0 N. Remind them that sine and cosine swap if the angle is measured from the y axis.",
+      "minutes": 5
+    },
+    {
+      "id": "s04", "section": "concepts", "layout": "content",
+      "title": "Condition for equilibrium",
+      "body": [
+        {"text": "A particle is in equilibrium if it is at rest, or moving at constant velocity.", "claim": "c2"},
+        {"text": "Newton’s first law: the resultant of all forces acting on it is zero.", "claim": "c2"},
+        {"eq": "\\sum \\mathbf{F} = \\mathbf{0}"},
+        {"text": "For a particle this is enough: a particle has no size, so it cannot rotate.", "level": 1}
+      ],
+      "notes": "Stress 'resultant is zero', not 'no forces act'. A hanging lamp has forces on it; they cancel. The particle model ignores size, so moments do not appear until we study rigid bodies.",
+      "minutes": 4
+    },
+    {
+      "id": "s05", "section": "concepts", "layout": "content",
+      "title": "Two scalar equations in two dimensions",
+      "body": [
+        {"text": "Write the vector equation in components:", "claim": "c3"},
+        {"eq": "\\sum F_x = 0 \\qquad \\sum F_y = 0"},
+        {"text": "Two independent equations, so at most two unknowns can be found."},
+        {"text": "Unknowns can be force magnitudes or angles.", "level": 1},
+        {"text": "A negative result means the force acts opposite to the sense you assumed.", "level": 1}
+      ],
+      "notes": "Count unknowns before writing equations. If there are three unknowns on one particle, the problem needs another particle or another relation, such as a spring law.",
+      "minutes": 4
+    },
+    {
+      "id": "s06", "section": "concepts", "layout": "content",
+      "title": "The free-body diagram",
+      "body": [
+        {"text": "Isolate the particle: draw it free of its surroundings.", "claim": "c4"},
+        {"text": "Show every force acting on it, known and unknown.", "claim": "c4"},
+        {"text": "Label magnitudes and directions; give each unknown a symbol."},
+        {"text": "Choose x and y axes, and show them on the diagram."}
+      ],
+      "notes": "Follow these four steps every time, even when the problem looks easy. A complete FBD is worth marks on the exam by itself.",
+      "minutes": 4
+    },
+    {
+      "id": "s07", "section": "problems", "layout": "section",
+      "title": "Worked problem 1",
+      "subtitle": "A sign hung from two cables",
+      "notes": "We now apply the four FBD steps and the two equilibrium equations to a full problem, one stage at a time.",
+      "minutes": 1
+    },
+    {
+      "id": "s08", "section": "problems", "layout": "content_diagram",
+      "title": "Worked problem 1: sign on two cables",
+      "diagram": "d_space",
+      "body": [
+        {"text": "A [[p1.W|.0f]] N sign hangs from ring A."},
+        {"text": "Cable AB makes [[p1.theta_left|.0f]]° and cable AC makes [[p1.theta_right|.0f]]° with the horizontal."},
+        {"text": "Find the tension in each cable."}
+      ],
+      "notes": "Give students one minute to read the problem and sketch the FBD themselves before revealing stage 1. Ask: which cable do you expect to carry more load?",
+      "minutes": 3
+    },
+    {
+      "id": "s09", "section": "problems", "layout": "stage",
+      "title": "Worked problem 1: sign on two cables",
+      "stage": "Stage 1 of 3: Free-body diagram",
+      "diagram": "d_fbd",
+      "body": [
+        {"text": "Isolate ring A."},
+        {"text": "Three forces act: the weight and the tensions $T_{AB}$ and $T_{AC}$."},
+        {"text": "Two unknowns, so the two equilibrium equations are enough."}
+      ],
+      "notes": "Draw the tensions pulling away from A along each cable. The weight acts straight down. Check that students measured both angles from the horizontal. Colour key: black arrows are known forces with their value; red arrows are unknowns with a symbol only.",
+      "minutes": 3
+    },
+    {
+      "id": "s10", "section": "problems", "layout": "stage",
+      "title": "Worked problem 1: sign on two cables",
+      "stage": "Stage 2 of 3: Equations of equilibrium",
+      "body": [
+        {"text": "Sum the forces in x, then in y:"},
+        {"eq": "\\sum F_x = 0:\\quad -T_{AB}\\cos [[p1.theta_left|.0f]]^\\circ + T_{AC}\\cos [[p1.theta_right|.0f]]^\\circ = 0"},
+        {"eq": "\\sum F_y = 0:\\quad T_{AB}\\sin [[p1.theta_left|.0f]]^\\circ + T_{AC}\\sin [[p1.theta_right|.0f]]^\\circ - [[p1.W|.0f]] = 0"},
+        {"text": "Two equations, two unknowns: solve them simultaneously."}
+      ],
+      "notes": "Ask a student to give the sign of each term before writing it. Then solve the first equation for T_AC in terms of T_AB and substitute into the second.",
+      "minutes": 2
+    },
+    {
+      "id": "s11", "section": "problems", "layout": "stage",
+      "title": "Worked problem 1: sign on two cables",
+      "stage": "Stage 3 of 3: Solve and check",
+      "body": [
+        {"eq": "T_{AB} = [[p1.T_AB|.1f]]\\;\\mathrm{N} \\qquad T_{AC} = [[p1.T_AC|.1f]]\\;\\mathrm{N}", "answer": true},
+        {"text": "Check with the x equation:"},
+        {"eq": "-[[p1.T_AB_x|.1f]] + [[p1.T_AC_x|.1f]] = 0"},
+        {"text": "The steeper cable, AC, carries more of the load, as expected."}
+      ],
+      "notes": "Always check. Here the steeper cable carries more load. Limiting case: if both angles were 90 degrees, each cable would carry half the weight.",
+      "minutes": 2
+    },
+    {
+      "id": "s12", "section": "close", "layout": "references",
+      "title": "References",
+      "notes": "Sources for this lesson. Every claim on these slides currently has a suggested source only; none has been verified page by page yet.",
+      "minutes": 1
+    }
+  ],
+  "claims": [
+    {"id": "c1", "text": "A coplanar force can be resolved into two perpendicular rectangular components.", "sources": ["hibbeler2016", "openstax2016"], "status": "suggested"},
+    {"id": "c2", "text": "A particle is in equilibrium when the resultant force on it is zero (Newton's first law).", "sources": ["hibbeler2016", "openstax2016"], "status": "suggested"},
+    {"id": "c3", "text": "For a coplanar force system the equilibrium condition gives two scalar equations.", "sources": ["hibbeler2016"], "status": "suggested"},
+    {"id": "c4", "text": "A free-body diagram isolates the particle and shows all forces acting on it.", "sources": ["hibbeler2016", "openstax2016"], "status": "suggested"}
+  ],
+  "problems": [
+    {"id": "p1", "template": "two_cable", "params": {"W": 500, "theta_left_deg": 30, "theta_right_deg": 45}}
+  ],
+  "diagrams": [
+    {"id": "d_space", "kind": "two_cable_space", "problem": "p1", "caption": "Ring A held by cable AB at 30 degrees and cable AC at 45 degrees; a 500 N sign hangs below A."},
+    {"id": "d_fbd", "kind": "two_cable_fbd", "problem": "p1", "caption": "Free-body diagram of ring A: unknown tensions T_AB and T_AC, known weight 500 N."}
+  ],
+  "quiz_items": [],
+  "videos": [],
+  "references": [
+    {
+      "id": "hibbeler2016", "kind": "book",
+      "authors": [{"family": "Hibbeler", "given": "Russell C."}],
+      "year": 2016, "title": "Engineering mechanics: Statics", "edition": "14th",
+      "publisher": "Pearson", "label": "private",
+      "licence": "All rights reserved", "credit": "Hibbeler (2016)"
+    },
+    {
+      "id": "openstax2016", "kind": "book",
+      "authors": [
+        {"family": "Ling", "given": "Samuel J."},
+        {"family": "Sanny", "given": "Jeff"},
+        {"family": "Moebs", "given": "William"}
+      ],
+      "year": 2016, "title": "University physics: Volume 1",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/details/books/university-physics-volume-1",
+      "label": "no_ai",
+      "licence": "CC BY 4.0", "credit": "Access for free at openstax.org"
+    }
+  ]
+}

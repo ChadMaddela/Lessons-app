@@ -48,7 +48,14 @@ The full approved design is in `PROMPT.md`. Follow it; if it has a serious probl
 
 ## Commands
 - Environment check: `python scripts/check_setup.py` (never prints key values)
-- (Phase 1+ commands added here as they exist.)
+- Venv: `python -m venv .venv` then `.venv\Scripts\python -m pip install -r requirements.txt`
+- Build template: `.venv\Scripts\python -m engine.template`
+- Build + render + check sample deck: `.venv\Scripts\python scripts\build_sample.py` (outputs in `dev-data/phase1`)
+- Preview: `.venv\Scripts\python scripts\preview_server.py` -> http://127.0.0.1:8765 (auto-reloads)
+
+## Design
+- `docs/DESIGN.md` is the visual spec (TUP cardinal red + grey). Tokens live in `engine/design.py` only.
+- No gradients, shadows, cards, icons, emoji, centred body text, or autofit. Left-aligned, placeholders only.
 
 ## Agents (`.claude/agents/`)
 - `pipeline-builder`: Django, jobs, document generation, imports.
