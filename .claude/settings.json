@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(//c/Teaching/**)",
+      "Edit(//c/Teaching/**)"
+    ]
+  }
+}
