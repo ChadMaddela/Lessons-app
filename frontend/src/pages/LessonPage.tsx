@@ -1,5 +1,7 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { api, type ApiError, type Job, type LessonDetail, type Output } from '../api.ts'
+import { useState, type FormEvent } from 'react'
+import { api, type ApiError, type LessonDetail } from '../api.ts'
+import { JobStatus, useJob } from '../jobs.tsx'
+import Outputs from '../outputs.tsx'
 import { ErrorBox, Loading, asError, useLoad, when } from '../common.tsx'
 import { Link } from '../router.tsx'
 import SlideEditor from './SlideEditor.tsx'
@@ -46,181 +48,47 @@ export default function LessonPage({ id }: { id: number }) {
 }
 
 function Build({ lesson, onFinished }: { lesson: LessonDetail; onFinished: () => Promise<void> }) {
-  const latest = lesson.jobs[0]
-  const [job, setJob] = useState<Job | null>(latest && ['queued', 'running'].includes(latest.status) ? latest : null)
-  const [error, setError] = useState<ApiError | null>(null)
-  const [now, setNow] = useState(() => Date.now())
-  const active = job !== null && (job.status === 'queued' || job.status === 'running')
-
-  useEffect(() => {
-    if (!job || !active) return
-    const timer = window.setInterval(async () => {
-      setNow(Date.now())
-      try {
-        const next = await api<Job>(`jobs/${job.id}`)
-        setJob(next)
-        if (next.status === 'done' || next.status === 'failed') await onFinished()
-      } catch (e) {
-        setError(asError(e))
-      }
-    }, 1500)
-    return () => window.clearInterval(timer)
-  }, [job, active, onFinished])
-
-  async function start(force: boolean) {
-    setError(null)
-    try {
-      setJob(await api<Job>(`lessons/${lesson.id}/build`, { json: { force } }))
-      setNow(Date.now())
-    } catch (e) {
-      setError(asError(e))
-    }
-  }
+  const run = useJob(lesson.jobs[0], onFinished)
+  const build = (force: boolean) => run.start(`lessons/${lesson.id}/build`, { force })
 
   async function openFolder() {
-    setError(null)
+    run.setError(null)
     try {
       await api(`lessons/${lesson.id}/open-folder`, { json: {} })
     } catch (e) {
-      setError(asError(e))
+      run.setError(asError(e))
     }
   }
 
-  const waitedLong = job?.status === 'queued' && now - new Date(job.created_at).getTime() > 8000
   return (
     <div className="actions">
       <div className="buttons">
-        <button type="button" className="primary" onClick={() => start(false)} disabled={!lesson.spec || active}>
-          {active ? 'Building…' : 'Build slides'}
+        <button type="button" className="primary" onClick={() => build(false)} disabled={!lesson.spec || run.active}>
+          {run.active ? 'Building…' : 'Build slides'}
         </button>
         <button type="button" onClick={openFolder}>
           Open lesson folder
         </button>
       </div>
-      <div aria-live="polite" className="status">
-        {job?.status === 'queued' && <p>Waiting in the queue…</p>}
-        {waitedLong && (
-          <p className="warn">
-            Still waiting. Is the worker running? Start it with <code>.venv\Scripts\python manage.py run_worker</code>.
-          </p>
-        )}
-        {job?.status === 'running' && <p>Building the deck. A full lesson takes about two minutes.</p>}
-        {job?.status === 'done' && (
-          <p className="okline">
-            {job.result.message}
-            {job.result.skipped && (
-              <>
-                {' '}
-                <button type="button" className="link" onClick={() => start(true)}>
-                  Build a new version anyway
-                </button>
-              </>
-            )}
-          </p>
-        )}
-        {job?.status === 'failed' && (
-          <p className="error" role="alert">
-            <strong>The build failed.</strong> {job.error}
-          </p>
-        )}
-      </div>
-      <ErrorBox error={error} />
+      <JobStatus job={run.job} waitedLong={run.waitedLong} onAgain={() => build(true)}
+        runningText="Building the deck. A full lesson takes about two minutes." />
+      <ErrorBox error={run.error} />
     </div>
   )
 }
 
-const STATE_TEXT: Record<Output['state'], string> = {
-  unchanged: 'As built',
-  edited: 'Edited by you',
-  missing: 'Missing from folder',
-}
-
 function Files({ lesson, onChange }: { lesson: LessonDetail; onChange: () => Promise<void> }) {
-  const [error, setError] = useState<ApiError | null>(null)
   const slides = lesson.outputs.filter((o) => o.kind === 'slides')
-
-  async function act(o: Output, action: 'open' | 'approve') {
-    setError(null)
-    try {
-      await api(`outputs/${o.id}/${action}`, { json: {} })
-      if (action === 'approve') await onChange()
-    } catch (e) {
-      setError(asError(e))
-    }
-  }
-
   return (
     <div>
       <h2>Slide files</h2>
       <p className="muted">
         The app never overwrites a file. Edit any version in PowerPoint; the next build is saved as a new version.
       </p>
-      <ErrorBox error={error} />
-      {slides.length === 0 ? (
-        <p className="empty">No slides built yet.</p>
-      ) : (
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">File</th>
-              <th scope="col">Built</th>
-              <th scope="col" className="num">
-                From spec
-              </th>
-              <th scope="col" className="num">
-                Slides
-              </th>
-              <th scope="col">State</th>
-              <th scope="col">Approval</th>
-              <th scope="col">
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {slides.map((o) => (
-              <tr key={o.id}>
-                <td>{o.filename}</td>
-                <td>{when(o.created_at)}</td>
-                <td className="num">v{o.spec_version}</td>
-                <td className="num">{o.slide_count}</td>
-                <td>
-                  <span className={`tag ${o.state === 'unchanged' ? '' : o.state === 'edited' ? 'note' : 'bad'}`}>
-                    {STATE_TEXT[o.state]}
-                  </span>
-                  {o.checks.length > 0 && (
-                    <span className="tag bad" title={o.checks.join('\n')}>
-                      {o.checks.length} check problem{o.checks.length > 1 ? 's' : ''}
-                    </span>
-                  )}
-                </td>
-                <td>
-                  {o.approval === 'as approved' && <span className="tag ok">Approved {when(o.approved_at)}</span>}
-                  {o.approval === 'changed since approval' && <span className="tag note">Changed since approval</span>}
-                  {!o.approval && <span className="muted">Draft</span>}
-                </td>
-                <td className="rowbuttons">
-                  <button type="button" onClick={() => act(o, 'open')} disabled={o.state === 'missing'}>
-                    Open
-                  </button>
-                  <a className="button" href={`/api/outputs/${o.id}/download`} aria-disabled={o.state === 'missing'}>
-                    Download
-                  </a>
-                  {o.approval !== 'as approved' && (
-                    <button type="button" onClick={() => act(o, 'approve')} disabled={o.state === 'missing'}>
-                      Approve
-                    </button>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      {slides.length === 0 ? <p className="empty">No slides built yet.</p> : <Outputs outputs={slides} onChange={onChange} showSlides />}
     </div>
   )
 }
-
 function SpecPanel({ lesson, onImported }: { lesson: LessonDetail; onImported: () => Promise<void> }) {
   const [error, setError] = useState<ApiError | null>(null)
   const [busy, setBusy] = useState(false)

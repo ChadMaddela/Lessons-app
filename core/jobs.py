@@ -11,6 +11,7 @@ from django.utils import timezone
 
 from core.models import Job, Lesson
 from core.safe_errors import code_location, safe_message
+from core.exam_build import build_exam
 from core.versioning import build_slides
 
 log = logging.getLogger("core.worker")
@@ -18,6 +19,7 @@ MAX_ATTEMPTS = 3
 
 HANDLERS: dict[str, Callable[[dict], dict]] = {
     "build_slides": lambda p: build_slides(int(p["lesson_id"]), force=bool(p.get("force", False))),
+    "build_exam": lambda p: build_exam(int(p["exam_id"]), new_numbers=bool(p.get("new_numbers", False))),
 }
 
 
@@ -25,6 +27,11 @@ def enqueue(kind: str, payload: dict, lesson: Lesson | None = None) -> Job:
     if kind not in HANDLERS:
         raise ValueError(f"unknown job kind {kind}")
     return Job.objects.create(kind=kind, payload=payload, lesson=lesson)
+
+
+def active_exam_job(exam_id: int) -> Job | None:
+    return (Job.objects.filter(kind="build_exam", payload__exam_id=exam_id, status__in=["queued", "running"])
+            .order_by("created_at").first())
 
 
 def active_job(lesson: Lesson, kind: str) -> Job | None:

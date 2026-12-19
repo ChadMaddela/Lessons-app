@@ -26,7 +26,7 @@ from core.versioning import output_path, sha256_file
 
 def course_row(c: Course) -> dict:
     return {"id": c.pk, "name": c.name, "code": c.code, "term": c.term, "minutes_per_class": c.minutes_per_class,
-            "folder": c.folder, "lesson_count": c.lessons.count()}
+            "folder": c.folder, "lesson_count": c.lessons.count(), "instructor": c.instructor}
 
 
 def output_row(o: OutputFile) -> dict:
@@ -61,6 +61,7 @@ class CourseIn(serializers.Serializer):
     code = serializers.CharField(max_length=40, required=False, allow_blank=True, default="")
     term = serializers.CharField(max_length=60)
     minutes_per_class = serializers.IntegerField(min_value=30, max_value=600, default=180)
+    instructor = serializers.CharField(max_length=120, required=False, allow_blank=True, default="")
 
 
 @api_view(["GET", "POST"])
@@ -85,7 +86,12 @@ class LessonIn(serializers.Serializer):
 @api_view(["GET"])
 def course_detail(request, pk: int):
     course = get_object_or_404(Course, pk=pk)
-    return Response({**course_row(course), "lessons": [lesson_row(x) for x in course.lessons.all()]})
+    exams = []
+    for e in course.exams.all():
+        latest = e.outputs.order_by("-version").first()
+        exams.append({"id": e.pk, "name": e.name, "kind": e.kind, "title": e.title,
+                      "latest_version": latest.version if latest else None})
+    return Response({**course_row(course), "lessons": [lesson_row(x) for x in course.lessons.all()], "exams": exams})
 
 
 @api_view(["POST"])

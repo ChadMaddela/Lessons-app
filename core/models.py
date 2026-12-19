@@ -13,6 +13,7 @@ class Course(models.Model):
     code = models.CharField(max_length=40, blank=True)  # "Statics" (shown in slide footers)
     term = models.CharField(max_length=60)  # "2026-2027 Sem 2"
     minutes_per_class = models.PositiveIntegerField(default=180, validators=[MinValueValidator(30)])
+    instructor = models.CharField(max_length=120, blank=True)  # shown on exam headers
     folder = models.CharField(max_length=400, unique=True)  # relative to the teaching root; fixed at creation
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -53,9 +54,11 @@ class SpecVersion(models.Model):
 class OutputFile(models.Model):
     """One generated file. Its hash tells whether the user edited it since; generated files are never overwritten."""
 
-    KINDS = [("slides", "Slides")]
+    KINDS = [("slides", "Slides"), ("exam", "Exam"), ("key", "Answer key")]
 
-    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="outputs")
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, null=True, blank=True, related_name="outputs")
+    exam = models.ForeignKey("Exam", on_delete=models.CASCADE, null=True, blank=True, related_name="outputs")
+    set_label = models.CharField(max_length=5, blank=True)  # "A", "B" for exam files
     kind = models.CharField(max_length=20, choices=KINDS)
     version = models.PositiveIntegerField()
     filename = models.CharField(max_length=200)
@@ -70,7 +73,10 @@ class OutputFile(models.Model):
 
     class Meta:
         ordering = ["lesson", "kind", "-version"]
-        constraints = [models.UniqueConstraint(fields=["lesson", "kind", "version"], name="output_version")]
+        constraints = [
+            models.UniqueConstraint(fields=["lesson", "kind", "version"], name="output_version"),
+            models.UniqueConstraint(fields=["exam", "kind", "set_label", "version"], name="exam_output_version"),
+        ]
 
 
 class Job(models.Model):
@@ -90,3 +96,40 @@ class Job(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+
+class TemplateSignoff(models.Model):
+    """Chad's sign-off of a problem template, tied to the code fingerprint it was given for."""
+
+    template_id = models.CharField(max_length=60, unique=True)
+    approved_at = models.DateTimeField(null=True, blank=True)
+    fingerprint = models.CharField(max_length=64, blank=True)
+
+
+class Exam(models.Model):
+    KINDS = [("Midterm", "Midterm"), ("Final", "Final")]
+    FORMATS = [("mc", "Multiple choice per part"), ("solve", "Show your solution")]
+
+    course = models.ForeignKey(Course, on_delete=models.PROTECT, related_name="exams")
+    name = models.CharField(max_length=80)  # "Midterm", used in file names
+    kind = models.CharField(max_length=10, choices=KINDS)  # folder under 02 Exams
+    title = models.CharField(max_length=120)  # "Midterm Examination", printed on the paper
+    fmt = models.CharField(max_length=10, choices=FORMATS, default="mc")
+    items = models.JSONField()  # [{"template": id, "count": n, "points": p}]
+    seed = models.PositiveBigIntegerField()
+    folder = models.CharField(max_length=400)  # relative to the teaching root
+    sets = models.JSONField(default=dict)  # last build: {"A": [...], "B": [...]} (engine.exams.sets.set_record)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["course", "-created_at"]
+        constraints = [models.UniqueConstraint(fields=["course", "name"], name="exam_course_name")]
+
+
+class ProblemUse(models.Model):
+    """A problem (template + numbers) placed in an exam, so later exams can skip it."""
+
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="problem_uses")
+    exam = models.ForeignKey(Exam, on_delete=models.CASCADE, related_name="problem_uses")
+    key = models.CharField(max_length=300)  # engine.exams.sets.param_key
+    set_label = models.CharField(max_length=5)
+    created_at = models.DateTimeField(auto_now_add=True)

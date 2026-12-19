@@ -59,6 +59,7 @@ function AddCourse() {
           code: form.get('code'),
           term: form.get('term'),
           minutes_per_class: Number(form.get('minutes')),
+          instructor: form.get('instructor'),
         },
       })
       navigate(`/courses/${course.id}`)
@@ -88,6 +89,10 @@ function AddCourse() {
         <label>
           Minutes per class
           <input name="minutes" type="number" min={30} max={600} defaultValue={180} required />
+        </label>
+        <label>
+          Instructor, for exam headers
+          <input name="instructor" maxLength={120} placeholder="Engr. Your Name" />
         </label>
       </div>
       <ErrorBox error={error} title="Could not add the course." />

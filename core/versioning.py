@@ -33,7 +33,8 @@ def sha256_file(path: Path) -> str:
 
 
 def output_path(out: OutputFile) -> Path:
-    return folders.resolve(out.lesson.folder) / out.filename
+    owner = out.lesson if out.lesson_id else out.exam
+    return folders.resolve(owner.folder) / out.filename
 
 
 def file_state(out: OutputFile) -> str:

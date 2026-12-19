@@ -24,7 +24,7 @@ Open:
 - Claims are all `suggested`; no textbook pages are checked yet (Chad's textbooks are not read by Claude).
 - The quiz section has no questions yet (quizzes are a later phase).
 
-## Phase 2: App foundation (in progress)
+## Phase 2: App foundation (approved 2026-12-19)
 Done:
 - Django 6.1 + DRF project (`lessons_site/`, `core/`), bound to 127.0.0.1, CSRF enforced on every API call
 - SQLite (WAL) in `<TEACHING_ROOT>/_app/lessons.sqlite3`: courses, lessons, every spec version, output files, jobs
@@ -37,6 +37,34 @@ Done:
 - 17 backend tests pass; `scripts/phase2_acceptance.py` PASS (edit v1 in "PowerPoint", rebuild: v1 kept, v2 made);
   `scripts/ui_check.mjs` PASS (edit slide text in the screen, save, build: v3 made, v1 and v2 kept)
 
-Waiting for: Chad's test ("I edit a deck, regenerate it, and both versions exist").
+Approved by Chad 2026-12-19.
 
 Not tested automatically: the "Open" and "Open lesson folder" buttons (they open PowerPoint / Explorer on this PC).
+
+## Phase 3: Problems and Word exams (in progress)
+Done:
+- Problem engine (`engine/problems/`): three templates from PROMPT section 6 (two cables, simply supported beam with
+  point load + UDL, ladder on smooth wall / rough floor). SymPy solves, a separate Pint-unit check per problem, the
+  hand example and limiting cases, wrong choices from coded student mistakes. Diagrams drawn in code.
+- Sign-off (`core/problem_templates.py`): templates start unapproved; sign-off is tied to a fingerprint of the code,
+  so any code change withdraws it; unapproved templates block exam builds.
+- Word exams (`engine/exams/`, `core/exam_build.py`): Set A and Set B with different numbers and a different template
+  order, each with a separate key (table of specifications, answers, worked solutions). Every key is read back from
+  the saved .docx and re-checked against a fresh solve; nothing is saved if any key is wrong. Files
+  `<name> Set A vN.docx` / `<name> Set A Key vN.docx` under `02 Exams/<Midterm|Final>`. Problems used by another
+  exam of the course in the last 365 days are skipped.
+- Screens: Problem templates (hand example, limits, ranges, samples with choices and the mistake behind each,
+  sign off / withdraw), New exam form on the Course screen (live points total), Exam screen (TOS, build, build with
+  new numbers, sets, files). Course has an instructor field for exam headers.
+- 31 backend tests pass; `scripts/ui_check_exam.mjs` PASS (all screens, sign-off, build: 4 files, no wrong key; it
+  withdraws its own sign-offs at the end); Phase 2 acceptance still PASS.
+- `statics-checker` re-solved 20 generated problems (66 parts, `scripts/phase3_problems.py`) by other methods:
+  20 of 20 agree, 0 wrong keys.
+
+Waiting for: Chad to sign off the three templates in the app.
+
+Open (from the checker, not changed; Chad's call):
+- Wording hints for zero-background students (say what k is; the ladder weight acts at its midpoint; friction at A
+  points toward the wall; the UDL resultant acts at L/2).
+- Near 75° a ladder wrong choice can sit 3.4% from the answer (rule is 2%).
+- Numbers with leading digit 1 show 4 significant figures (e.g. 175.0 N beside 450 N), by design.

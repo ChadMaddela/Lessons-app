@@ -8,6 +8,7 @@ export type Course = {
   minutes_per_class: number
   folder: string
   lesson_count: number
+  instructor: string
 }
 
 export type LessonRow = {
@@ -20,7 +21,9 @@ export type LessonRow = {
   latest_slides: { version: number; approved: boolean } | null
 }
 
-export type CourseDetail = Course & { lessons: LessonRow[] }
+export type ExamRow = { id: number; name: string; kind: string; title: string; latest_version: number | null }
+
+export type CourseDetail = Course & { lessons: LessonRow[]; exams: ExamRow[] }
 
 export type Output = {
   id: number
@@ -68,6 +71,63 @@ export type LessonDetail = LessonRow & {
   course: { id: number; name: string; term: string }
   spec: Spec | null
   spec_versions: { version: number; note: string; created_at: string }[]
+  outputs: Output[]
+  jobs: Job[]
+}
+
+export type TemplateStatus = 'unapproved' | 'approved' | 'changed since sign-off'
+
+export type TemplateRow = {
+  id: string
+  title: string
+  topic: string
+  difficulty: string
+  status: TemplateStatus
+  approved_at: string | null
+  hand_ok: boolean
+}
+
+export type SampleStage = {
+  question: string
+  target: string
+  work: string[]
+  answer: string
+  choices: { text: string; correct: boolean; why: string }[]
+}
+
+export type TemplateDetail = TemplateRow & {
+  params: { name: string; label: string; unit: string; lo: number; hi: number; step: number }[]
+  hand: {
+    params: Record<string, number>
+    results: { key: string; expected: number; engine: number; ok: boolean }[]
+    units: Record<string, string>
+  }
+  limits: { description: string; ok: boolean }[]
+  self_test: string[]
+  seed: number
+  sample: { text: string; params: Record<string, number>; stages: SampleStage[]; check: string[] }
+}
+
+export type TosRow = {
+  topic: string
+  template: string
+  difficulty: string
+  items: number
+  points_each: number
+  points: number
+  percent: number
+  numbers: Record<string, number[]>
+  status: TemplateStatus
+}
+
+export type ExamDetail = ExamRow & {
+  fmt: 'mc' | 'solve'
+  folder: string
+  items: { template: string; count: number; points: number }[]
+  course: { id: number; name: string; term: string }
+  tos: TosRow[]
+  total_points: number
+  sets: Record<string, { number: number; template: string; params: Record<string, number> }[]>
   outputs: Output[]
   jobs: Job[]
 }

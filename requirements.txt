@@ -14,3 +14,10 @@ waitress==3.0.2         # ZPL 2.1
 asgiref==3.14.0         # BSD-3-Clause (Django dependency)
 sqlparse==0.6.1         # BSD-3-Clause (Django dependency)
 tzdata==2026.6          # Apache-2.0 (Django dependency on Windows)
+# Phase 3 (pinned 2026-12-19)
+python-docx==1.2.0      # MIT
+pint==0.26.2            # BSD-3-Clause
+flexcache==0.3          # BSD-3-Clause (Pint dependency)
+flexparser==0.4         # BSD-3-Clause (Pint dependency)
+platformdirs==4.16.0    # MIT (Pint dependency)
+typing_extensions==4.16.0  # PSF-2.0 (Pint dependency)

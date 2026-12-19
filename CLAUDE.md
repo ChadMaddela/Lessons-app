@@ -56,6 +56,8 @@ The full approved design is in `PROMPT.md`. Follow it; if it has a serious probl
 - App: `.venv\Scripts\python scripts\run_app.py` -> http://127.0.0.1:8000 (web + worker; migrates first)
 - Dev data: `$env:TEACHING_ROOT="$PWD\dev-data\Teaching"` before every app/test command, then `manage.py seed_dev`
 - Tests: `.venv\Scripts\python manage.py test core`; acceptance: `scripts\phase2_acceptance.py`, `node scripts\ui_check.mjs`
+- Phase 3: `node scripts\ui_check_exam.mjs 1 dev-data\phase3\ui`; `scripts\phase3_problems.py` (20 problems for `statics-checker`)
+- Long Python runs: wrap in `Start-Job` + `Wait-Job -Timeout` so a hang is noticed
 
 ## Design
 - `docs/DESIGN.md` is the visual spec (TUP cardinal red + grey). Tokens live in `engine/design.py` only.

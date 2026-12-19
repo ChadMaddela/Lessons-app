@@ -119,3 +119,32 @@ Windows Smart App Control blocks the unsigned native files of Vite 8 (rolldown) 
 ## 2026-12-19: No router library; spec edits save the whole spec
 Three screens need only a small history-API router. The slide editor sends the whole spec with the version it was
 loaded from; a stale save gets 409 instead of overwriting someone's newer version.
+
+## 2026-12-19: Numeric trig in the solvers
+SymPy hung for minutes on exact trig of angles such as 89°. Known directions now enter as floats (`sp.Float(math.cos)`);
+each problem solves in about 0.02 s. Answers are unchanged to 1e-9.
+
+## 2026-12-19: Answers round half up
+Python rounds half to even (32.25 -> 32.2), which students and keys done by hand do not. `sig()` rounds half up with
+Decimal. Three significant figures, four when the leading digit is 1.
+
+## 2026-12-19: Template sign-off is tied to the code
+A sign-off stores a SHA-256 of the template's source and the engine modules it uses. Any change shows
+"changed since sign-off" and blocks exams until signed again. Sign-off refuses if the hand example, the limiting
+cases or 20 sample problems fail.
+
+## 2026-12-19: Wrong choices come from coded mistakes
+Each template lists real student mistakes (angle from the vertical, a cable left out, weight times g, inverted ratio).
+Generic ones (doubled, halved) fill in only when needed. Choices within 2% of the answer, or showing the same text,
+are dropped; fewer than 4 left is an error.
+
+## 2026-12-19: Exam sets and keys
+Set A and Set B share no numbers and differ in template order. Sets are fixed by the exam seed, so a rebuild gives
+the same problems in the next version; "Build with new numbers" draws a new seed. Problems used by another exam of the
+course in the last 365 days are skipped. The key is read back from the saved .docx and every value and letter is
+checked against a fresh solve before anything is moved into the exam folder. Files: `<name> Set A vN.docx` and
+`<name> Set A Key vN.docx` under `02 Exams/<Midterm|Final>`.
+
+## 2026-12-19: Word layout for exams
+Segoe UI 11 pt, figures 3.2 in wide, the four choices on one tabbed line, each item kept together on a page.
+python-docx 1.2.0 (MIT) and Pint 0.26.2 (BSD-3) added.

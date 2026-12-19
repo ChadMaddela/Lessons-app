@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
+from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 from dataclasses import dataclass, field
 
 import sympy as sp
@@ -80,8 +81,10 @@ def symbols_of(model: Model) -> dict[str, sp.Symbol]:
 def components(f: Force, syms: dict) -> tuple[sp.Expr, sp.Expr]:
     mag = syms[f.key] if f.magnitude is None else sp.nsimplify(f.magnitude)
     if f.direction is not None:
-        a = _deg_rad(sp.nsimplify(f.direction))
-        return mag * sp.cos(a), mag * sp.sin(a)
+        # Numeric cos/sin: exact trig of angles such as 25° or 89° makes SymPy very slow, and the
+        # equations are linear in the unknown magnitudes anyway.
+        a = math.radians(f.direction)
+        return mag * sp.Float(math.cos(a)), mag * sp.Float(math.sin(a))
     th = _deg_rad(syms[f.angle_key])
     sx, sy = f.quadrant
     if f.ref == "h":
@@ -217,9 +220,10 @@ def sig(x: float, down: bool = False) -> str:
     digits = 4 if first == 1 else 3
     exp = math.floor(math.log10(abs(x)))
     decimals = max(0, digits - 1 - exp)
-    step = 10.0 ** (exp - digits + 1)
-    r = (math.floor(abs(x) / step + 1e-9) * step if down else round(abs(x) / step) * step) * (1 if x > 0 else -1)
-    return f"{r:.{decimals}f}"
+    # Decimal on the shortest repr: 32.25 -> 32.3 (half up, as taught), not 32.2 (Python's half-even on binary floats).
+    step = Decimal(1).scaleb(exp - digits + 1)
+    r = Decimal(repr(abs(x))).quantize(step, rounding=ROUND_DOWN if down else ROUND_HALF_UP)
+    return f"{'-' if x < 0 else ''}{r:.{decimals}f}"
 
 
 def fmt_value(x: float, fmt: str) -> str:

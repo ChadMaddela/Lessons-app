@@ -2,12 +2,19 @@ import { Link, usePath } from './router.tsx'
 import CoursesPage from './pages/CoursesPage.tsx'
 import CoursePage from './pages/CoursePage.tsx'
 import LessonPage from './pages/LessonPage.tsx'
+import ExamPage from './pages/ExamPage.tsx'
+import TemplatesPage, { TemplatePage } from './pages/TemplatesPage.tsx'
 
 function Screen({ path }: { path: string }) {
   const course = path.match(/^\/courses\/(\d+)\/?$/)
   if (course) return <CoursePage id={Number(course[1])} />
   const lesson = path.match(/^\/lessons\/(\d+)\/?$/)
   if (lesson) return <LessonPage id={Number(lesson[1])} />
+  const exam = path.match(/^\/exams\/(\d+)\/?$/)
+  if (exam) return <ExamPage id={Number(exam[1])} />
+  const template = path.match(/^\/templates\/([a-z0-9_]+)\/?$/)
+  if (template) return <TemplatePage key={template[1]} id={template[1]} />
+  if (path === '/templates' || path === '/templates/') return <TemplatesPage />
   if (path === '/' || path === '/courses') return <CoursesPage />
   return (
     <section>
@@ -33,6 +40,9 @@ export default function App() {
         <nav aria-label="Main">
           <Link href="/" aria-current={path === '/' ? 'page' : undefined}>
             Courses
+          </Link>
+          <Link href="/templates" aria-current={path.startsWith('/templates') ? 'page' : undefined}>
+            Problem templates
           </Link>
         </nav>
       </header>
