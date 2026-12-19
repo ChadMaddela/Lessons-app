@@ -1,0 +1,18 @@
+{
+  "source": "University Physics Vol. 1, chapter 13 (LibreTexts copy, CC BY 4.0): values as the book prints them in sections 13.2-13.8 and their examples. checked 2026-12-20",
+  "G": 6.67e-11,
+  "g": 9.80,
+  "c": 3.0e8,
+  "earth": {"mass_kg": 5.96e24, "mass_kg_13_8": 5.97e24, "radius_m": 6.37e6, "day_s": 86400},
+  "moon": {"mass_kg": 7.35e22, "radius_m": 1.7e6, "orbit_m": 3.84e8, "period_days": 27.3},
+  "sun": {"mass_kg": 1.99e30, "mass_kg_rounded": 2.0e30, "earth_orbit_m": 1.50e11},
+  "mars_orbit_m": 2.28e11,
+  "au_m": 1.50e11,
+  "light_year_m": 9.5e15,
+  "iss_altitude_m": 4.00e5,
+  "nucleus_density_kg_m3": 2.3e17,
+  "galaxy_solar_masses": 8.0e11,
+  "galaxy_separation_ly": 2.5e6,
+  "milky_way_black_hole_solar_masses": 4.0e6,
+  "note": "mars_orbit_m is the book's Appendix D mean orbital radius of Mars."
+}

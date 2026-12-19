@@ -1,0 +1,428 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.7",
+ "title": "Tidal Forces",
+ "minutes": 37,
+ "outcomes": [
+  "Explain why there are two high tides a day.",
+  "Explain spring and neap tides.",
+  "Compare the Moon's and the Sun's tidal effects."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 16
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Tidal Forces",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: the sea rises and falls about twice a day. Why twice?\n• Ask: have you seen the tide come in at the beach?\n• Simply: tides come from differences in pull."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one idea: a body is pulled harder on its near side than on its far side.\n• Ask: which pulls harder on Earth, the Sun or the Moon? (The Sun.)\n• Simply: why tides happen and why they change size.",
+   "body": [
+    {
+     "text": "Explain why there are two high tides a day."
+    },
+    {
+     "text": "Explain spring and neap tides."
+    },
+    {
+     "text": "Compare the Moon’s and the Sun’s tidal effects."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Two bulges, two tides",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the near side is pulled more than the centre, the centre more than the far side. The ocean is stretched both ways.\n• Ask: why is there a high tide on the side away from the Moon? (That water is pulled least.)\n• Simply: stretched along the Earth–Moon line.",
+   "body": [
+    {
+     "text": "The Moon pulls the near side of Earth hardest and the far side least.",
+     "claim": "c_bulge"
+    },
+    {
+     "text": "This stretches the oceans into two bulges: toward and away from the Moon.",
+     "claim": "c_bulge"
+    },
+    {
+     "text": "Earth turns under both bulges: two high tides a day.",
+     "claim": "c_two"
+    }
+   ],
+   "diagram": "d_moon"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The tidal force",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the tidal force is a difference, so it shrinks with distance much faster than the pull itself.\n• Ask: does a closer body make bigger tides? (Yes, much bigger.)\n• Simply: tides depend on how fast the pull changes across Earth.",
+   "body": [
+    {
+     "text": "Tidal force: the difference in pull between the near and far sides.",
+     "claim": "c_tidal"
+    },
+    {
+     "eq": "F_{tidal} = \\frac{G M m}{r_{near}^2} - \\frac{G M m}{r_{far}^2}"
+    },
+    {
+     "text": "It falls off with distance faster than the pull itself.",
+     "claim": "c_tidal"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Spring tides",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: at new moon and full moon the Sun and Moon line up and their bulges add.\n• Ask: at which moon phases are the tides biggest? (New and full.)\n• Simply: in line: extra high tides.",
+   "body": [
+    {
+     "text": "At new and full moon, Sun, Earth and Moon line up.",
+     "claim": "c_spring"
+    },
+    {
+     "text": "The two bulges add: the biggest tides, called spring tides.",
+     "claim": "c_spring"
+    }
+   ],
+   "diagram": "d_spring"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Neap tides",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: at half moon the Sun’s bulge sits at right angles to the Moon’s and partly cancels it.\n• Ask: what do we see in the sky at neap tide? (A half moon.)\n• Simply: at right angles: smaller tides.",
+   "body": [
+    {
+     "text": "At half moon, the Sun and Moon pull at right angles.",
+     "claim": "c_neap"
+    },
+    {
+     "text": "The bulges partly cancel: the smallest tides, called neap tides.",
+     "claim": "c_neap"
+    }
+   ],
+   "diagram": "d_neap"
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Tides beyond the oceans",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: tides act on any body: rock, moons and stars.\n• Ask: why do we always see the same face of the Moon? (Tides slowed its spin.)\n• Simply: tides stretch, heat and even tear things apart.",
+   "body": [
+    {
+     "text": "Tides slowed the Moon’s spin: it always shows us the same face.",
+     "claim": "c_locked"
+    },
+    {
+     "text": "Tides heat Jupiter’s moon Io, driving its volcanoes.",
+     "claim": "c_io"
+    },
+    {
+     "text": "Near a black hole, tides can tear a star apart.",
+     "claim": "c_bh"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: the Moon’s tidal pull",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.7.1, first part. A 1.0 kg mass at each side of Earth.\n• Ask: which side is pulled more? (The near side.)\n• Simply: same formula, distances r − R and r + R.",
+   "body": [
+    {
+     "text": "Moon: $M = 7.35 \\times 10^{22}$ kg at $r = 3.84 \\times 10^{8}$ m. Earth’s radius $R = 6.37 \\times 10^{6}$ m."
+    },
+    {
+     "text": "Test mass $m = 1.0$ kg on Earth’s near side ($r - R$) and far side ($r + R$)."
+    },
+    {
+     "eq": "F_{near} = \\frac{G M m}{(r - R)^2} = 3.44 \\times 10^{-5}\\;\\mathrm{N}"
+    },
+    {
+     "eq": "F_{far} = \\frac{G M m}{(r + R)^2} = 3.22 \\times 10^{-5}\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\Delta F = 2.21 \\times 10^{-6}\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: and the Sun?",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.7.1, second part. The Sun’s pull is far larger, but nearly the same on both sides.\n• Ask: so who makes the bigger tides? (The Moon.)\n• Simply: big pull, small difference.",
+   "body": [
+    {
+     "text": "Sun: $M = 1.99 \\times 10^{30}$ kg at $r = 1.50 \\times 10^{11}$ m; same $m = 1.0$ kg."
+    },
+    {
+     "eq": "F_{near} = 5.89975 \\times 10^{-3}\\;\\mathrm{N}, \\quad F_{far} = 5.89874 \\times 10^{-3}\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\Delta F = 1.00 \\times 10^{-6}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "The Sun pulls about 177 times harder, yet its tide is only 0.45 of the Moon’s."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a farther Moon",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: use the same method with the distance doubled.\n• Ask: will the tide be half as big? (Guess, then compute.)\n• Simply: compute the difference again at 2r.",
+   "body": [
+    {
+     "text": "Suppose the Moon were twice as far away."
+    },
+    {
+     "text": "Find the new difference in pull on 1.0 kg across Earth, and compare."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the pull drops to a quarter, but the tide drops to about 1/8.\n• Ask: why more than a quarter? (The tide is a difference: it falls faster.)\n• Simply: twice as far, about 1/8 of the tide.",
+   "body": [
+    {
+     "eq": "\\Delta F_{2r} = 2.76 \\times 10^{-7}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "That is 0.125 of today’s $2.21 \\times 10^{-6}$ N: about 1/8."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 13.8: Einstein’s view of gravity.\n• Ask: why does the Moon win over the Sun for tides? (It is much closer.)\n• Simply: tides: differences in pull across a body.",
+   "body": [
+    {
+     "text": "Tides come from the difference in pull across Earth."
+    },
+    {
+     "text": "Two bulges: two high tides a day."
+    },
+    {
+     "text": "Spring tides when in line; neap tides at right angles."
+    },
+    {
+     "text": "The Moon’s tides beat the Sun’s because it is close."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Example 1 is the book’s Example 13.7.1.\n• Ask: where can you read more? (The section page listed here.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_bulge",
+   "text": "The Moon pulls Earth's near side more than its far side, raising two ocean bulges.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_two",
+   "text": "Earth's rotation under the two bulges gives two high tides a day.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_tidal",
+   "text": "The tidal force is the difference in gravitational force across a body.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_spring",
+   "text": "Spring tides occur when the Sun, Earth and Moon are aligned.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_neap",
+   "text": "Neap tides occur when the Sun and Moon are at right angles.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_locked",
+   "text": "Tidal forces have locked the Moon so that it always shows one face.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_io",
+   "text": "Tidal heating from Jupiter drives volcanism on Io.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_bh",
+   "text": "Tidal forces near a black hole can tear a star apart.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_moon",
+   "kind": "concept:tides",
+   "caption": "Earth's oceans stretched into two bulges along the Earth-Moon line (not to scale).",
+   "params": {}
+  },
+  {
+   "id": "d_spring",
+   "kind": "concept:tides",
+   "caption": "Spring tides: Sun, Earth and Moon in line (not to scale).",
+   "params": {
+    "mode": "spring"
+   }
+  },
+  {
+   "id": "d_neap",
+   "kind": "concept:tides",
+   "caption": "Neap tides: Sun and Moon at right angles (not to scale).",
+   "params": {
+    "mode": "neap"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 13.7, tidal forces",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.07%3A_Tidal_Forces",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -138,4 +138,9 @@ Started with the 12.02 sample for approval before the other 110.
   pass (now with the width check), every slide looked at; fixed literal "m^2" units, s.f., an unlabelled stick
   weight, a clipped axis label, and gave each stress-strain slide its own ringed point. 82 tests OK;
   `build_sample.py` still passes. Not yet: the app lists these decks for approval (needs an import step).
-Waiting for: Chad's go-ahead for the next chapter.
+- 2026-12-20: Chapter 12 approved. Built chapter 13 (13.02-13.08: 14, 14, 15, 14, 14, 13, 13 slides); all checks
+  pass, every slide looked at. Fixed Office's converter turning a minus into an arrow and dropping digits (new
+  guard in `omml.py`). lesson-reviewer must-fix items done (stated problems for 13.03/13.05 Example 3, test mass
+  and units in 13.07, matching rounding, AU defined, proper nouns in reference titles). Chapter 12 and
+  `build_sample.py` rebuilt and pass with the guard; 82 tests OK.
+Waiting for: Chad's go-ahead for chapter 14.

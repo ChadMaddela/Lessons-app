@@ -1,0 +1,412 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.3",
+ "title": "Gravitation Near Earth's Surface",
+ "minutes": 39,
+ "outcomes": [
+  "Connect g to G and Earth's mass.",
+  "Find g above Earth's surface.",
+  "Explain how Earth's spin changes apparent weight."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 19
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Gravitation Near Earth's Surface",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: last time: Newton’s law for any two masses. Today: you and the Earth.\n• Ask: what is your weight, in newtons? (Your mass times 9.8.)\n• Simply: where the number 9.80 comes from."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: g is not a law of nature; it comes from Earth’s mass and size.\n• Ask: is g the same everywhere on Earth? (Almost, not quite.)\n• Simply: g from G, then g at other heights and places.",
+   "body": [
+    {
+     "text": "Connect $g$ to $G$ and Earth’s mass."
+    },
+    {
+     "text": "Find $g$ above the surface."
+    },
+    {
+     "text": "Explain why you weigh a bit less at the equator."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Weight is gravity from Earth",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: set mg equal to Newton’s force with Earth; the small mass m cancels.\n• Ask: does g depend on your own mass? (No: m cancels.)\n• Simply: g is Earth’s pull on each kilogram.",
+   "body": [
+    {
+     "text": "Your weight is Earth’s gravitational pull on you:",
+     "claim": "c_g"
+    },
+    {
+     "eq": "m g = G\\,\\frac{m M_E}{r^2}"
+    },
+    {
+     "eq": "g = G\\,\\frac{M_E}{r^2}"
+    },
+    {
+     "text": "$r$ is measured from Earth’s centre.",
+     "level": 1
+    }
+   ],
+   "diagram": "d_alt"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The gravitational field",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a field gives the pull per kilogram at every point around a mass.\n• Ask: which way does g point at the South Pole? (Toward Earth’s centre, so “up” for us here.)\n• Simply: every point in space has its own g arrow.",
+   "body": [
+    {
+     "text": "Around any mass there is a field: at each point, $g$ is the force per kilogram.",
+     "claim": "c_field"
+    },
+    {
+     "text": "It points toward the centre of the mass.",
+     "claim": "c_field"
+    },
+    {
+     "text": "Unit: N/kg, the same as m/s²."
+    }
+   ],
+   "diagram": "d_field"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Earth’s spin and your weight",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: at the equator part of gravity is used to carry you round the circle each day.\n• Ask: where would a scale read the most, pole or equator? (The pole.)\n• Simply: spinning makes you a little lighter at the equator.",
+   "body": [
+    {
+     "text": "A scale reads your apparent weight. At the equator:",
+     "claim": "c_spin"
+    },
+    {
+     "eq": "F_s = m\\,(g - R_E\\,\\omega^2)"
+    },
+    {
+     "text": "$\\omega = 2\\pi/(1\\ \\text{day}) = 7.27 \\times 10^{-5}$ rad/s, so $R_E\\,\\omega^2 = 0.0337$ m/s²."
+    },
+    {
+     "text": "That is only 0.34% of $g$.",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Inside the Earth",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: only the mass closer to the centre than you pulls you overall.\n• Ask: what is g at Earth’s centre? (Zero: you are pulled equally from all sides.)\n• Simply: dig down and g gets smaller, reaching zero at the centre.",
+   "body": [
+    {
+     "text": "Below the surface only the mass nearer the centre counts.",
+     "claim": "c_inside"
+    },
+    {
+     "text": "For a uniform planet, $g$ falls steadily to zero at the centre.",
+     "claim": "c_inside"
+    },
+    {
+     "text": "Earth is denser in its core, so real values differ."
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: weighing the Earth",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.3.1. Once G was known, Earth could be “weighed”.\n• Ask: what do we need to know? (g, Earth’s radius and G.)\n• Simply: turn g = GM/R² round to find M.",
+   "body": [
+    {
+     "text": "At the surface $g = 9.80$ m/s² and $R_E = 6.37 \\times 10^{6}$ m."
+    },
+    {
+     "text": "Find Earth’s mass."
+    },
+    {
+     "eq": "M_E = \\frac{g\\,R_E^2}{G} = \\frac{(9.80)(4.06 \\times 10^{13})}{6.67 \\times 10^{-11}}"
+    },
+    {
+     "eq": "M_E = 5.96 \\times 10^{24}\\;\\mathrm{kg}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: g at the space station",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book’s Example 13.3.2. The station is 400 km up.\n• Ask: is the station weightless because g is zero there? (No: g is still large.)\n• Simply: add the height to Earth’s radius before squaring.",
+   "body": [
+    {
+     "text": "The station orbits 400 km above the surface. Earth: $5.96 \\times 10^{24}$ kg."
+    },
+    {
+     "text": "Find $g$ there."
+    }
+   ],
+   "diagram": "d_alt"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: astronauts float because they and the station fall together, not because gravity is gone.\n• Ask: so why do astronauts float? (Both they and the station are falling.)\n• Simply: most of Earth’s pull is still there in orbit.",
+   "body": [
+    {
+     "eq": "r = R_E + h = 6.77 \\times 10^{6}\\;\\mathrm{m}"
+    },
+    {
+     "eq": "g = G\\,\\frac{M_E}{r^2} = 8.67\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "About 89% of its value on the ground."
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: zero apparent weight",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.3.3: how fast must Earth spin for us to float at the equator?\n• Ask: would we fly off if it spun faster still? (Yes.)\n• Simply: all of g goes into turning us round the circle.",
+   "body": [
+    {
+     "text": "How fast must Earth spin for us to float at the equator?"
+    },
+    {
+     "text": "$v$ = speed of a point on the equator. Weight is zero when $v^2 / R_E = g$:"
+    },
+    {
+     "eq": "v = \\sqrt{g R_E} = 7.90 \\times 10^{3}\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "T = \\frac{2\\pi R_E}{v} = 5.07 \\times 10^{3}\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "text": "A day of about 84 minutes instead of 24 hours."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: g on the Moon",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same formula, different planet.\n• Ask: would you be heavier or lighter there? (Lighter.)\n• Simply: g = GM/R² with the Moon’s numbers.",
+   "body": [
+    {
+     "text": "The Moon’s mass is $7.35 \\times 10^{22}$ kg and its radius $1.7 \\times 10^{6}$ m."
+    },
+    {
+     "text": "Find $g$ at its surface."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: this is why astronauts bounce when they walk on the Moon.\n• Ask: would your mass change on the Moon? (No: only your weight.)\n• Simply: smaller mass, smaller pull.",
+   "body": [
+    {
+     "eq": "g_M = G\\,\\frac{M_M}{R_M^2} = 1.7\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "About 1/6 of Earth’s $g$."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 13.4: energy for trips far from Earth.\n• Ask: what two numbers fix g on a planet? (Its mass and radius.)\n• Simply: g = GM/r², measured from the centre.",
+   "body": [
+    {
+     "text": "$g = G M / r^2$; $r$ from the centre."
+    },
+    {
+     "text": "Higher up, $g$ is smaller."
+    },
+    {
+     "text": "The spin lowers apparent weight a little at the equator."
+    },
+    {
+     "text": "Inside a planet, $g$ falls toward zero at the centre."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); examples are the book’s Examples 13.3.1 to 13.3.3.\n• Ask: where can you read more? (The section page listed here.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_g",
+   "text": "Weight mg equals the gravitational force G m M_E / r^2, so g = G M_E / r^2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_field",
+   "text": "The gravitational field g points toward the centre of the mass.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_spin",
+   "text": "At the equator the apparent weight is m(g - R_E omega^2).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_inside",
+   "text": "Inside a uniform sphere only the mass within radius r attracts; g falls linearly to zero at the centre.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_alt",
+   "kind": "concept:earth_altitude",
+   "caption": "Earth of radius R_E and an object a height h above the surface; g points to Earth's centre, r = R_E + h.",
+   "params": {}
+  },
+  {
+   "id": "d_field",
+   "kind": "concept:field_lines",
+   "caption": "The gravitational field around a mass M: arrows point toward its centre.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 13.3, gravitation near Earth's surface",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.03%3A_Gravitation_Near_Earth's_Surface",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

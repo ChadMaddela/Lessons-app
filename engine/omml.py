@@ -63,6 +63,8 @@ FUNCS = ("cos", "sin", "tan")
 
 
 def prepare_latex(latex: str) -> str:
+    # a power inside a unit (\mathrm{m/s^2}) would print the caret: move it outside the upright text
+    latex = re.sub(r"\\mathrm\{([^}^]*)\^\{?(-?\d+)\}?\}", r"\\text{\1}^{\2}", latex)
     latex = re.sub(r"\\mathrm\{([^}]*)\}", r"\\text{\1}", latex)  # units upright: mathrm is lost in conversion
     for cmd, space in SPACES:
         latex = latex.replace(cmd, r"\text{" + space + "}")
@@ -82,7 +84,46 @@ def latex_to_omath(latex: str) -> etree._Element:
     omath = root if root.tag == _q("m:oMath") else root.find(".//m:oMath", NS)
     if omath is None:
         raise EquationError(f"no Office math produced for: {latex}")
+    _merge_separators(omath)
+    _check_faithful(latex, omath)
     return copy.deepcopy(omath)
+
+
+def _merge_separators(omath: etree._Element) -> None:
+    """MML2OMML turns an operator inside \\left( \\right) into a delimiter separator (m:sepChr), which PowerPoint
+    draws as an arrow. Put the parts back into one argument with the operator written out as ordinary text."""
+    for dlm in omath.iter(_q("m:d")):
+        sep = dlm.find("m:dPr/m:sepChr", NS)
+        if sep is None:
+            continue
+        char = sep.get(_q("m:val"))
+        sep.getparent().remove(sep)
+        parts = dlm.findall("m:e", NS)
+        merged = etree.SubElement(dlm, _q("m:e"))
+        for i, part in enumerate(parts):
+            if i:
+                run = etree.SubElement(merged, _q("m:r"))
+                etree.SubElement(run, _q("m:t")).text = char
+            for child in list(part):
+                merged.append(child)
+            dlm.remove(part)
+
+
+ARROWS = "→←↔"
+
+
+def _check_faithful(latex: str, omath: etree._Element) -> None:
+    """The Office conversion has dropped numbers ("(9.80)(6.37 x 10^6)^2" lost the 9.80) and turned a minus inside
+    \\left( \\right) into an arrow. Refuse an equation whose digits differ, or which gains an arrow."""
+    shown = "".join(omath.itertext()) + "".join(
+        el.get(_q("m:val")) or "" for el in omath.iter() if el.tag in (_q("m:begChr"), _q("m:endChr"),
+                                                                      _q("m:sepChr"), _q("m:chr")))
+    if sorted(re.findall(r"\d", latex)) != sorted(re.findall(r"\d", shown)):
+        raise EquationError(f"equation lost or gained digits in conversion: {latex}")
+    wants_arrow = any(cmd in latex for cmd in ("\\to", "\\rightarrow", "\\leftarrow", "\\leftrightarrow"))
+    vector_arrows = len(re.findall(r"\\(?:vec|overrightarrow)\b", latex))  # each draws one arrow over a letter
+    if not wants_arrow and sum(shown.count(a) for a in ARROWS) > vector_arrows:
+        raise EquationError(f"equation gained an arrow in conversion: {latex}")
 
 
 def _adapt_for_drawingml(omath: etree._Element, size_pt: float, color_hex: str) -> None:

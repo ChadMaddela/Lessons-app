@@ -1,0 +1,410 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.5",
+ "title": "Satellite Orbits and Energy",
+ "minutes": 39,
+ "outcomes": [
+  "Explain why a satellite stays in orbit.",
+  "Find the speed and period of a circular orbit.",
+  "Find the energy of an orbit."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 14
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 18
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Satellite Orbits and Energy",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: satellites, the Moon and the planets all follow the same rule.\n• Ask: why doesn’t the Moon fall down? (It does: it keeps missing.)\n• Simply: orbits from Newton’s laws."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one force balance gives speed, period and energy.\n• Ask: how long does the space station take to go round once? (We will find out.)\n• Simply: speed, period, energy of an orbit.",
+   "body": [
+    {
+     "text": "Explain why a satellite stays in orbit."
+    },
+    {
+     "text": "Find the speed and period of a circular orbit."
+    },
+    {
+     "text": "Find the energy of an orbit."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Falling around the Earth",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: throw something sideways fast enough and the ground curves away as fast as it falls.\n• Ask: is a satellite in free fall? (Yes, all the time.)\n• Simply: an orbit is a fall that never reaches the ground.",
+   "body": [
+    {
+     "text": "A satellite is always falling toward Earth.",
+     "claim": "c_fall"
+    },
+    {
+     "text": "It moves sideways so fast that the surface curves away beneath it.",
+     "claim": "c_fall"
+    },
+    {
+     "text": "Gravity supplies exactly the force needed to turn it round the circle.",
+     "claim": "c_fall"
+    }
+   ],
+   "diagram": "d_orbit"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Orbital speed",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: set gravity equal to mass times centripetal acceleration; m cancels.\n• Ask: does a heavier satellite need a different speed? (No.)\n• Simply: higher orbits are slower.",
+   "body": [
+    {
+     "text": "Gravity provides the centripetal force:",
+     "claim": "c_v"
+    },
+    {
+     "eq": "\\frac{G M m}{r^2} = \\frac{m v^2}{r}"
+    },
+    {
+     "eq": "v = \\sqrt{\\frac{G M}{r}}"
+    },
+    {
+     "text": "The satellite’s own mass cancels.",
+     "level": 1
+    }
+   ],
+   "diagram": "d_orbit"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Orbital period",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: period is one trip round: distance 2πr divided by speed.\n• Ask: higher orbit: longer or shorter period? (Longer.)\n• Simply: farther out, slower and longer.",
+   "body": [
+    {
+     "text": "Time for one orbit:",
+     "claim": "c_T"
+    },
+    {
+     "eq": "T = \\frac{2\\pi r}{v} = 2\\pi\\sqrt{\\frac{r^3}{G M}}"
+    },
+    {
+     "text": "Swap in the Sun’s mass for planets."
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Energy in orbit",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: K is half the size of U, so the total is negative: the satellite is bound.\n• Ask: is E positive or negative in orbit? (Negative.)\n• Simply: in orbit, E = −K.",
+   "body": [
+    {
+     "text": "For a circular orbit:",
+     "claim": "c_E"
+    },
+    {
+     "eq": "K = \\frac{G M m}{2 r}, \\quad U = -\\frac{G M m}{r}"
+    },
+    {
+     "eq": "E = K + U = -\\frac{G M m}{2 r}"
+    },
+    {
+     "text": "Escape speed is $\\sqrt{2} \\approx 1.41$ times the orbital speed.",
+     "claim": "c_root2"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: the space station",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.5.1. The station is 400 km up.\n• Ask: faster or slower than a bullet? (Much faster.)\n• Simply: add the height to Earth’s radius first.",
+   "body": [
+    {
+     "text": "Orbit radius $r = R_E + h = 6.77 \\times 10^{6}$ m."
+    },
+    {
+     "eq": "v = \\sqrt{\\frac{G M_E}{r}} = 7.66 \\times 10^{3}\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "T = \\frac{2\\pi r}{v} = 5.55 \\times 10^{3}\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "text": "About 93 minutes per trip round the Earth."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: weighing Earth with the Moon",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.5.2. A second way to find Earth’s mass, from the sky.\n• Ask: does it agree with the value from g? (Very nearly.)\n• Simply: turn the period formula round to find M.",
+   "body": [
+    {
+     "text": "The Moon goes round in 27.3 days ($T = 2.36 \\times 10^{6}$ s) at $r = 3.84 \\times 10^{8}$ m."
+    },
+    {
+     "eq": "M_E = \\frac{4\\pi^2 r^3}{G T^2}"
+    },
+    {
+     "eq": "M_E = 6.02 \\times 10^{24}\\;\\mathrm{kg}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: energy to reach orbit",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.5.4.\n• Ask: guess first: is most of the energy for height or for speed?\n• Simply: start energy on the ground, end energy in orbit.",
+   "body": [
+    {
+     "text": "A 9000 kg craft goes from the ground into an orbit 400 km up ($r = 6.77 \\times 10^{6}$ m)."
+    },
+    {
+     "text": "How much energy does this take? Ignore Earth’s spin."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Earth’s spin is ignored.\n• Ask: which costs more: going up, or going fast? (Going fast.)\n• Simply: E in orbit minus E on the ground.",
+   "body": [
+    {
+     "eq": "E_{orbit} = -\\frac{G M_E m}{2 r} = -2.64 \\times 10^{11}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "E_{ground} = -\\frac{G M_E m}{R_E} = -5.62 \\times 10^{11}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\Delta E = 2.97 \\times 10^{11}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "text": "Lifting it is only about 11% of this; the rest is speed."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a one-day orbit",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a satellite that goes round once a day stays over the same spot: TV and weather satellites.\n• Ask: higher or lower than the space station? (Much higher.)\n• Simply: solve the period formula for r.",
+   "body": [
+    {
+     "text": "Find the radius of an orbit with $T = 86400$ s (one day)."
+    },
+    {
+     "text": "How high is it above the ground?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: cube root at the end: check the calculator order.\n• Ask: how many Earth radii is that? (About 6.6.)\n• Simply: one-day orbits are far out.",
+   "body": [
+    {
+     "eq": "r = \\left(\\frac{G M_E T^2}{4\\pi^2}\\right)^{1/3} = 4.22 \\times 10^{7}\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "Height above the ground: $3.58 \\times 10^{7}$ m, about 6.6 Earth radii from the centre."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 13.6: orbits that are not circles.\n• Ask: what happens to speed in a higher orbit? (It drops.)\n• Simply: gravity turns the satellite round the circle.",
+   "body": [
+    {
+     "text": "$v = \\sqrt{GM/r}$; $T = 2\\pi\\sqrt{r^3/GM}$."
+    },
+    {
+     "text": "$E = -GMm/(2r)$: negative, so bound."
+    },
+    {
+     "text": "Higher orbit: slower and longer."
+    },
+    {
+     "text": "Satellites are always falling."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); examples are the book’s Examples 13.5.1, 13.5.2 and 13.5.4.\n• Ask: where can you read more? (The section page listed here.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_fall",
+   "text": "A satellite in orbit is in free fall; gravity provides the centripetal force.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_v",
+   "text": "v_orbit = sqrt(GM/r), independent of the satellite's mass.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_T",
+   "text": "T = 2 pi sqrt(r^3 / GM).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_E",
+   "text": "In a circular orbit K = GMm/2r, U = -GMm/r and E = -GMm/2r.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_root2",
+   "text": "Escape speed is sqrt(2) times the circular orbital speed at the same radius.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_orbit",
+   "kind": "concept:circular_orbit",
+   "caption": "A satellite m on a circular orbit of radius r about M: gravity F toward the centre, velocity v along the circle.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 13.5, satellite orbits and energy",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.05%3A_Satellite_Orbits_and_Energy",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

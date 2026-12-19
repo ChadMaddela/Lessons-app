@@ -1,0 +1,436 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.4",
+ "title": "Gravitational Potential Energy and Total Energy",
+ "minutes": 44,
+ "outcomes": [
+  "Find changes in gravitational potential energy far from Earth.",
+  "Use conservation of energy to find escape speed.",
+  "Decide whether a body is gravitationally bound."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 17
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 20
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Gravitational Potential Energy and Total Energy",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: energy makes space trips much easier to reason about than forces.\n• Ask: how fast must a rocket go to leave Earth for good?\n• Simply: energy far from Earth."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one new formula for U, then conservation of energy as before.\n• Ask: what is conserved when only gravity acts? (Total mechanical energy.)\n• Simply: U far away, escape speed, bound or free.",
+   "body": [
+    {
+     "text": "Find changes in potential energy far from Earth."
+    },
+    {
+     "text": "Use energy to find escape speed."
+    },
+    {
+     "text": "Tell whether a body is bound by gravity."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Why mgh is not enough",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: mgh assumes g stays the same; far from Earth it does not.\n• Ask: is g at 400 km the same as at the ground? (No, it is noticeably smaller.)\n• Simply: for big heights we need a better formula.",
+   "body": [
+    {
+     "text": "$U = mgh$ assumes $g$ is constant.",
+     "claim": "c_mgh"
+    },
+    {
+     "text": "Far from the surface $g$ gets smaller, so we need a formula that follows it.",
+     "claim": "c_mgh"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Potential energy far from Earth",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: we choose U = 0 very far away. Coming closer, U drops, so it is negative.\n• Ask: where is U largest? (Far away, where it is zero.)\n• Simply: U is negative and rises toward zero as you move away.",
+   "body": [
+    {
+     "text": "With $U = 0$ very far away:",
+     "claim": "c_U"
+    },
+    {
+     "eq": "U = -\\frac{G M m}{r}"
+    },
+    {
+     "text": "$U$ is always negative and grows toward zero with distance.",
+     "claim": "c_U"
+    }
+   ],
+   "diagram": "d_U"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Energy is conserved",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: only gravity does work, so kinetic plus potential stays the same.\n• Ask: as a rocket coasts away, what happens to its speed? (It drops.)\n• Simply: speed is traded for height, and back.",
+   "body": [
+    {
+     "text": "Between any two points:",
+     "claim": "c_cons"
+    },
+    {
+     "eq": "\\tfrac{1}{2} m v_1^2 - \\frac{G M m}{r_1} = \\tfrac{1}{2} m v_2^2 - \\frac{G M m}{r_2}"
+    },
+    {
+     "text": "Change in $U$ between two distances:"
+    },
+    {
+     "eq": "\\Delta U = G M m \\left(\\frac{1}{r_1} - \\frac{1}{r_2}\\right)"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Escape speed",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: escape means just reaching very far away with zero speed left.\n• Ask: does a heavier rocket need a bigger escape speed? (No: m cancels.)\n• Simply: fast enough to never fall back.",
+   "body": [
+    {
+     "text": "Start at radius $R$; arrive very far away with zero speed:",
+     "claim": "c_esc"
+    },
+    {
+     "eq": "v_{esc} = \\sqrt{\\frac{2 G M}{R}}"
+    },
+    {
+     "text": "It does not depend on the mass that is escaping.",
+     "claim": "c_esc"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Bound or free?",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: E = K + U. If E is negative the body cannot reach r where U would exceed E.\n• Ask: is the Moon bound to Earth? (Yes: E < 0.)\n• Simply: negative total energy: trapped. Zero or more: free.",
+   "body": [
+    {
+     "text": "Total energy $E = K + U$.",
+     "claim": "c_bound"
+    },
+    {
+     "text": "$E < 0$: bound; the body turns back.",
+     "claim": "c_bound"
+    },
+    {
+     "text": "$E \\geq 0$: the body escapes.",
+     "claim": "c_bound"
+    }
+   ],
+   "diagram": "d_E"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: lifting a payload",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.4.1.\n• Ask: do we expect mgh to be too big or too small? (Too big.)\n• Simply: use ΔU with 1/r, then compare with mgh.",
+   "body": [
+    {
+     "text": "Lift a 9000 kg payload from the ground to 400 km up."
+    },
+    {
+     "text": "Earth: $M_E = 5.96 \\times 10^{24}$ kg, $R_E = 6.37 \\times 10^{6}$ m."
+    },
+    {
+     "text": "Find the change in potential energy."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: mgh uses the ground value of g the whole way up.\n• Ask: why is mgh too big? (g is smaller up there.)\n• Simply: near Earth mgh is close; far away it is not.",
+   "body": [
+    {
+     "eq": "\\Delta U = G M_E m \\left(\\frac{1}{R_E} - \\frac{1}{R_E + h}\\right) = 3.32 \\times 10^{10}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "text": "With $mgh$: $3.53 \\times 10^{10}$ J, about 6.3% too big."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: escape speeds",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.4.2.\n• Ask: which is bigger: escaping Earth, or escaping the Sun from here? (The Sun.)\n• Simply: same formula, different M and R.",
+   "body": [
+    {
+     "text": "Sun: $M_S = 1.99 \\times 10^{30}$ kg; Earth’s orbit $r = 1.50 \\times 10^{11}$ m."
+    },
+    {
+     "eq": "\\text{Earth: } v_{esc} = \\sqrt{\\frac{2 G M_E}{R_E}} = 1.12 \\times 10^{4}\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "About 11.2 km/s."
+    },
+    {
+     "eq": "\\text{Sun, from Earth’s orbit: } v_{esc} = 4.21 \\times 10^{4}\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "About 42 km/s."
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: how far can it go?",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.4.3. 30 km/s is less than the 42 km/s needed to escape.\n• Ask: will it escape the Sun? (No: too slow.)\n• Simply: set the final speed to zero and solve for r.",
+   "body": [
+    {
+     "text": "A probe at Earth’s orbit ($r_1 = 1.50 \\times 10^{11}$ m) moves straight away from the Sun at 30 km/s."
+    },
+    {
+     "eq": "\\tfrac{1}{2} v^2 - \\frac{G M_S}{r_1} = 0 - \\frac{G M_S}{r_2}"
+    },
+    {
+     "eq": "r_2 = 3.1 \\times 10^{11}\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "About 2.0 times as far as it started."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: leaving the Moon",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: give three minutes.\n• Ask: will it be more or less than Earth’s 11.2 km/s? (Less.)\n• Simply: same formula with the Moon’s numbers.",
+   "body": [
+    {
+     "text": "The Moon: $M = 7.35 \\times 10^{22}$ kg, $R = 1.7 \\times 10^{6}$ m."
+    },
+    {
+     "text": "Find the escape speed from its surface."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: this is why lunar landers needed only small rockets to leave the Moon.\n• Ask: why so much less? (Much smaller mass.)\n• Simply: small mass, small escape speed.",
+   "body": [
+    {
+     "eq": "v_{esc} = \\sqrt{\\frac{2 G M}{R}} = 2.4 \\times 10^{3}\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "About 2.4 km/s."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 13.5: satellites in orbit and their energy.\n• Ask: what sign does E have for a bound body? (Negative.)\n• Simply: U = −GMm/r; energy is conserved.",
+   "body": [
+    {
+     "text": "$U = -GMm/r$, zero far away."
+    },
+    {
+     "text": "$K + U$ stays the same when only gravity acts."
+    },
+    {
+     "text": "$v_{esc} = \\sqrt{2GM/R}$."
+    },
+    {
+     "text": "$E < 0$ bound; $E \\geq 0$ escapes."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); examples are the book’s Examples 13.4.1 to 13.4.3.\n• Ask: where can you read more? (The section page listed here.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_mgh",
+   "text": "U = mgh assumes constant g and fails over large distances.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_U",
+   "text": "U = -GMm/r, taking U = 0 at infinite separation.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cons",
+   "text": "With only gravity acting, K + U is conserved.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_esc",
+   "text": "Escape speed is sqrt(2GM/R), independent of the escaping mass.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_bound",
+   "text": "A body with total energy E < 0 is gravitationally bound; E >= 0 escapes.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_U",
+   "kind": "concept:potential_curve",
+   "caption": "Gravitational potential energy U = -GMm/r against r, from the surface R outward (shape only).",
+   "params": {}
+  },
+  {
+   "id": "d_E",
+   "kind": "concept:potential_curve",
+   "caption": "The same curve with two total-energy lines: E < 0 turns back, E >= 0 escapes.",
+   "params": {
+    "energies": true
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 13.4, gravitational potential energy and total energy",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.04%3A_Gravitational_Potential_Energy_and_Total_Energy",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

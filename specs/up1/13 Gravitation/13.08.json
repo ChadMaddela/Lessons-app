@@ -1,0 +1,394 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.8",
+ "title": "Einstein's Theory of Gravity",
+ "minutes": 37,
+ "outcomes": [
+  "State the principle of equivalence.",
+  "Describe gravity as curved space-time.",
+  "Find the Schwarzschild radius of a mass."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 17
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Einstein's Theory of Gravity",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: Newton’s law works superbly, but Einstein found a deeper picture.\n• Ask: can gravity bend light? (Yes: we will see how.)\n• Simply: gravity as curved space and time."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: no heavy maths today: ideas, and one formula for black holes.\n• Ask: what is a black hole? (Let students guess.)\n• Simply: equivalence, curved space-time, black holes.",
+   "body": [
+    {
+     "text": "State the principle of equivalence."
+    },
+    {
+     "text": "Describe gravity as curved space-time."
+    },
+    {
+     "text": "Find the size of a black hole."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The principle of equivalence",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: in a closed room you cannot tell whether you are on Earth or in a rocket speeding up at g.\n• Ask: what would a dropped ball do in the rocket? (Fall to the floor just as on Earth.)\n• Simply: gravity and acceleration feel the same.",
+   "body": [
+    {
+     "text": "No experiment inside a closed room can tell gravity from acceleration.",
+     "claim": "c_equiv"
+    },
+    {
+     "text": "A rocket speeding up at $g$ feels just like a room at rest on Earth.",
+     "claim": "c_equiv"
+    }
+   ],
+   "diagram": "d_equiv"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Gravity as curved space-time",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: mass bends space and time around it; bodies follow the straightest paths through it.\n• Ask: if a stretched sheet sags under a heavy ball, what does a rolling marble do? (It curves toward the ball.)\n• Simply: mass tells space how to bend; space tells mass how to move.",
+   "body": [
+    {
+     "text": "Mass curves space and time around it.",
+     "claim": "c_curve"
+    },
+    {
+     "text": "Moving bodies, and light, follow the curves: that is what we feel as gravity.",
+     "claim": "c_curve"
+    },
+    {
+     "text": "For weak gravity this gives Newton’s law almost exactly.",
+     "claim": "c_newton"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Black holes",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: if a mass is squeezed small enough, its escape speed reaches the speed of light.\n• Ask: can light escape from inside R_S? (No.)\n• Simply: squeeze enough mass small enough and nothing escapes.",
+   "body": [
+    {
+     "text": "Set the escape speed equal to the speed of light $c$:",
+     "claim": "c_rs"
+    },
+    {
+     "eq": "R_S = \\frac{2 G M}{c^2}"
+    },
+    {
+     "text": "Inside this Schwarzschild radius, nothing gets out, not even light.",
+     "claim": "c_rs"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Evidence for black holes",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: we see black holes by what they do to things nearby.\n• Ask: how can we see something that gives off no light? (By its pull on its neighbours.)\n• Simply: fast stars round an unseen mass.",
+   "body": [
+    {
+     "text": "Stars near the centre of our galaxy orbit an unseen mass very fast.",
+     "claim": "c_center"
+    },
+    {
+     "text": "Their orbits show about $4.0 \\times 10^{6}$ Sun masses packed into a tiny region.",
+     "claim": "c_center"
+    },
+    {
+     "text": "Gas falling in heats up and glows before it crosses $R_S$.",
+     "claim": "c_disk"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Dark matter",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: stars far out in galaxies move too fast for the mass we can see.\n• Ask: what could hold them in? (Unseen mass: dark matter.)\n• Simply: more mass than we can see.",
+   "body": [
+    {
+     "text": "Stars at the edges of galaxies orbit faster than visible mass explains.",
+     "claim": "c_dark"
+    },
+    {
+     "text": "Unseen “dark matter” is thought to supply the extra pull.",
+     "claim": "c_dark"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: if the Sun were a black hole",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.8.1, first part.\n• Ask: a black hole of the Sun’s mass: as big as a city, a country, or a planet? (A city: radius about 2.95 km.)\n• Simply: R_S = 2GM/c².",
+   "body": [
+    {
+     "text": "$M_S = 1.99 \\times 10^{30}$ kg, $M_E = 5.97 \\times 10^{24}$ kg, $c = 3.0 \\times 10^{8}$ m/s."
+    },
+    {
+     "eq": "R_S(\\text{Sun}) = \\frac{2 G M_S}{c^2} = 2.95 \\times 10^{3}\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "R_S(\\text{Earth}) = 8.85 \\times 10^{-3}\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "About 2.95 km for the Sun and 0.885 cm for Earth."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: how dense?",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.8.1, second part. Squash all of Earth into that tiny ball.\n• Ask: is anything we know that dense? (No: not even atomic nuclei.)\n• Simply: density = mass ÷ volume of the tiny sphere.",
+   "body": [
+    {
+     "eq": "\\rho = \\frac{M_E}{\\tfrac{4}{3}\\pi R_S^3} = 2.06 \\times 10^{30}\\;\\mathrm{kg/m^3}",
+     "answer": true
+    },
+    {
+     "text": "A nucleus is about $2.3 \\times 10^{17}$ kg/m³: Earth would need about $9 \\times 10^{12}$ times that."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: our galaxy’s black hole",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same formula, much bigger mass.\n• Ask: bigger or smaller than Earth’s orbit? (Guess first.)\n• Simply: R_S grows in step with the mass.",
+   "body": [
+    {
+     "text": "The black hole at the Milky Way’s centre has about $4.0 \\times 10^{6}$ Sun masses."
+    },
+    {
+     "text": "Find its Schwarzschild radius and compare it with 1 AU."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: enormous mass, yet it would fit well inside Earth’s orbit round the Sun.\n• Ask: double the mass: what happens to R_S? (It doubles.)\n• Simply: huge mass, still a small size.",
+   "body": [
+    {
+     "eq": "R_S = \\frac{2 G M}{c^2} = 1.2 \\times 10^{10}\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "About 0.079 AU: much smaller than Earth’s orbit."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: this ends chapter 13. Next chapter: fluids.\n• Ask: what does mass do to space-time? (Curves it.)\n• Simply: gravity is curved space-time.",
+   "body": [
+    {
+     "text": "Gravity and acceleration feel the same."
+    },
+    {
+     "text": "Mass curves space-time; bodies follow the curves."
+    },
+    {
+     "text": "$R_S = 2GM/c^2$: nothing escapes from inside."
+    },
+    {
+     "text": "Black holes and dark matter show up by their pull."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Example 1 is the book’s Example 13.8.1.\n• Ask: where can you read more? (The section page listed here.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_equiv",
+   "text": "No local experiment can tell a uniform gravitational field from an equal acceleration.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_curve",
+   "text": "In general relativity mass curves space-time, and bodies and light follow that curvature.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_newton",
+   "text": "For weak fields general relativity reduces to Newton's law.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rs",
+   "text": "The Schwarzschild radius R_S = 2GM/c^2; nothing escapes from inside it.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_center",
+   "text": "Stars orbiting the Milky Way's centre reveal about 4.0e+06 solar masses in a small region.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_disk",
+   "text": "Matter falling toward a black hole heats up and radiates.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_dark",
+   "text": "Galaxy rotation speeds imply unseen dark matter.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_equiv",
+   "kind": "concept:equivalence",
+   "caption": "A closed room in a rocket accelerating at g in space and a room at rest on Earth: a dropped ball falls the same way in both.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 13.8, Einstein's theory of gravity",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.08%3A_Einstein's_Theory_of_Gravity",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

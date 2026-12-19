@@ -1,0 +1,460 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.6",
+ "title": "Kepler's Laws of Planetary Motion",
+ "minutes": 41,
+ "outcomes": [
+  "Describe an orbit as an ellipse.",
+  "Explain why planets move fastest near the Sun.",
+  "Find a period from the size of an orbit."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 18
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 16
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Kepler's Laws of Planetary Motion",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: Kepler found three rules from careful sky measurements, before Newton.\n• Ask: do planets move in circles? (Almost, but not exactly.)\n• Simply: three rules for every orbit."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: Newton later showed all three rules follow from his law of gravity.\n• Ask: which planet takes longest to go round the Sun? (The farthest.)\n• Simply: shape, speed and period of an orbit.",
+   "body": [
+    {
+     "text": "Describe an orbit as an ellipse."
+    },
+    {
+     "text": "Explain why planets speed up near the Sun."
+    },
+    {
+     "text": "Find a period from the size of an orbit."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "First law: ellipses",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: an ellipse is a stretched circle with two special points, the foci.\n• Ask: where is the Sun: at the centre? (No: at one focus.)\n• Simply: orbits are ellipses with the Sun off-centre.",
+   "body": [
+    {
+     "text": "Each planet moves on an ellipse with the Sun at one focus.",
+     "claim": "c_k1"
+    },
+    {
+     "text": "$a$, the semi-major axis, is half the longest width.",
+     "claim": "c_a"
+    },
+    {
+     "text": "From the nearest point $r_p$ and the farthest $r_a$:",
+     "claim": "c_a"
+    },
+    {
+     "eq": "a = \\frac{r_p + r_a}{2}"
+    }
+   ],
+   "diagram": "d_ellipse"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Closed and open paths",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: bound bodies (E < 0) go round on ellipses; faster ones fly past and never return.\n• Ask: is a circle an ellipse? (Yes: the special case with both foci together.)\n• Simply: bound: ellipse. Free: open curve.",
+   "body": [
+    {
+     "text": "A bound body ($E < 0$) moves on an ellipse; a circle is a special case.",
+     "claim": "c_conic"
+    },
+    {
+     "text": "With $E \\geq 0$ the path is open: a parabola or hyperbola.",
+     "claim": "c_conic"
+    },
+    {
+     "text": "It passes the Sun once and never comes back."
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Second law: equal areas",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the line from the Sun sweeps equal areas in equal times, because angular momentum is conserved.\n• Ask: is a planet fastest near or far from the Sun? (Near.)\n• Simply: close in: fast. Far out: slow.",
+   "body": [
+    {
+     "text": "The line from the Sun to the planet sweeps equal areas in equal times.",
+     "claim": "c_k2"
+    },
+    {
+     "text": "So the planet moves fastest when it is closest.",
+     "claim": "c_k2"
+    },
+    {
+     "text": "Reason: angular momentum stays the same:",
+     "claim": "c_L"
+    },
+    {
+     "eq": "L = r\\,m\\,v_{\\perp}"
+    }
+   ],
+   "diagram": "d_areas"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Third law: periods",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: T² over a³ is the same number for every planet of the Sun.\n• Ask: an orbit four times as wide: how much longer? (8 times.)\n• Simply: bigger orbit, much longer year.",
+   "body": [
+    {
+     "text": "The period depends only on the semi-major axis:",
+     "claim": "c_k3"
+    },
+    {
+     "eq": "T^2 = \\frac{4\\pi^2}{G M}\\,a^3"
+    },
+    {
+     "text": "For the Sun, in years and AU: $T^2 = a^3$.",
+     "claim": "c_au"
+    },
+    {
+     "text": "1 AU = Earth–Sun distance = $1.50 \\times 10^{11}$ m.",
+     "claim": "c_au"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Changing orbits",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: to go from Earth to Mars, a craft is given just enough speed to ride half an ellipse.\n• Ask: why not aim straight at Mars? (It takes far more fuel.)\n• Simply: one push to start, one push to arrive.",
+   "body": [
+    {
+     "text": "A transfer orbit is half an ellipse that touches both circular orbits.",
+     "claim": "c_hoh"
+    },
+    {
+     "text": "Its semi-major axis:",
+     "claim": "c_hoh"
+    },
+    {
+     "eq": "a = \\frac{r_1 + r_2}{2}"
+    },
+    {
+     "text": "Two short burns: one to leave, one to arrive."
+    }
+   ],
+   "diagram": "d_hoh"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: Halley’s comet",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.6.1. 1 AU is Earth’s distance from the Sun.\n• Ask: is its far point much farther than its near point? (Yes, many times farther.)\n• Simply: period gives a; a and the near point give the far point.",
+   "body": [
+    {
+     "text": "Halley’s comet returns every 75.3 years."
+    },
+    {
+     "text": "Its nearest distance to the Sun is 0.586 AU."
+    },
+    {
+     "text": "Find its semi-major axis and its farthest distance."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the AU shortcut gives the same answer with no powers of ten.\n• Ask: why 2a minus r_p? (The near and far distances add up to the whole width, 2a.)\n• Simply: T gives a; then subtract.",
+   "body": [
+    {
+     "eq": "a = \\left(\\frac{G M_S T^2}{4\\pi^2}\\right)^{1/3} = 2.67 \\times 10^{12}\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "That is 17.8 AU. Check: $a = T^{2/3}$ in years and AU."
+    },
+    {
+     "eq": "r_a = 2a - r_p = 35.0\\;\\mathrm{AU}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a trip to Mars",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the trip is half of the transfer orbit’s period.\n• Ask: why only half? (It leaves at one end and arrives at the other.)\n• Simply: find a, then half of T.",
+   "body": [
+    {
+     "text": "Earth’s orbit: $1.50 \\times 10^{11}$ m. Mars’s orbit: $2.28 \\times 10^{11}$ m."
+    },
+    {
+     "eq": "a = \\frac{r_1 + r_2}{2} = 1.89 \\times 10^{11}\\;\\mathrm{m}"
+    },
+    {
+     "eq": "t = \\frac{T}{2} = \\pi\\sqrt{\\frac{a^3}{G M_S}} = 2.24 \\times 10^{7}\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "text": "About 259 days."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: Saturn and Uranus",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book’s exercise after Example 13.6.1. Use T² = a³ in years and AU.\n• Ask: which takes longer? (Uranus: it is farther out.)\n• Simply: T = a to the power 3/2.",
+   "body": [
+    {
+     "text": "Saturn is about 9.5 AU from the Sun; Uranus about 19 AU."
+    },
+    {
+     "text": "Find each period in years."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: these match the real values closely.\n• Ask: Uranus is twice as far as Saturn. Is its year twice as long? (No: 2.83 times.)\n• Simply: a^(3/2) grows faster than a.",
+   "body": [
+    {
+     "eq": "T_{Saturn} = 9.5^{3/2} = 29\\;\\text{years}",
+     "answer": true
+    },
+    {
+     "eq": "T_{Uranus} = 19^{3/2} = 83\\;\\text{years}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 13.7: tides.\n• Ask: which law says planets speed up near the Sun? (The second.)\n• Simply: ellipses, equal areas, T² ∝ a³.",
+   "body": [
+    {
+     "text": "1: ellipses with the Sun at a focus."
+    },
+    {
+     "text": "2: equal areas in equal times."
+    },
+    {
+     "text": "3: $T^2 = 4\\pi^2 a^3 / (GM)$."
+    },
+    {
+     "text": "Transfer orbits: half an ellipse."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Example 1 and the practice are the book’s.\n• Ask: where can you read more? (The section page listed here.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_k1",
+   "text": "Each planet moves on an ellipse with the Sun at one focus.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_a",
+   "text": "The semi-major axis is half the major axis; a = (r_p + r_a)/2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_conic",
+   "text": "Bound orbits are ellipses (circles included); unbound paths are parabolas or hyperbolas.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_k2",
+   "text": "A planet sweeps equal areas in equal times, moving fastest when closest.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_L",
+   "text": "Kepler's second law follows from conservation of angular momentum.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_k3",
+   "text": "T^2 = 4 pi^2 a^3 / (GM).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_au",
+   "text": "For orbits round the Sun, T^2 = a^3 with T in years and a in AU.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_hoh",
+   "text": "A Hohmann transfer is half an ellipse touching both orbits, a = (r1 + r2)/2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_ellipse",
+   "kind": "concept:ellipse_orbit",
+   "caption": "An elliptical orbit with the Sun at one focus: near distance r_p, far distance r_a, semi-major axis a.",
+   "params": {}
+  },
+  {
+   "id": "d_areas",
+   "kind": "concept:ellipse_orbit",
+   "caption": "Two equal areas swept in equal times: a wide one near the Sun and a narrow one far away.",
+   "params": {
+    "areas": true
+   }
+  },
+  {
+   "id": "d_hoh",
+   "kind": "concept:hohmann",
+   "caption": "A transfer orbit from Earth's orbit to Mars's orbit: half an ellipse touching both circles.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 13.6, Kepler's laws of planetary motion",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.06%3A_Kepler's_Laws_of_Planetary_Motion",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,422 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.2",
+ "title": "Newton's Law of Universal Gravitation",
+ "minutes": 40,
+ "outcomes": [
+  "State Newton's law of gravitation.",
+  "Work out the pull between two masses.",
+  "Explain why gravity is weak between small objects."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 20
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Newton's Law of Universal Gravitation",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: the force that holds us on the ground also holds the Moon in orbit.\n• Ask: why does an apple fall but the Moon does not seem to?\n• Simply: one rule for falling apples and moving planets."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one law, two examples, one for you.\n• Ask: who has heard of Isaac Newton?\n• Simply: find the pull between any two masses.",
+   "body": [
+    {
+     "text": "State Newton’s law of gravitation."
+    },
+    {
+     "text": "Work out the pull between two masses."
+    },
+    {
+     "text": "See why gravity is tiny for small things and huge for planets."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Every mass pulls every other mass",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Newton saw that the force pulling an apple down also keeps the Moon in its orbit.\n• Ask: does your pen pull on you? (Yes, but far too weakly to notice.)\n• Simply: gravity is universal: it acts between all masses.",
+   "body": [
+    {
+     "text": "Gravity is an attraction between any two masses.",
+     "claim": "c_univ"
+    },
+    {
+     "text": "The same law explains falling objects on Earth and the motion of the Moon and planets.",
+     "claim": "c_univ"
+    },
+    {
+     "text": "It always pulls; it never pushes."
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Newton’s law of gravitation",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: each mass feels the same size of force, pointing toward the other: Newton’s third law.\n• Ask: if one mass doubles, what happens to F? (It doubles.)\n• Simply: more mass, more pull; more distance, much less pull.",
+   "body": [
+    {
+     "text": "The pull between two masses:",
+     "claim": "c_law"
+    },
+    {
+     "eq": "F = G\\,\\frac{m_1 m_2}{r^2}"
+    },
+    {
+     "text": "$r$ is measured centre to centre.",
+     "level": 1
+    },
+    {
+     "text": "Both feel the same size of force, toward each other.",
+     "claim": "c_third"
+    }
+   ],
+   "diagram": "d_two"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The constant G",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Cavendish measured G with a torsion balance: lead balls and a thin twisting wire.\n• Ask: why is G so hard to measure? (The forces between lab masses are tiny.)\n• Simply: G is a very small number, so gravity between everyday things is weak.",
+   "body": [
+    {
+     "text": "$G = 6.67 \\times 10^{-11}$ N·m²/kg², the same everywhere.",
+     "claim": "c_G"
+    },
+    {
+     "text": "Cavendish first measured it with a twisting wire and lead balls.",
+     "claim": "c_cav"
+    },
+    {
+     "text": "Two 1.0 kg masses 1.0 m apart: $F = 6.7 \\times 10^{-11}$ N."
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The inverse-square law",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: r is squared, so distance matters a lot.\n• Ask: if r triples, what happens to F? (It becomes one ninth.)\n• Simply: double the distance, one quarter of the pull.",
+   "body": [
+    {
+     "text": "Double the distance: the force drops to 1/4.",
+     "claim": "c_inv"
+    },
+    {
+     "text": "Triple the distance: the force drops to 1/9.",
+     "claim": "c_inv"
+    },
+    {
+     "text": "A uniform sphere pulls as if all its mass sat at its centre.",
+     "claim": "c_sphere"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: two spacecraft",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.2.1. Two craft parked side by side in space.\n• Ask: will they pull together quickly? (Guess before we compute.)\n• Simply: find F, then a = F/m.",
+   "body": [
+    {
+     "text": "Two spacecraft, each 9000 kg, rest 10.0 m apart, centre to centre."
+    },
+    {
+     "text": "Find the pull between them and the acceleration of each."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: tiny force, tiny acceleration: a small push from a thruster would matter far more.\n• Ask: does a heavier craft accelerate more or less? (Less: a = F/m.)\n• Simply: gravity between small things is very weak.",
+   "body": [
+    {
+     "eq": "F = G\\,\\frac{m^2}{r^2} = \\frac{(6.67 \\times 10^{-11})(8.1 \\times 10^{7})}{(10.0)^2}"
+    },
+    {
+     "eq": "F = 5.4 \\times 10^{-5}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "a = \\frac{F}{m} = 6.0 \\times 10^{-9}\\;\\mathrm{m/s^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: two galaxies",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book’s Example 13.2.2: our galaxy and Andromeda.\n• Ask: a light-year is a distance, not a time. How far? (The distance light travels in a year.)\n• Simply: huge masses, huge distances: convert to SI first.",
+   "body": [
+    {
+     "text": "The Milky Way and Andromeda each hold about $8.0 \\times 10^{11}$ Sun masses (Sun: $2.0 \\times 10^{30}$ kg)."
+    },
+    {
+     "text": "They are $2.5 \\times 10^{6}$ light-years apart; 1 ly = $9.5 \\times 10^{15}$ m."
+    },
+    {
+     "text": "Find the pull between them and the Milky Way’s acceleration."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: each mass and the distance are huge, so the force is huge, but the acceleration is tiny.\n• Ask: will they ever meet? (Yes, in billions of years.)\n• Simply: huge force, but divided by a huge mass.",
+   "body": [
+    {
+     "eq": "M = 1.6 \\times 10^{42}\\;\\mathrm{kg}, \\quad r = 2.38 \\times 10^{22}\\;\\mathrm{m}"
+    },
+    {
+     "eq": "F = G\\,\\frac{M^2}{r^2} = 3.0 \\times 10^{29}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "a = \\frac{F}{M} = 1.9 \\times 10^{-13}\\;\\mathrm{m/s^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: Earth and Moon",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: give three minutes. Use the book’s values.\n• Ask: which feels the bigger force, Earth or the Moon? (Neither: the forces are equal.)\n• Simply: plug into F = G m₁m₂/r².",
+   "body": [
+    {
+     "text": "Earth: $5.96 \\times 10^{24}$ kg. Moon: $7.35 \\times 10^{22}$ kg."
+    },
+    {
+     "text": "Centre-to-centre distance: $3.84 \\times 10^{8}$ m."
+    },
+    {
+     "text": "Find the pull. What would it be at twice the distance?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: check the exponent: add the exponents on top, subtract twice the one on the bottom.\n• Ask: why one quarter, not one half? (r is squared.)\n• Simply: double the distance, quarter the force.",
+   "body": [
+    {
+     "eq": "F = G\\,\\frac{M_E\\,M_m}{r^2} = 1.98 \\times 10^{20}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "F_{2r} = \\frac{F}{4} = 4.95 \\times 10^{19}\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 13.3: gravity near Earth’s surface and where g comes from.\n• Ask: what are the two things that make the pull stronger? (More mass, less distance.)\n• Simply: F = G m₁m₂/r², always attractive.",
+   "body": [
+    {
+     "text": "$F = G m_1 m_2 / r^2$, with $r$ centre to centre."
+    },
+    {
+     "text": "$G = 6.67 \\times 10^{-11}$ N·m²/kg²: tiny."
+    },
+    {
+     "text": "Equal and opposite forces on the two masses."
+    },
+    {
+     "text": "Double the distance, one quarter of the force."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); examples are the book’s Examples 13.2.1 and 13.2.2.\n• Ask: where can you read more? (The section page listed here.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_univ",
+   "text": "Gravity acts between all masses; one law covers falling objects and orbits.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_law",
+   "text": "F = G m1 m2 / r^2, with r between the centres of mass.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_third",
+   "text": "The two forces are equal in size and opposite in direction.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_G",
+   "text": "G = 6.67e-11 N m^2/kg^2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cav",
+   "text": "Cavendish measured G with a torsion balance.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_inv",
+   "text": "The force falls as the inverse square of the distance.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sphere",
+   "text": "A uniform sphere attracts as if its mass were at its centre.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_two",
+   "kind": "concept:two_masses",
+   "caption": "Two masses pull on each other with equal and opposite forces along the line joining their centres, a distance r apart.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 13.2, Newton's law of universal gravitation",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.02%3A_Newton's_Law_of_Universal_Gravitation",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

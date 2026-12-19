@@ -229,3 +229,10 @@ a clipped boxed equation in 12.03 passed the height-only check. Book constants (
 `assets/up1/data/chNN.json` with their source, so decks compute from data, not typed numbers. Concept drawers take
 `params` from the spec (`Diagram.params`); stress/strain drawings are in `engine/elastic.py`. Book photos with
 third-party credits are skipped even on CC BY pages.
+
+## 2026-12-20: Chapter 13 helpers, gravity drawings, equation guard
+Section modules use `common.slide()`, `T()`, `EQ()` and `lesson()` to cut repetition. Gravity drawings (orbits,
+equal-area wedges found by bisection, Hohmann transfer, tides, equivalence rooms) are in `engine/gravity.py`.
+Office's MathML converter drew a minus inside `\left( \right)` as an arrow (it became an m:sepChr) and dropped
+digits from `(9.80)(6.37 x 10^6)^2`: `omml.py` now merges separators back into one m:e and refuses any equation
+whose digits change or which gains an arrow (one allowed per `\vec`). `\mathrm{m/s^2}` becomes `\text{m/s}^{2}`.

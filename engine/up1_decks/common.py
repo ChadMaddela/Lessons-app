@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -54,6 +55,17 @@ def course() -> dict:
     return {"code": "Physics", "title": "University Physics Volume 1", "term": "", "instructor": "Engr. Chad"}
 
 
+PROPER_NOUNS = {"Newton", "Earth", "Kepler", "Einstein", "Moon", "Sun", "Hooke", "Pascal", "Archimedes",
+                "Bernoulli", "Poiseuille", "Coulomb", "Doppler", "Carnot"}
+
+
+def sentence_case(title: str) -> str:
+    """APA sentence case: lower case except proper nouns, e.g. "Newton's Law" -> "Newton's law"."""
+    def one(word: str) -> str:
+        return word if re.split(r"[’']", word)[0] in PROPER_NOUNS else word.lower()
+    return " ".join(one(w) for w in title.split(" "))
+
+
 def references(section_id: str) -> list[dict]:
     """The book and the section page, both from the local list. Written by code from the catalog."""
     book, sec = up1.book(), up1.by_id(section_id)
@@ -63,7 +75,7 @@ def references(section_id: str) -> list[dict]:
          "title": "University physics: Volume 1", "publisher": "OpenStax (via LibreTexts)", "url": book["book_url"],
          "label": "open", "licence": book["licence"], "credit": "LibreTexts copy, CC BY 4.0"},
         {"id": SECTION_REF, "kind": "web", "authors": authors, "year": book["year"],
-         "title": f"University physics: Volume 1, section {number(section_id)}, {sec['title'].lower()}",
+         "title": f"University physics: Volume 1, section {number(section_id)}, {sentence_case(sec['title'])}",
          "publisher": "OpenStax (via LibreTexts, CC BY 4.0)", "url": sec["url"],
          "label": "open", "licence": book["licence"], "credit": "LibreTexts copy, CC BY 4.0"},
     ]
@@ -82,6 +94,49 @@ def drawing(fig_id: str, name: str, caption: str, **params) -> dict:
 
 def claim(cid: str, text: str) -> dict:
     return {"id": cid, "text": text, "sources": [SECTION_REF], "status": "suggested"}
+
+
+def slide(sid: str, section: str, title: str, minutes: int, notes: tuple[str, str, str], body: list | None = None,
+          diagram: str | None = None, layout: str | None = None) -> dict:
+    """One slide. notes = (discuss, ask, simply). Layout: content_diagram when a diagram is given, else content."""
+    s = {"id": sid, "section": section, "title": title, "minutes": minutes,
+         "layout": layout or ("content_diagram" if diagram else "content"),
+         "notes": f"• Discuss: {notes[0]}\n• Ask: {notes[1]}\n• Simply: {notes[2]}"}
+    if body is not None:
+        s["body"] = body
+    if diagram:
+        s["diagram"] = diagram
+    return s
+
+
+def T(text: str, claim_id: str | None = None, level: int = 0) -> dict:
+    """A body bullet."""
+    item: dict = {"text": text}
+    if claim_id:
+        item["claim"] = claim_id
+    if level:
+        item["level"] = level
+    return item
+
+
+def EQ(latex: str, answer: bool = False) -> dict:
+    """A display equation; answer=True boxes it."""
+    return {"eq": latex, "answer": True} if answer else {"eq": latex}
+
+
+def lesson(section_id: str, title: str, outcomes: list[str], slides: list[dict], claims: list[dict],
+           diagrams: list[dict], figures: list[dict] | None = None) -> dict:
+    """The full spec for a section deck: the standard four sections, references from the catalog, minutes summed."""
+    return finish({
+        "schema_version": 1, "spec_version": 1, "course": course(), "week": int(section_id.split(".")[0]),
+        "tag": f"Section {number(section_id)}", "title": title, "minutes": 0, "outcomes": outcomes,
+        "sections": [{"id": "intro", "title": "Title and outcomes", "minutes": 0},
+                     {"id": "concepts", "title": "Concepts", "minutes": 0},
+                     {"id": "example", "title": "Worked examples and practice", "minutes": 0},
+                     {"id": "close", "title": "Summary and references", "minutes": 0}],
+        "slides": slides, "claims": claims, "diagrams": diagrams + (figures or []),
+        "references": references(section_id),
+    })
 
 
 def finish(spec: dict) -> dict:
