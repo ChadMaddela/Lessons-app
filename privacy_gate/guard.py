@@ -1,23 +1,33 @@
 """Block every network connection that does not go through privacy_gate.
 
-Installed when Django starts (web, worker, tests). Loopback addresses stay open (the app itself, Ollama on
-127.0.0.1). Any other host name lookup or connection is refused, unless privacy_gate opened a window for exactly
-that host while it sends one request. A blocked lookup never reaches DNS, so even host names do not leak.
+Installed when Django starts (web, worker, tests). It is a Python audit hook (sys.addaudithook), so it sees every
+socket call at the C level, whatever module makes it: connect, sendto, sendmsg, and each kind of name lookup.
+Allowed without a window: a loopback address on Ollama's port (local AI, later phases), or on a port this same
+process has bound (the web server wakes itself through such a socket pair). Anything else is
+refused, unless privacy_gate opened a window for exactly one host while it sends one request; then only that host
+name may be looked up and only the addresses it resolved to may be reached. A refused lookup never reaches DNS, so
+host names do not leak. Proxy settings are cleared, so no library can route around this through a local proxy.
+An audit hook cannot be removed once added.
 """
 
 from __future__ import annotations
 
 import ipaddress
+import os
 import socket
+import sys
+import weakref
 from contextlib import contextmanager
 from contextvars import ContextVar
 
-_allowed: ContextVar[tuple[str, frozenset[str]] | None] = ContextVar("privacy_gate_allowed", default=None)
+LOOPBACK_PORTS = frozenset({11434})  # Ollama on 127.0.0.1; nothing else local is reached by the app
+PROXY_VARS = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "FTP_PROXY", "NO_PROXY")
+
+_allowed: ContextVar[str | None] = ContextVar("privacy_gate_allowed", default=None)
 _resolved: ContextVar[frozenset[str]] = ContextVar("privacy_gate_resolved", default=frozenset())
 _installed = False
 _orig_getaddrinfo = socket.getaddrinfo
-_orig_connect = socket.socket.connect
-_orig_connect_ex = socket.socket.connect_ex
+_bound: weakref.WeakSet = weakref.WeakSet()  # sockets this process bound (to find its own loopback ports)
 
 
 class NetworkBlocked(OSError):
@@ -27,53 +37,103 @@ class NetworkBlocked(OSError):
         super().__init__("Network access outside privacy_gate was blocked.")
 
 
-def _loopback(host) -> bool:
-    if host in (None, "", "localhost"):
-        return True
+def _ip(host) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
     try:
-        return ipaddress.ip_address(str(host).split("%")[0]).is_loopback
+        return ipaddress.ip_address(str(host).split("%")[0])
     except ValueError:
-        return False
+        return None
+
+
+def _loopback_name(host) -> bool:
+    if host in (None, "", b"", "localhost", b"localhost"):
+        return True
+    ip = _ip(host.decode() if isinstance(host, bytes) else host)
+    return bool(ip and ip.is_loopback)
+
+
+def check_lookup(host) -> None:
+    """A name lookup: loopback names, or exactly the host of the open window."""
+    if _loopback_name(host):
+        return
+    window = _allowed.get()
+    name = host.decode() if isinstance(host, bytes) else host
+    if window is None or name != window:
+        raise NetworkBlocked()
+
+
+def check_address(address) -> None:
+    """A connection or datagram: Ollama's loopback port, or an address the open window's host resolved to."""
+    if not isinstance(address, tuple) or not address:  # AF_UNIX path: local only
+        return
+    ip = _ip(address[0])
+    port = address[1] if len(address) > 1 else None
+    if ip is not None and ip.is_loopback:
+        if port in LOOPBACK_PORTS or port in _own_ports():
+            return  # Ollama, or a socket of this same process (waitress wakes itself through one)
+        raise NetworkBlocked()
+    if _allowed.get() is None or str(address[0]) not in _resolved.get():
+        raise NetworkBlocked()
+
+
+def _own_ports() -> set[int]:
+    """Loopback ports this process itself has bound. Another program's port (a proxy) is never among them."""
+    ports = set()
+    for sock in list(_bound):
+        try:
+            host, port = sock.getsockname()[:2]
+        except OSError:  # closed
+            continue
+        ip = _ip(host)
+        if ip is not None and ip.is_loopback:
+            ports.add(port)
+    return ports
+
+
+def _hook(event: str, args: tuple) -> None:
+    if not event.startswith("socket."):
+        return
+    if event == "socket.bind":
+        address = args[1]
+        # only a port the OS picks fresh (port 0) is surely ours: on Windows a socket can bind a port another
+        # program already listens on, and that must not open a way to it
+        if isinstance(address, tuple) and len(address) > 1 and address[1] == 0:
+            try:
+                _bound.add(args[0])
+            except TypeError:  # not weak-referenceable: then it is not counted as ours
+                pass
+    elif event in ("socket.connect", "socket.sendto"):
+        check_address(args[1])
+    elif event == "socket.sendmsg":
+        if len(args) > 1 and args[1] is not None:
+            check_address(args[1])
+    elif event == "socket.getaddrinfo":
+        check_lookup(args[0])
+    elif event in ("socket.gethostbyname", "socket.gethostbyname_ex"):
+        check_lookup(args[0])
+    elif event == "socket.gethostbyaddr":
+        check_lookup(args[0])
+    elif event == "socket.getnameinfo":
+        sockaddr = args[0]
+        check_lookup(sockaddr[0] if isinstance(sockaddr, tuple) and sockaddr else None)
 
 
 def _getaddrinfo(host, *args, **kwargs):
-    if _loopback(host):
-        return _orig_getaddrinfo(host, *args, **kwargs)
-    window = _allowed.get()
-    if window is None or host != window[0]:
-        raise NetworkBlocked()
+    """Records the addresses the window's host resolves to (the audit hook has already checked the name)."""
     result = _orig_getaddrinfo(host, *args, **kwargs)
-    _resolved.set(_resolved.get() | {r[4][0] for r in result})
+    if _allowed.get() is not None and not _loopback_name(host):
+        _resolved.set(_resolved.get() | {r[4][0] for r in result})
     return result
-
-
-def _check(address) -> None:
-    if not isinstance(address, tuple):  # AF_UNIX path: local only
-        return
-    host = address[0]
-    if _loopback(host):
-        return
-    if _allowed.get() is None or host not in _resolved.get():
-        raise NetworkBlocked()
-
-
-def _connect(self, address):
-    _check(address)
-    return _orig_connect(self, address)
-
-
-def _connect_ex(self, address):
-    _check(address)
-    return _orig_connect_ex(self, address)
 
 
 def install() -> None:
     global _installed
     if _installed:
         return
+    for var in PROXY_VARS:
+        os.environ.pop(var, None)
+        os.environ.pop(var.lower(), None)
     socket.getaddrinfo = _getaddrinfo
-    socket.socket.connect = _connect
-    socket.socket.connect_ex = _connect_ex
+    sys.addaudithook(_hook)
     _installed = True
 
 
@@ -84,7 +144,7 @@ def installed() -> bool:
 @contextmanager
 def window(host: str):
     """Allow connections to this one host (and only the addresses it resolves to) inside the block."""
-    token_a = _allowed.set((host, frozenset()))
+    token_a = _allowed.set(host)
     token_r = _resolved.set(frozenset())
     try:
         yield

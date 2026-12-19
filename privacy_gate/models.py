@@ -9,7 +9,7 @@ class OutgoingLog(models.Model):
     """One row per request the gate handled: sent, answered from cache, refused, failed, or held for the quota.
     Field names, labels and sizes only; never the text (it may be private)."""
 
-    STATUSES = [(s, s) for s in ("sent", "cached", "refused", "failed", "waiting")]
+    STATUSES = [(s, s) for s in ("sending", "sent", "cached", "refused", "failed", "waiting")]
 
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     service = models.CharField(max_length=20)  # "gemini", "tavily"
@@ -22,6 +22,7 @@ class OutgoingLog(models.Model):
     bytes_in = models.PositiveIntegerField(default=0)
     http_status = models.PositiveSmallIntegerField(null=True, blank=True)
     model = models.CharField(max_length=60, blank=True)  # Gemini model id, when there is one
+    reached = models.BooleanField(default=False)  # it went to the transport: counts against the quota
 
     class Meta:
         ordering = ["-created_at", "-id"]

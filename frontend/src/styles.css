@@ -482,3 +482,34 @@ details.panel > summary {
     flex-wrap: wrap;
   }
 }
+
+/* Lesson draft review */
+label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+.buttons.sticky {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  border-top: 1px solid var(--mist);
+  padding: 0.6rem 0;
+  margin-top: 1rem;
+}
+fieldset.draftslide label {
+  margin-bottom: 0.5rem;
+}
+fieldset.draftslide .itemgrid {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+fieldset.draftslide .itemgrid td:first-child {
+  width: 60%;
+}
+fieldset.draftslide .itemgrid input {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}

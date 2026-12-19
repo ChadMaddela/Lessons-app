@@ -26,28 +26,38 @@ def apa_authors(people: list[Person]) -> str:
 
 
 def apa7(ref: Reference) -> list[Segment]:
-    """APA 7 reference as text segments, so the title can be italic."""
+    """APA 7 reference as text segments, so the title can be italic. With no person as author, the publishing
+    organisation is the group author (and is not repeated as publisher); with neither, the title comes first."""
     year = f"({ref.year})." if ref.year else "(n.d.)."
-    segs: list[Segment] = [(f"{apa_authors(ref.authors)} {year} ", False)]
-    if ref.kind == "book":
-        segs.append((ref.title, True))
-        segs.append((f" ({ref.edition} ed.). " if ref.edition else ". ", False))
-        if ref.publisher:
-            segs.append((f"{ref.publisher}.", False))
+    publisher = ref.publisher
+    if ref.authors:
+        segs: list[Segment] = [(f"{apa_authors(ref.authors)} {year} ", False)]
+    elif ref.publisher:
+        segs, publisher = [(f"{ref.publisher}. {year} ", False)], None
     else:
-        segs.append((ref.title, True))
-        segs.append((". ", False))
-        if ref.publisher:
-            segs.append((f"{ref.publisher}.", False))
+        segs = [(ref.title, True), (f" {year}", False)]
+        if ref.url:
+            segs.append((f" {ref.url}", False))
+        return segs
+    segs.append((ref.title, True))
+    end = f" ({ref.edition} ed.)." if ref.kind == "book" and ref.edition else "."
+    segs.append((end + (" " if publisher else ""), False))
+    if publisher:
+        segs.append((f"{publisher}.", False))
     if ref.url:
         segs.append((f" {ref.url}", False))
     return segs
 
 
 def ieee(ref: Reference, number: int) -> list[Segment]:
-    names = [f"{_initials(p.given)} {p.family}" for p in ref.authors]
-    authors = names[0] if len(names) == 1 else ", ".join(names[:-1]) + ", and " + names[-1]
-    segs: list[Segment] = [(f"[{number}] {authors}, ", False), (ref.title, True)]
+    names = [f"{_initials(p.given)} {p.family}" for p in ref.authors] or ([ref.publisher] if ref.publisher else [])
+    if not names:
+        authors = ""
+    elif len(names) == 1:
+        authors = names[0]
+    else:
+        authors = ", ".join(names[:-1]) + ", and " + names[-1]
+    segs: list[Segment] = [(f"[{number}] {authors}, " if authors else f"[{number}] ", False), (ref.title, True)]
     tail = []
     if ref.edition:
         tail.append(f"{ref.edition} ed")

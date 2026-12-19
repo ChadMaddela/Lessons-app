@@ -68,7 +68,7 @@ Open (from the checker, not changed; Chad's call):
   points toward the wall; the UDL resultant acts at L/2).
 - Near 75° a ladder wrong choice can sit 3.4% from the answer (rule is 2%).
 - Numbers with leading digit 1 show 4 significant figures (e.g. 175.0 N beside 450 N), by design.
-## Phase 4: Syllabus reader (in progress)
+## Phase 4: Syllabus reader (approved 2026-12-19)
 Done:
 - Reader (`engine/syllabus/read.py`), rules only, no AI: Word and PDF learning-plan tables (header roles: week /
   time frame, outcomes, topic, hours), merged cells, rows split by PDF page breaks, soft-wrapped PDF lines, repeated
@@ -93,4 +93,27 @@ Done:
   placed in order (flagged), and a flag for a topic part with no subtopics. New fake layout `tup_style` copies that
   layout with made-up text. His file now reads 13 rows, all matching the document; fit gives 18 weeks, 2 flags.
 
-Waiting for: Chad to load his syllabus through the app and approve Phase 4.
+Chad's real syllabus read right with no corrections; approved.
+
+## Phase 5: Online drafting (in progress)
+Done:
+- `privacy_gate` app, the only code allowed online: typed requests (Tavily search, Gemini draft), exact fields and
+  types, deny by default, Gemini and Tavily hosts only. A Python audit hook blocks every other socket and DNS lookup
+  (loopback only to Ollama's port or this process's own sockets; proxy variables cleared); a static test bans
+  network imports outside the allowlist.
+- Release step: an approved outline's title, outcomes and subtopics go out only after "OK to send" on a screen that
+  shows the exact text. An outline edit voids the release. Private, no_ai and other lessons' text is refused.
+- Outgoing log (service, field names, byte counts, status; never the text) and its screen; every attempt is logged
+  before it is sent. Valid replies are cached. Budget: 20 Gemini requests a day, 5 per lesson a day, 1000 Tavily a
+  month; at the limit or on a 429 the job waits and resumes after midnight Pacific.
+- Open-source search (OpenStax, LibreTexts) with licence records; non-commercial warning when a lesson is for sale.
+- Drafting job: one search, then one Gemini request per part (at most 4 parts + 1 retry = 5); claims carry source
+  ids; code flags numbers, untypeset equations, unsourced claims and missing subtopics. Review screen: decide each
+  claim, edit slides and notes, approve, which writes the lesson spec and unlocks Build slides.
+- Tests: 29 privacy tests (canaries in other lessons, specs, syllabus rows, private and no_ai sources never reach
+  the wire, logs, errors or jobs). privacy-tester attacked the gate; its 9 findings were fixed with tests.
+  78 backend tests pass. `ui_check_draft.mjs` PASS (19 checks, fake network). A drafted deck built, rendered
+  (10 slides, no overflow) and was looked at.
+
+Waiting for: Chad's GEMINI_API_KEY and TAVILY_API_KEY in `.env` for the live test (one lesson in 5 requests or
+fewer), then approval.

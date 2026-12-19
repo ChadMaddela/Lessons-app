@@ -20,10 +20,10 @@ class Text:
     origin: str
 
     def __post_init__(self) -> None:
-        if self.label not in LABELS:
+        if type(self.label) is not str or self.label not in LABELS:
             raise ValueError("unknown label")
-        if not isinstance(self.value, str):
-            raise TypeError("Text.value must be a string")
+        if type(self.value) is not str or type(self.origin) is not str:  # exactly str: a subclass could lie
+            raise TypeError("Text.value and Text.origin must be plain strings")
 
 
 def app_text(value: str) -> Text:
@@ -32,7 +32,8 @@ def app_text(value: str) -> Text:
 
 
 def text_hash(value: str) -> str:
-    return hashlib.sha256(value.strip().encode("utf-8")).hexdigest()
+    """Hash of the exact text: no trimming, so nothing can ride along in added whitespace."""
+    return hashlib.sha256(str.encode(value, "utf-8")).hexdigest()
 
 
 def strictest(*labels: str) -> str:

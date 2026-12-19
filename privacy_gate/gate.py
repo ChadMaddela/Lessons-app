@@ -77,7 +77,7 @@ def check(request) -> list[tuple[str, Text]]:
             raise Refused("Search is allowed only on the open-source sites.")
         _int(request.max_results, "max_results", 1, 10)
     else:
-        if request.model not in GEMINI_MODELS:
+        if type(request.model) is not str or request.model not in GEMINI_MODELS:
             raise Refused("That model is not on the allowed list.")
         _int(request.parts, "parts", 1, 5)
         _int(request.part, "part", 1, request.parts)
@@ -115,8 +115,8 @@ def _int(value, name: str, low: int, high: int) -> None:
 def _check_source(s: SourceExcerpt) -> list[tuple[str, Text]]:
     from core.models import Source
 
-    if type(s.source_id) is not int or type(s.url) is not str or type(s.title) is not Text or type(
-            s.excerpt) is not Text:
+    if type(s) is not SourceExcerpt or type(s.source_id) is not int or type(s.url) is not str or type(
+            s.title) is not Text or type(s.excerpt) is not Text:
         raise Refused("A source in the request is not in the allowed form.")
     row = Source.objects.filter(pk=s.source_id).first()
     if row is None or row.label != "open" or row.domain not in OPEN_DOMAINS or row.url != s.url:
@@ -128,6 +128,8 @@ def _check_source(s: SourceExcerpt) -> list[tuple[str, Text]]:
 
 
 def _check_text(t: Text, lesson_id: int, field: str) -> None:
+    if type(t) is not Text or any(type(x) is not str for x in (t.value, t.label, t.origin)):
+        raise Refused("The request has a value of the wrong type.")  # a str subclass could fake equality
     if t.label == "no_ai":
         raise Refused("The request holds text labelled no_ai.")
     if t.origin == "app":
@@ -214,10 +216,11 @@ def send(request) -> dict:
     service = SERVICE.get(type(request), "unknown")
     lesson_id = getattr(request, "lesson_id", None) if type(getattr(request, "lesson_id", None)) is int else None
     model = getattr(request, "model", "") if service == "gemini" else ""
+    model = model if type(model) is str and model in GEMINI_MODELS else ("(not allowed)" if model else "")
     try:
         texts = check(request)
     except Refused as exc:
-        _log(service, kind, lesson_id, "refused", reason=str(exc), model=str(model)[:60])
+        _log(service, kind, lesson_id, "refused", reason=str(exc), model=model)
         raise
     fields = _field_summary(texts)
     service, path, body = build(request)
@@ -238,29 +241,30 @@ def send(request) -> dict:
         headers["x-goog-api-key"] = secret
     else:
         headers["Authorization"] = f"Bearer {secret}"
+    # logged before anything leaves; every attempt from here on counts against the quota
+    row = _log(service, kind, lesson_id, "sending", fields=fields, bytes_out=len(raw), model=model, reached=True)
     try:
         status, data, retry_after = _post(HOSTS[service], path, headers, raw)
     except guard.NetworkBlocked:
-        _log(service, kind, lesson_id, "failed", reason="Blocked by the network guard.", fields=fields,
-             bytes_out=len(raw), model=model)
+        _finish(row, "failed", "Blocked by the network guard.")
         raise ServiceError("The network guard blocked the connection.") from None
-    except OSError as exc:
-        _log(service, kind, lesson_id, "failed", reason=f"Network error ({type(exc).__name__}).", fields=fields,
-             bytes_out=len(raw), model=model)
-        raise ServiceError("Could not reach the service. Check the internet connection and try again.") from None
+    except Exception as exc:  # noqa: BLE001 - any transport failure: logged by type only, never its message
+        _finish(row, "failed", f"Network or protocol error ({type(exc).__name__}).")
+        raise ServiceError("Could not reach the service, or its reply was broken. Try again later.") from None
     if status == 429:
         resume = timezone.now() + timedelta(seconds=max(60, min(retry_after or 600, 3600)))
-        _log(service, kind, lesson_id, "waiting", reason="The service said the quota is used up (429).",
-             fields=fields, bytes_out=len(raw), http_status=status, model=model)
+        _finish(row, "waiting", "The service said the quota is used up (429).", http_status=status)
         raise QuotaWait("The service quota is used up for now; the job will try again later.", resume)
     if status != 200:
-        _log(service, kind, lesson_id, "failed", reason=_status_reason(service, status), fields=fields,
-             bytes_out=len(raw), bytes_in=len(data), http_status=status, model=model)
+        _finish(row, "failed", _status_reason(service, status), http_status=status, bytes_in=len(data))
         raise ServiceError(_status_reason(service, status))
-    _log(service, kind, lesson_id, "sent", fields=fields, bytes_out=len(raw), bytes_in=len(data), http_status=status,
-         model=model)
-    reply = _parse(service, data)
-    GateCache.objects.create(key=key, service=service, reply=reply)
+    try:
+        reply = _parse(service, data)
+    except ServiceError as exc:
+        _finish(row, "failed", str(exc), http_status=status, bytes_in=len(data))
+        raise
+    _finish(row, "sent", "", http_status=status, bytes_in=len(data))
+    GateCache.objects.create(key=key, service=service, reply=reply)  # only complete, valid replies are kept
     return {**reply, "cached": False}
 
 
@@ -298,12 +302,16 @@ def _parse(service: str, data: bytes) -> dict:
     cands = body.get("candidates") or []
     parts = ((cands[0].get("content") or {}).get("parts") or []) if cands else []
     text = "".join(str(p.get("text") or "") for p in parts if not p.get("thought"))
+    finish = str(cands[0].get("finishReason") or "") if cands else ""
     try:
         draft = json.loads(text)
     except json.JSONDecodeError:
         raise ServiceError("Gemini's reply was not the JSON that was asked for.") from None
+    if finish != "STOP" or not isinstance(draft, dict) or not isinstance(draft.get("slides"), list) \
+            or not draft["slides"] or not isinstance(draft.get("claims", []), list):
+        raise ServiceError("Gemini's reply was cut off or empty, so it was not kept.")
     usage = body.get("usageMetadata") or {}
-    return {"draft": draft, "finish": str(cands[0].get("finishReason") or "") if cands else "",
+    return {"draft": draft, "finish": finish,
             "tokens": {k: int(usage.get(k) or 0) for k in ("promptTokenCount", "candidatesTokenCount",
                                                             "totalTokenCount")}}
 
@@ -343,21 +351,31 @@ def pacific_day_start(now: datetime | None = None) -> datetime:
     return local.replace(hour=0, minute=0, second=0, microsecond=0)
 
 
-def gemini_used_today() -> int:
-    return OutgoingLog.objects.filter(service="gemini", status="sent", created_at__gte=pacific_day_start()).count()
+LESSON_DAILY_LIMIT = 5  # PROMPT section 5: at most 5 Gemini requests per lesson (a day, across all its drafts)
+
+
+def gemini_used_today(lesson_id: int | None = None) -> int:
+    """Every request that reached the transport counts, whatever the answer was (errors and 429s too)."""
+    rows = OutgoingLog.objects.filter(service="gemini", reached=True, created_at__gte=pacific_day_start())
+    return (rows.filter(lesson_id=lesson_id) if lesson_id is not None else rows).count()
 
 
 def tavily_used_this_month() -> int:
     start = timezone.now().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-    return OutgoingLog.objects.filter(service="tavily", status="sent", created_at__gte=start).count()
+    return OutgoingLog.objects.filter(service="tavily", reached=True, created_at__gte=start).count()
 
 
 def _check_budget(service: str, kind: str, lesson_id, fields: dict, model: str) -> None:
+    resume = pacific_day_start() + timedelta(days=1, minutes=5)
     if service == "gemini" and gemini_used_today() >= gemini_daily_limit():
-        resume = pacific_day_start() + timedelta(days=1, minutes=5)
         _log(service, kind, lesson_id, "waiting", reason="Daily Gemini limit reached.", fields=fields, model=model)
         raise QuotaWait(f"Today's {gemini_daily_limit()} Gemini requests are used; the job resumes after "
                         "midnight Pacific time.", resume)
+    if service == "gemini" and gemini_used_today(lesson_id) >= LESSON_DAILY_LIMIT:
+        _log(service, kind, lesson_id, "waiting", reason="This lesson's 5 Gemini requests for today are used.",
+             fields=fields, model=model)
+        raise QuotaWait(f"This lesson has used its {LESSON_DAILY_LIMIT} Gemini requests for today; the job "
+                        "resumes after midnight Pacific time.", resume)
     if service == "tavily" and tavily_used_this_month() >= tavily_monthly_limit():
         _log(service, kind, lesson_id, "refused", reason="Monthly Tavily limit reached.", fields=fields)
         raise Refused("This month's Tavily searches are used up; drafting continues without new sources.")
@@ -377,7 +395,15 @@ def _field_summary(texts: list[tuple[str, Text]]) -> dict:
 
 
 def _log(service: str, kind: str, lesson_id, status: str, reason: str = "", fields: dict | None = None,
-         bytes_out: int = 0, bytes_in: int = 0, http_status: int | None = None, model: str = "") -> None:
-    OutgoingLog.objects.create(service=service[:20], kind=kind[:40], lesson_id=lesson_id, status=status,
-                               reason=reason[:200], fields=fields or {}, bytes_out=bytes_out, bytes_in=bytes_in,
-                               http_status=http_status, model=model[:60])
+         bytes_out: int = 0, bytes_in: int = 0, http_status: int | None = None, model: str = "",
+         reached: bool = False) -> OutgoingLog:
+    if model and model not in GEMINI_MODELS:
+        model = "(not allowed)"  # never log a value the gate did not accept
+    return OutgoingLog.objects.create(service=service[:20], kind=kind[:40], lesson_id=lesson_id, status=status,
+                                      reason=reason[:200], fields=fields or {}, bytes_out=bytes_out,
+                                      bytes_in=bytes_in, http_status=http_status, model=model[:60], reached=reached)
+
+
+def _finish(row: OutgoingLog, status: str, reason: str, http_status: int | None = None, bytes_in: int = 0) -> None:
+    row.status, row.reason, row.http_status, row.bytes_in = status, reason[:200], http_status, bytes_in
+    row.save(update_fields=["status", "reason", "http_status", "bytes_in"])

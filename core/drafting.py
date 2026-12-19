@@ -32,7 +32,8 @@ SUBTOPICS_PER_PART = 3
 MAX_SOURCES = 6
 NUMBER_UNIT = re.compile(r"\d+(?:[.,]\d+)?\s*(?:N|kN|MN|lb|kip|m|mm|cm|km|kg|g|s|Pa|kPa|MPa|GPa|J|W|%|°|deg|degrees)"
                          r"(?![A-Za-z])")
-EQ_NUMBER = re.compile(r"(?<![_^{\w])\d+(?:\.\d+)?|\d+\.\d+")
+# in an equation, 0, 1 and 2 are symbolic (= 0, \frac{1}{2}, x^2); a decimal or a number of 2+ digits is data
+EQ_NUMBER = re.compile(r"\d+\.\d+|(?<![_^{\w.])\d{2,}|(?<![_^{\w.])[3-9](?![\w}])")
 
 
 # ---------- release ----------
@@ -154,16 +155,18 @@ def _search(draft: Draft, lesson: Lesson) -> None:
                          domains=OPEN_DOMAINS, max_results=MAX_SOURCES)
     try:
         results = gate.send(request)["results"]
-    except (gate.Refused, gate.ServiceError) as exc:
+    except SafeError as exc:  # Refused or ServiceError: app-written text only
         draft.data["search_note"] = f"No open sources: {exc}"[:300]
         results = []
     for r in results:
-        draft.sources.add(record_source(r))
+        source = record_source(r)
+        if source is not None:
+            draft.sources.add(source)
     draft.data["searched"] = True
     draft.save()
 
 
-def record_source(result: dict) -> Source:
+def record_source(result: dict) -> Source | None:
     """A licence record for an open-source search result. LibreTexts licences vary by page, so a page that is not
     an OpenStax copy is kept as non-commercial until Chad checks it."""
     from urllib.parse import urlsplit  # parsing only
@@ -181,10 +184,12 @@ def record_source(result: dict) -> Source:
         publisher, licence, note, nc = ("LibreTexts", "See page", "LibreTexts licences vary by page; check the "
                                         "page before reusing figures. Treated as non-commercial until checked.", True)
     credit = f"“{title[:200]}”, {publisher}, {url}" + (f", {licence}" if licence != "See page" else "")
-    source, _ = Source.objects.update_or_create(url=url[:500], defaults={
-        "domain": domain, "title": title[:300], "publisher": publisher, "licence": licence, "licence_note": note,
-        "credit": credit[:300], "noncommercial": nc, "label": "open", "excerpt": (result.get("content") or "")[:1200]})
-    return source
+    existing = Source.objects.filter(url=url[:500]).first()
+    if existing is not None:  # a search never changes a record: not its label, licence or text
+        return existing if existing.label == "open" else None
+    return Source.objects.create(url=url[:500], domain=domain, title=title[:300], publisher=publisher,
+                                 licence=licence, licence_note=note, credit=credit[:300], noncommercial=nc,
+                                 label="open", excerpt=(result.get("content") or "")[:1200])
 
 
 def _ask(draft: Draft, lesson: Lesson, parts: list[dict], i: int) -> dict:

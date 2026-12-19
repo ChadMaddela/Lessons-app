@@ -178,3 +178,25 @@ every page is dropped. Its week ranges overlap (1-2, 2-3) and skip week 4; when 
 the topics are placed in their order over the free weeks and the fit says so. Gaps alone stay flagged, not filled.
 LO codes ("LO1-LO2") are replaced by the LO wording found elsewhere in the file. The real file is not in the repo;
 the `tup_style` fake copies its layout with made-up text.
+## 2026-12-19: Lesson text goes out only after a release
+Gemini's free tier lets Google read and train on prompts, so an approved outline is still private. Its title,
+outcomes and subtopics are sent only after Chad ticks "OK to send" on a screen showing the exact text. The gate
+checks each text's hash against that release; an outline edit or "Take back" voids it.
+
+## 2026-12-19: Socket guard by audit hook
+Patching `socket` missed `_socket`, UDP and DNS. A `sys.addaudithook` hook sees every connect, send and lookup,
+and allows only the host of an open gate window. Loopback is allowed only to Ollama's port and to this process's
+own sockets (waitress connects to itself).
+
+## 2026-12-19: Gemini budget counts every attempt
+Every request that reached the network counts, cached replies do not. 20 a day overall (GEMINI_DAILY_LIMIT) and
+5 a day per lesson, across drafts, so re-drafting cannot use up the day. Only complete replies (finish STOP, valid
+schema) are cached.
+
+## 2026-12-19: LibreTexts licences checked by hand
+OpenStax is CC BY 4.0. A LibreTexts page that is an OpenStax copy is CC BY 4.0; other LibreTexts pages are marked
+"See page" and treated as non-commercial until Chad checks them, which matters for lessons marked for sale.
+
+## 2026-12-19: Drafted lessons and references
+A drafted lesson gets one "Worked problems" section slide until problem templates are approved. Web sources with no
+author use the publisher as the APA group author (IEEE: publisher, or no author).

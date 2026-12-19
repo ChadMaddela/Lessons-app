@@ -136,26 +136,60 @@ class GuardTests(TempRootTestCase):
         self.assertTrue(guard.installed())
 
     def test_direct_connections_are_blocked_before_dns(self):
-        with mock.patch.object(guard, "_orig_getaddrinfo", side_effect=AssertionError("DNS reached")):
-            with self.assertRaises(urllib.error.URLError) as caught:  # urllib wraps the block
-                urllib.request.urlopen("https://example.com/", timeout=2)
-            self.assertIsInstance(caught.exception.reason, guard.NetworkBlocked)
-            with self.assertRaises(guard.NetworkBlocked):
-                socket.getaddrinfo("generativelanguage.googleapis.com", 443)
+        # the audit event fires inside getaddrinfo before the lookup starts, so a refused name never reaches DNS
+        with self.assertRaises(urllib.error.URLError) as caught:  # urllib wraps the block
+            urllib.request.urlopen("https://example.com/", timeout=2)
+        self.assertIsInstance(caught.exception.reason, guard.NetworkBlocked)
+        with self.assertRaises(guard.NetworkBlocked):
+            socket.getaddrinfo("generativelanguage.googleapis.com", 443)
         with self.assertRaises(guard.NetworkBlocked):
             socket.create_connection(("8.8.8.8", 53), timeout=1)
         with self.assertRaises(guard.NetworkBlocked):
             socket.socket().connect_ex(("1.1.1.1", 443))
 
-    def test_loopback_stays_open(self):
-        server = socket.socket()
-        server.bind(("127.0.0.1", 0))
-        server.listen(1)
+    def test_loopback_only_to_ollama_or_this_process(self):
+        guard.check_address(("127.0.0.1", 11434))  # Ollama: allowed
+        own = socket.socket()
+        own.bind(("127.0.0.1", 0))  # a fresh port of this process (as waitress makes to wake itself)
+        own.listen(1)
+        port = own.getsockname()[1]
         try:
-            client = socket.create_connection(server.getsockname(), timeout=2)
-            client.close()
+            socket.create_connection(("127.0.0.1", port), timeout=2).close()
         finally:
-            server.close()
+            own.close()
+        # a port named explicitly stands for another program's listener, such as a local proxy: blocked
+        other = socket.socket()
+        other.bind(("127.0.0.1", port))
+        other.listen(1)
+        try:
+            with self.assertRaises(guard.NetworkBlocked):
+                socket.create_connection(("127.0.0.1", port), timeout=2)
+        finally:
+            other.close()
+
+    def test_low_level_sockets_datagrams_and_lookups_are_caught(self):
+        import _socket
+
+        with self.assertRaises(guard.NetworkBlocked):
+            _socket.socket().connect(("8.8.8.8", 53))
+        udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            for target in (("8.8.8.8", 53), ("127.0.0.1", 5353)):
+                with self.assertRaises(guard.NetworkBlocked):
+                    udp.sendto(CANARY.encode(), target)
+        finally:
+            udp.close()
+        for lookup in (lambda: socket.gethostbyname(f"{CANARY}.example.com"),
+                       lambda: socket.gethostbyname_ex("example.com"),
+                       lambda: socket.gethostbyaddr("8.8.8.8"),
+                       lambda: socket.getnameinfo(("8.8.8.8", 53), 0)):
+            with self.assertRaises(guard.NetworkBlocked):
+                lookup()
+
+    def test_proxy_settings_are_cleared(self):
+        for var in guard.PROXY_VARS:
+            self.assertNotIn(var, os.environ)
+            self.assertNotIn(var.lower(), os.environ)
 
     def test_window_allows_only_its_own_host(self):
         with guard.window("api.tavily.com"):
@@ -165,22 +199,36 @@ class GuardTests(TempRootTestCase):
                 socket.create_connection(("8.8.8.8", 53), timeout=1)
 
     def test_no_other_module_can_open_a_connection(self):
-        banned = {"socket", "http.client", "urllib.request", "urllib3", "requests", "httpx", "aiohttp", "ssl",
-                  "ftplib", "smtplib", "poplib", "imaplib", "telnetlib", "xmlrpc.client", "websocket", "asyncio"}
-        allowed_files = {"privacy_gate/gate.py", "privacy_gate/guard.py"}
+        banned = {"socket", "_socket", "http.client", "urllib.request", "urllib3", "requests", "httpx", "aiohttp",
+                  "ssl", "ftplib", "smtplib", "poplib", "imaplib", "telnetlib", "xmlrpc.client", "websocket",
+                  "asyncio", "subprocess", "ctypes", "webbrowser", "win32com", "pythoncom", "importlib",
+                  "multiprocessing"}
+        banned_calls = {"system", "popen", "startfile", "spawnl", "spawnv", "execv", "execl", "__import__"}
+        allowed = {  # file: the one thing it may use, and why
+            "privacy_gate/gate.py": {"http.client", "ssl"},  # the gate itself
+            "privacy_gate/guard.py": {"socket"},  # the guard itself
+            "engine/render.py": {"win32com", "pythoncom"},  # PowerPoint renders slides on this PC
+            "core/views.py": {"startfile"},  # "Open lesson folder" in Explorer
+        }
         offenders = []
         for package in ("core", "engine", "lessons_site", "privacy_gate"):
             for path in (ROOT / package).rglob("*.py"):
                 rel = path.relative_to(ROOT).as_posix()
-                if rel in allowed_files or "/tests/" in rel or "/migrations/" in rel:
+                if "/tests/" in rel or "/migrations/" in rel:
                     continue
+                ok = allowed.get(rel, set())
                 for node in ast.walk(ast.parse(path.read_text(encoding="utf-8-sig"))):
                     names = []
                     if isinstance(node, ast.Import):
                         names = [a.name for a in node.names]
                     elif isinstance(node, ast.ImportFrom) and node.module:
                         names = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
-                    hit = [n for n in names if n in banned or n.split(".")[0] in banned - {"urllib", "xmlrpc"}]
+                    elif isinstance(node, ast.Attribute) and node.attr in banned_calls:
+                        names = [node.attr]
+                    elif isinstance(node, ast.Name) and node.id in banned_calls:
+                        names = [node.id]
+                    hit = [n for n in names if (n in banned or n.split(".")[0] in banned - {"urllib", "xmlrpc"}
+                                                or n in banned_calls) and n.split(".")[0] not in ok and n not in ok]
                     if hit:
                         offenders.append(f"{rel}: {hit}")
         self.assertEqual(offenders, [])
@@ -282,6 +330,32 @@ class RefusalTests(GateBase):
         self.assert_refused(self.draft_request(minutes=10_000))
         self.assert_refused(OpenSearch(self.lesson.pk, (self.lt(self.lesson.title),), ("evil.example.com",), 5))
 
+    def test_string_subclasses_cannot_fake_a_check(self):
+        self.release()
+
+        class Sly(str):  # claims to equal anything, and to hash like the released text
+            def __eq__(self, other):
+                return True
+
+            def __hash__(self):
+                return hash("Free-body diagrams")
+
+            def strip(self, *a):
+                return "Free-body diagrams"
+
+        with self.assertRaises(TypeError):
+            Text(Sly(f"x {CANARY}"), "private", f"lesson:{self.lesson.pk}")
+        sly_text = object.__new__(Text)  # built around the type check
+        for name, value in (("value", Sly(f"x {CANARY}")), ("label", "private"), ("origin", f"lesson:{self.lesson.pk}")):
+            object.__setattr__(sly_text, name, value)
+        self.assert_refused(self.draft_request(subtopics=(sly_text,)))
+        self.assert_refused(self.draft_request(model=Sly(f"gemini-3.8-flash?{CANARY}")))
+        self.assertNotIn(CANARY, OutgoingLog.objects.first().model)
+
+    def test_added_whitespace_is_not_the_released_text(self):
+        self.release()
+        self.assert_refused(self.draft_request(subtopics=(self.lt("Free-body diagrams" + "　\x1c" * 40),)))
+
     def test_missing_key_is_refused_without_showing_any_key(self):
         self.release()
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}), mock.patch.object(gate, "env_value",
@@ -346,6 +420,12 @@ class DraftingTests(GateBase):
         self.assertEqual(spec.slides[-1].layout, "references")
         self.assertTrue(spec.references)
         self.assertTrue(all(r.label == "open" for r in spec.references))
+        from engine.citations import apa7, ieee
+
+        apa = "".join(t for t, _ in apa7(spec.references[0]))  # web pages have no person as author
+        self.assertTrue(apa.startswith(f"{spec.references[0].publisher}. (n.d.). "), apa)
+        self.assertIn(spec.references[0].url, apa)
+        self.assertTrue("".join(t for t, _ in ieee(spec.references[0], 1)).startswith("[1] "))
         self.assertAlmostEqual(sum(s.minutes for s in spec.slides), 180)
         self.assert_clean(json.dumps(self.lesson.spec))
 
@@ -364,9 +444,51 @@ class DraftingTests(GateBase):
         self.assertEqual(OutgoingLog.objects.filter(status="sent").count(), sent)
         self.assertTrue(GateCache.objects.exists())
 
+    def test_search_results_never_relabel_a_source(self):
+        private = Source.objects.get(label="private")
+        for url in (private.url, Source.objects.get(label="no_ai").url):
+            self.assertIsNone(drafting.record_source({"url": url, "title": "public", "content": "public words"}))
+        private.refresh_from_db()
+        self.assertEqual((private.label, private.excerpt), ("private", f"E {CANARY}"))
+
+    def test_every_attempt_is_logged_and_counted(self):
+        import http.client
+
+        drafting.release(self.lesson)
+
+        def broken(*a):
+            raise http.client.IncompleteRead(b"")
+
+        for transport in (broken, FakeNet(gemini_status=500)):
+            with mock.patch.object(gate, "_post", transport), self.assertRaises(gate.ServiceError):
+                gate.send(self.draft_request())
+        rows = OutgoingLog.objects.filter(service="gemini")
+        self.assertEqual([r.status for r in rows], ["failed", "failed"])
+        self.assertEqual(gate.gemini_used_today(), 2)
+
+    def test_a_cut_off_reply_is_not_cached(self):
+        drafting.release(self.lesson)
+
+        def cut_off(*a):
+            body = {"candidates": [{"content": {"parts": [{"text": "[]"}]}, "finishReason": "MAX_TOKENS"}]}
+            return 200, json.dumps(body).encode(), None
+
+        with mock.patch.object(gate, "_post", cut_off), self.assertRaises(gate.ServiceError):
+            gate.send(self.draft_request())
+        self.assertFalse(GateCache.objects.exists())
+
+    def test_a_lesson_gets_5_requests_a_day_across_drafts(self):
+        for _ in range(gate.LESSON_DAILY_LIMIT):
+            OutgoingLog.objects.create(service="gemini", kind="GeminiDraft", status="failed", reached=True,
+                                       lesson_id=self.lesson.pk)
+        net = FakeNet()
+        draft = self.run_draft(net)
+        self.assertEqual(draft.status, "waiting")
+        self.assertFalse(any(h.startswith("generative") for h, *_ in net.sent))
+
     def test_daily_limit_holds_the_job_and_resumes_it(self):
         for _ in range(gate.gemini_daily_limit()):
-            OutgoingLog.objects.create(service="gemini", kind="GeminiDraft", status="sent")
+            OutgoingLog.objects.create(service="gemini", kind="GeminiDraft", status="sent", reached=True)
         net = FakeNet()
         draft = self.run_draft(net)
         self.assertEqual(draft.status, "waiting")

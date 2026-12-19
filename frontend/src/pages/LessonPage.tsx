@@ -66,10 +66,19 @@ function Build({ lesson, onFinished }: { lesson: LessonDetail; onFinished: () =>
         <button type="button" className="primary" onClick={() => build(false)} disabled={!lesson.spec || run.active}>
           {run.active ? 'Building…' : 'Build slides'}
         </button>
+        <Link href={`/lessons/${lesson.id}/draft`} className="button">
+          Lesson draft
+        </Link>
         <button type="button" onClick={openFolder}>
           Open lesson folder
         </button>
       </div>
+      {!lesson.spec && (
+        <p className="muted">
+          Build slides needs a lesson spec. <Link href={`/lessons/${lesson.id}/draft`}>Draft this lesson</Link> from its approved
+          outline, or import a spec below.
+        </p>
+      )}
       <JobStatus job={run.job} waitedLong={run.waitedLong} onAgain={() => build(true)}
         runningText="Building the deck. A full lesson takes about two minutes." />
       <ErrorBox error={run.error} />
