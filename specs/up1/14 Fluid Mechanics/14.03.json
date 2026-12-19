@@ -1,0 +1,408 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.3",
+ "title": "Fluids, Density, and Pressure (Part 2)",
+ "minutes": 35,
+ "outcomes": [
+  "Find the pressure at a depth in a liquid.",
+  "Explain why the shape of the container does not matter.",
+  "Describe how air pressure falls with height."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 14
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Fluids, Density, and Pressure (Part 2)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: why do your ears hurt at the bottom of a pool?\n• Ask: have you felt that? (Most have.)\n• Simply: pressure grows as you go deeper."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one formula, p = p₀ + ρgh, does most of the work today.\n• Ask: why is a dam thicker at the bottom? (More pressure down there.)\n• Simply: depth, shape, and air.",
+   "body": [
+    {
+     "text": "Find the pressure at a depth in a liquid."
+    },
+    {
+     "text": "Explain why the shape of the container does not matter."
+    },
+    {
+     "text": "Describe how air pressure falls with height."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Pressure grows with depth",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the liquid above a point has weight, and it rests on that point.\n• Ask: is the pressure at the bottom of a glass bigger than at the top? (Yes.)\n• Simply: deeper: more liquid on top, more pressure.",
+   "body": [
+    {
+     "text": "The liquid above presses down with its weight:",
+     "claim": "c_depth"
+    },
+    {
+     "eq": "p = p_0 + \\rho g h"
+    },
+    {
+     "text": "$p_0$: air pressure at the surface; $h$: depth.",
+     "level": 1
+    },
+    {
+     "text": "10.0 m of sea water adds $1.01 \\times 10^{5}$ Pa: about 1.0 atm.",
+     "claim": "c_depth"
+    }
+   ],
+   "diagram": "d_depth"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Why pressure grows with depth",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a column of area A and height h has volume Ah, mass ρAh and weight ρAhg.\n• Ask: does the area matter in the end? (No: it cancels.)\n• Simply: weight of the column ÷ its area.",
+   "body": [
+    {
+     "text": "A column of liquid, area $A$, height $h$, weighs $\\rho (A h) g$.",
+     "claim": "c_column"
+    },
+    {
+     "text": "Spread over the area $A$, the extra pressure is:",
+     "claim": "c_column"
+    },
+    {
+     "eq": "p - p_0 = \\frac{\\rho (A h) g}{A} = \\rho g h"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Shape does not matter",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: only the depth below the surface counts, not how wide the container is.\n• Ask: will the water stand higher in the wide part? (No: same level everywhere.)\n• Simply: same depth, same pressure.",
+   "body": [
+    {
+     "text": "Pressure depends only on depth, not on the container’s shape.",
+     "claim": "c_shape"
+    },
+    {
+     "text": "So connected containers fill to the same level.",
+     "claim": "c_shape"
+    }
+   ],
+   "diagram": "d_vessels"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Air pressure falls with height",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: air is squeezed by the air above it, so it gets thinner as you go up.\n• Ask: why is it hard to breathe on a high mountain? (Less air in each breath.)\n• Simply: each step up, the pressure drops by the same fraction.",
+   "body": [
+    {
+     "text": "Air thins out as you climb: pressure falls by the same fraction for each step up.",
+     "claim": "c_air"
+    },
+    {
+     "eq": "p = p_0\\, e^{-\\alpha y}, \\quad \\alpha = \\frac{m g}{k_B T}"
+    },
+    {
+     "text": "$m$: mass of one molecule; $k_B$: Boltzmann’s constant; $T$: temperature in kelvin.",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: the force on a dam",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's dam example (Example 14.1).\n• Ask: guess: is the force huge? (Yes.)\n• Simply: pressure times area, but which pressure?",
+   "body": [
+    {
+     "text": "A dam is 500 m wide. The water is 80.0 m deep at the dam."
+    },
+    {
+     "text": "Find the average pressure on the dam and the total force."
+    },
+    {
+     "text": "Use $\\rho = 1.00 \\times 10^{3}$ kg/m³ and $g = 9.80$ m/s²."
+    }
+   ],
+   "diagram": "d_dam"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: pressure grows evenly with depth, so the average is the pressure halfway down.\n• Ask: why not use the full depth? (That is the largest pressure, not the average.)\n• Simply: average pressure × area.",
+   "body": [
+    {
+     "text": "Pressure grows evenly, so use half the depth, 40.0 m:"
+    },
+    {
+     "eq": "p_{avg} = \\rho g \\frac{h}{2} = 3.92 \\times 10^{5}\\;\\mathrm{Pa}",
+     "answer": true
+    },
+    {
+     "text": "Area $A = 4.00 \\times 10^{4}$ m², so:"
+    },
+    {
+     "eq": "F = p_{avg} A = 1.57 \\times 10^{10}\\;\\mathrm{N}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_dam"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: how thick is the air?",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's estimate for the atmosphere.\n• Ask: guess: kilometres or hundreds of km?\n• Simply: the height where the pressure has dropped by a factor e.",
+   "body": [
+    {
+     "text": "Air is mostly nitrogen: $m = 4.8 \\times 10^{-26}$ kg per molecule, at $T = 300$ K."
+    },
+    {
+     "text": "Find $1/\\alpha$, the height over which the pressure falls by a factor $e$. Use $g = 9.81$ m/s²."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Boltzmann's constant from the book: k_B = 1.38e-23 J/K.\n• Ask: is that higher than the tallest mountains? (About as high.)\n• Simply: every 8.8 km up, the pressure drops to about 37%.",
+   "body": [
+    {
+     "eq": "\\frac{1}{\\alpha} = \\frac{k_B T}{m g} = 8.8 \\times 10^{3}\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "That is about 8.8 km. There, the pressure is $p_0/e$, about 37% of $p_0$."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: the bottom of a pool",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: gauge pressure counts only the water; absolute adds the air on top.\n• Ask: which is bigger? (Absolute.)\n• Simply: ρgh, then add p₀.",
+   "body": [
+    {
+     "text": "A pool is 2.00 m deep. Find the pressure from the water at the bottom ($\\rho g h$)."
+    },
+    {
+     "text": "Then add the air: $p_0 = 1.013 \\times 10^{5}$ Pa."
+    },
+    {
+     "text": "Use $\\rho = 1.00 \\times 10^{3}$ kg/m³ and $g = 9.80$ m/s²."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the air above adds much more than 2 m of water.\n• Ask: how deep must you go for the water to add one more atmosphere? (About 10.3 m.)\n• Simply: water: ρgh; total: add p₀.",
+   "body": [
+    {
+     "eq": "\\rho g h = 1.96 \\times 10^{4}\\;\\mathrm{Pa}",
+     "answer": true
+    },
+    {
+     "eq": "p = p_0 + \\rho g h = 1.21 \\times 10^{5}\\;\\mathrm{Pa}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 14.4: how pressure is measured.\n• Ask: what sets the pressure: depth or shape? (Depth.)\n• Simply: p = p₀ + ρgh.",
+   "body": [
+    {
+     "text": "$p = p_0 + \\rho g h$ in a liquid at rest."
+    },
+    {
+     "text": "Only depth matters, not shape."
+    },
+    {
+     "text": "Fluid pressure pushes equally in all directions."
+    },
+    {
+     "text": "Air pressure falls by the same fraction for each step up."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); examples are the book's dam example and its estimate for the atmosphere.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_depth",
+   "text": "In a liquid of constant density at rest, p = p0 + rho g h at depth h.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_column",
+   "text": "The extra pressure rho g h is the weight of the liquid column per unit area.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_shape",
+   "text": "The pressure in a static fluid depends only on depth, not on the container's shape.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_air",
+   "text": "At constant temperature, air pressure falls exponentially with height: p = p0 exp(-alpha y), alpha = mg/(k_B T).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_depth",
+   "kind": "concept:depth_column",
+   "caption": "An open tank: p = p0 + rho g h at depth h, in every direction.",
+   "params": {}
+  },
+  {
+   "id": "d_vessels",
+   "kind": "concept:vessels",
+   "caption": "Connected vessels of different shapes fill to one level.",
+   "params": {}
+  },
+  {
+   "id": "d_dam",
+   "kind": "concept:dam",
+   "caption": "Water pushes on a dam harder with depth.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 14.3, fluids, density, and pressure (part 2)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.03%3A_Fluids_Density_and_Pressure_(Part_2)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

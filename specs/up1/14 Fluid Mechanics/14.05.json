@@ -1,0 +1,374 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.5",
+ "title": "Pascal's Principle and Hydraulics",
+ "minutes": 32,
+ "outcomes": [
+  "State Pascal's principle.",
+  "Find the forces in a hydraulic system.",
+  "Explain why a hydraulic system does not create energy."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 16
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Pascal's Principle and Hydraulics",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a mechanic lifts a car with one hand on a jack handle.\n• Ask: how is that possible? (Liquid in a closed system.)\n• Simply: pressure spreads through a closed fluid."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one principle, then machines built on it.\n• Ask: where are hydraulics used? (Brakes, jacks, lifts.)\n• Simply: small force in, big force out.",
+   "body": [
+    {
+     "text": "State Pascal’s principle."
+    },
+    {
+     "text": "Find the forces in a hydraulic system."
+    },
+    {
+     "text": "Explain why a hydraulic system does not create energy."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Pascal’s principle",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: squeeze a closed bottle of water: the push is felt everywhere in it, not just where you press.\n• Ask: if you squeeze a toothpaste tube in the middle, where does it come out? (At the open end.)\n• Simply: push here, felt everywhere.",
+   "body": [
+    {
+     "text": "Push on a fluid in a closed container.",
+     "claim": "c_pascal"
+    },
+    {
+     "text": "The added pressure reaches every part of the fluid and the walls, undiminished.",
+     "claim": "c_pascal"
+    },
+    {
+     "text": "Add $\\Delta p$ at one place: $\\Delta p$ is added everywhere.",
+     "claim": "c_pascal"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The hydraulic press",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: both pistons feel the same pressure, but the big one has more area to push on.\n• Ask: which piston gets the bigger force? (The big one.)\n• Simply: same pressure, bigger area, bigger force.",
+   "body": [
+    {
+     "text": "Two pistons share one liquid: the same pressure acts on both.",
+     "claim": "c_hyd"
+    },
+    {
+     "eq": "\\frac{F_1}{A_1} = \\frac{F_2}{A_2}"
+    },
+    {
+     "text": "Small force on a small piston holds up a large force on a large one.",
+     "claim": "c_hyd"
+    }
+   ],
+   "diagram": "d_hyd"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "How big is the gain?",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: for round pistons, area goes with radius squared.\n• Ask: double the big piston's radius: how much more force? (4 times.)\n• Simply: gain = area ratio.",
+   "body": [
+    {
+     "eq": "F_2 = \\frac{A_2}{A_1} F_1"
+    },
+    {
+     "text": "Round pistons, $A = \\pi r^2$: the gain is $(r_2/r_1)^2$.",
+     "claim": "c_gain"
+    },
+    {
+     "text": "Pistons at the same height; friction ignored.",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Nothing for free",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the small piston must move much farther than the big one.\n• Ask: is a jack like a lever? (Yes: force traded for distance.)\n• Simply: work in = work out.",
+   "body": [
+    {
+     "text": "The liquid’s volume is fixed, so $A_1 d_1 = A_2 d_2$.",
+     "claim": "c_work"
+    },
+    {
+     "eq": "F_1 d_1 = F_2 d_2"
+    },
+    {
+     "text": "The small piston moves much farther: force is traded for distance.",
+     "claim": "c_work"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Where it is used",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: liquids are used because they barely compress.\n• Ask: would air work in brakes? (Badly: it squashes, and the pedal sinks.)\n• Simply: brakes, jacks, lifts, diggers.",
+   "body": [
+    {
+     "text": "Car brakes, jacks, lifts and excavators.",
+     "claim": "c_use"
+    },
+    {
+     "text": "The liquid must be hard to compress: a gas would squeeze instead.",
+     "claim": "c_use"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: car brakes",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 14.5.1.\n• Ask: guess: bigger or smaller force at the wheels? (Much bigger.)\n• Simply: same pressure everywhere in the brake fluid.",
+   "body": [
+    {
+     "text": "A force of 500 N pushes on the pedal cylinder, 0.500 cm across."
+    },
+    {
+     "text": "Each wheel cylinder is 2.50 cm across. Find the force on each wheel cylinder."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the radii are 0.250 cm and 1.25 cm; the pressure in the fluid is 2.55 \\times 10^{7} Pa.\n• Ask: why does every wheel get the full 1.25 \\times 10^{4} N? (Each feels the same pressure.)\n• Simply: force grows with area.",
+   "body": [
+    {
+     "eq": "F_2 = \\left(\\frac{r_2}{r_1}\\right)^2 F_1 = 1.25 \\times 10^{4}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "That is 25 times the force on the pedal cylinder, at every wheel."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a car jack",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: two parts: force, then distance.\n• Ask: which moves farther? (The small piston.)\n• Simply: force gain, then work in = work out.",
+   "body": [
+    {
+     "text": "A jack has pistons of radius 1.50 cm and 12.0 cm. The big piston holds $1.20 \\times 10^{4}$ N."
+    },
+    {
+     "text": "Find the force on the small piston, and how far it moves to lift the load 1.00 cm."
+    }
+   ],
+   "diagram": "d_hyd"
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the gain is 64.\n• Ask: how does a real jack manage that distance? (Many short pumps.)\n• Simply: small force, long push.",
+   "body": [
+    {
+     "eq": "F_1 = \\left(\\frac{r_1}{r_2}\\right)^2 F_2 = 188\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "d_1 = \\left(\\frac{r_2}{r_1}\\right)^2 d_2 = 64.0\\;\\mathrm{cm}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 14.6: why things float.\n• Ask: what is traded for force in a jack? (Distance.)\n• Simply: same pressure, different areas.",
+   "body": [
+    {
+     "text": "Pressure added to a closed fluid reaches everywhere."
+    },
+    {
+     "text": "$F_1/A_1 = F_2/A_2$."
+    },
+    {
+     "text": "Force gain $=(r_2/r_1)^2$ for round pistons."
+    },
+    {
+     "text": "$F_1 d_1 = F_2 d_2$: no free energy."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Example 1 is the book's Example 14.5.1.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_pascal",
+   "text": "A pressure change applied to an enclosed fluid is transmitted undiminished to all parts of the fluid and to the container walls.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_hyd",
+   "text": "In a hydraulic system F1/A1 = F2/A2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_gain",
+   "text": "With round pistons the force ratio is (r2/r1)^2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_work",
+   "text": "Work input equals work output: F1 d1 = F2 d2 (no friction).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_use",
+   "text": "Hydraulic brakes and jacks use liquids because liquids are nearly incompressible.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_hyd",
+   "kind": "concept:hydraulic",
+   "caption": "A hydraulic press: F1 on A1 holds F2 on A2.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 14.5, Pascal's principle and hydraulics",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.05%3A_Pascal's_Principle_and_Hydraulics",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

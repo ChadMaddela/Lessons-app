@@ -1,0 +1,446 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.4",
+ "title": "Measuring Pressure",
+ "minutes": 38,
+ "outcomes": [
+  "Tell gauge pressure from absolute pressure.",
+  "Explain how a manometer and a barometer work.",
+  "Change between units of pressure."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 14
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 17
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Measuring Pressure",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a tire gauge, a blood-pressure cuff and a weather barometer all measure pressure.\n• Ask: what does a flat tire read? (Zero, yet there is still air inside.)\n• Simply: two kinds of reading: gauge and absolute."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: most gauges read the pressure above the air's.\n• Ask: what unit is on a tire gauge? (psi.)\n• Simply: gauge vs absolute, two instruments, units.",
+   "body": [
+    {
+     "text": "Tell gauge pressure from absolute pressure."
+    },
+    {
+     "text": "Explain how a manometer and a barometer work."
+    },
+    {
+     "text": "Change between units of pressure."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Gauge and absolute pressure",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: a gauge compares with the air around it, so it reads the extra pressure only.\n• Ask: can a gauge read less than zero? (Yes, down to minus one atmosphere: a vacuum.)\n• Simply: absolute = gauge + air.",
+   "body": [
+    {
+     "text": "Most gauges read the pressure above the air’s: gauge pressure.",
+     "claim": "c_gauge"
+    },
+    {
+     "eq": "p_{abs} = p_g + p_{atm}"
+    },
+    {
+     "text": "A flat tire reads zero, but the air inside is still at $p_{atm}$.",
+     "claim": "c_gauge"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The open-tube manometer",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the gas pushes one side down, the air pushes the other; the difference holds up a column h.\n• Ask: which side is higher if the gas is above air pressure? (The open side.)\n• Simply: height difference ↔ gauge pressure.",
+   "body": [
+    {
+     "text": "A U-tube of liquid: one side to the gas, one side open to the air.",
+     "claim": "c_mano"
+    },
+    {
+     "text": "The liquid stands $h$ higher on the open side:",
+     "claim": "c_mano"
+    },
+    {
+     "eq": "p_g = p - p_{atm} = \\rho g h"
+    }
+   ],
+   "diagram": "d_mano"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The barometer",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: above the mercury there is almost nothing, so the column is held up by the air alone.\n• Ask: what happens to the column on a high mountain? (It gets shorter.)\n• Simply: the air's push holds up the column.",
+   "body": [
+    {
+     "text": "A tube of mercury stands upside down in a dish.",
+     "claim": "c_baro"
+    },
+    {
+     "text": "The air pushing on the dish holds up the column:",
+     "claim": "c_baro"
+    },
+    {
+     "eq": "p_{atm} = \\rho g h"
+    }
+   ],
+   "diagram": "d_baro"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Units of pressure",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: all these describe the same air pressure at sea level.\n• Ask: why mm of mercury? (It is the barometer reading.)\n• Simply: 1 atm, many names.",
+   "body": [
+    {
+     "text": "1 atm $= 1.013 \\times 10^{5}$ Pa $=$ 760 mm Hg $=$ 14.7 psi.",
+     "claim": "c_units"
+    },
+    {
+     "text": "1 psi $= 6.895 \\times 10^{3}$ Pa; 1 bar $= 1 \\times 10^{5}$ Pa.",
+     "claim": "c_units"
+    },
+    {
+     "text": "mm Hg (also called torr): the height of a mercury barometer.",
+     "claim": "c_units"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a tire gauge",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: is the air in the tire at 32.0 psi or more? (More: add the air outside.)\n• Simply: change units, then add p_atm.",
+   "body": [
+    {
+     "text": "A tire gauge reads 32.0 psi."
+    },
+    {
+     "text": "Find the gauge pressure and the absolute pressure in pascals."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: 1 psi = 6895 Pa.\n• Ask: which number does the tire maker quote? (Gauge.)\n• Simply: gauge + air = absolute.",
+   "body": [
+    {
+     "eq": "p_g = (32.0)(6.895 \\times 10^{3}) = 2.21 \\times 10^{5}\\;\\mathrm{Pa}",
+     "answer": true
+    },
+    {
+     "eq": "p_{abs} = p_g + p_{atm} = 3.22 \\times 10^{5}\\;\\mathrm{Pa}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: how tall is a barometer?",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: mercury or water: which column is taller? (Water.)\n• Simply: solve p_atm = ρgh for h.",
+   "body": [
+    {
+     "text": "Air pressure is $1.013 \\times 10^{5}$ Pa. Mercury: $1.36 \\times 10^{4}$ kg/m³; water: $1.00 \\times 10^{3}$ kg/m³; $g = 9.80$ m/s²."
+    },
+    {
+     "text": "Find the height of the column it holds up in mercury, and in water."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: mercury is 13.6 times denser than water, so its column is that many times shorter.\n• Ask: would a water barometer fit in a room? (No.)\n• Simply: dense liquid, short column.",
+   "body": [
+    {
+     "eq": "h_{Hg} = \\frac{p_{atm}}{\\rho g} = 0.760\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "h_{water} = 10.3\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "So 1 atm = 760 mm Hg. Mercury keeps a barometer short."
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: two liquids in a U-tube",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 14.4.1, with our numbers.\n• Ask: which side stands higher? (The oil side.)\n• Simply: same pressure at the same level in the same liquid.",
+   "body": [
+    {
+     "text": "A U-tube holds water. Olive oil is poured on one side; it floats on the water."
+    },
+    {
+     "text": "The oil stands 10.0 cm above the oil–water boundary. How high does the water stand on the other side?"
+    },
+    {
+     "text": "Water: $1.00 \\times 10^{3}$ kg/m³; oil: $9.20 \\times 10^{2}$ kg/m³."
+    }
+   ],
+   "diagram": "d_two"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: water 1.00 \\times 10^{3}, olive oil 9.20 \\times 10^{2} kg/m³; heights measured from the boundary level.\n• Ask: why are the pressures equal at the dashed line? (Same depth in the same liquid below it.)\n• Simply: lighter liquid, taller column.",
+   "body": [
+    {
+     "text": "1 = water, 2 = oil, $h_2 = 10.0$ cm. Same pressure at the dashed line:"
+    },
+    {
+     "eq": "\\rho_1 h_1 = \\rho_2 h_2"
+    },
+    {
+     "eq": "h_1 = \\frac{\\rho_2}{\\rho_1} h_2 = 9.20\\;\\mathrm{cm}",
+     "answer": true
+    },
+    {
+     "text": "The oil side is 0.80 cm higher."
+    }
+   ],
+   "diagram": "d_two"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a mercury manometer",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the column difference gives gauge pressure.\n• Ask: is the gas above or below air pressure? (Above.)\n• Simply: ρgh, then add p_atm.",
+   "body": [
+    {
+     "text": "An open mercury manometer stands 5.00 cm higher on the open side."
+    },
+    {
+     "text": "Find the gauge and absolute pressure of the gas."
+    },
+    {
+     "text": "Mercury: $1.36 \\times 10^{4}$ kg/m³; $p_{atm} = 1.013 \\times 10^{5}$ Pa."
+    }
+   ],
+   "diagram": "d_mano"
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: convert cm to m first.\n• Ask: how many mm Hg is that? (The height itself.)\n• Simply: gauge = ρgh.",
+   "body": [
+    {
+     "eq": "p_g = \\rho g h = 6.66 \\times 10^{3}\\;\\mathrm{Pa}",
+     "answer": true
+    },
+    {
+     "eq": "p_{abs} = 1.08 \\times 10^{5}\\;\\mathrm{Pa}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 14.5: pushing on a closed fluid.\n• Ask: what does a flat tire's gauge read? (Zero.)\n• Simply: gauge pressure is measured from air pressure.",
+   "body": [
+    {
+     "text": "$p_{abs} = p_g + p_{atm}$."
+    },
+    {
+     "text": "Manometer: $p_g = \\rho g h$."
+    },
+    {
+     "text": "Barometer: $p_{atm} = \\rho g h$."
+    },
+    {
+     "text": "1 atm $=$ 760 mm Hg $=$ 14.7 psi."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Example 3 is the book's Example 14.4.1 with numbers added.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_gauge",
+   "text": "Gauge pressure is pressure above atmospheric: p_abs = p_g + p_atm.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mano",
+   "text": "In an open-tube manometer, the gauge pressure is rho g h.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_baro",
+   "text": "A mercury barometer's column height h satisfies p_atm = rho g h.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_units",
+   "text": "1 atm = 760 mm Hg = 1.013e+05 Pa = 14.7 psi.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_mano",
+   "kind": "concept:manometer",
+   "caption": "An open-tube manometer: the column difference h gives the gauge pressure.",
+   "params": {}
+  },
+  {
+   "id": "d_baro",
+   "kind": "concept:barometer",
+   "caption": "A mercury barometer: the air holds up the column h.",
+   "params": {}
+  },
+  {
+   "id": "d_two",
+   "kind": "concept:two_liquids",
+   "caption": "Water and oil in a U-tube: rho1 h1 = rho2 h2 from the boundary level.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 14.4, measuring pressure",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.04%3A_Measuring_Pressure",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -143,4 +143,9 @@ Started with the 12.02 sample for approval before the other 110.
   guard in `omml.py`). lesson-reviewer must-fix items done (stated problems for 13.03/13.05 Example 3, test mass
   and units in 13.07, matching rounding, AU defined, proper nouns in reference titles). Chapter 12 and
   `build_sample.py` rebuilt and pass with the guard; 82 tests OK.
-Waiting for: Chad's go-ahead for chapter 14.
+- 2026-12-20: Chapter 13 approved. Built chapter 14 (14.02-14.09: 17, 14, 16, 13, 17, 14, 15, 15 slides); all
+  checks pass, every slide looked at. 17 fluid drawings in `engine/fluids.py`; own examples where the book has
+  none (14.02, 14.04); psi/torr misprints in the book's table not used. lesson-reviewer must-fix items done (givens
+  on every problem slide, one meaning for h in 14.08, notes corrected, level pistons, ρ-free title). Chapters 12-13
+  and `build_sample.py` rebuilt and pass after the unit-power change in `omml.py`; 82 tests OK.
+Waiting for: Chad's go-ahead for chapter 15.

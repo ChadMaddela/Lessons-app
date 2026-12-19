@@ -64,7 +64,8 @@ FUNCS = ("cos", "sin", "tan")
 
 def prepare_latex(latex: str) -> str:
     # a power inside a unit (\mathrm{m/s^2}) would print the caret: move it outside the upright text
-    latex = re.sub(r"\\mathrm\{([^}^]*)\^\{?(-?\d+)\}?\}", r"\\text{\1}^{\2}", latex)
+    latex = re.sub(r"\\mathrm\{([^}^]*)\^\{?(-?\d+)\}?([^}^]*)\}",  # m^3/s -> text{m}^{3}text{/s}
+                   lambda m: f"\\text{{{m[1]}}}^{{{m[2]}}}" + (f"\\text{{{m[3]}}}" if m[3] else ""), latex)
     latex = re.sub(r"\\mathrm\{([^}]*)\}", r"\\text{\1}", latex)  # units upright: mathrm is lost in conversion
     for cmd, space in SPACES:
         latex = latex.replace(cmd, r"\text{" + space + "}")

@@ -1,0 +1,394 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.7",
+ "title": "Fluid Dynamics",
+ "minutes": 33,
+ "outcomes": [
+  "Describe laminar and turbulent flow.",
+  "Find the flow rate of a fluid.",
+  "Use the continuity equation."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 14
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Fluid Dynamics",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: now the fluid moves: rivers, pipes, blood, wind.\n• Ask: why does water squirt faster when you cover the end of a hose? (We will see.)\n• Simply: flowing fluids."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: two kinds of flow, one rate, one rule.\n• Ask: how is flow measured at a tap? (Litres per second.)\n• Simply: how fast and how much.",
+   "body": [
+    {
+     "text": "Describe laminar and turbulent flow."
+    },
+    {
+     "text": "Find the flow rate of a fluid."
+    },
+    {
+     "text": "Use the continuity equation."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Two kinds of flow",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: smooth flow slides in layers; rough flow swirls and mixes.\n• Ask: which is smoke from a candle just above the flame? (Laminar.) Higher up? (Turbulent.)\n• Simply: smooth layers, or swirls.",
+   "body": [
+    {
+     "text": "Laminar: smooth layers that slide past each other.",
+     "claim": "c_flow"
+    },
+    {
+     "text": "Turbulent: swirls and eddies that mix the fluid.",
+     "claim": "c_flow"
+    },
+    {
+     "text": "An ideal fluid has no internal friction (no viscosity).",
+     "claim": "c_flow"
+    }
+   ],
+   "diagram": "d_flow"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Flow rate",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: in one second, a slab of fluid of area A and length v passes the point.\n• Ask: what are the units of A × v? (m² × m/s = m³/s.)\n• Simply: volume per second.",
+   "body": [
+    {
+     "text": "Flow rate $Q$: the volume passing a point each second.",
+     "claim": "c_Q"
+    },
+    {
+     "eq": "Q = \\frac{dV}{dt} = A v"
+    },
+    {
+     "text": "Unit: m³/s; also L/s, with 1 L $= 1 \\times 10^{-3}$ m³.",
+     "claim": "c_Q"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The continuity equation",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: water cannot pile up or vanish in a full pipe, so the flow rate is the same everywhere.\n• Ask: cover half a hose's end: faster or slower? (Faster.)\n• Simply: narrow pipe, fast flow.",
+   "body": [
+    {
+     "text": "What goes in each second must come out:",
+     "claim": "c_cont"
+    },
+    {
+     "eq": "A_1 v_1 = A_2 v_2"
+    },
+    {
+     "text": "A narrower pipe means faster flow.",
+     "claim": "c_cont"
+    }
+   ],
+   "diagram": "d_cont"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Mass flow",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: for gases the density can change, so track mass instead.\n• Ask: is the mass per second the same at both ends? (Yes.)\n• Simply: kilograms per second.",
+   "body": [
+    {
+     "text": "The mass passing each second is the same everywhere:",
+     "claim": "c_mass"
+    },
+    {
+     "eq": "\\rho_1 A_1 v_1 = \\rho_2 A_2 v_2"
+    },
+    {
+     "text": "For a liquid $\\rho$ stays the same, so $A_1 v_1 = A_2 v_2$.",
+     "claim": "c_mass"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a garden hose",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 14.5.\n• Ask: guess the nozzle speed: walking pace or faster?\n• Simply: Q = Av, twice.",
+   "body": [
+    {
+     "text": "Water flows at 0.500 L/s through a hose of radius 0.900 cm."
+    },
+    {
+     "text": "It leaves through a nozzle 0.500 cm across. Find the speed in the hose and in the nozzle."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Q = 5.00 \\times 10^{-4} m³/s; the nozzle radius is 0.250 cm.\n• Ask: how many times faster in the nozzle? (About 13.)\n• Simply: same Q, smaller A, bigger v.",
+   "body": [
+    {
+     "eq": "v_1 = \\frac{Q}{\\pi r_1^2} = 1.96\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "v_2 = \\frac{Q}{\\pi r_2^2} = 25.5\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "About 13 times faster in the nozzle."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: filling a drum",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: guess: seconds, minutes or hours?\n• Simply: time = volume ÷ flow rate.",
+   "body": [
+    {
+     "text": "How long does the same hose take to fill a 200 L drum?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the nozzle changes the speed, not the flow rate.\n• Ask: would a wider nozzle fill it faster? (Not if the tap gives the same Q.)\n• Simply: V ÷ Q.",
+   "body": [
+    {
+     "eq": "t = \\frac{V}{Q} = 400\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "text": "About 6.67 minutes."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a narrowing pipe",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: area goes with radius squared.\n• Ask: how much faster at half the radius? (4 times.)\n• Simply: continuity, then Q = Av.",
+   "body": [
+    {
+     "text": "Water moves at 1.50 m/s in a pipe of radius 2.00 cm. The pipe narrows to 1.00 cm."
+    },
+    {
+     "text": "Find the speed in the narrow part, the flow rate, and the mass of water per second."
+    },
+    {
+     "text": "Water: $1.00 \\times 10^{3}$ kg/m³."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: water has 1000 kg per cubic metre.\n• Ask: does the mass flow change in the narrow part? (No.)\n• Simply: half the radius, 4 times the speed.",
+   "body": [
+    {
+     "eq": "v_2 = \\left(\\frac{r_1}{r_2}\\right)^2 v_1 = 6.00\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "Q = A_1 v_1 = 1.88 \\times 10^{-3}\\;\\mathrm{m^3/s}",
+     "answer": true
+    },
+    {
+     "text": "That is 1.88 L/s, or 1.88 kg of water each second."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 14.8: pressure in a moving fluid.\n• Ask: what stays the same along a pipe? (Q.)\n• Simply: Q = Av, the same all along.",
+   "body": [
+    {
+     "text": "Laminar flow is smooth; turbulent flow swirls."
+    },
+    {
+     "text": "$Q = Av$, in m³/s."
+    },
+    {
+     "text": "$A_1 v_1 = A_2 v_2$: narrow means fast."
+    },
+    {
+     "text": "For gases, use $\\rho A v$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Example 1 is the book's Example 14.5.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_flow",
+   "text": "Laminar flow is smooth and layered; turbulent flow has eddies; an ideal fluid has negligible viscosity.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_Q",
+   "text": "Flow rate Q = dV/dt = A v, SI unit m^3/s.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cont",
+   "text": "For an incompressible fluid, A1 v1 = A2 v2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mass",
+   "text": "In general rho1 A1 v1 = rho2 A2 v2 (conservation of mass).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_flow",
+   "kind": "concept:flow_types",
+   "caption": "Laminar and turbulent flow.",
+   "params": {}
+  },
+  {
+   "id": "d_cont",
+   "kind": "concept:continuity",
+   "caption": "A pipe narrowing from A1 to A2: the water speeds up.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 14.7, fluid dynamics",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.07%3A_Fluid_Dynamics",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

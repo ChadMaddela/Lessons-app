@@ -14,6 +14,7 @@ STEEL = "8C8E90"
 MIST = "E4E5E6"
 WHITE = "FFFFFF"
 BLUE = "1F4E8C"
+WATER = "DCE6F2"  # pale tint of BLUE: liquid fill in diagrams only
 
 HEADING_FONT = "Bahnschrift SemiBold"
 BODY_FONT = "Segoe UI"

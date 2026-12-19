@@ -1,0 +1,415 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.8",
+ "title": "Bernoulli's Equation",
+ "minutes": 37,
+ "outcomes": [
+  "Explain each term of Bernoulli's equation.",
+  "Link Bernoulli's equation to energy.",
+  "Use Bernoulli's equation on pipes and nozzles."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 16
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Bernoulli's Equation",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: why do two cars passing close seem to pull toward each other? How does a sprayer pull up liquid?\n• Ask: seen either? (Most have.)\n• Simply: fast flow, low pressure."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one equation links pressure, speed and height.\n• Ask: what is conserved in a falling ball? (Energy.)\n• Simply: Bernoulli is energy conservation for fluids.",
+   "body": [
+    {
+     "text": "Explain each term of Bernoulli’s equation."
+    },
+    {
+     "text": "Link Bernoulli’s equation to energy."
+    },
+    {
+     "text": "Use Bernoulli’s equation on pipes and nozzles."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Bernoulli’s equation",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: follow the same bit of water from point 1 to point 2 along the pipe.\n• Ask: which terms change if the pipe stays level? (p and v only.)\n• Simply: pressure + motion + height: the total stays the same.",
+   "body": [
+    {
+     "text": "Steady flow, no friction, along one streamline:",
+     "claim": "c_bern"
+    },
+    {
+     "eq": "p_1 + \\tfrac{1}{2}\\rho v_1^2 + \\rho g y_1 = p_2 + \\tfrac{1}{2}\\rho v_2^2 + \\rho g y_2"
+    }
+   ],
+   "diagram": "d_bern"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "It is energy conservation",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: ½ρv² is kinetic energy per cubic metre; ρgy is potential energy per cubic metre.\n• Ask: what is a pascal in energy terms? (A joule per cubic metre.)\n• Simply: pressure does work; the work becomes speed or height.",
+   "body": [
+    {
+     "text": "The pressure difference does work on the fluid.",
+     "claim": "c_energy"
+    },
+    {
+     "text": "That work changes its kinetic and potential energy.",
+     "claim": "c_energy"
+    },
+    {
+     "text": "Each term is energy per cubic metre: J/m³ = Pa.",
+     "claim": "c_energy"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Two special cases",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Bernoulli contains what we already know.\n• Ask: fluid at rest: what is left? (p = p₀ + ρgh.)\n• Simply: at rest: depth rule; level pipe: speed–pressure rule.",
+   "body": [
+    {
+     "text": "Fluid at rest ($v = 0$): $p_2 = p_1 + \\rho g h$, with $h = y_1 - y_2$ (point 2 deeper).",
+     "claim": "c_special"
+    },
+    {
+     "text": "Level pipe: faster flow, lower pressure.",
+     "claim": "c_special"
+    },
+    {
+     "eq": "p_1 + \\tfrac{1}{2}\\rho v_1^2 = p_2 + \\tfrac{1}{2}\\rho v_2^2"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Faster flow, lower pressure",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: in the narrow throat the water is faster, so its pressure is lower: the water in that tube stands lowest.\n• Ask: where is the pressure lowest? (In the throat.)\n• Simply: speed up, pressure down.",
+   "body": [
+    {
+     "text": "Water speeds up in the narrow part, and its pressure drops.",
+     "claim": "c_princ"
+    },
+    {
+     "text": "The open tubes show it: the water stands lowest above the throat.",
+     "claim": "c_princ"
+    }
+   ],
+   "diagram": "d_venturi"
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Where we see it",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each case: fast air, low pressure, a push toward the fast stream.\n• Ask: why does the shower curtain move in? (Fast air and water inside: lower pressure.)\n• Simply: fast stream pulls things in.",
+   "body": [
+    {
+     "text": "Two cars passing: the air between them speeds up and its pressure drops.",
+     "claim": "c_apps"
+    },
+    {
+     "text": "Sprayers and gas burners: a fast stream pulls in a second fluid.",
+     "claim": "c_apps"
+    },
+    {
+     "text": "A tube facing the flow reads a higher pressure: it measures speed.",
+     "claim": "c_apps"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: pressure in the hose",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 14.6, the hose from section 14.7; the book takes air pressure as 101000 Pa here.\n• Ask: more or less than air pressure in the hose? (More.)\n• Simply: level pipe: speed–pressure rule.",
+   "body": [
+    {
+     "text": "From section 14.7: $v_1 = 1.96$ m/s in the hose, $v_2 = 25.5$ m/s in the nozzle."
+    },
+    {
+     "text": "The nozzle opens to the air, $p_2 = 1.01 \\times 10^{5}$ Pa. Find the pressure $p_1$ in the hose."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: rounding the speeds first gives 424000 Pa, as in the book.\n• Ask: how many atmospheres? (About 4.2.)\n• Simply: slow water, high pressure.",
+   "body": [
+    {
+     "eq": "p_1 = p_2 + \\tfrac{1}{2}\\rho (v_2^2 - v_1^2) = 4.23 \\times 10^{5}\\;\\mathrm{Pa}",
+     "answer": true
+    },
+    {
+     "text": "About 4.2 times air pressure: slow water in the hose, high pressure."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a fire hose",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 14.7.\n• Ask: the nozzle is higher and narrower: which way do both push the pressure? (Down.)\n• Simply: speeds first, then Bernoulli.",
+   "body": [
+    {
+     "text": "A hose 6.40 cm across carries 40.0 L/s at gauge pressure $1.62 \\times 10^{6}$ Pa."
+    },
+    {
+     "text": "It rises 10.0 m to a nozzle 3.00 cm across. Find the nozzle pressure."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the sum comes to -1823 Pa, only 0.1% of p₁: zero to the accuracy of the data.\n• Ask: why must it be about zero? (The water leaves into open air.)\n• Simply: speeds from Q = Av, then Bernoulli.",
+   "body": [
+    {
+     "text": "$v_1 = Q/A_1 = 12.4$ m/s; $v_2 = Q/A_2 = 56.6$ m/s."
+    },
+    {
+     "text": "The nozzle is higher: $y_2 - y_1 = 10.0$ m."
+    },
+    {
+     "eq": "p_2 = p_1 + \\tfrac{1}{2}\\rho (v_1^2 - v_2^2) - \\rho g (y_2 - y_1) \\approx 0",
+     "answer": true
+    },
+    {
+     "text": "Gauge pressure zero: the water leaves at air pressure."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a leaking tank",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: both points, the surface and the hole, are open to the air.\n• Ask: does the hole's size matter? (Not for the speed.)\n• Simply: same p both ends; the surface hardly moves.",
+   "body": [
+    {
+     "text": "Water leaks from a small hole 1.25 m below the surface of an open tank."
+    },
+    {
+     "text": "How fast does it come out?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: p cancels; the surface speed is about zero.\n• Ask: where have we seen √(2gh)? (Free fall.)\n• Simply: as fast as falling the same height.",
+   "body": [
+    {
+     "eq": "v = \\sqrt{2 g h} = 4.95\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "As fast as a stone dropped 1.25 m."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 14.9: real fluids have friction.\n• Ask: in a level pipe, where is the pressure lowest? (Where it is fastest.)\n• Simply: Bernoulli = energy per volume.",
+   "body": [
+    {
+     "text": "$p + \\tfrac{1}{2}\\rho v^2 + \\rho g y$ stays the same along a streamline."
+    },
+    {
+     "text": "It is energy conservation per cubic metre."
+    },
+    {
+     "text": "Level flow: faster means lower pressure."
+    },
+    {
+     "text": "Leak: $v = \\sqrt{2gh}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); examples are the book's Examples 14.6 and 14.7.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_bern",
+   "text": "For steady, incompressible, frictionless flow, p + 1/2 rho v^2 + rho g y is constant along a streamline.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_energy",
+   "text": "Bernoulli's equation is the work-energy theorem per unit volume.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_special",
+   "text": "With v = 0 it gives p2 = p1 + rho g h; at constant height it gives Bernoulli's principle.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_princ",
+   "text": "At constant height, where a fluid moves faster its pressure is lower.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_apps",
+   "text": "Applications include passing vehicles, entrainment devices and flow-speed measurement with a tube facing the flow.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_bern",
+   "kind": "concept:bernoulli_pipe",
+   "caption": "Water flows from a wide low pipe up into a narrow high one.",
+   "params": {}
+  },
+  {
+   "id": "d_venturi",
+   "kind": "concept:venturi",
+   "caption": "A narrow throat: faster flow and lower pressure.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 14.8, Bernoulli's equation",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.08%3A_Bernoullis_Equation",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

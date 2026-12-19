@@ -236,3 +236,11 @@ equal-area wedges found by bisection, Hohmann transfer, tides, equivalence rooms
 Office's MathML converter drew a minus inside `\left( \right)` as an arrow (it became an m:sepChr) and dropped
 digits from `(9.80)(6.37 x 10^6)^2`: `omml.py` now merges separators back into one m:e and refuses any equation
 whose digits change or which gains an arrow (one allowed per `\vec`). `\mathrm{m/s^2}` becomes `\text{m/s}^{2}`.
+
+## 2026-12-20: Chapter 14 data, fluid drawings, own examples
+Chapter 14 constants are in `assets/up1/data/ch14.json`. The book's unit table misprints 1 psi (7.015e3 Pa) and
+1 torr (122.39 Pa); the standard values are used (6.895e3 Pa; 1 atm / 760), as the book's own tire example does.
+Sections without numeric worked examples (14.02, 14.04) get our own examples using the book's tables; notes say
+which examples are the book's. Fluid drawings (tanks, U-tubes, hydraulic press, flow profiles) are in
+`engine/fluids.py`; liquids use one new token, `WATER`, a pale tint of BLUE. Book photos are not used (Flickr
+credits). `omml.prepare_latex` now also lifts a power out of the middle of a unit (`m^3/s`).

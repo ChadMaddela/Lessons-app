@@ -1,0 +1,479 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.2",
+ "title": "Fluids, Density, and Pressure (Part 1)",
+ "minutes": 39,
+ "outcomes": [
+  "Tell solids, liquids and gases apart.",
+  "Find density from mass and volume.",
+  "Find pressure from force and area."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 19
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Fluids, Density, and Pressure (Part 1)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: water, air and blood all flow; this chapter is about things that flow.\n• Ask: which is heavier: a kilogram of feathers or a kilogram of steel? (Neither.)\n• Simply: two ideas today: density and pressure."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: phases, then density, then pressure.\n• Ask: what do a knife edge and a snowshoe have in common? (Both are about area.)\n• Simply: how packed a material is, and how hard a push is spread.",
+   "body": [
+    {
+     "text": "Tell solids, liquids and gases apart."
+    },
+    {
+     "text": "Find density from mass and volume."
+    },
+    {
+     "text": "Find pressure from force and area."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Phases of matter",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: particles in a solid stay in place; in a liquid they touch but slide; in a gas they are far apart.\n• Ask: is honey a solid or a liquid? (A liquid: it flows, slowly.)\n• Simply: solid keeps its shape; liquid and gas take the shape of the container.",
+   "body": [
+    {
+     "text": "Solid: particles held in place; it keeps its shape.",
+     "claim": "c_phase"
+    },
+    {
+     "text": "Liquid: particles touch but slide; it flows.",
+     "claim": "c_phase"
+    },
+    {
+     "text": "Gas: particles far apart; it flows and is easy to squeeze.",
+     "claim": "c_phase"
+    }
+   ],
+   "diagram": "d_phases"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "What is a fluid?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a fluid cannot hold its shape against a sideways push.\n• Ask: can you squeeze a sealed syringe of water? Of air? (Air only.)\n• Simply: fluid = anything that flows: liquids and gases.",
+   "body": [
+    {
+     "text": "Liquids and gases both flow: both are fluids.",
+     "claim": "c_fluid"
+    },
+    {
+     "text": "A fluid cannot resist a sideways (shear) push for long.",
+     "claim": "c_fluid"
+    },
+    {
+     "text": "Liquids are hard to compress; gases are easy to compress.",
+     "claim": "c_fluid"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Density",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: density says how much mass is packed into each cubic metre.\n• Ask: a big log floats but a small stone sinks: which is denser? (The stone.)\n• Simply: density = mass ÷ volume.",
+   "body": [
+    {
+     "text": "Density is mass per volume:",
+     "claim": "c_rho"
+    },
+    {
+     "eq": "\\rho = \\frac{m}{V}"
+    },
+    {
+     "text": "Unit: kg/m³. 1 g/cm³ = 1000 kg/m³.",
+     "claim": "c_rho"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Comparing densities",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: values from the book's density table.\n• Ask: which of these would float on water? (Ice, air.)\n• Simply: less dense than water floats; denser sinks.",
+   "body": [
+    {
+     "text": "Water: $1.00 \\times 10^{3}$ kg/m³"
+    },
+    {
+     "text": "Ice: $9.17 \\times 10^{2}$ kg/m³"
+    },
+    {
+     "text": "Aluminium: $2.70 \\times 10^{3}$ kg/m³"
+    },
+    {
+     "text": "Lead: $1.13 \\times 10^{4}$ kg/m³"
+    },
+    {
+     "text": "Air: $1.29$ kg/m³"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Specific gravity",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: specific gravity compares a density with water's, so it has no unit.\n• Ask: is the specific gravity of ice more or less than 1? (Less: it floats.)\n• Simply: how many times denser than water.",
+   "body": [
+    {
+     "text": "Specific gravity is density compared with water:",
+     "claim": "c_sg"
+    },
+    {
+     "eq": "\\text{s.g.} = \\frac{\\rho}{\\rho_{water}}"
+    },
+    {
+     "text": "It has no unit. Ice: 0.917, less than 1, so ice floats.",
+     "claim": "c_sg"
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "section": "concepts",
+   "title": "Pressure",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the same force spread over a bigger area presses less on each square metre.\n• Ask: why does a sharp knife cut better? (Small area, big pressure.)\n• Simply: pressure = force ÷ area.",
+   "body": [
+    {
+     "text": "Pressure is force per area:",
+     "claim": "c_p"
+    },
+    {
+     "eq": "p = \\frac{F}{A}"
+    },
+    {
+     "text": "Unit: pascal, 1 Pa = 1 N/m².",
+     "claim": "c_p"
+    },
+    {
+     "text": "Same force on a smaller area: bigger pressure.",
+     "claim": "c_p"
+    }
+   ],
+   "diagram": "d_area"
+  },
+  {
+   "id": "k07",
+   "section": "concepts",
+   "title": "Pressure in a fluid",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a fluid pushes on every surface it touches, straight into the surface.\n• Ask: which way does water push on the side of a glass? (Outward, at right angles.)\n• Simply: fluid pressure pushes at right angles on every surface.",
+   "body": [
+    {
+     "text": "A fluid pushes at right angles on every surface it touches.",
+     "claim": "c_perp"
+    },
+    {
+     "text": "Pressure has a size but no direction: it is a scalar.",
+     "claim": "c_perp"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: what metal is it?",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example, using the book's density table.\n• Ask: guess first: heavy or light metal?\n• Simply: find the volume first.",
+   "body": [
+    {
+     "text": "A block measures 2.00 cm × 3.00 cm × 5.00 cm. Its mass is 81.0 g."
+    },
+    {
+     "text": "Find its density, and name the metal from the table."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: change to SI units before dividing.\n• Ask: why convert cm³ to m³? (To get kg/m³.)\n• Simply: density 2.70 g/cm³ matches aluminium.",
+   "body": [
+    {
+     "text": "$V = 30.0$ cm³ $= 3.00 \\times 10^{-5}$ m³; $m = 0.0810$ kg."
+    },
+    {
+     "eq": "\\rho = \\frac{m}{V} = 2.70 \\times 10^{3}\\;\\mathrm{kg/m^3}",
+     "answer": true
+    },
+    {
+     "text": "Closest in the table: aluminium ($2.70 \\times 10^{3}$ kg/m³)."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: foot or heel?",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: which hurts more if stepped on? (The heel.)\n• Simply: same weight, very different areas.",
+   "body": [
+    {
+     "text": "A 60.0 kg person stands on one flat foot (150 cm²)."
+    },
+    {
+     "text": "Then on one stiletto heel (1.00 cm²). Find the pressure on the floor each time."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the weight is mg = 588 N; 1 cm² = 10⁻⁴ m².\n• Ask: how many times bigger? (150 times.)\n• Simply: smaller area, bigger pressure.",
+   "body": [
+    {
+     "eq": "p_{foot} = \\frac{m g}{A} = \\frac{588}{1.50 \\times 10^{-2}} = 3.92 \\times 10^{4}\\;\\mathrm{Pa}",
+     "answer": true
+    },
+    {
+     "eq": "p_{heel} = \\frac{588}{1.00 \\times 10^{-4}} = 5.88 \\times 10^{6}\\;\\mathrm{Pa}",
+     "answer": true
+    },
+    {
+     "text": "The heel presses 150 times harder on the floor."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a litre of mercury",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: 1 L = 10⁻³ m³.\n• Ask: could you lift it with one hand? (Just.)\n• Simply: mass = density × volume.",
+   "body": [
+    {
+     "text": "Mercury has density $1.36 \\times 10^{4}$ kg/m³."
+    },
+    {
+     "text": "Find the mass of 1.00 L of mercury, and its specific gravity."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a litre of water is only 1.00 kg.\n• Ask: why is the s.g. the same number as the mass in kg? (A litre of water is 1 kg.)\n• Simply: dense liquid: heavy litre.",
+   "body": [
+    {
+     "eq": "m = \\rho V = (1.36 \\times 10^{4})(1.00 \\times 10^{-3}) = 13.6\\;\\mathrm{kg}",
+     "answer": true
+    },
+    {
+     "eq": "\\text{s.g.} = 13.6",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, part 2: how pressure grows with depth.\n• Ask: what is the unit of pressure? (Pa = N/m².)\n• Simply: density: mass per volume; pressure: force per area.",
+   "body": [
+    {
+     "text": "Liquids and gases flow: they are fluids."
+    },
+    {
+     "text": "$\\rho = m/V$, in kg/m³."
+    },
+    {
+     "text": "$p = F/A$, in Pa."
+    },
+    {
+     "text": "Fluid pressure pushes at right angles on surfaces."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); densities from the book's Table 14.1.\n• Ask: where can you read more? (The section page listed here.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_phase",
+   "text": "Solids keep their shape; liquids flow and are hard to compress; gases flow and are easy to compress.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_fluid",
+   "text": "Liquids and gases are fluids: they cannot resist a shear stress for long.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rho",
+   "text": "Density is mass per unit volume, rho = m/V, SI unit kg/m^3.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sg",
+   "text": "Specific gravity is the ratio of a density to that of water; it has no unit.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_p",
+   "text": "Pressure is force per unit area, p = F/A, SI unit the pascal (N/m^2).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_perp",
+   "text": "Pressure in a fluid acts perpendicular to any surface and is a scalar.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_phases",
+   "kind": "concept:phases",
+   "caption": "Particles in a solid, a liquid and a gas.",
+   "params": {}
+  },
+  {
+   "id": "d_area",
+   "kind": "concept:pressure_area",
+   "caption": "The same force on a large and on a small area.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 14.2, fluids, density, and pressure (part 1)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.02%3A_Fluids_Density_and_Pressure_(Part_1)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

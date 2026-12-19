@@ -1,0 +1,433 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.9",
+ "title": "Viscosity and Turbulence",
+ "minutes": 38,
+ "outcomes": [
+  "Explain what viscosity is.",
+  "Use Poiseuille's law for flow in a tube.",
+  "Use the Reynolds number to predict turbulence."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 17
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Viscosity and Turbulence",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: honey pours slowly, water quickly: real fluids have internal friction.\n• Ask: which is thicker: honey or water? (Honey.)\n• Simply: friction inside a fluid."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: viscosity, flow in a tube, and when flow turns rough.\n• Ask: why are blood vessels so sensitive to narrowing? (We will see: r⁴.)\n• Simply: friction, tubes, turbulence.",
+   "body": [
+    {
+     "text": "Explain what viscosity is."
+    },
+    {
+     "text": "Use Poiseuille’s law for flow in a tube."
+    },
+    {
+     "text": "Use the Reynolds number to predict turbulence."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Viscosity",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the fluid sticks to both plates; the layers between slide over each other and resist.\n• Ask: is more force needed for a thicker fluid? (Yes: bigger η.)\n• Simply: viscosity = fluid friction.",
+   "body": [
+    {
+     "text": "Viscosity $\\eta$ is a fluid’s internal friction.",
+     "claim": "c_eta"
+    },
+    {
+     "text": "To drag a plate over a fluid layer takes a force:",
+     "claim": "c_eta"
+    },
+    {
+     "eq": "F = \\eta \\frac{v A}{L}"
+    },
+    {
+     "text": "Unit: Pa·s.",
+     "level": 1
+    }
+   ],
+   "diagram": "d_plates"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Some viscosities",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: values from the book's viscosity table.\n• Ask: which has the lowest η? (Air.)\n• Simply: warm liquids flow more easily.",
+   "body": [
+    {
+     "text": "Water at 20 °C: $1.002 \\times 10^{-3}$ Pa·s; at 37 °C: $6.947 \\times 10^{-4}$ Pa·s.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Blood at 37 °C: $2.084 \\times 10^{-3}$ Pa·s.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Olive oil: $0.138$ Pa·s. Air: $1.81 \\times 10^{-5}$ Pa·s.",
+     "claim": "c_table"
+    },
+    {
+     "text": "A liquid flows more easily when it is warm.",
+     "claim": "c_table"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Flow in a tube",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the fluid at the wall does not move; the middle moves fastest.\n• Ask: what drives the flow? (A pressure difference.)\n• Simply: pressure pushes; resistance holds back.",
+   "body": [
+    {
+     "text": "The fluid sticks to the wall and is fastest in the middle.",
+     "claim": "c_tube"
+    },
+    {
+     "text": "A pressure difference drives it against a resistance $R$:",
+     "claim": "c_tube"
+    },
+    {
+     "eq": "Q = \\frac{p_1 - p_2}{R}"
+    }
+   ],
+   "diagram": "d_pois"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Poiseuille’s law",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the radius enters to the fourth power: small changes matter a lot.\n• Ask: halve the radius: how much less flow? (16 times.)\n• Simply: radius is everything.",
+   "body": [
+    {
+     "eq": "R = \\frac{8 \\eta l}{\\pi r^4}"
+    },
+    {
+     "eq": "Q = \\frac{(p_1 - p_2)\\, \\pi r^4}{8 \\eta l}"
+    },
+    {
+     "text": "Half the radius: 16 times less flow.",
+     "claim": "c_pois"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Laminar or turbulent?",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the Reynolds number compares the fluid's motion with its stickiness.\n• Ask: fast, wide, thin fluid: laminar or turbulent? (Turbulent.)\n• Simply: big N_R, rough flow.",
+   "body": [
+    {
+     "text": "The Reynolds number for flow in a tube:",
+     "claim": "c_re"
+    },
+    {
+     "eq": "N_R = \\frac{2 \\rho v r}{\\eta}"
+    },
+    {
+     "text": "Below about 2000: laminar. Above about 3000: turbulent.",
+     "claim": "c_re"
+    },
+    {
+     "text": "In between, the flow can switch back and forth.",
+     "claim": "c_re"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: air conditioning",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 14.8.\n• Ask: guess: minutes or hours to replace the room's air?\n• Simply: Poiseuille, then time = volume ÷ Q.",
+   "body": [
+    {
+     "text": "Air ($1.81 \\times 10^{-5}$ Pa·s) flows through a duct 18.00 cm across and 20 m long."
+    },
+    {
+     "text": "The pressure difference is 0.054 Pa. Find the flow rate, and the time to replace the air in a 12 m × 6 m × 3 m room. Assume laminar flow."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the radius is 18.00/2 cm, and R = 1.41 \\times 10^{1} Pa·s/m³.\n• Ask: what if the duct were half as wide? (1/16 of the flow.)\n• Simply: small push, slow flow.",
+   "body": [
+    {
+     "eq": "Q = \\frac{\\Delta p\\, \\pi r^4}{8 \\eta l} = 3.84 \\times 10^{-3}\\;\\mathrm{m^3/s}",
+     "answer": true
+    },
+    {
+     "eq": "t = \\frac{V}{Q} = \\frac{216}{Q} = 5.62 \\times 10^{4}\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "text": "About 15.6 hours. Half the diameter: $2.40 \\times 10^{-4}$ m³/s."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: was it laminar?",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 14.9: check the assumption.\n• Ask: how would we know? (Find N_R.)\n• Simply: speed from Q, then N_R.",
+   "body": [
+    {
+     "text": "For the duct of Example 1, with air at 1.23 kg/m³:"
+    },
+    {
+     "text": "Is the flow laminar? At what speed would it stop being laminar?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the radius is 9.00 cm.\n• Ask: is it close to the limit? (Yes: a little faster and it enters the in-between zone.)\n• Simply: N_R below the limit: laminar.",
+   "body": [
+    {
+     "eq": "v = \\frac{Q}{\\pi r^2} = 0.151\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "N_R = \\frac{2 \\rho v r}{\\eta} = 1.85 \\times 10^{3}",
+     "answer": true
+    },
+    {
+     "text": "Below 2000: laminar, as assumed. It reaches 2000 at about 0.16 m/s."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: water in a pipe",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: water is far denser than air, with a small η.\n• Ask: laminar or turbulent? (Guess first.)\n• Simply: find N_R and compare.",
+   "body": [
+    {
+     "text": "Water at 20 °C ($1.002 \\times 10^{-3}$ Pa·s) moves at 0.500 m/s in a pipe of radius 1.00 cm."
+    },
+    {
+     "text": "Water: $1.00 \\times 10^{3}$ kg/m³. Is the flow laminar or turbulent?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: everyday water pipes are usually turbulent.\n• Ask: what would make it laminar? (Slower flow.)\n• Simply: big N_R: turbulent.",
+   "body": [
+    {
+     "eq": "N_R = \\frac{2 \\rho v r}{\\eta} = 9.98 \\times 10^{3}",
+     "answer": true
+    },
+    {
+     "text": "Above 3000: turbulent."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: this ends chapter 14.\n• Ask: what controls flow in a tube most? (The radius.)\n• Simply: friction, r⁴, and N_R.",
+   "body": [
+    {
+     "text": "Viscosity $\\eta$ is internal friction, in Pa·s."
+    },
+    {
+     "text": "Poiseuille: $Q = (p_1 - p_2)\\,\\pi r^4 / (8 \\eta l)$."
+    },
+    {
+     "text": "$N_R = 2\\rho v r/\\eta$: laminar below about 2000."
+    },
+    {
+     "text": "Turbulent above about 3000."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); examples are the book's Examples 14.8 and 14.9; viscosities from its Table 14.9.1.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_eta",
+   "text": "Viscosity is internal friction: F = eta v A / L, SI unit Pa s.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_table",
+   "text": "Viscosities from the book's table; liquid viscosity falls as temperature rises.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_tube",
+   "text": "In a tube, flow is driven by a pressure difference against a resistance: Q = (p1 - p2)/R.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_pois",
+   "text": "Poiseuille's law: R = 8 eta l / (pi r^4).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_re",
+   "text": "Reynolds number for a tube N_R = 2 rho v r / eta: laminar below about 2000, turbulent above about 3000.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_plates",
+   "kind": "concept:viscous_plates",
+   "caption": "Fluid between a fixed plate and a moving plate.",
+   "params": {}
+  },
+  {
+   "id": "d_pois",
+   "kind": "concept:poiseuille",
+   "caption": "Viscous flow in a tube: fastest on the axis.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 14.9, viscosity and turbulence",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.09%3A_Viscosity_and_Turbulence",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

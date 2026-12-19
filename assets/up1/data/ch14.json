@@ -1,0 +1,24 @@
+{
+  "source": "University Physics Vol. 1, chapter 14 (LibreTexts copy, CC BY 4.0): Tables 14.1, 14.2, 14.4.1, 14.9.1 and the worked examples. The page's unit table prints 1 psi = 7.015e3 Pa and 1 torr = 122.39 Pa; both are misprints (its own tire example uses 6.895e3 Pa per psi), so the standard values are used: psi 6.895e3 Pa, torr = 1 atm / 760.",
+  "g": 9.80,
+  "atm_pa": 1.013e5,
+  "atm_mmhg": 760,
+  "psi_pa": 6.895e3,
+  "bar_pa": 1.0e5,
+  "density_kg_m3": {
+    "water": 1.000e3, "sea_water": 1.030e3, "ice": 9.17e2, "mercury": 1.36e4, "olive_oil": 9.20e2,
+    "gasoline": 6.80e2, "blood": 1.05e3, "ethyl_alcohol": 8.06e2,
+    "aluminum": 2.70e3, "brass": 8.44e3, "copper": 8.92e3, "iron": 7.86e3, "lead": 1.13e4, "cork": 2.40e2,
+    "pine": 3.73e2, "oak": 7.10e2, "air": 1.29, "helium": 1.80e-1
+  },
+  "viscosity_pa_s": {"air_20C": 1.81e-5, "water_20C": 1.002e-3, "water_37C": 6.947e-4, "blood_37C": 2.084e-3,
+                     "olive_oil_20C": 0.138, "glycerin_20C": 1.5},
+  "atmosphere": {"boltzmann_J_K": 1.38e-23, "n2_mass_kg": 4.8e-26, "g": 9.81, "T_K": 300},
+  "dam": {"width_m": 500, "depth_m": 80.0},
+  "brakes": {"F1_N": 500, "d_pedal_cm": 0.500, "d_wheel_cm": 2.50},
+  "floating_woman": {"mass_kg": 60.0, "fraction_submerged": 0.970},
+  "garden_hose": {"Q_L_s": 0.500, "r_hose_cm": 0.900, "d_nozzle_cm": 0.500, "p_nozzle_pa": 1.01e5},
+  "fire_hose": {"d1_cm": 6.40, "Q_L_s": 40.0, "p1_gauge_pa": 1.62e6, "rise_m": 10.0, "d2_cm": 3.00},
+  "air_duct": {"dp_pa": 0.054, "d_cm": 18.00, "length_m": 20, "room_m": [12, 6, 3], "air_density": 1.23,
+               "laminar_below": 2000, "turbulent_above": 3000}
+}

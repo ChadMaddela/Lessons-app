@@ -1,0 +1,461 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.6",
+ "title": "Archimedes' Principle and Buoyancy",
+ "minutes": 38,
+ "outcomes": [
+  "Explain where the buoyant force comes from.",
+  "Use Archimedes' principle.",
+  "Find how much of a floating object is under water."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 17
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Archimedes' Principle and Buoyancy",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a steel ship floats, but a steel nail sinks.\n• Ask: why? (It is about the water each one pushes aside.)\n• Simply: water pushes up on anything in it."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one upward force explains floating and sinking.\n• Ask: do you feel lighter in a pool? (Yes.)\n• Simply: the buoyant force and what decides float or sink.",
+   "body": [
+    {
+     "text": "Explain where the buoyant force comes from."
+    },
+    {
+     "text": "Use Archimedes’ principle."
+    },
+    {
+     "text": "Find how much of a floating object is under water."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The buoyant force",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: pressure grows with depth, so the bottom of a block is pushed harder than its top.\n• Ask: do the side pushes matter? (No: they cancel.)\n• Simply: deeper bottom, bigger push up.",
+   "body": [
+    {
+     "text": "Water pushes on every side of a submerged object.",
+     "claim": "c_fb"
+    },
+    {
+     "text": "The bottom is deeper, so it is pushed harder than the top.",
+     "claim": "c_fb"
+    },
+    {
+     "text": "Net result: an upward force, the buoyant force $F_B$.",
+     "claim": "c_fb"
+    }
+   ],
+   "diagram": "d_buoy"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Archimedes’ principle",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: imagine the object replaced by water: that water would just float in place, held up by F_B.\n• Ask: does F_B depend on what the object is made of? (No: only on the water pushed aside.)\n• Simply: push up = weight of water pushed aside.",
+   "body": [
+    {
+     "text": "The buoyant force equals the weight of the fluid pushed aside:",
+     "claim": "c_arch"
+    },
+    {
+     "eq": "F_B = w_{fl} = \\rho_{fl}\\, V_{sub}\\, g"
+    },
+    {
+     "text": "$V_{sub}$: the volume below the surface.",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Sink or float?",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: compare the average density of the whole object with the fluid's.\n• Ask: why does a steel ship float? (Its hull holds a lot of air, so its average density is low.)\n• Simply: denser than the fluid sinks; less dense floats.",
+   "body": [
+    {
+     "text": "Average density more than the fluid’s: it sinks.",
+     "claim": "c_sink"
+    },
+    {
+     "text": "Less than the fluid’s: it floats.",
+     "claim": "c_sink"
+    },
+    {
+     "text": "A steel ship floats because its hull holds so much air.",
+     "claim": "c_sink"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "How much is under?",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a floating object sinks just until the water it pushes aside weighs as much as it does.\n• Ask: ice in water: mostly under or mostly above? (Mostly under.)\n• Simply: fraction under = density ratio.",
+   "body": [
+    {
+     "text": "A floating object sinks until $F_B = w$:",
+     "claim": "c_frac"
+    },
+    {
+     "eq": "\\frac{V_{sub}}{V} = \\frac{\\rho_{obj}}{\\rho_{fl}}"
+    },
+    {
+     "text": "$V$: the whole volume of the object.",
+     "level": 1
+    }
+   ],
+   "diagram": "d_ice"
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Measuring density",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the weight lost in water is the weight of water pushed aside, which gives the volume.\n• Ask: why weigh it twice? (Air gives the mass, water gives the volume.)\n• Simply: weigh in air, then in water.",
+   "body": [
+    {
+     "text": "Weigh it in air ($w$), then hanging in water ($w'$).",
+     "claim": "c_measure"
+    },
+    {
+     "text": "The loss $w - w'$ is the weight of water pushed aside:",
+     "claim": "c_measure"
+    },
+    {
+     "eq": "\\rho_{obj} = \\frac{w}{w - w'}\\,\\rho_{water}"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a floating person",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 14.4.\n• Ask: do we need her mass? (Guess, then see.)\n• Simply: fraction under = density ratio.",
+   "body": [
+    {
+     "text": "A 60.0 kg woman floats in fresh water with 97.0% of her volume under the surface."
+    },
+    {
+     "text": "Find her average density."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: water is 1.00 \\times 10^{3} kg/m³.\n• Ask: what happens when she breathes out? (Density rises; she sinks lower.)\n• Simply: her mass is not needed.",
+   "body": [
+    {
+     "eq": "\\rho = \\frac{V_{sub}}{V}\\,\\rho_{water} = (0.970)\\,\\rho_{water} = 970\\;\\mathrm{kg/m^3}",
+     "answer": true
+    },
+    {
+     "text": "Her mass is not needed: only the fraction under."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: an iceberg",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example, with the book's densities.\n• Ask: guess: what fraction hides under water?\n• Simply: same rule, sea water this time.",
+   "body": [
+    {
+     "text": "Ice: $9.17 \\times 10^{2}$ kg/m³. Sea water: $1.03 \\times 10^{3}$ kg/m³."
+    },
+    {
+     "text": "What fraction of an iceberg is under the surface?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: this is why icebergs are dangerous to ships.\n• Ask: would it float higher in fresh water? (No: lower, fresh water is less dense.)\n• Simply: most of an iceberg is hidden.",
+   "body": [
+    {
+     "eq": "\\frac{V_{sub}}{V} = \\frac{\\rho_{ice}}{\\rho_{sea}} = 0.890",
+     "answer": true
+    },
+    {
+     "text": "About 89.0% is hidden; only 11.0% shows."
+    }
+   ],
+   "diagram": "d_ice"
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: what metal is it?",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example of the weigh-twice method.\n• Ask: why does it weigh less in water? (F_B helps hold it up.)\n• Simply: the loss of weight is the buoyant force.",
+   "body": [
+    {
+     "text": "A metal block weighs 4.90 N in air and 3.09 N hanging in water."
+    },
+    {
+     "text": "Find its density and name the metal."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: F_B = 1.81 N, so the block's volume is 1.85 \\times 10^{-4} m³.\n• Ask: is the answer exactly the table value? (Close: the weights have only 3 figures.)\n• Simply: lost weight gives volume, then density.",
+   "body": [
+    {
+     "text": "Buoyant force: $F_B = w - w' = 1.81$ N."
+    },
+    {
+     "eq": "\\rho = \\frac{w}{w - w'}\\,\\rho_{water} = 2.71 \\times 10^{3}\\;\\mathrm{kg/m^3}",
+     "answer": true
+    },
+    {
+     "text": "Closest in the table: aluminium ($2.70 \\times 10^{3}$ kg/m³)."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a pine block",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: same rule as the iceberg.\n• Ask: more or less than half under? (Less.)\n• Simply: density ratio.",
+   "body": [
+    {
+     "text": "Pine has density $3.73 \\times 10^{2}$ kg/m³."
+    },
+    {
+     "text": "What percentage of a floating pine block is under fresh water?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: pine is light wood.\n• Ask: what would a block of oak do? (Float lower.)\n• Simply: fraction under = ratio.",
+   "body": [
+    {
+     "eq": "\\frac{V_{sub}}{V} = \\frac{\\rho_{pine}}{\\rho_{water}} \\to 37.3\\%",
+     "answer": true
+    }
+   ],
+   "diagram": "d_pine"
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 14.7: fluids in motion.\n• Ask: what decides sink or float? (Average density.)\n• Simply: push up = weight of fluid pushed aside.",
+   "body": [
+    {
+     "text": "$F_B$ = weight of the fluid pushed aside."
+    },
+    {
+     "text": "Denser than the fluid: sinks; less dense: floats."
+    },
+    {
+     "text": "Floating: fraction under $= \\rho_{obj}/\\rho_{fl}$."
+    },
+    {
+     "text": "Weighing in water gives an object’s volume."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Example 1 is the book's Example 14.4.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_fb",
+   "text": "The buoyant force arises because pressure increases with depth: the upward push on the bottom exceeds the downward push on the top.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_arch",
+   "text": "Archimedes' principle: F_B equals the weight of the fluid displaced.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sink",
+   "text": "An object sinks if its average density exceeds the fluid's and floats if it is less.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_frac",
+   "text": "For a floating object V_sub/V_obj = rho_obj/rho_fl.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_measure",
+   "text": "The apparent loss of weight in a fluid equals the weight of fluid displaced; this gives density.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_buoy",
+   "kind": "concept:buoyancy",
+   "caption": "Pressure pushes harder on the bottom of a submerged block.",
+   "params": {}
+  },
+  {
+   "id": "d_ice",
+   "kind": "concept:floating",
+   "caption": "Ice floating in sea water.",
+   "params": {
+    "fraction": 0.8902912621359224
+   }
+  },
+  {
+   "id": "d_pine",
+   "kind": "concept:floating",
+   "caption": "A pine block floating in water.",
+   "params": {
+    "fraction": 0.373
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 14.6, Archimedes' principle and buoyancy",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.06%3A_Archimedes_Principle_and_Buoyancy",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
