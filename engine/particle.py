@@ -57,6 +57,7 @@ class Model:
     extra_unknowns: list[str] = field(default_factory=list)
     post: Callable[[dict], dict] | None = None  # derived values after solving
     stage3: Callable[[dict], list[dict]] | None = None  # custom solve-and-check items
+    check: Callable[[dict], list[dict]] | None = None  # independent check by another method (verified in code)
     incline_deg: float | None = None
 
 
@@ -194,6 +195,17 @@ def numeric_x_check(p: Particle, values: dict) -> str:
         s = sig(abs(v))
         out += ("-" if v < 0 else "") + s if i == 0 else (" - " if v < 0 else " + ") + s
     return f"{out} = 0"
+
+
+class CheckFailed(AssertionError):
+    pass
+
+
+def agree(what: str, independent: float, solved: float, rel: float = 1e-6) -> float:
+    """The independent check must reproduce the solved value, or the build stops."""
+    if abs(independent - solved) > rel * max(1.0, abs(solved)):
+        raise CheckFailed(f"{what}: independent check gives {independent}, solver gives {solved}")
+    return independent
 
 
 def sig(x: float, down: bool = False) -> str:

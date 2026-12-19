@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "spec_version": 2,
+  "spec_version": 3,
   "course": {
     "code": "Statics",
     "title": "Engineering Mechanics - Statics",
@@ -14,10 +14,10 @@
     "State the condition for the equilibrium of a particle.",
     "Draw a complete free-body diagram of a particle.",
     "Write and solve the two scalar equations of equilibrium for a coplanar force system.",
-    "Check a solution using a second equation or a limiting case."
+    "Check a solution using a second, independent method."
   ],
   "sections": [
-    {"id": "intro", "title": "Title, outcomes, recap", "minutes": 10},
+    {"id": "intro", "title": "Title, outcomes, components", "minutes": 10},
     {"id": "concepts", "title": "Concepts", "minutes": 75},
     {"id": "problems", "title": "Worked problems", "minutes": 70},
     {"id": "quiz", "title": "Quiz", "minutes": 15},
@@ -27,150 +27,150 @@
     {
       "id": "s01", "section": "intro", "layout": "title",
       "title": "Equilibrium of a particle in two dimensions",
-      "notes": "Welcome. Today we move from describing forces to using them: if a particle is not accelerating, the forces on it must balance. By the end of the session you should be able to draw a free-body diagram and solve for two unknown forces.",
+      "notes": "• Discuss: today we find the forces in cables and ropes that hold things still.\n• Simply: if something is not moving, the pushes and pulls on it cancel out.",
       "minutes": 2
     },
     {
       "id": "s02", "section": "intro", "layout": "content",
-      "title": "Learning outcomes",
+      "title": "What you will be able to do",
       "body": [
-        {"text": "State the condition for the equilibrium of a particle."},
-        {"text": "Draw a complete free-body diagram of a particle."},
-        {"text": "Write and solve the two scalar equations of equilibrium."},
-        {"text": "Check a solution using a second equation or a limiting case."}
+        {"text": "Say when a body is in equilibrium (balanced)."},
+        {"text": "Draw a free-body diagram: a sketch of one body and every force on it."},
+        {"text": "Write and solve the two balance equations."},
+        {"text": "Check an answer with a second, separate method."}
       ],
-      "notes": "Read the outcomes aloud. Point out that outcome 2, the free-body diagram, is the step most students skip, and the one that costs them the most marks.",
+      "notes": "• Discuss: read each goal aloud; we will build each one step by step.\n• Simply: the free-body diagram is the most important skill today.",
       "minutes": 3
     },
     {
-      "id": "s03", "section": "intro", "layout": "content",
-      "title": "Recap: rectangular components of a force",
+      "id": "s03", "section": "intro", "layout": "content_diagram",
+      "title": "Splitting a force into two parts",
+      "diagram": "d_components_x",
       "body": [
-        {"text": "Any force in the x–y plane can be split into two perpendicular components.", "claim": "c_comp"},
-        {"eq": "F_x = F\\cos\\theta \\qquad F_y = F\\sin\\theta"},
-        {"text": "$\\theta$ is measured from the positive x axis; the direction fixes the signs.", "level": 1},
-        {"text": "We add forces by adding their components."}
+        {"text": "A force has a size and a direction.", "claim": "c_comp"},
+        {"text": "We can replace it by two forces along x and y: its components.", "claim": "c_comp"},
+        {"text": "With $\\theta$ measured from the x axis:"},
+        {"eq": "F_x = F\\cos\\theta \\qquad F_y = F\\sin\\theta"}
       ],
-      "notes": "Quick recap from Week 3. Ask a student to resolve a force at 30 degrees on the board, and check the signs together. Remind them that sine and cosine swap if the angle is measured from the y axis.",
+      "notes": "• Discuss: draw a force at 30° on the board and drop dashed lines to each axis.\n• Ask: if the force is 100 N, how big is each part? (87 N along x, 50 N along y.)\n• Simply: the two parts together do the same job as the one force.",
       "minutes": 5
     },
     {
       "id": "k01", "section": "concepts", "layout": "content",
-      "title": "Where equilibrium shows up",
+      "title": "Where balanced forces show up",
       "body": [
         {"text": "Cables holding signs, lamps and traffic lights."},
-        {"text": "Slings and hooks when a crane lifts a load."},
-        {"text": "Rings, pins and joints where several members meet."},
-        {"text": "In each case: is the load safe? We need the forces to answer."}
+        {"text": "Hooks and slings when a crane lifts a load."},
+        {"text": "Rings where several cables meet."},
+        {"text": "Engineers ask: is each cable strong enough? We need the forces."}
       ],
-      "notes": "Ask the class for one structure on campus held up by cables or rods. The question we can answer by the end of today: how much force is in each cable?",
-      "minutes": 3
+      "notes": "• Ask: name something on campus held up by cables.\n• Simply: by the end of today you can find the force in each of those cables.",
+      "minutes": 2
     },
     {
-      "id": "k02", "section": "concepts", "layout": "content",
+      "id": "k02", "section": "concepts", "layout": "content_diagram",
       "title": "The particle model",
+      "diagram": "d_particle",
       "body": [
-        {"text": "Treat a body as a particle when its size and shape do not affect the answer.", "claim": "c_particle"},
-        {"text": "All forces on a particle act at one point: they are concurrent.", "claim": "c_particle"},
-        {"text": "Rings, small hooks and pins are often modelled as particles."},
-        {"text": "All forces meet at one point, so they have no moment about it.", "level": 1}
+        {"text": "A particle: a body we treat as a single point.", "claim": "c_particle"},
+        {"text": "We can do this when all forces pass through one point.", "claim": "c_particle"},
+        {"text": "Example: a small ring where cables meet."}
       ],
-      "notes": "A ring where three cables meet is the classic particle. Size does not matter because all lines of action pass through the same point.",
+      "notes": "• Discuss: point at the picture; the three cable lines all meet at the centre.\n• Simply: if every force acts at the same point, the size of the body does not matter.",
       "minutes": 3
     },
     {
-      "id": "k03", "section": "concepts", "layout": "content",
-      "title": "When the particle model applies",
+      "id": "k03", "section": "concepts", "layout": "content_diagram",
+      "title": "When the particle model works",
+      "diagram": "d_particle_vs_beam",
       "body": [
-        {"text": "Use it when every force acts through the same point."},
-        {"text": "Do not use it when forces act at different points on a body."},
-        {"text": "Example: a beam on two supports needs the rigid-body model.", "level": 1},
-        {"text": "Rigid bodies come later; today every problem is a particle."}
+        {"text": "Works: every force passes through the same point."},
+        {"text": "Does not work: forces act at different points, so the body can turn."},
+        {"text": "Turning bodies come later. Today every body is a particle."}
       ],
-      "notes": "Sketch a ring with three cables and a beam with two supports side by side. Ask which one can rotate. Only the beam: that is why it needs moments.",
-      "minutes": 3
+      "notes": "• Ask: which picture could start to rotate? (The beam.)\n• Simply: a ring cannot be twisted by forces that all meet at its centre.",
+      "minutes": 2
     },
     {
       "id": "k04", "section": "concepts", "layout": "content",
       "title": "Newton’s first law",
       "body": [
-        {"text": "A particle at rest stays at rest, and one in motion keeps a constant velocity, unless an unbalanced force acts.", "claim": "c_newton"},
-        {"text": "Equilibrium: at rest, or moving with constant velocity.", "claim": "c_newton"},
-        {"text": "In statics we study bodies at rest."}
+        {"text": "A body at rest stays at rest unless an unbalanced force acts on it.", "claim": "c_newton"},
+        {"text": "A moving body keeps the same speed and direction, for the same reason.", "claim": "c_newton"},
+        {"text": "Equilibrium: the forces balance, so nothing changes."}
       ],
-      "notes": "Constant velocity counts as equilibrium too: an elevator moving up at steady speed has balanced forces. Statics focuses on the at-rest case.",
-      "minutes": 3
+      "notes": "• Discuss: a book on a table stays put because the table pushes up as hard as gravity pulls down.\n• Simply: balanced forces mean no change in motion. In statics, things stay still.",
+      "minutes": 2
     },
     {
-      "id": "k05", "section": "concepts", "layout": "content",
-      "title": "Condition for equilibrium",
+      "id": "k05", "section": "concepts", "layout": "content_diagram",
+      "title": "The condition for equilibrium",
+      "diagram": "d_balance",
       "body": [
-        {"text": "The resultant of all forces acting on the particle is zero:", "claim": "c_eq"},
+        {"text": "Add up all the forces on the particle. The total must be zero:", "claim": "c_eq"},
         {"eq": "\\sum \\vec{F} = 0"},
-        {"text": "This is necessary and sufficient for a particle.", "claim": "c_eq"},
-        {"text": "“Resultant is zero” is not the same as “no forces act”.", "level": 1}
+        {"text": "Zero total does not mean no forces: the lamp has two."}
       ],
-      "notes": "Stress 'resultant is zero', not 'no forces act'. A hanging lamp has two forces on it; they cancel.",
+      "notes": "• Discuss: the Greek letter Σ (sigma) means “add up”.\n• Ask: what two forces act on the lamp? (Cable pulls up, weight pulls down.)\n• Simply: equal and opposite forces add to zero.",
       "minutes": 3
     },
     {
       "id": "k06", "section": "concepts", "layout": "content",
-      "title": "Two scalar equations in two dimensions",
+      "title": "Two equations in two dimensions",
       "body": [
-        {"text": "Write the vector equation in components:", "claim": "c_scalar"},
+        {"text": "Split every force into x and y parts. Then balance each direction:", "claim": "c_scalar"},
         {"eq": "\\sum F_x = 0 \\qquad \\sum F_y = 0"},
-        {"text": "Both must hold at the same time."},
-        {"text": "Each equation sums components along one axis only.", "level": 1}
+        {"text": "Left-right pushes must cancel, and up-down pushes must cancel."},
+        {"text": "Take right and up as positive.", "level": 1}
       ],
-      "notes": "A vector is zero only when every component is zero. In two dimensions that gives exactly two equations.",
+      "notes": "• Discuss: one equation for left-right, one for up-down.\n• Simply: if both directions balance, the whole thing balances.",
       "minutes": 3
     },
     {
       "id": "k07", "section": "concepts", "layout": "content",
       "title": "Counting unknowns",
       "body": [
-        {"text": "One particle in two dimensions gives two equations."},
-        {"text": "So at most two unknowns can be found for each particle.", "claim": "c_scalar"},
-        {"text": "Unknowns can be force magnitudes or angles.", "level": 1},
-        {"text": "More unknowns than equations: look for another particle or relation."}
+        {"text": "An unknown is a value we must find, such as a cable force."},
+        {"text": "Two equations can find at most two unknowns for each particle.", "claim": "c_scalar"},
+        {"text": "More unknowns? We need another particle or another fact, such as a spring law."}
       ],
-      "notes": "Make counting a habit before writing any equation. If there are three unknowns on one ring, the problem needs another relation, such as a spring law or a second ring.",
+      "notes": "• Discuss: count unknowns before writing any equation.\n• Simply: two equations, two unknowns, like the simultaneous equations from algebra.",
       "minutes": 3
     },
     {
       "id": "k08", "section": "concepts", "layout": "content",
-      "title": "Assumed sense and negative answers",
+      "title": "Guessing a direction",
       "body": [
-        {"text": "For each unknown force, assume a sense and draw it that way."},
-        {"text": "A positive answer confirms the assumed sense."},
-        {"text": "A negative answer means the force acts the opposite way.", "claim": "c_sense"},
-        {"text": "Cables can only pull, so a negative cable tension means an error.", "level": 1}
+        {"text": "If you do not know which way an unknown force acts, guess and draw it."},
+        {"text": "A positive answer: your guess was right."},
+        {"text": "A negative answer: the force acts the other way.", "claim": "c_sense"},
+        {"text": "A cable can only pull, so a negative cable force means a mistake.", "level": 1}
       ],
-      "notes": "Do not redraw the diagram when you get a negative answer; just report the correct sense. For cables, a negative value means something is wrong in the diagram or equations.",
+      "notes": "• Discuss: guessing is allowed; the maths corrects the direction for you.\n• Simply: the minus sign just flips the arrow.",
       "minutes": 3
     },
     {
-      "id": "k09", "section": "concepts", "layout": "content",
+      "id": "k09", "section": "concepts", "layout": "content_diagram",
       "title": "What a free-body diagram is",
+      "diagram": "d_fbd_idea",
       "body": [
-        {"text": "A sketch of the particle alone, free of its surroundings.", "claim": "c_fbd"},
-        {"text": "It shows every force that the surroundings exert on it.", "claim": "c_fbd"},
-        {"text": "It is the step that turns a picture into equations."},
-        {"text": "No FBD, no reliable equations."}
+        {"text": "Draw the particle alone, cut free from everything touching it.", "claim": "c_fbd"},
+        {"text": "Replace each cut cable or support by the force it exerts.", "claim": "c_fbd"},
+        {"text": "This sketch turns a picture into equations."}
       ],
-      "notes": "The free-body diagram is where most marks are lost. Insist on it in every problem, even easy ones.",
+      "notes": "• Discuss: compare the two pictures. The ceiling is gone; arrows take its place.\n• Simply: the free-body diagram shows only what pushes or pulls on our particle.",
       "minutes": 3
     },
     {
       "id": "k10", "section": "concepts", "layout": "content",
       "title": "Four steps to draw a free-body diagram",
       "body": [
-        {"text": "Isolate the particle: draw it free of its surroundings.", "claim": "c_fbd"},
-        {"text": "Show every force acting on it, known and unknown.", "claim": "c_fbd"},
-        {"text": "Label magnitudes and directions; give each unknown a symbol."},
-        {"text": "Choose x and y axes, and show them on the diagram."}
+        {"text": "Draw the particle by itself as a dot.", "claim": "c_fbd"},
+        {"text": "Add an arrow for every force on it, known and unknown.", "claim": "c_fbd"},
+        {"text": "Label each arrow: a number if known, a letter if unknown."},
+        {"text": "Mark the angles and draw the x and y axes."}
       ],
-      "notes": "Follow these four steps every time. A complete FBD earns marks on the exam by itself.",
+      "notes": "• Discuss: do these four steps on the board for the ring from the last slide.\n• Simply: dot, arrows, labels, angles. Every time.",
       "minutes": 3
     },
     {
@@ -178,73 +178,97 @@
       "title": "Common free-body diagram mistakes",
       "body": [
         {"text": "Forgetting the weight."},
-        {"text": "Drawing forces that the particle exerts on other bodies."},
-        {"text": "Drawing a cable force pushing instead of pulling."},
-        {"text": "Leaving out angles, or measuring them from the wrong axis."}
+        {"text": "Drawing forces that the particle puts on other things."},
+        {"text": "Drawing a cable pushing instead of pulling."},
+        {"text": "Measuring an angle from the wrong line."}
       ],
-      "notes": "Ask students which of these they have made before. The second one is subtle: only forces acting ON the particle go on its FBD.",
-      "minutes": 3
+      "notes": "• Ask: which of these have you done before?\n• Simply: only forces acting ON the particle belong on its diagram.",
+      "minutes": 2
     },
     {
-      "id": "k12", "section": "concepts", "layout": "content",
+      "id": "k12", "section": "concepts", "layout": "content_diagram",
       "title": "Weight",
+      "diagram": "d_weight",
       "body": [
-        {"text": "Weight is the pull of gravity on the mass:", "claim": "c_weight"},
+        {"text": "Weight is the pull of the Earth on a body:", "claim": "c_weight"},
         {"eq": "W = m\\,g"},
-        {"text": "$g = 9.81$ m/s² near the Earth’s surface.", "level": 1, "claim": "c_weight"},
-        {"text": "It acts vertically downward, at the centre of gravity."},
-        {"text": "Problems may give a mass in kg: convert it to a force in N first."}
+        {"text": "$m$ is mass in kg; $g = 9.81$ m/s².", "level": 1, "claim": "c_weight"},
+        {"text": "It always points straight down."}
       ],
-      "notes": "Remind students that kilograms are not newtons. A mass given in kg must be multiplied by g before it goes on the FBD.",
+      "notes": "• Discuss: a 10 kg bag weighs 10 × 9.81 = 98.1 N.\n• Simply: kilograms measure how much stuff; newtons measure force. Multiply by g to convert.",
       "minutes": 3
     },
     {
-      "id": "k13", "section": "concepts", "layout": "content",
+      "id": "k13", "section": "concepts", "layout": "content_diagram",
       "title": "Cables and ropes",
+      "diagram": "d_cable_pull",
       "body": [
-        {"text": "A cable can only pull: its force is a tension.", "claim": "c_cable"},
-        {"text": "The tension acts along the cable, away from the particle.", "claim": "c_cable"},
-        {"text": "We treat cables as weightless and inextensible unless told otherwise."},
-        {"text": "One unknown per cable: the magnitude of its tension."}
+        {"text": "A cable can only pull. Its pull is called tension.", "claim": "c_cable"},
+        {"text": "The pull acts along the cable, away from the particle.", "claim": "c_cable"},
+        {"text": "We know its direction, so only its size is unknown."}
       ],
-      "notes": "The direction of a cable force is always known from the geometry; only its magnitude is unknown.",
+      "notes": "• Discuss: try pushing with a rope: it goes slack.\n• Simply: the arrow always points along the cable, away from the particle.",
       "minutes": 3
     },
     {
       "id": "k22", "section": "concepts", "layout": "content",
-      "title": "Procedure for analysis",
+      "title": "The method, step by step",
       "body": [
-        {"text": "Draw the free-body diagram and choose axes.", "claim": "c_procedure"},
-        {"text": "Count the unknowns and the equations.", "claim": "c_procedure"},
+        {"text": "Draw the free-body diagram and the axes.", "claim": "c_procedure"},
+        {"text": "Count the unknowns: at most two.", "claim": "c_procedure"},
         {"text": "Write $\\sum F_x = 0$ and $\\sum F_y = 0$.", "claim": "c_procedure"},
-        {"text": "Solve, then interpret the signs.", "claim": "c_procedure"},
-        {"text": "Check the answer."}
+        {"text": "Solve the two equations.", "claim": "c_procedure"},
+        {"text": "Check the answer another way."}
       ],
-      "notes": "Every worked problem today follows these five steps, shown as stages on the slides.",
+      "notes": "• Discuss: every worked problem today follows these five steps, shown as stages.\n• Simply: diagram, count, equations, solve, check.",
       "minutes": 3
     },
     {
       "id": "k23", "section": "concepts", "layout": "content",
       "title": "Solving two equations",
       "body": [
-        {"text": "Substitution: solve one equation for one unknown, substitute into the other."},
-        {"text": "Elimination: scale and add the equations to remove one unknown."},
+        {"text": "Substitution: solve one equation for one unknown, then put it into the other."},
+        {"text": "Elimination: multiply and add the equations to remove one unknown."},
         {"text": "A calculator’s equation mode is fine for checking."},
-        {"text": "Keep full precision until the final answer.", "level": 1}
+        {"text": "Keep all digits until the final answer.", "level": 1}
       ],
-      "notes": "Show both methods once on the board. Rounding intermediate values is a common source of small errors in the final answers.",
+      "notes": "• Discuss: solve 2x + y = 5 and x − y = 1 both ways on the board (x = 2, y = 1).\n• Simply: it is the same algebra as before, with forces as the unknowns.",
+      "minutes": 3
+    },
+    {
+      "id": "k26", "section": "concepts", "layout": "content_diagram",
+      "title": "Another way: the force triangle",
+      "diagram": "d_force_triangle",
+      "body": [
+        {"text": "Draw the three forces tip to tail, one after another."},
+        {"text": "If they balance, the arrows end where they started: a closed triangle.", "claim": "c_triangle"},
+        {"text": "Then triangle rules (sine rule, cosine rule) give the forces."}
+      ],
+      "notes": "• Discuss: draw the triangle with real lengths on the board; the gap closes only when the forces balance.\n• Simply: a closed shape means the total force is zero.",
+      "minutes": 3
+    },
+    {
+      "id": "k27", "section": "concepts", "layout": "content_diagram",
+      "title": "Lami’s theorem",
+      "diagram": "d_lami",
+      "body": [
+        {"text": "For exactly three forces meeting at a point and in balance:", "claim": "c_lami"},
+        {"eq": "\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}"},
+        {"text": "Each angle is the one between the other two forces.", "level": 1}
+      ],
+      "notes": "• Discuss: it is the sine rule applied to the force triangle.\n• Ask: in the picture, which angle goes with F₃? (γ, the angle between F₁ and F₂.)\n• Simply: we use it today to check answers.",
       "minutes": 3
     },
     {
       "id": "k25", "section": "concepts", "layout": "content",
       "title": "Checking your answer",
       "body": [
-        {"text": "Substitute the answers back into the equation you did not use last."},
-        {"text": "Signs: cables in tension, normal forces pushing."},
-        {"text": "Limiting cases: what happens as an angle goes to 0° or 90°?"},
+        {"text": "Use a different method from the one you solved with."},
+        {"text": "For three forces: the force triangle or Lami’s theorem."},
+        {"text": "Signs: cables must pull, so tensions must be positive."},
         {"text": "Report three significant figures (four if the first digit is 1), with the unit."}
       ],
-      "notes": "Every worked problem ends with a check. Make it a habit: it catches most arithmetic errors before the exam does.",
+      "notes": "• Discuss: putting the answer back into the same equation only catches arithmetic slips.\n• Simply: a second method catches a wrong diagram too.",
       "minutes": 3
     },
     {
@@ -255,38 +279,39 @@
         {"text": "Cable AB makes [[p1.theta_left|.0f]]° and cable AC makes [[p1.theta_right|.0f]]° with the horizontal."},
         {"text": "Find the tension in each cable."}
       ],
-      "checks": [{"text": "The steeper cable, AC, carries more of the load, as expected."}],
-      "notes": "Give students one minute to read the problem and sketch the FBD themselves before revealing stage 1. Ask: which cable do you expect to carry more load?",
+      "checks": [{"text": "The steeper cable, AC, carries more of the load."}],
+      "notes": "• Discuss: give one minute to sketch the free-body diagram before revealing it.\n• Ask: which cable do you think pulls harder?",
       "stage_notes": [
-        "Draw the tensions pulling away from A along each cable. The weight acts straight down. Colour key: black arrows are known forces with their value; red arrows are unknowns with a symbol only.",
-        "Ask a student to give the sign of each term before writing it. Then solve the first equation for T_AC in terms of T_AB and substitute into the second.",
-        "Always check. Limiting case: for equal angles, as both cables approach vertical, each tension approaches half the weight."
+        "• Discuss: each tension points from A along its cable; the weight points down.\n• Simply: black arrows are known values, red arrows are unknowns.",
+        "• Ask: a student gives the sign of each term before you write it.\n• Simply: left and down are negative.",
+        "• Discuss: the Lami check uses only angles and the weight, not our equations, so it is a true second method."
       ],
       "minutes": 10
     },
     {
-      "id": "k20", "section": "concepts", "layout": "content",
-      "title": "Components from an angle",
+      "id": "k20", "section": "concepts", "layout": "content_diagram",
+      "title": "Angle measured from the vertical",
+      "diagram": "d_components_y",
       "body": [
-        {"text": "Component along the axis the angle is measured from: $F\\cos\\theta$."},
-        {"text": "Component along the other axis: $F\\sin\\theta$."},
-        {"text": "Check which axis the angle is measured from before choosing sin or cos."},
-        {"text": "With angles from the nearest axis, take each sign from the sketch."}
+        {"text": "The side next to the angle uses cosine."},
+        {"text": "The side across from the angle uses sine."},
+        {"text": "Angle from the vertical: $F_x = F\\sin\\theta$, $F_y = F\\cos\\theta$."},
+        {"text": "Always look where the angle is measured from."}
       ],
-      "notes": "Point at worked problem 2: there the angle is measured from the vertical, so the x component uses sine.",
+      "notes": "• Discuss: compare with the first components slide; sine and cosine swap.\n• Simply: cosine goes with the side that touches the angle.",
       "minutes": 3
     },
     {
       "id": "k21", "section": "concepts", "layout": "content_diagram",
-      "title": "Components from a slope triangle",
+      "title": "Directions given as a slope",
       "diagram": "d_slope",
       "body": [
-        {"text": "Directions are often given as a slope, such as 3–4–5."},
-        {"text": "Each component is the force times its side over the hypotenuse."},
-        {"text": "No angle is needed.", "level": 1}
+        {"text": "A direction can be given as a slope triangle, such as 3–4–5."},
+        {"text": "Each part = force × its side ÷ longest side."},
+        {"text": "No angle needed.", "level": 1}
       ],
-      "notes": "Slope triangles avoid rounding an angle. The sides of the triangle are proportional to the components.",
-      "minutes": 3
+      "notes": "• Discuss: a 100 N force on a 3–4–5 slope has parts 80 N and 60 N.\n• Simply: the triangle’s sides are in the same ratio as the force’s parts.",
+      "minutes": 2
     },
     {
       "id": "w03", "section": "problems", "layout": "problem", "problem": "p3",
@@ -296,39 +321,39 @@
         {"text": "A horizontal force $P$ pushes the lamp until AB makes [[p3.theta|.0f]]° with the vertical."},
         {"text": "Find $P$ and the tension in AB."}
       ],
-      "checks": [{"text": "$P$ is about a third of the weight, and the cable tilts 20°: a modest push gives a visible tilt."}],
-      "notes": "The angle is measured from the vertical this time. Ask which component of the tension uses sine.",
+      "checks": [{"text": "With no push ($P = 0$), the cable would hang straight down and carry the whole weight."}],
+      "notes": "• Discuss: the angle is from the vertical this time.\n• Ask: which part of the tension uses sine?",
       "stage_notes": [
-        "Because the angle is from the vertical, the horizontal component of the tension uses sine and the vertical component uses cosine.",
-        "Again the y equation has one unknown: solve it first.",
-        "Limiting case: with no push, the cable hangs vertically and the tension equals the weight."
+        "• Simply: angle from the vertical, so the sideways part of the tension uses sine.",
+        "• Discuss: the up-down equation has only one unknown, so solve it first.",
+        "• Discuss: three forces at right angles make a right triangle, so the check is plain trigonometry."
       ],
       "minutes": 10
     },
     {
       "id": "k15", "section": "concepts", "layout": "content_diagram",
-      "title": "Linear elastic springs",
+      "title": "Springs",
       "diagram": "d_spring",
       "body": [
-        {"text": "The spring force is proportional to its deformation:", "claim": "c_spring"},
+        {"text": "A spring pulls back harder the more you stretch it:", "claim": "c_spring"},
         {"eq": "F_s = k\\,s"},
-        {"eq": "s = l - l_0"},
-        {"text": "$k$: stiffness in N/m; $l_0$: unstretched length.", "level": 1}
+        {"text": "$s$: change in length from the relaxed length $l_0$.", "level": 1},
+        {"text": "$k$: stiffness, in N/m.", "level": 1}
       ],
-      "notes": "s is measured from the unstretched length, not from the stretched length. This is the most common spring error.",
+      "notes": "• Discuss: a spring with k = 2000 N/m stretched 0.1 m pulls with 200 N.\n• Simply: s is how much it stretched, not how long it is.",
       "minutes": 3
     },
     {
       "id": "k16", "section": "concepts", "layout": "content",
-      "title": "Springs in tension and compression",
+      "title": "Stretched or squashed",
       "body": [
-        {"text": "Stretched spring ($s > 0$): it pulls on the particle.", "claim": "c_spring"},
-        {"text": "Compressed spring ($s < 0$): it pushes on the particle.", "claim": "c_spring"},
-        {"text": "A spring gives one more relation: force and stretch are linked."},
-        {"text": "Keep units consistent: N, m and N/m.", "level": 1}
+        {"text": "Stretched spring: it pulls on the particle.", "claim": "c_spring"},
+        {"text": "Squashed spring: it pushes on the particle.", "claim": "c_spring"},
+        {"text": "The spring law is one extra equation, so it allows one extra unknown."},
+        {"text": "Use N, m and N/m together.", "level": 1}
       ],
-      "notes": "Unlike a cable, a spring can push. The spring law is the extra equation that lets us find a stretch as well as a force, as in worked problem 3.",
-      "minutes": 3
+      "notes": "• Discuss: unlike a cable, a spring can push.\n• Simply: one more equation lets us find the stretch too.",
+      "minutes": 2
     },
     {
       "id": "w02", "section": "problems", "layout": "problem", "problem": "p2",
@@ -339,38 +364,37 @@
         {"text": "The spring stiffness is [[p2.k|.0f]] N/m."},
         {"text": "Find the cable tension, the spring force and the stretch of the spring."}
       ],
-      "checks": [{"text": "Check from the force triangle: $F_s = W/\\tan 40^\\circ$ gives the same spring force."}],
-      "notes": "Three unknowns this time: ask students where the third equation will come from before revealing stage 1.",
+      "checks": [],
+      "notes": "• Ask: three unknowns, but only two balance equations. Where does the third equation come from? (The spring law.)",
       "stage_notes": [
-        "The spring is stretched, so it pulls ring A toward C. The spring law gives the third equation.",
-        "The y equation has only one unknown, so solve it first. Then the x equation gives the spring force.",
-        "Convert the stretch to millimetres for a sensible number. Remind students that s is the change in length, not the length."
+        "• Simply: the spring is stretched, so it pulls ring A toward C.",
+        "• Discuss: solve the up-down equation first; it has one unknown.",
+        "• Discuss: give the stretch in millimetres so the number is easy to picture."
       ],
       "minutes": 10
     },
     {
       "id": "k14", "section": "concepts", "layout": "content_diagram",
-      "title": "Frictionless pulleys",
+      "title": "Pulleys",
       "diagram": "d_pulley",
       "body": [
-        {"text": "A cable over a frictionless pulley keeps the same tension on both sides.", "claim": "c_pulley"},
-        {"text": "If a weight hangs from one end, the tension equals that weight."},
-        {"text": "The pulley changes the direction of the force, not its size.", "level": 1}
+        {"text": "A pulley is a wheel that a cable runs over.", "claim": "c_pulley"},
+        {"text": "If it turns freely, the tension is the same on both sides.", "claim": "c_pulley"},
+        {"text": "A hanging weight sets the tension in its cable."}
       ],
-      "notes": "This is what makes pulley problems solvable: the tension on the far side is known from the hanging weight. We use it in worked problem 4.",
+      "notes": "• Discuss: the pulley changes the direction of the pull, not its size.\n• Simply: a 400 N weight on one end means 400 N in the cable on the other side too.",
       "minutes": 3
     },
     {
       "id": "k24", "section": "concepts", "layout": "content",
       "title": "When an angle is unknown",
       "body": [
-        {"text": "If one force has unknown size and direction, both are unknowns."},
-        {"text": "Move the known terms to the right: $T\\cos\\theta = a$ and $T\\sin\\theta = b$."},
-        {"text": "Divide, then square and add:"},
-        {"eq": "\\tan\\theta = \\frac{b}{a} \\qquad T = \\sqrt{a^2 + b^2}"},
-        {"text": "Check that $\\theta$ lies in the quadrant you drew."}
+        {"text": "Sometimes both the size and the angle of a force are unknown."},
+        {"text": "Move the known terms to one side: $T\\cos\\theta = a$ and $T\\sin\\theta = b$."},
+        {"text": "Divide to find the angle, square and add to find the size:"},
+        {"eq": "\\tan\\theta = \\frac{b}{a} \\qquad T = \\sqrt{a^2 + b^2}"}
       ],
-      "notes": "This is the method for worked problem 4. Squaring and adding the two equations also works.",
+      "notes": "• Discuss: dividing cancels T and leaves only the angle.\n• Simply: it is the same as finding a force from its two components.",
       "minutes": 3
     },
     {
@@ -381,49 +405,48 @@
         {"text": "Cable AC passes over a frictionless pulley at C to a [[p5.W2|.0f]] N weight; AC makes [[p5.beta|.0f]]° with the horizontal."},
         {"text": "Find the tension in cable AB and its angle $\\theta$."}
       ],
-      "checks": [{"text": "The pulley keeps the tension in AC equal to the hanging weight."}],
-      "notes": "The new feature: an unknown angle. Ask students what the two unknowns are.",
+      "checks": [],
+      "notes": "• Ask: what are the two unknowns this time? (The tension in AB and its angle.)",
       "stage_notes": [
-        "The tension in AC is known from the hanging weight, so it is drawn black with its value. Cable AB has unknown size and direction.",
-        "Move the known terms to the right-hand side, then divide the y equation by the x equation to get tan theta.",
-        "Check the angle is between 0 and 90 degrees, as drawn, and that the tension is positive."
+        "• Simply: the tension in AC is known from the hanging weight, so its arrow is black with a value.",
+        "• Discuss: move the known numbers to the right, then divide one equation by the other.",
+        "• Discuss: the law of cosines uses the force triangle, so it does not depend on our equations."
       ],
       "minutes": 10
     },
     {
-      "id": "k17", "section": "concepts", "layout": "content",
+      "id": "k17", "section": "concepts", "layout": "content_diagram",
       "title": "Smooth surfaces",
+      "diagram": "d_normal",
       "body": [
-        {"text": "A smooth surface exerts only a normal force.", "claim": "c_normal"},
-        {"text": "The normal force is perpendicular to the surface, pushing on the body.", "claim": "c_normal"},
-        {"text": "Its magnitude is unknown; its direction is known."},
-        {"text": "Friction comes later in the course.", "level": 1}
+        {"text": "A smooth surface pushes straight out from itself.", "claim": "c_normal"},
+        {"text": "This push is the normal force $N$: normal means perpendicular.", "claim": "c_normal"},
+        {"text": "Its direction is known; its size is unknown."}
       ],
-      "notes": "On a free-body diagram the normal force is a reaction from a removed support, so the diagrams colour it blue.",
-      "minutes": 3
+      "notes": "• Discuss: smooth means no friction; friction comes later in the course.\n• Simply: the surface pushes back at right angles to itself. Shown in blue.",
+      "minutes": 2
     },
     {
       "id": "k18", "section": "concepts", "layout": "content",
       "title": "Choosing the axes",
       "body": [
-        {"text": "Horizontal and vertical axes suit most cable problems."},
-        {"text": "Any two perpendicular axes give valid equations."},
-        {"text": "A good choice puts many forces along an axis."},
-        {"text": "Fewer components mean fewer chances for sign errors.", "level": 1}
+        {"text": "Usually: x to the right and y up. Right and up are positive."},
+        {"text": "Any two perpendicular axes give correct equations."},
+        {"text": "A good choice lines up many forces with an axis, so less splitting is needed."}
       ],
-      "notes": "The answer does not depend on the axes; only the amount of algebra does.",
-      "minutes": 3
+      "notes": "• Discuss: the answer does not change with the axes; only the amount of work does.\n• Simply: choose axes that make the arithmetic easy.",
+      "minutes": 2
     },
     {
       "id": "k19", "section": "concepts", "layout": "content_diagram",
-      "title": "Rotated axes on an incline",
+      "title": "Tilted axes on a slope",
       "diagram": "d_incline_axes",
       "body": [
-        {"text": "On an incline, take x′ along the slope and y′ perpendicular to it."},
-        {"text": "The cable and the normal force then lie along the axes."},
-        {"text": "Only the weight needs resolving.", "level": 1}
+        {"text": "On a slope, take x′ along the slope and y′ across it."},
+        {"text": "Then the cable and the normal force each lie on an axis."},
+        {"text": "Only the weight needs splitting.", "level": 1}
       ],
-      "notes": "Worked problem 5 uses horizontal and vertical axes so the method stays the same as the cable problems. Ask students afterwards to redo it with rotated axes and compare.",
+      "notes": "• Discuss: worked problem 5 uses ordinary axes; its check uses these tilted axes.\n• Simply: turn the axes to match the slope.",
       "minutes": 3
     },
     {
@@ -434,12 +457,12 @@
         {"text": "Cable AB, parallel to the incline, holds it in place."},
         {"text": "Find the cable tension and the normal force."}
       ],
-      "checks": [{"text": "Limiting case: on level ground the cable would carry nothing and the normal force would equal the weight."}],
-      "notes": "Treat the crate as a particle: all three forces pass through its centre.",
+      "checks": [{"text": "On flat ground the cable would carry nothing, and $N$ would equal the weight."}],
+      "notes": "• Discuss: treat the crate as a particle; all three forces pass through its centre.",
       "stage_notes": [
-        "The normal force is a reaction from the removed surface, shown in blue. It is perpendicular to the incline, so it makes the incline angle with the vertical.",
-        "With horizontal and vertical axes both unknowns appear in both equations. Ask: which axes would make this easier? Rotated axes along the slope.",
-        "N is less than W because N balances only the component of W perpendicular to the slope."
+        "• Simply: the surface pushes at right angles to the slope (blue arrow).",
+        "• Discuss: with ordinary axes both unknowns appear in both equations. Solve them together.",
+        "• Discuss: with tilted axes each equation has one unknown: a much quicker check."
       ],
       "minutes": 10
     },
@@ -452,13 +475,25 @@
         {"text": "Find the largest weight $W$ the cables can support."}
       ],
       "checks": [],
-      "notes": "A design question: instead of finding tensions for a given weight, find the weight for a given tension limit.",
+      "notes": "• Discuss: a design question. We know the cable limit and find the weight.",
       "stage_notes": [
-        "Same geometry as problem 1, but now W is unknown. Keep it as a symbol.",
-        "The equations are the same as in problem 1, with W in place of the number.",
-        "Each cable gives its own limit on W. The smaller limit governs, because the other cable is still below its limit at that load."
+        "• Simply: same picture as problem 1, but the weight is now the unknown W.",
+        "• Discuss: keep W as a letter; each tension becomes a number times W.",
+        "• Discuss: the smaller weight is safe for both cables. Round it down, never up."
       ],
       "minutes": 10
+    },
+    {
+      "id": "k28", "section": "concepts", "layout": "content_diagram",
+      "title": "Newton’s third law",
+      "diagram": "d_third_law",
+      "body": [
+        {"text": "When A pulls on B, B pulls back on A just as hard.", "claim": "c_third"},
+        {"text": "A cable between two rings pulls each ring toward the other."},
+        {"text": "Same size, opposite directions: one unknown, $T_{AB}$."}
+      ],
+      "notes": "• Discuss: pull a rope with a partner; you both feel the same pull.\n• Simply: one cable, one tension, two arrows.",
+      "minutes": 2
     },
     {
       "id": "w07", "section": "problems", "layout": "problem", "problem": "p7",
@@ -470,11 +505,11 @@
         {"text": "Find the weight $W_B$ that keeps AB horizontal, and each tension."}
       ],
       "checks": [{"text": "Cable AB pulls on both rings with the same tension, in opposite directions."}],
-      "notes": "Four unknowns: one ring is not enough. Ask students how many particles we need.",
+      "notes": "• Ask: four unknowns. How many particles do we need? (Two rings, four equations.)",
       "stage_notes": [
-        "Draw a separate FBD for each ring. The tension in AB appears on both, pulling each ring toward the other.",
-        "Solve ring A first: it has only two unknowns. Its result for T_AB then goes into ring B.",
-        "Check that the x equation of ring B balances too."
+        "• Simply: one diagram for each ring. Cable AB appears on both, pulling them together.",
+        "• Discuss: ring A has only two unknowns, so solve it first, then use T_AB in ring B.",
+        "• Discuss: treating both rings as one body is a separate check, because cable AB drops out."
       ],
       "minutes": 10
     },
@@ -482,27 +517,26 @@
       "id": "q00", "section": "quiz", "layout": "section",
       "title": "Quiz",
       "subtitle": "15 minutes",
-      "notes": "Quiz questions are not generated yet; they arrive with the question bank in a later phase. Use your own quiz for now.",
+      "notes": "• Quiz questions arrive in a later phase. Use your own quiz for now.",
       "minutes": 15
     },
     {
       "id": "z01", "section": "close", "layout": "summary",
       "title": "Summary",
       "body": [
-        {"text": "A particle is in equilibrium when the resultant force on it is zero."},
+        {"text": "Balanced particle: all forces add to zero."},
         {"text": "In two dimensions: $\\sum F_x = 0$ and $\\sum F_y = 0$."},
-        {"text": "Always start with a complete free-body diagram."},
-        {"text": "Cables pull; frictionless pulleys keep the tension; springs follow $F_s = k\\,s$."},
-        {"text": "Count unknowns before writing equations."},
-        {"text": "Check every answer."}
+        {"text": "Always start with a free-body diagram."},
+        {"text": "Cables pull; pulleys keep the tension; springs follow $F_s = k\\,s$."},
+        {"text": "Check with a second method: force triangle or Lami."}
       ],
-      "notes": "Ask students to name the one step they will never skip. Preview next week: equilibrium of a particle in three dimensions.",
+      "notes": "• Ask: which step will you never skip? (The free-body diagram.)\n• Next week: the same ideas in three dimensions.",
       "minutes": 8
     },
     {
       "id": "z02", "section": "close", "layout": "references",
       "title": "References",
-      "notes": "Sources for this lesson. Every claim currently has a suggested source only; none has been verified page by page yet.",
+      "notes": "• Every claim has a suggested source only; none is checked page by page yet. Lami’s theorem has no source yet.",
       "minutes": 2
     }
   ],
@@ -519,7 +553,10 @@
     {"id": "c_pulley", "text": "A cable over a frictionless pulley has the same tension on both sides.", "sources": ["hibbeler2016"], "status": "suggested"},
     {"id": "c_spring", "text": "A linear elastic spring exerts F = ks, where s is the deformation from the unstretched length.", "sources": ["hibbeler2016"], "status": "suggested"},
     {"id": "c_normal", "text": "A smooth surface exerts a force normal to the surface only.", "sources": ["hibbeler2016", "openstax2016"], "status": "suggested"},
-    {"id": "c_procedure", "text": "Procedure: FBD, axes, equilibrium equations, solve, interpret signs.", "sources": ["hibbeler2016"], "status": "suggested"}
+    {"id": "c_procedure", "text": "Procedure: FBD, axes, equilibrium equations, solve, interpret signs.", "sources": ["hibbeler2016"], "status": "suggested"},
+    {"id": "c_triangle", "text": "Three forces in equilibrium form a closed triangle when drawn tip to tail.", "sources": ["hibbeler2016"], "status": "suggested"},
+    {"id": "c_lami", "text": "Lami's theorem: for three concurrent coplanar forces in equilibrium, each force is proportional to the sine of the angle between the other two.", "sources": [], "status": "unsourced"},
+    {"id": "c_third", "text": "Newton's third law: action and reaction are equal in size and opposite in direction.", "sources": ["hibbeler2016", "openstax2016"], "status": "suggested"}
   ],
   "problems": [
     {"id": "p1", "template": "two_cable", "params": {"W": 500, "theta_left": 30, "theta_right": 45}},
@@ -531,6 +568,18 @@
     {"id": "p7", "template": "two_rings", "params": {"W_A": 300, "theta_A": 50, "theta_B": 35}}
   ],
   "diagrams": [
+    {"id": "d_components_x", "kind": "concept:components_x", "caption": "A force F at angle theta from the x axis, split into F cos theta along x and F sin theta along y."},
+    {"id": "d_components_y", "kind": "concept:components_y", "caption": "A force F at angle theta from the y axis, split into F sin theta along x and F cos theta along y."},
+    {"id": "d_particle", "kind": "concept:particle", "caption": "A ring with three cables whose lines all meet at the ring's centre."},
+    {"id": "d_particle_vs_beam", "kind": "concept:particle_vs_beam", "caption": "Left: a ring with forces meeting at one point. Right: a beam with forces at different points."},
+    {"id": "d_balance", "kind": "concept:balance", "caption": "A hanging lamp and its free-body diagram: cable tension T up and weight W down, equal and opposite."},
+    {"id": "d_fbd_idea", "kind": "concept:fbd_idea", "caption": "A ring held by two cables with a hanging weight, and the ring alone with three force arrows."},
+    {"id": "d_weight", "kind": "concept:weight", "caption": "A block with its weight W = mg acting straight down from the centre of gravity G."},
+    {"id": "d_cable_pull", "kind": "concept:cable_pull", "caption": "A cable fixed at the top holds point A; on the free-body diagram the tension T pulls A along the cable."},
+    {"id": "d_normal", "kind": "concept:normal", "caption": "A block on a smooth slope with the normal force N perpendicular to the surface."},
+    {"id": "d_force_triangle", "kind": "concept:force_triangle", "caption": "Three forces at a ring, then drawn tip to tail to form a closed triangle."},
+    {"id": "d_lami", "kind": "concept:lami", "caption": "Three forces F1, F2 and F3 at a point, with angle alpha opposite F1, beta opposite F2 and gamma opposite F3."},
+    {"id": "d_third_law", "kind": "concept:third_law", "caption": "Two rings joined by cable AB; the cable pulls A toward B and B toward A with the same tension."},
     {"id": "d_pulley", "kind": "concept:pulley", "caption": "A cable over a frictionless pulley has the same tension T on both sides."},
     {"id": "d_spring", "kind": "concept:spring", "caption": "A spring of unstretched length l0 stretched by s under force F."},
     {"id": "d_incline_axes", "kind": "concept:incline_axes", "caption": "A crate on an incline of angle alpha with axes x-prime along the slope and y-prime perpendicular."},

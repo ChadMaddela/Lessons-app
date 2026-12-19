@@ -255,7 +255,7 @@ def incline_space(model: Model, values: dict, box: d.Box, stem: Path) -> tuple[P
     cv.label(center, "A", LABEL_PT)
     cv.label(add(post, (0.3, 0.1)), "B", LABEL_PT)
     w = next(f for f in model.particles[0].forces if f.kind == "weight")
-    cv.label(add(center, (0.05, -1.05)), f"W = {w.magnitude:.0f} N", LABEL_PT)
+    cv.label(add(center, (-0.45, 0.95)), f"{w.magnitude:.0f} N", LABEL_PT)  # beside the crate, off the slope
     return cv.save(stem)
 
 

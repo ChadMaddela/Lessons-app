@@ -6,11 +6,45 @@ Phase 3 turns these into full templates with ranges, distractors and sign-off.
 
 from __future__ import annotations
 
-from engine.particle import Answer, Force, Model, Particle, sig, solve_model
+import math
+
+from engine.particle import Answer, Force, Model, Particle, agree, sig, solve_model
+
+
+def _s(deg: float) -> float:
+    return math.sin(math.radians(deg))
+
+
+def _c(deg: float) -> float:
+    return math.cos(math.radians(deg))
+
+
+def _between(a: float, b: float) -> float:
+    x = abs(a - b) % 360
+    return min(x, 360 - x)
+
+
+def lami_check(names: list[str], dirs: list[float], v: dict, known: dict) -> list[dict]:
+    """Lami's theorem: each force over the sine of the angle between the other two is the same number."""
+    mags = [known.get(n, v.get(n)) for n in names]
+    angles = [_between(dirs[(i + 1) % 3], dirs[(i + 2) % 3]) for i in range(3)]
+    ratios = [m / _s(a) for m, a in zip(mags, angles)]
+    for r in ratios[1:]:
+        agree("Lami ratio", r, ratios[0])
+    fracs = " = ".join(f"\\frac{{{sig(m)}}}{{\\sin {a:.0f}^\\circ}}" for m, a in zip(mags, angles))
+    return [
+        {"text": "Check with Lami’s theorem, a separate method:"},
+        {"eq": fracs},
+        {"text": f"All three ratios equal {sig(ratios[0])} N, so the answers agree."},
+    ]
 
 
 def two_cable(W: float, theta_left: float, theta_right: float) -> Model:
+    def check(v: dict) -> list[dict]:
+        return lami_check(["T_AB", "T_AC", "W"], [180 - theta_left, theta_right, 270], v, {"W": W})
+
     return Model(
+        check=check,
         particles=[Particle("A", [
             Force("T_AB", "T_{AB}", "cable", direction=180 - theta_left, anchor="B"),
             Force("T_AC", "T_{AC}", "cable", direction=theta_right, anchor="C"),
@@ -22,7 +56,17 @@ def two_cable(W: float, theta_left: float, theta_right: float) -> Model:
 
 def cable_spring(W: float, theta: float, k: float) -> Model:
     """Weight at A held by cable AB (up-left at theta) and a horizontal spring AC (to the right)."""
+    def check(v: dict) -> list[dict]:
+        fs = agree("F_s", W / math.tan(math.radians(theta)), v["F_s"])
+        t = agree("T_AB", W / _s(theta), v["T_AB"])
+        return [
+            {"text": "Check with the force triangle (a right triangle here):"},
+            {"eq": f"F_s = \\frac{{{W:.0f}}}{{\\tan {theta:.0f}^\\circ}} = {sig(fs)}\\;\\mathrm{{N}} \\qquad "
+                   f"T_{{AB}} = \\frac{{{W:.0f}}}{{\\sin {theta:.0f}^\\circ}} = {sig(t)}\\;\\mathrm{{N}}"},
+        ]
+
     return Model(
+        check=check,
         particles=[Particle("A", [
             Force("T_AB", "T_{AB}", "cable", direction=180 - theta, anchor="B"),
             Force("F_s", "F_s", "spring", direction=0, anchor="C"),
@@ -36,7 +80,17 @@ def cable_spring(W: float, theta: float, k: float) -> Model:
 
 def lamp_pushed(W: float, theta: float) -> Model:
     """Lamp hung by cable AB, pushed sideways by a horizontal force P; AB makes theta with the vertical."""
+    def check(v: dict) -> list[dict]:
+        p = agree("P", W * math.tan(math.radians(theta)), v["P"])
+        t = agree("T_AB", W / _c(theta), v["T_AB"])
+        return [
+            {"text": "Check with the force triangle (a right triangle here):"},
+            {"eq": f"P = {W:.0f}\\tan {theta:.0f}^\\circ = {sig(p)}\\;\\mathrm{{N}} \\qquad "
+                   f"T_{{AB}} = \\frac{{{W:.0f}}}{{\\cos {theta:.0f}^\\circ}} = {sig(t)}\\;\\mathrm{{N}}"},
+        ]
+
     return Model(
+        check=check,
         particles=[Particle("A", [
             Force("T_AB", "T_{AB}", "cable", direction=90 + theta, ref="v", anchor="B"),
             Force("P", "P", "applied", direction=0),
@@ -48,7 +102,17 @@ def lamp_pushed(W: float, theta: float) -> Model:
 
 def incline(W: float, alpha: float) -> Model:
     """Crate on a smooth incline (angle alpha), held by a cable parallel to the slope."""
+    def check(v: dict) -> list[dict]:
+        t = agree("T_AB", W * _s(alpha), v["T_AB"])
+        n = agree("N", W * _c(alpha), v["N"])
+        return [
+            {"text": "Check with axes along ($x'$) and across ($y'$) the slope:"},
+            {"eq": f"\\sum F_{{x'}} = 0:\\quad T_{{AB}} = {W:.0f}\\sin {alpha:.0f}^\\circ = {sig(t)}\\;\\mathrm{{N}}"},
+            {"eq": f"\\sum F_{{y'}} = 0:\\quad N = {W:.0f}\\cos {alpha:.0f}^\\circ = {sig(n)}\\;\\mathrm{{N}}"},
+        ]
+
     return Model(
+        check=check,
         particles=[Particle("A", [
             Force("T_AB", "T_{AB}", "cable", direction=alpha, anchor="B"),
             Force("N", "N", "normal", direction=90 + alpha, ref="v"),
@@ -62,7 +126,17 @@ def incline(W: float, alpha: float) -> Model:
 def pulley_angle(W: float, W2: float, beta: float) -> Model:
     """Ring A carries W. Cable AC passes over a pulley to a hanging weight W2 (so its tension is W2), at beta.
     Cable AB pulls up-left at an unknown angle theta and unknown tension."""
+    def check(v: dict) -> list[dict]:
+        inside = 90 - beta  # angle between W and T_AC where they meet in the force triangle
+        t = agree("T_AB", math.sqrt(W ** 2 + W2 ** 2 - 2 * W * W2 * _c(inside)), v["T_AB"])
+        return [
+            {"text": "Check with the force triangle and the law of cosines:"},
+            {"eq": f"T_{{AB}}^2 = {W:.0f}^2 + {W2:.0f}^2 - 2({W:.0f})({W2:.0f})\\cos {inside:.0f}^\\circ"},
+            {"text": f"So $T_{{AB}} = {sig(t)}$ N, the same as above."},
+        ]
+
     return Model(
+        check=check,
         particles=[Particle("A", [
             Force("T_AB", "T_{AB}", "cable", angle_key="theta", quadrant=(-1, 1), anchor="B"),
             Force("T_AC", "T_{AC}", "pulley", direction=beta, magnitude=W2, anchor="C"),
@@ -110,7 +184,19 @@ def max_load(T_max: float, theta_left: float, theta_right: float) -> Model:
 def two_rings(W_A: float, theta_A: float, theta_B: float) -> Model:
     """Rings A and B joined by a horizontal cable AB. Cable AD holds A (up-left), cable BC holds B (up-right).
     Find the weight W_B that keeps AB horizontal, and the three tensions."""
+    def check(v: dict) -> list[dict]:
+        x_left, x_right = v["T_AD"] * _c(theta_A), v["T_BC"] * _c(theta_B)
+        y_up = v["T_AD"] * _s(theta_A) + v["T_BC"] * _s(theta_B)
+        agree("whole system x", x_right, x_left)
+        agree("whole system y", y_up, W_A + v["W_B"])
+        return [
+            {"text": "Check: take both rings together as one body. Cable AB is inside it, so it drops out:"},
+            {"eq": f"\\sum F_x = -{sig(x_left)} + {sig(x_right)} = 0"},
+            {"eq": f"\\sum F_y = {y_up:.1f} - {W_A:.0f} - {v['W_B']:.1f} = 0"},
+        ]
+
     return Model(
+        check=check,
         particles=[
             Particle("A", [
                 Force("T_AD", "T_{AD}", "cable", direction=180 - theta_A, anchor="D"),

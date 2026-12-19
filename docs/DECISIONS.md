@@ -69,3 +69,17 @@ every slide after rendering, so a wrong estimate is caught.
 Chad's choice. Each problem follows the concepts it needs, and problems are numbered in teaching order. The first
 problem starts at about minute 58 instead of 85. The 'Worked problems' divider slide was dropped; sections in the spec
 stay as time budgets (concepts 75, problems 70). The deck has 59 slides.
+
+## 2026-12-19: Concept diagrams are drawn fresh in code; no figures copied from OpenStax or LibreTexts
+Chad asked for images, suggesting LibreTexts (OpenStax University Physics) or YouTube. PROMPT.md says OpenStax is
+`no_ai` (link and cite only) and "draw diagrams fresh; never copy textbook wording or figures". So the 12 new concept
+diagrams are drawn in `engine/concepts.py` (TUP style, same colours as the FBDs), and OpenStax stays a cited link.
+Videos wait for Phase 8 (YouTube suggestions Chad accepts or rejects, listed in Videos.html).
+
+## 2026-12-19: Each worked problem is checked by a second method, computed and verified in code
+Lami's theorem, right-triangle trigonometry, the law of cosines, rotated axes, or both rings as one body. The
+template's `check` builds the slide lines and `agree()` stops the build if the check differs from the solver.
+
+## 2026-12-19: Students are assumed to have zero background; notes are short key points
+Chad's standing rule. Speaker notes are 1-3 lines: "Discuss", "Ask", "Simply". Slides define every term in plain words.
+Lesson spec v3 adds force triangle, Lami's theorem and Newton's third law; Lami's theorem has no source yet (flagged).

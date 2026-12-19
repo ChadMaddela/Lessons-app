@@ -20,7 +20,7 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
 from engine import design as d
-from engine import figures, omml
+from engine import concepts, figures, omml
 from engine.citations import apa7, sort_key
 from engine.particle import Force, Model, answer_latex, equation_latex, numeric_x_check
 from engine.spec import Item, Lesson, Slide
@@ -214,8 +214,11 @@ def stage3_items(model: Model, values: dict, checks: list[Item], pid: str, solve
         for i in range(0, len(answers), 2):
             chunk = Model(particles=[], answers=answers[i:i + 2])
             items.append(Item(eq=answer_latex(chunk, values), answer=True))
-        items.append(Item(text=f"Check: the x equation of {model.particles[0].noun} {model.particles[0].name} balances."))
-        items.append(Item(eq=numeric_x_check(model.particles[0], values)))
+        if model.check is not None:
+            items += [Item.model_validate(x) for x in model.check(values)]
+        else:
+            items.append(Item(text=f"Check: the x equation of {model.particles[0].noun} {model.particles[0].name} balances."))
+            items.append(Item(eq=numeric_x_check(model.particles[0], values)))
     items += [resolve_item(c, solved) for c in checks]
     return items
 
@@ -376,7 +379,9 @@ def draw_figure(fig: Figure, models: dict, solved: dict, box: d.Box, stem: Path)
     if fig.kind == "fbd":
         return figures.fbd(models[fig.problem], solved[fig.problem], box, stem, with_key=fig.with_key)
     if fig.kind.startswith("concept:"):
-        return figures.CONCEPTS[fig.kind.split(":", 1)[1]](box, stem)
+        name = fig.kind.split(":", 1)[1]
+        drawer = figures.CONCEPTS.get(name) or concepts.CONCEPT_DRAWERS[name]
+        return drawer(box, stem)
     raise KeyError(f"unknown diagram kind {fig.kind}")
 
 
