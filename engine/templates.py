@@ -6,7 +6,7 @@ Phase 3 turns these into full templates with ranges, distractors and sign-off.
 
 from __future__ import annotations
 
-from engine.particle import Answer, Force, Model, Particle, solve_model
+from engine.particle import Answer, Force, Model, Particle, sig, solve_model
 
 
 def two_cable(W: float, theta_left: float, theta_right: float) -> Model:
@@ -28,7 +28,7 @@ def cable_spring(W: float, theta: float, k: float) -> Model:
             Force("F_s", "F_s", "spring", direction=0, anchor="C"),
             Force("W", "W", "weight", direction=270, magnitude=W),
         ])],
-        answers=[Answer("T_AB", "T_{AB}", "N"), Answer("F_s", "F_s", "N"), Answer("s", "s", "mm", ".0f", 1000)],
+        answers=[Answer("T_AB", "T_{AB}", "N"), Answer("F_s", "F_s", "N"), Answer("s", "s", "mm", "sig", 1000)],
         relations=[("F_s = k\\,s", lambda S: S["F_s"] - k * S["s"])],
         extra_unknowns=["s"],
     )
@@ -50,11 +50,11 @@ def incline(W: float, alpha: float) -> Model:
     """Crate on a smooth incline (angle alpha), held by a cable parallel to the slope."""
     return Model(
         particles=[Particle("A", [
-            Force("T", "T", "cable", direction=alpha, anchor="B"),
+            Force("T_AB", "T_{AB}", "cable", direction=alpha, anchor="B"),
             Force("N", "N", "normal", direction=90 + alpha, ref="v"),
             Force("W", "W", "weight", direction=270, magnitude=W),
         ], kind="crate", noun="crate")],
-        answers=[Answer("T", "T", "N"), Answer("N", "N", "N")],
+        answers=[Answer("T_AB", "T_{AB}", "N"), Answer("N", "N", "N")],
         incline_deg=alpha,
     )
 
@@ -84,12 +84,14 @@ def max_load(T_max: float, theta_left: float, theta_right: float) -> Model:
                 "governs": "AC" if w_ac < w_ab else "AB"}
 
     def stage3(v: dict) -> list[dict]:
+        other = "AB" if v["governs"] == "AC" else "AC"
         return [
             {"eq": f"T_{{AB}} = {v['r_AB']:.3f}\\,W \\qquad T_{{AC}} = {v['r_AC']:.3f}\\,W"},
-            {"text": f"Set each tension equal to its limit, {T_max:.0f} N:"},
-            {"eq": f"W_{{AB}} = {v['W_AB']:.1f}\\;\\mathrm{{N}} \\qquad W_{{AC}} = {v['W_AC']:.1f}\\;\\mathrm{{N}}"},
-            {"eq": f"W_{{\\mathrm{{max}}}} = {v['W_max']:.1f}\\;\\mathrm{{N}}", "answer": True},
-            {"text": f"Cable {v['governs']} reaches its limit first, so it governs."},
+            {"text": f"AB at {T_max:.0f} N needs $W = {sig(v['W_AB'], down=True)}$ N; "
+                     f"AC at {T_max:.0f} N needs $W = {sig(v['W_AC'], down=True)}$ N."},
+            {"eq": f"W = {sig(v['W_max'], down=True)}\\;\\mathrm{{N}}", "answer": True},
+            {"text": f"Cable {v['governs']} reaches its limit first, so it governs. "
+                     f"Then $T_{{{other}}} = {sig(v['r_' + other] * v['W_max'])}$ N, below {T_max:.0f} N."},
         ]
 
     model = Model(

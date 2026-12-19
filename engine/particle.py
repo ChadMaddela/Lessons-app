@@ -45,7 +45,7 @@ class Answer:
     key: str
     latex: str
     unit: str          # "N", "mm", "°"
-    fmt: str = ".1f"
+    fmt: str = "sig"  # "sig" = engineering significant figures (see sig); otherwise a format spec
     scale: float = 1.0  # multiply the solved value (e.g. 1000 for m -> mm)
 
 
@@ -191,15 +191,33 @@ def numeric_x_check(p: Particle, values: dict) -> str:
             terms.append(fx)
     out = ""
     for i, v in enumerate(terms):
-        s = f"{abs(v):.1f}"
+        s = sig(abs(v))
         out += ("-" if v < 0 else "") + s if i == 0 else (" - " if v < 0 else " + ") + s
     return f"{out} = 0"
+
+
+def sig(x: float, down: bool = False) -> str:
+    """Three significant figures, or four when the first digit is 1 (common engineering practice).
+    down=True rounds toward zero, for a safe limit such as a largest allowed load."""
+    if x == 0:
+        return "0"
+    first = int(f"{abs(x):e}"[0])
+    digits = 4 if first == 1 else 3
+    exp = math.floor(math.log10(abs(x)))
+    decimals = max(0, digits - 1 - exp)
+    step = 10.0 ** (exp - digits + 1)
+    r = (math.floor(abs(x) / step + 1e-9) * step if down else round(abs(x) / step) * step) * (1 if x > 0 else -1)
+    return f"{r:.{decimals}f}"
+
+
+def fmt_value(x: float, fmt: str) -> str:
+    return sig(x) if fmt == "sig" else format(x, fmt)
 
 
 def answer_latex(model: Model, values: dict) -> str:
     parts = []
     for a in model.answers:
-        v = format(values[a.key] * a.scale, a.fmt)
+        v = fmt_value(values[a.key] * a.scale, a.fmt)
         unit = "^\\circ" if a.unit == "°" else f"\\;\\mathrm{{{a.unit}}}"
         parts.append(f"{a.latex} = {v}{unit}")
     return " \\qquad ".join(parts)

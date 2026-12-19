@@ -71,10 +71,10 @@
       "id": "k02", "section": "concepts", "layout": "content",
       "title": "The particle model",
       "body": [
-        {"text": "A particle has mass but its size is neglected.", "claim": "c_particle"},
+        {"text": "Treat a body as a particle when its size and shape do not affect the answer.", "claim": "c_particle"},
         {"text": "All forces on a particle act at one point: they are concurrent.", "claim": "c_particle"},
         {"text": "Rings, small hooks and pins are often modelled as particles."},
-        {"text": "Rotation cannot happen, so only forces matter, not moments.", "level": 1}
+        {"text": "All forces meet at one point, so they have no moment about it.", "level": 1}
       ],
       "notes": "A ring where three cables meet is the classic particle. Size does not matter because all lines of action pass through the same point.",
       "minutes": 3
@@ -229,7 +229,7 @@
       "diagram": "d_spring",
       "body": [
         {"text": "The spring force is proportional to its deformation:", "claim": "c_spring"},
-        {"eq": "F = k\\,s"},
+        {"eq": "F_s = k\\,s"},
         {"eq": "s = l - l_0"},
         {"text": "$k$: stiffness in N/m; $l_0$: unstretched length.", "level": 1}
       ],
@@ -291,7 +291,7 @@
         {"text": "Component along the axis the angle is measured from: $F\\cos\\theta$."},
         {"text": "Component along the other axis: $F\\sin\\theta$."},
         {"text": "Check which axis the angle is measured from before choosing sin or cos."},
-        {"text": "Give each component its sign from the sketch, not from the formula."}
+        {"text": "With angles from the nearest axis, take each sign from the sketch."}
       ],
       "notes": "Point at worked problem 3: there the angle is measured from the vertical, so the x component uses sine.",
       "minutes": 3
@@ -353,7 +353,7 @@
         {"text": "Substitute the answers back into the equation you did not use last."},
         {"text": "Signs: cables in tension, normal forces pushing."},
         {"text": "Limiting cases: what happens as an angle goes to 0° or 90°?"},
-        {"text": "Units and significant figures: report three, with the unit."}
+        {"text": "Report three significant figures (four if the first digit is 1), with the unit."}
       ],
       "notes": "Every worked problem ends with a check. Make it a habit: it catches most arithmetic errors before the exam does.",
       "minutes": 3
@@ -379,7 +379,7 @@
       "stage_notes": [
         "Draw the tensions pulling away from A along each cable. The weight acts straight down. Colour key: black arrows are known forces with their value; red arrows are unknowns with a symbol only.",
         "Ask a student to give the sign of each term before writing it. Then solve the first equation for T_AC in terms of T_AB and substitute into the second.",
-        "Always check. Limiting case: if both cables were vertical, each would carry half the weight."
+        "Always check. Limiting case: for equal angles, as both cables approach vertical, each tension approaches half the weight."
       ],
       "minutes": 10
     },
@@ -392,7 +392,7 @@
         {"text": "The spring stiffness is [[p2.k|.0f]] N/m."},
         {"text": "Find the cable tension, the spring force and the stretch of the spring."}
       ],
-      "checks": [{"text": "A stiffer spring would carry the same force with less stretch."}],
+      "checks": [{"text": "Check from the force triangle: $F_s = W/\\tan 40^\\circ$ gives the same spring force."}],
       "notes": "Three unknowns this time: ask students where the third equation will come from before revealing stage 1.",
       "stage_notes": [
         "The spring is stretched, so it pulls ring A toward C. The spring law gives the third equation.",
@@ -409,7 +409,7 @@
         {"text": "A horizontal force $P$ pushes the lamp until AB makes [[p3.theta|.0f]]° with the vertical."},
         {"text": "Find $P$ and the tension in AB."}
       ],
-      "checks": [{"text": "$P$ is much smaller than the weight: a small sideways push tilts the cable a little."}],
+      "checks": [{"text": "$P$ is about a third of the weight, and the cable tilts 20°: a modest push gives a visible tilt."}],
       "notes": "The angle is measured from the vertical this time. Ask which component of the tension uses sine.",
       "stage_notes": [
         "Because the angle is from the vertical, the horizontal component of the tension uses sine and the vertical component uses cosine.",
@@ -422,7 +422,7 @@
       "id": "w04", "section": "problems", "layout": "problem", "problem": "p4",
       "title": "Worked problem 4: crate on a smooth incline",
       "body": [
-        {"text": "A [[p4.W|.0f]] N crate rests on a smooth incline at [[p4.alpha|.0f]]°."},
+        {"text": "The [[p4.W|.0f]] N crate rests on a smooth incline at [[p4.alpha|.0f]]°."},
         {"text": "Cable AB, parallel to the incline, holds it in place."},
         {"text": "Find the cable tension and the normal force."}
       ],
@@ -431,7 +431,7 @@
       "stage_notes": [
         "The normal force is a reaction from the removed surface, shown in blue. It is perpendicular to the incline, so it makes the incline angle with the vertical.",
         "With horizontal and vertical axes both unknowns appear in both equations. Ask: which axes would make this easier? Rotated axes along the slope.",
-        "The normal force is less than the weight, because the cable carries part of the load."
+        "N is less than W because N balances only the component of W perpendicular to the slope."
       ],
       "minutes": 10
     },
@@ -503,7 +503,7 @@
         {"text": "A particle is in equilibrium when the resultant force on it is zero."},
         {"text": "In two dimensions: $\\sum F_x = 0$ and $\\sum F_y = 0$."},
         {"text": "Always start with a complete free-body diagram."},
-        {"text": "Cables pull; frictionless pulleys keep the tension; springs follow $F = k\\,s$."},
+        {"text": "Cables pull; frictionless pulleys keep the tension; springs follow $F_s = k\\,s$."},
         {"text": "Count unknowns before writing equations."},
         {"text": "Check every answer."}
       ],
