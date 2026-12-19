@@ -113,7 +113,7 @@ One versioned, validated JSON record per lesson is the source for every output. 
 - One module, `privacy_gate`, is the only code allowed to use the internet.
 - It accepts only typed requests with an explicit list of allowed fields. Everything else is refused by default.
 - Each source and each piece of text has a label: `open`, `private`, or `no_ai`. New sources start as `private`. Anything derived from a private item is private.
-- `no_ai` means no AI at all, online or offline. OpenStax books are `no_ai`: link and cite them only.
+- `no_ai` means no AI at all, online or offline. OpenStax books, and their LibreTexts copies, are `open` (CC BY 4.0): AI may read them, and their figures may be reused with the licence and credit line. (Changed by Chad, 2026-12-19; they were `no_ai` before.)
 - Exam and PDF work runs in a separate worker that may connect only to Ollama on `127.0.0.1`. Use an allowlist of downloaded models, and turn off Ollama's cloud features.
 - Log everything sent out and show that log in the app. Keep private text out of logs and error messages.
 
@@ -125,7 +125,7 @@ One versioned, validated JSON record per lesson is the source for every output. 
 5. The cited version is never sent back to Gemini.
 6. Claims with no source stay visibly flagged.
 
-Store each source's licence and credit line. Warn me if a non-commercial source is used in something I mark for sale. Rewrite text in new words and draw diagrams fresh; never copy textbook wording or figures.
+Store each source's licence and credit line. Warn me if a non-commercial source is used in something I mark for sale. Rewrite text in new words and draw diagrams fresh; never copy textbook wording or figures. Exception: figures from `open` sources such as OpenStax may be reused with their licence and credit line. A figure inside such a book that credits someone else is used only if its own licence allows it.
 
 ### Problems
 Each template is code with: parameters and sensible ranges, units, problem text, diagram, staged solution, final answers, coded student mistakes for wrong choices, and one example I solved by hand.

@@ -83,3 +83,8 @@ template's `check` builds the slide lines and `agree()` stops the build if the c
 ## 2026-12-19: Students are assumed to have zero background; notes are short key points
 Chad's standing rule. Speaker notes are 1-3 lines: "Discuss", "Ask", "Simply". Slides define every term in plain words.
 Lesson spec v3 adds force triangle, Lami's theorem and Newton's third law; Lami's theorem has no source yet (flagged).
+## 2026-12-19: OpenStax is `open`, not `no_ai` (Chad's change)
+OpenStax books and their LibreTexts copies are CC BY 4.0. AI may read them; their figures may be reused with the licence
+and credit line; text is still rewritten in new words. A figure inside the book that credits a third party is used
+only if its own licence allows. Other textbooks are unchanged (private, never copied). Supersedes the `no_ai` part of the
+entry above; PROMPT.md and CLAUDE.md are updated.

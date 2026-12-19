@@ -20,7 +20,7 @@ The full approved design is in `PROMPT.md`. Follow it; if it has a serious probl
 - Real teaching files never leave the PC. The only exception is a quiz marked "OK to release" (Google Forms).
 - Only `privacy_gate` may use the internet. Typed requests, explicit allowed fields, deny by default.
 - Labels: `open`, `private`, `no_ai`. New sources start `private`; derived items inherit `private`.
-  `no_ai` = no AI at all (OpenStax is `no_ai`: link and cite only).
+  `no_ai` = no AI at all. OpenStax (and LibreTexts copies) is `open`, CC BY 4.0: figures reusable with credit; text rewritten.
 - Private text never appears in logs or error messages.
 
 ## Free (never break)
