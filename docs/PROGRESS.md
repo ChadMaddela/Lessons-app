@@ -124,4 +124,14 @@ Done:
   all to Gemini, fields only from the released outline. App log: no blocked calls or errors.
   Commands: `phase5_seed.py lesson`, `phase5_seed.py live <lesson>`, `phase5_seed.py report <draft>`.
 
-Waiting for: Chad's approval of Phase 5.
+Approved by Chad on 2026-12-20.
+
+## Side task: University Physics Vol. 1 section decks
+One deck per section (111), folder per chapter, written in my own words from the LibreTexts copy (CC BY 4.0).
+Started with the 12.02 sample for approval before the other 110.
+- 2026-12-20: 12.02 sample built (`scripts/build_up1.py 12.02`): 21 slides, PowerPoint opened it, static and
+  overflow checks pass, every slide looked at. lesson-reviewer: physics right; its must-fix items done (to-scale
+  car diagrams drawn in code, full algebra, 3 s.f., sign rule on the slides) and most should-fix items (own torque,
+  lever-arm and sign drawings; cropped tipping figure; CG/CM; pivot defined; figure-numbered credits; a "your turn"
+  seesaw). Not done: a fixed class length per section deck (no target set yet).
+Waiting for: Chad's approval of the 12.02 style before the other 110.

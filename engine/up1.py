@@ -72,6 +72,10 @@ def chapter(number: int) -> dict:
     return next(c for c in catalog()["chapters"] if c["number"] == number)
 
 
+def by_id(section_id: str) -> dict:
+    return next(s for s in catalog()["sections"] if s["id"] == section_id)
+
+
 def by_url(url: str) -> dict | None:
     return next((s for s in catalog()["sections"] if s["url"] == url), None)
 

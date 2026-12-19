@@ -103,6 +103,25 @@ def particle_vs_beam(box: d.Box, stem: Path) -> tuple[Path, Path]:
     return cv.save(stem)
 
 
+def couple(box: d.Box, stem: Path) -> tuple[Path, Path]:
+    """Two equal, opposite forces on a bar at different points: they add to zero, yet the bar turns."""
+    cv = Canvas(box.width, box.height, origin=(0, box.height / 2))
+    x0, x1, y = 0.9, 4.1, 0.2
+    cv.ax.add_patch(Rectangle((x0, y - 0.12), x1 - x0, 0.24, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=3))
+    cv.force((x0 + 0.1, y - 1.3), (x0 + 0.1, y - 0.14), d.INK)
+    cv.force((x1 - 0.1, y + 1.3), (x1 - 0.1, y + 0.14), d.INK)
+    cv.label((x0 + 0.5, y - 1.0), "$F$", LABEL_PT)
+    cv.label((x1 - 0.5, y + 1.0), "$F$", LABEL_PT)
+    mid = ((x0 + x1) / 2, y)
+    # up at the left end, down at the right end: the bar turns clockwise, so the arrow runs left to right over the top
+    cv.ax.add_patch(FancyArrowPatch(add(mid, (-0.75, 0.55)), add(mid, (0.75, 0.55)),
+                                    connectionstyle="arc3,rad=-0.45",
+                                    arrowstyle="-|>,head_length=9,head_width=3.5", mutation_scale=1,
+                                    color=c(d.CARDINAL), lw=2, zorder=4))
+    _caption(cv, (2.5, -1.6), "Total force is zero,\nbut the bar turns.")
+    return cv.save(stem)
+
+
 # ---------- equilibrium ----------
 
 def balance(box: d.Box, stem: Path) -> tuple[Path, Path]:
@@ -281,6 +300,7 @@ CONCEPT_DRAWERS = {
     "components_y": components_y,
     "particle": particle,
     "particle_vs_beam": particle_vs_beam,
+    "couple": couple,
     "balance": balance,
     "fbd_idea": fbd_idea,
     "weight": weight,

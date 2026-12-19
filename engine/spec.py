@@ -105,6 +105,7 @@ class Diagram(Strict):
     caption: str
     problem: str | None = None
     credit: str | None = None  # licence credit line; shown in the footer of the slide that uses the figure
+    params: dict[str, float | str | bool] = {}  # values for a concept drawer, computed in code (e.g. to scale)
 
     @model_validator(mode="after")
     def _image_needs_credit(self):
@@ -118,6 +119,7 @@ class Lesson(Strict):
     spec_version: int = Field(ge=1)
     course: Course
     week: int = Field(ge=1, le=18)
+    tag: str | None = None  # shown on the title slide in place of "Week N" (e.g. "Section 12.2")
     title: str
     minutes: float = Field(gt=0)
     outcomes: list[str] = Field(min_length=1)

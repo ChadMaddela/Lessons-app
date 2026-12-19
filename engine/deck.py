@@ -20,7 +20,7 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
 from engine import design as d
-from engine import concepts, figures, omml
+from engine import concepts, figures, omml, rigid
 from engine.citations import apa7, sort_key
 from engine.particle import Force, Model, answer_latex, equation_latex, numeric_x_check
 from engine.spec import Item, Lesson, Slide
@@ -33,6 +33,7 @@ SVG_EXT_URI = "{96DAC541-7B7A-43D3-8B79-37D633B846F1}"
 ASVG_NS = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"
 FONT_DIR = Path(r"C:\Windows\Fonts")
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
+MIN_FIGURE_PX = 1600  # reused figures narrower than this are enlarged (Lanczos) before placing
 EMU_PER_PT = 12700
 
 
@@ -112,6 +113,7 @@ class Figure:
     problem: str | None = None
     with_key: bool = False
     credit: str | None = None  # licence credit for a reused figure; replaces the footer on its slide
+    params: dict = field(default_factory=dict)  # drawing values for a concept drawer (computed in code)
 
 
 @dataclass
@@ -235,7 +237,7 @@ def expand(lesson: Lesson, solved: dict, models: dict) -> list[VSlide]:
             figure = None
             if s.diagram:
                 dg = diagrams[s.diagram]
-                figure = Figure(dg.kind, dg.caption, dg.problem, credit=dg.credit)
+                figure = Figure(dg.kind, dg.caption, dg.problem, credit=dg.credit, params=dict(dg.params))
             out.append(VSlide(s.id, layout_for(s), s.title, notes, s.minutes, s.subtitle, s.stage,
                               [resolve_item(i, solved) for i in s.body], figure))
             continue
@@ -384,16 +386,20 @@ def draw_figure(fig: Figure, models: dict, solved: dict, box: d.Box, stem: Path)
         return figures.fbd(models[fig.problem], solved[fig.problem], box, stem, with_key=fig.with_key)
     if fig.kind.startswith("concept:"):
         name = fig.kind.split(":", 1)[1]
-        drawer = figures.CONCEPTS.get(name) or concepts.CONCEPT_DRAWERS[name]
-        return drawer(box, stem)
+        drawer = figures.CONCEPTS.get(name) or rigid.DRAWERS.get(name) or concepts.CONCEPT_DRAWERS[name]
+        return drawer(box, stem, **fig.params) if fig.params else drawer(box, stem)
     raise KeyError(f"unknown diagram kind {fig.kind}")
 
 
 def flat_png(src: Path, stem: Path) -> Path:
-    """A reused figure, flattened onto white (book PNGs are often transparent)."""
+    """A reused figure, flattened onto white (book PNGs are often transparent). Small web figures are enlarged
+    smoothly so the slide does not show blocky pixels."""
     out = stem.with_suffix(".png")
     out.parent.mkdir(parents=True, exist_ok=True)
     im = Image.open(src).convert("RGBA")
+    if im.width < MIN_FIGURE_PX:
+        k = MIN_FIGURE_PX / im.width
+        im = im.resize((MIN_FIGURE_PX, round(im.height * k)), Image.Resampling.LANCZOS)
     bg = Image.new("RGB", im.size, (255, 255, 255))
     bg.paste(im, mask=im.split()[3])
     bg.save(out)
@@ -485,7 +491,7 @@ def build_deck(lesson: Lesson, template: Path, out_path: Path, work_dir: Path) -
         if ps.layout == d.LAYOUT_TITLE:
             set_text(placeholder(slide, d.IDX_TITLE), lesson.title)
             set_text(placeholder(slide, d.IDX_COURSE), lesson.course.title.replace(" - ", " \u2013 "))
-            set_text(placeholder(slide, d.IDX_WEEK), f"Week {lesson.week}")
+            set_text(placeholder(slide, d.IDX_WEEK), lesson.tag or f"Week {lesson.week}")
             set_text(placeholder(slide, d.IDX_INSTRUCTOR), lesson.course.instructor)
         else:
             set_text(placeholder(slide, d.IDX_TITLE), title)

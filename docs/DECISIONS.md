@@ -214,3 +214,11 @@ on this PC (`engine/up1.py`), so no lesson text leaves for a search. openstax.or
 the book may not be put into AI tools without OpenStax's permission; the LibreTexts copy still states CC BY 4.0
 with no such clause, and a CC licence cannot be withdrawn from copies already released under it. Chad chose to use
 the LibreTexts copy only, credited "OpenStax, via LibreTexts, CC BY 4.0"; nothing is taken from openstax.org.
+
+## 2026-12-20: University Physics section decks are written as code
+Each section is a module in `engine/up1_decks/` that builds the lesson spec; `scripts/build_up1.py` writes the spec
+to `specs/up1/`, the deck to `assets/up1/decks/<NN Chapter>/`, and renders to `dev-data/up1/`. Every number is
+computed in the module (with a second-method assert where there is an answer). Book figures are used only where
+they help and are legible; each gets a credit naming the figure number and the change (enlarged, cropped). Book
+diagrams that are not to scale are redrawn in code (`engine/rigid.py`), to scale. Title slides show "Section N.M"
+(new optional `tag`) instead of a week. Small web figures are enlarged with Lanczos before placing.

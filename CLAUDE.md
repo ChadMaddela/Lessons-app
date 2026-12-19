@@ -60,6 +60,7 @@ The full approved design is in `PROMPT.md`. Follow it; if it has a serious probl
 - Phase 3: `node scripts\ui_check_exam.mjs 1 dev-data\phase3\ui`; `scripts\phase3_problems.py` (20 problems for `statics-checker`)
 - Phase 4: `scripts\make_fake_syllabi.py` then `scripts\score_syllabi.py`; `node scripts\ui_check_syllabus.mjs dev-data\syllabi\obe_table.pdf dev-data\phase4\ui`
 - Phase 5: `scripts\phase5_seed.py lesson` then `scripts\phase5_seed.py draft <id>` (fake network); `node scripts\ui_check_draft.mjs dev-data\phase5\ui`; privacy tests are in `core/tests/test_privacy.py`
+- University Physics decks: `scripts\build_up1.py [12.02 ...]` (one module per section in `engine/up1_decks/`)
 - Long Python runs: wrap in `Start-Job` + `Wait-Job -Timeout` so a hang is noticed
 
 ## Design
