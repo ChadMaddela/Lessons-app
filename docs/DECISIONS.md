@@ -222,3 +222,10 @@ computed in the module (with a second-method assert where there is an answer). B
 they help and are legible; each gets a credit naming the figure number and the change (enlarged, cropped). Book
 diagrams that are not to scale are redrawn in code (`engine/rigid.py`), to scale. Title slides show "Section N.M"
 (new optional `tag`) instead of a week. Small web figures are enlarged with Lanczos before placing.
+
+## 2026-12-20: Width check, chapter data files, drawers with parameters
+The overflow check now also measures width (PowerPoint COM, 10 pt tolerance; slide number and footer skipped):
+a clipped boxed equation in 12.03 passed the height-only check. Book constants (moduli, unit factors) live in
+`assets/up1/data/chNN.json` with their source, so decks compute from data, not typed numbers. Concept drawers take
+`params` from the spec (`Diagram.params`); stress/strain drawings are in `engine/elastic.py`. Book photos with
+third-party credits are skipped even on CC BY pages.

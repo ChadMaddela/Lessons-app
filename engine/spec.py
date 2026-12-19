@@ -105,7 +105,7 @@ class Diagram(Strict):
     caption: str
     problem: str | None = None
     credit: str | None = None  # licence credit line; shown in the footer of the slide that uses the figure
-    params: dict[str, float | str | bool] = {}  # values for a concept drawer, computed in code (e.g. to scale)
+    params: dict[str, float | str | bool | list] = {}  # values for a concept drawer, computed in code (e.g. to scale)
 
     @model_validator(mode="after")
     def _image_needs_credit(self):

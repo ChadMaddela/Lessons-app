@@ -1,0 +1,476 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 12,
+ "tag": "Section 12.4",
+ "title": "Stress, Strain, and Elastic Modulus (Part 1)",
+ "minutes": 45,
+ "outcomes": [
+  "Tell tension from compression.",
+  "Work out stress and strain.",
+  "Use Young's modulus to find a stretch."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 19
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 19
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "layout": "title",
+   "title": "Stress, Strain, and Elastic Modulus (Part 1)",
+   "minutes": 2,
+   "notes": "• Discuss: so far bodies were rigid. Real bodies stretch and squash a little.\n• Ask: what happens to a rubber band when you pull it?\n• Simply: today we measure how much things stretch."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "layout": "content",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "body": [
+    {
+     "text": "Tell tension from compression."
+    },
+    {
+     "text": "Work out stress and strain."
+    },
+    {
+     "text": "Use Young’s modulus to find how much a rod stretches."
+    }
+   ],
+   "notes": "• Discuss: three ideas, two examples, one for you.\n• Ask: have you seen a rope stretch under a load?\n• Simply: push or pull, how hard, how much it changes."
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "layout": "content_diagram",
+   "title": "Tension and compression",
+   "diagram": "d_tension",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "Tension: forces pull the ends apart; the rod gets longer.",
+     "claim": "c_tc"
+    },
+    {
+     "text": "Compression: forces push the ends together; it gets shorter.",
+     "claim": "c_tc"
+    },
+    {
+     "text": "The change, $\\Delta L$, is usually tiny compared with $L_0$."
+    }
+   ],
+   "notes": "• Discuss: a hanging rod is in tension; a pillar under a statue is in compression.\n• Ask: is a rope holding a bucket in tension or compression? (Tension.)\n• Simply: pulled is tension, squashed is compression."
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "layout": "content",
+   "title": "Stress: force on each square metre",
+   "minutes": 4,
+   "body": [
+    {
+     "text": "Stress is the force divided by the area it acts across:",
+     "claim": "c_stress"
+    },
+    {
+     "eq": "\\text{stress} = \\frac{F_{\\perp}}{A}"
+    },
+    {
+     "text": "$F_{\\perp}$ is perpendicular to the area $A$.",
+     "level": 1
+    },
+    {
+     "text": "Unit: pascal, 1 Pa = 1 N/m². Real stresses are in MPa or GPa.",
+     "claim": "c_pa"
+    }
+   ],
+   "notes": "• Discuss: the same force on a thinner rod gives a bigger stress.\n• Ask: why does a sharp knife cut better? (Small area, big stress.)\n• Simply: stress is how concentrated the force is."
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "layout": "content",
+   "title": "Strain: how much it changes",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "Strain is the change in length divided by the original length:",
+     "claim": "c_strain"
+    },
+    {
+     "eq": "\\text{strain} = \\frac{\\Delta L}{L_0}"
+    },
+    {
+     "text": "Strain has no unit: it is a ratio, often a tiny decimal."
+    }
+   ],
+   "notes": "• Discuss: the same 1 mm stretch is a smaller strain on a longer rod.\n• Ask: does a long rod or a short rod stretch more under the same stress? (The long one.)\n• Simply: strain is the stretch as a fraction."
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "layout": "content",
+   "title": "Young’s modulus",
+   "minutes": 4,
+   "body": [
+    {
+     "text": "For small changes, stress is proportional to strain:",
+     "claim": "c_young"
+    },
+    {
+     "eq": "Y = \\frac{F_{\\perp}/A}{\\Delta L / L_0}"
+    },
+    {
+     "text": "Rearranged to find the stretch:"
+    },
+    {
+     "eq": "\\Delta L = \\frac{F_{\\perp}\\,L_0}{A\\,Y}"
+    }
+   ],
+   "notes": "• Discuss: Y is a property of the material, not of the shape.\n• Ask: which makes ΔL bigger: more force or more area? (More force.)\n• Simply: stiff materials have a big Y and stretch little."
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "layout": "content",
+   "title": "Typical values of Y",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "Steel: 200 GPa. Iron: 210 GPa.",
+     "claim": "c_values"
+    },
+    {
+     "text": "Copper: 110 GPa. Aluminum: 70 GPa.",
+     "claim": "c_values"
+    },
+    {
+     "text": "Concrete: 20 GPa. Hardwood: 15 GPa.",
+     "claim": "c_values"
+    },
+    {
+     "text": "1 GPa = $10^9$ Pa. Approximate values from the book’s table.",
+     "level": 1
+    }
+   ],
+   "notes": "• Discuss: steel’s Y is 10 times concrete’s.\n• Ask: why do engineers put steel bars inside concrete? (Steel carries tension well.)\n• Simply: bigger number, stiffer material."
+  },
+  {
+   "id": "k06",
+   "section": "concepts",
+   "layout": "content",
+   "title": "Bending mixes the two",
+   "minutes": 2,
+   "body": [
+    {
+     "text": "A diving board bent down by a diver stretches on top and squashes underneath.",
+     "claim": "c_bend"
+    },
+    {
+     "text": "The middle layer barely changes."
+    },
+    {
+     "text": "I-beams put most material at the top and bottom, where stress is largest."
+    }
+   ],
+   "notes": "• Discuss: bend a foam ruler and watch the marks on each face.\n• Ask: a shelf held at both ends sags in the middle: which face is in tension? (The bottom.)\n• Simply: bending is tension on one side, compression on the other."
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "layout": "content",
+   "title": "Example 1: stretching a steel rod",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "A 2.0 m steel rod with cross-section 0.30 cm² holds a 550 kg platform."
+    },
+    {
+     "text": "Steel: $Y = 2.0 \\times 10^{11}$ Pa. Ignore the rod’s weight."
+    },
+    {
+     "text": "Find the stress in the rod and how much it stretches."
+    }
+   ],
+   "notes": "• Discuss: the book’s Example 12.4.2. Convert the area first: 1 cm² = 10⁻⁴ m².\n• Ask: tension or compression? (Tension: the rod holds the platform up.)\n• Simply: find F, divide by A, then use Y."
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "layout": "content",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "body": [
+    {
+     "eq": "F = m g = 550(9.80) = 5.39 \\times 10^{3}\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\text{stress} = \\frac{F}{A} = \\frac{5.39 \\times 10^{3}}{3.0 \\times 10^{-5}} = 1.8 \\times 10^{8}\\;\\mathrm{Pa}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta L = \\frac{\\text{stress}}{Y}\\,L_0 = 1.8 \\times 10^{-3}\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "About 1.8 mm: small, as expected for steel."
+    }
+   ],
+   "notes": "• Discuss: the strain is 9.0 \\times 10^{-4}; multiply by the length to get ΔL.\n• Ask: would an aluminum rod stretch more or less? (More: smaller Y.)\n• Simply: a heavy load, a thin rod, still only millimetres."
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "layout": "content",
+   "title": "Example 2: stress in a pillar",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "A 10,000 N sculpture sits on a granite pillar of area 0.20 m²."
+    },
+    {
+     "text": "Granite: density 2700 kg/m³, $Y = 4.5 \\times 10^{10}$ Pa."
+    },
+    {
+     "text": "Find the stress 3.0 m below the top, and the strain of that top part."
+    }
+   ],
+   "notes": "• Discuss: the book’s Example 12.4.1. The pillar’s own weight adds to the load lower down.\n• Ask: is the stress bigger at the top or at the bottom? (The bottom.)\n• Simply: each layer holds up everything above it."
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "layout": "content",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "body": [
+    {
+     "text": "Weight of the top 3.0 m of pillar: $\\rho A h g = 1.59 \\times 10^{4}$ N."
+    },
+    {
+     "eq": "N = 10,000 + 1.59 \\times 10^{4} = 2.59 \\times 10^{4}\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\text{stress} = \\frac{N}{A} = 1.3 \\times 10^{5}\\;\\mathrm{Pa}",
+     "answer": true
+    },
+    {
+     "eq": "\\text{strain} = \\frac{\\text{stress}}{Y} = 2.9 \\times 10^{-6}",
+     "answer": true
+    }
+   ],
+   "notes": "• Discuss: the strain uses the stress at the cut, as the book does: a good estimate.\n• Ask: is this strain big enough to see? (No: millionths.)\n• Simply: stone pillars barely squash."
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "layout": "content",
+   "title": "Your turn: a stretched wire",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "A 2.0 m steel wire stretches 1.0 mm under a load."
+    },
+    {
+     "text": "Find the strain, then the stress. Steel: $Y = 2.0 \\times 10^{11}$ Pa."
+    }
+   ],
+   "notes": "• Discuss: the book’s exercise after Example 12.4.2, plus a stress step.\n• Ask: what unit does strain have? (None.)\n• Simply: change over original, then times Y."
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "layout": "content",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "body": [
+    {
+     "eq": "\\text{strain} = \\frac{1.0 \\times 10^{-3}}{2.0} = 5.0 \\times 10^{-4}",
+     "answer": true
+    },
+    {
+     "eq": "\\text{stress} = Y \\times \\text{strain} = 1.0 \\times 10^{8}\\;\\mathrm{Pa}",
+     "answer": true
+    }
+   ],
+   "notes": "• Discuss: convert mm to m before dividing.\n• Ask: is this stress large for steel? (It is a real working stress.)\n• Simply: tiny strain, big stress, because steel is stiff."
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "layout": "summary",
+   "title": "Summary",
+   "minutes": 2,
+   "body": [
+    {
+     "text": "Stress = force ÷ area (Pa); strain = change ÷ original length (no unit)."
+    },
+    {
+     "text": "Young’s modulus: $Y$ = stress ÷ strain."
+    },
+    {
+     "text": "Stretch: $\\Delta L = F L_0 / (A Y)$."
+    },
+    {
+     "text": "Bending: tension on one side, compression on the other."
+    }
+   ],
+   "notes": "• Ask: which material in the table is stiffest? (Steel and iron.)\n• Discuss: next, section 12.5: squeezing from all sides, and shearing.\n• Simply: stiffness tells us how little something stretches."
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "layout": "references",
+   "title": "References",
+   "minutes": 1,
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0). Moduli are the book’s approximate values; examples are the book’s Examples 12.4.1 and 12.4.2.\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_tc",
+   "text": "Tensile forces lengthen an object; compressive forces shorten it.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_stress",
+   "text": "Stress is the perpendicular force per unit area.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_pa",
+   "text": "The SI unit of stress is the pascal, 1 Pa = 1 N/m^2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_strain",
+   "text": "Tensile or compressive strain is the change in length over the original length.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_young",
+   "text": "In the linear range, stress is proportional to strain; the constant is Young's modulus Y.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_values",
+   "text": "Approximate Young's moduli (GPa, from the book's table): steel 200, iron 210, copper 110, aluminum 70, concrete 20, hardwood 15.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_bend",
+   "text": "In bending, one side of a beam is in tension and the other in compression.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_tension",
+   "kind": "concept:rod_axial",
+   "caption": "A rod of original length L0 pulled by equal forces F at each end grows longer by Delta L.",
+   "params": {
+    "mode": "tension"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 12.4, stress, strain, and elastic modulus (part 1)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/12%3A_Static_Equilibrium_and_Elasticity/12.04%3A_Stress_Strain_and_Elastic_Modulus_(Part_1)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

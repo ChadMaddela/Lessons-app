@@ -1,0 +1,9 @@
+{
+ "source": "University Physics Volume 1 (Ling, Sanny & Moebs), LibreTexts copy, CC BY 4.0. Moduli: section 12.4, Table 12.4.1 (approximate elastic moduli). Ultimate stress: section 12.6. psi and atm conversions: section 12.4; lb and inch: standard definitions.",
+ "checked": "2026-12-20",
+ "young_GPa": {"aluminum": 70, "brass": 90, "concrete": 20, "copper": 110, "granite": 45, "iron": 210, "steel": 200, "hardwood": 15},
+ "bulk_GPa": {"aluminum": 75, "copper": 140, "granite": 45, "iron": 160, "steel": 160, "water": 2.2, "mercury": 25},
+ "shear_GPa": {"aluminum": 25, "copper": 44, "granite": 20, "iron": 77, "steel": 75},
+ "ultimate_stress_Pa": {"aluminum": 2.2e8, "steel_up_to": 2.0e9},
+ "units": {"psi_Pa": 6895, "atm_Pa": 1.013e5, "atm_psi": 14.7, "lb_N": 4.448, "in_m": 0.0254}
+}

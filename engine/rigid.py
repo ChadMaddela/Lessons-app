@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
+from matplotlib.patches import Circle, FancyArrowPatch, Polygon, Rectangle
 
 from engine import design as d
 from engine.diagrams import ANGLE_PT, LABEL_PT, Canvas, c
@@ -117,4 +117,73 @@ def two_support_beam(box: d.Box, stem: Path, d_len: float, x: float, front: str,
     return cv.save(stem)
 
 
-DRAWERS = {"lever_arm": lever_arm, "torque_signs": torque_signs, "two_support_beam": two_support_beam}
+def _dim(cv: Canvas, a: float, b: float, y: float, text: str) -> None:
+    cv.ax.add_patch(FancyArrowPatch((a, y), (b, y), arrowstyle="<|-|>,head_length=7,head_width=2.5",
+                                    mutation_scale=1, color=c(d.GRAPHITE), lw=1.0, zorder=3))
+    cv.label(((a + b) / 2, y - 0.22), text, ANGLE_PT, d.GRAPHITE)
+
+
+def beam_loads(box: d.Box, stem: Path, length: float, loads: list, pivot: float | None = None,
+               dims: list | None = None, fulcrum: float | None = None, hinge: float | None = None,
+               left_label: str = "", right_label: str = "") -> tuple[Path, Path]:
+    """A horizontal beam (to scale) with vertical point forces. loads: [x, "up"|"down", label]; dims: [a, b, label]
+    in beam units; pivot rings a point; fulcrum draws a wedge under a point; hinge draws a hinge at a point."""
+    n_dims = len(dims or [])
+    below = 1.3 + 0.5 * n_dims + 0.3  # room for down arrows, then one row per dimension
+    cv = Canvas(box.width, box.height, origin=(0.6, max(below, box.height * 0.45)))
+    k = (box.width - 1.2) / length
+    cv.line((0, 0), (length * k, 0), d.BLUE, 5, z=3)
+    for x, way, text in loads:
+        px = x * k
+        _dot(cv, (px, 0))
+        if way == "up":
+            cv.force((px, 0), (px, 1.1), d.CARDINAL)
+            cv.label((px, 1.33), text, ANGLE_PT)
+        else:
+            cv.force((px, 0), (px, -0.9), d.CARDINAL)
+            cv.label((px, -1.12), text, ANGLE_PT)
+    if fulcrum is not None:
+        fx = fulcrum * k
+        cv.ax.add_patch(Polygon([(fx, -0.07), (fx - 0.22, -0.45), (fx + 0.22, -0.45)], closed=True,
+                                facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=2))
+    if hinge is not None:
+        _hinge(cv, (hinge * k, 0))
+    if pivot is not None:
+        cv.ax.add_patch(Circle((pivot * k, 0), 0.22, fill=False, edgecolor=c(d.CARDINAL), lw=2, zorder=6))
+    if left_label:
+        cv.label((-0.1, 0.35), left_label, ANGLE_PT, d.GRAPHITE, ha="right")
+    if right_label:
+        cv.label((length * k + 0.1, 0.35), right_label, ANGLE_PT, d.GRAPHITE, ha="left")
+    for i, (a, b, text) in enumerate(dims or []):
+        _dim(cv, a * k, b * k, -1.5 - 0.5 * i, text)
+    return cv.save(stem)
+
+
+def ladder(box: d.Box, stem: Path, angle: float) -> tuple[Path, Path]:
+    """A uniform ladder against a smooth wall at `angle` degrees to the floor: wall push F, floor normal N,
+    floor friction f, weight w at the middle."""
+    cv = Canvas(box.width, box.height, origin=(0.4, 0.6))
+    rad = math.radians(angle)
+    length = min((box.height - 1.3) / math.sin(rad), (box.width - 1.6) / math.cos(rad))
+    xw = 0.3 + length * math.cos(rad)
+    base, top = (0.3, 0.0), (xw, length * math.sin(rad))
+    cv.line((-0.3, 0), (xw + 0.4, 0), d.GRAPHITE, 1.5)
+    cv.line((xw + 0.05, 0), (xw + 0.05, top[1] + 0.5), d.GRAPHITE, 1.5)
+    _bar(cv, base, top, half=0.07)
+    mid = ((base[0] + top[0]) / 2, (base[1] + top[1]) / 2)
+    _dot(cv, mid)
+    cv.force(top, add(top, (-1.0, 0)), d.CARDINAL)
+    cv.label(add(top, (-1.25, 0.0)), "$F$", LABEL_PT)
+    cv.force(base, add(base, (0, 1.1)), d.CARDINAL)
+    cv.label(add(base, (-0.3, 0.95)), "$N$", LABEL_PT)
+    cv.force(base, add(base, (0.9, 0)), d.CARDINAL)
+    cv.label(add(base, (0.95, -0.3)), "$f$", LABEL_PT)
+    cv.force(mid, add(mid, (0, -1.0)), d.CARDINAL)
+    cv.label(add(mid, (0.3, -0.85)), "$w$", LABEL_PT)
+    cv.angle(base, 0, angle, r"$\beta$")
+    cv.label((xw + 0.25, top[1] * 0.5), "smooth\nwall", ANGLE_PT, d.GRAPHITE, ha="left")
+    return cv.save(stem)
+
+
+DRAWERS = {"lever_arm": lever_arm, "torque_signs": torque_signs, "two_support_beam": two_support_beam,
+           "beam_loads": beam_loads, "ladder": ladder}

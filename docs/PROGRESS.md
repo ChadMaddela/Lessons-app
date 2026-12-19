@@ -134,4 +134,8 @@ Started with the 12.02 sample for approval before the other 110.
   car diagrams drawn in code, full algebra, 3 s.f., sign rule on the slides) and most should-fix items (own torque,
   lever-arm and sign drawings; cropped tipping figure; CG/CM; pivot defined; figure-numbered credits; a "your turn"
   seesaw). Not done: a fixed class length per section deck (no target set yet).
-Waiting for: Chad's approval of the 12.02 style before the other 110.
+- 2026-12-20: 12.02 style approved. Built 12.03 (17 slides), 12.04 (16), 12.05 (16), 12.06 (15); all checks
+  pass (now with the width check), every slide looked at; fixed literal "m^2" units, s.f., an unlabelled stick
+  weight, a clipped axis label, and gave each stress-strain slide its own ringed point. 82 tests OK;
+  `build_sample.py` still passes. Not yet: the app lists these decks for approval (needs an import step).
+Waiting for: Chad's go-ahead for the next chapter.

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from engine.up1_decks import s12_02
+from engine.up1_decks import s12_02, s12_03, s12_04, s12_05, s12_06
 
-SECTIONS = {m.ID: m for m in (s12_02,)}
+SECTIONS = {m.ID: m for m in (s12_02, s12_03, s12_04, s12_05, s12_06)}
 
 
 def available() -> list[str]:

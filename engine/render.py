@@ -14,6 +14,9 @@ import win32com.client
 
 MSO_TRUE = -1
 OVERFLOW_TOLERANCE_PT = 1.0
+# Wrapped lines can end a few points past the box (trailing space, italic overhang) and still look right;
+# an equation too wide to wrap runs far past it (a clipped one measured 162 pt).
+WIDTH_TOLERANCE_PT = 10.0
 
 
 @dataclass
@@ -49,6 +52,13 @@ def render_deck(pptx: Path, out_dir: Path, width_px: int = 1920) -> RenderReport
                 if needed > shape.Height + OVERFLOW_TOLERANCE_PT:
                     report.overflows.append(
                         f"slide {index}, '{shape.Name}': text needs {needed:.0f} pt, box is {shape.Height:.0f} pt"
+                    )
+                # a wide equation cannot wrap, so it runs off the side instead: measure the width too
+                wide = frame.TextRange.BoundLeft + frame.TextRange.BoundWidth - shape.Left
+                small_print = shape.Name.startswith(("Slide number", "Footer"))  # right-aligned digits sit on the edge
+                if not small_print and wide > shape.Width + WIDTH_TOLERANCE_PT:
+                    report.overflows.append(
+                        f"slide {index}, '{shape.Name}': text runs {wide - shape.Width:.0f} pt past the right edge"
                     )
     finally:
         if pres is not None:

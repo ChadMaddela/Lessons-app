@@ -6,11 +6,42 @@ LibreTexts copy with a credit line; every number on a slide is computed here, ne
 
 from __future__ import annotations
 
+import json
+import math
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
 from engine import up1
+
+DATA = Path(__file__).resolve().parents[2] / "assets" / "up1" / "data"
 
 CREDIT = "Ling, Sanny & Moebs, University Physics Vol. 1, OpenStax, via LibreTexts, CC BY 4.0"
 BOOK_REF = "up1"
 SECTION_REF = "up1_section"
+
+
+def data(chapter: int) -> dict:
+    """Book values (moduli, strengths, conversions) for a chapter, stored with their source in assets/up1/data."""
+    return json.loads((DATA / f"ch{chapter}.json").read_text(encoding="utf-8"))
+
+
+def sf(v: float, digits: int = 3) -> str:
+    """Plain decimal with `digits` significant figures, rounded half up: 1927.3 -> "1930", 0.3769 -> "0.377"."""
+    if v == 0:
+        return "0"
+    exp = math.floor(math.log10(abs(v)))
+    step = Decimal(1).scaleb(exp - digits + 1)
+    r = Decimal(repr(v)).quantize(step, rounding=ROUND_HALF_UP)
+    return f"{r:.{max(0, digits - 1 - exp)}f}"
+
+
+def sci(v: float, digits: int = 3) -> str:
+    """LaTeX scientific notation with `digits` significant figures, e.g. 1.80 \\times 10^{8}."""
+    exp = math.floor(math.log10(abs(v)))
+    mant = sf(v / 10 ** exp, digits)
+    if mant.startswith("10"):  # rounding carried into the next power, e.g. 9.996 -> 10.0
+        exp, mant = exp + 1, sf(v / 10 ** (exp + 1), digits)
+    return mant if exp == 0 else f"{mant} \\times 10^{{{exp}}}"
 
 
 def number(section_id: str) -> str:

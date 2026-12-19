@@ -1,0 +1,529 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 12,
+ "tag": "Section 12.5",
+ "title": "Stress, Strain, and Elastic Modulus (Part 2)",
+ "minutes": 44,
+ "outcomes": [
+  "Use the bulk modulus.",
+  "Use compressibility for liquids.",
+  "Use the shear modulus."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Bulk stress",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Bulk example",
+   "minutes": 14
+  },
+  {
+   "id": "concepts2",
+   "title": "Shear stress",
+   "minutes": 7
+  },
+  {
+   "id": "example2",
+   "title": "Practice",
+   "minutes": 5
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "layout": "title",
+   "title": "Stress, Strain, and Elastic Modulus (Part 2)",
+   "minutes": 2,
+   "notes": "• Discuss: last time we pulled and pushed along a rod. Today: squeezing from all sides, and sliding layers.\n• Ask: what happens to a sponge squeezed in your fist?\n• Simply: two new ways to deform a body."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "layout": "content",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "body": [
+    {
+     "text": "Use the bulk modulus to find a change in volume."
+    },
+    {
+     "text": "Use compressibility for liquids."
+    },
+    {
+     "text": "Use the shear modulus to find how far a body leans."
+    }
+   ],
+   "notes": "• Discuss: same pattern as Young’s modulus: stress = modulus × strain.\n• Ask: which is easier to squash: water or steel? (Water, but only a little.)\n• Simply: three kinds of stress, one pattern."
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "layout": "content",
+   "title": "Three kinds of stress",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "Tension or compression: along one line. Modulus $Y$.",
+     "claim": "c_kinds"
+    },
+    {
+     "text": "Bulk: equal push on every face. Modulus $B$.",
+     "claim": "c_kinds"
+    },
+    {
+     "text": "Shear: forces sideways, along the faces. Modulus $S$.",
+     "claim": "c_kinds"
+    },
+    {
+     "text": "All three follow one rule:"
+    },
+    {
+     "eq": "\\text{stress} = \\text{modulus} \\times \\text{strain}"
+    }
+   ],
+   "notes": "• Discuss: each modulus is stress over strain, so each has units of Pa.\n• Ask: which kind acts on a submarine deep in the sea? (Bulk.)\n• Simply: pull, squeeze, or slide."
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "layout": "content_diagram",
+   "title": "Bulk stress and bulk strain",
+   "diagram": "d_bulk",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "Bulk stress: the extra pressure $\\Delta p$ on every face.",
+     "claim": "c_bulk"
+    },
+    {
+     "text": "Bulk strain: the fractional change in volume.",
+     "claim": "c_bulk"
+    },
+    {
+     "eq": "\\text{bulk strain} = \\frac{\\Delta V}{V_0}"
+    }
+   ],
+   "notes": "• Discuss: pressure is force per area, so it is a stress.\n• Ask: does the shape change? (No, only the size.)\n• Simply: squeeze evenly, it shrinks evenly."
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "layout": "content",
+   "title": "Bulk modulus",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "Bulk modulus: extra pressure over bulk strain.",
+     "claim": "c_B"
+    },
+    {
+     "eq": "B = -\\,\\Delta p\\,\\frac{V_0}{\\Delta V}"
+    },
+    {
+     "text": "The minus sign: more pressure makes $\\Delta V$ negative, so $B$ stays positive."
+    },
+    {
+     "text": "Steel: 160 GPa. Aluminum: 75 GPa. Water: 2.2 GPa.",
+     "level": 1,
+     "claim": "c_Bvalues"
+    }
+   ],
+   "notes": "• Discuss: liquids have a bulk modulus too; they resist squeezing.\n• Ask: which has the smallest B in the list? (Water.)\n• Simply: big B, hard to squash."
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "layout": "content",
+   "title": "Compressibility",
+   "minutes": 2,
+   "body": [
+    {
+     "text": "For liquids we often use compressibility, the inverse of $B$:",
+     "claim": "c_k"
+    },
+    {
+     "eq": "k = \\frac{1}{B} = -\\frac{\\Delta V / V_0}{\\Delta p}"
+    },
+    {
+     "text": "Water: $k = 4.6 \\times 10^{-5}$ per atm."
+    }
+   ],
+   "notes": "• Discuss: one extra atmosphere shrinks water by the fraction 4.6 \\times 10^{-5}: tiny.\n• Ask: why do hydraulic machines use oil? (It hardly squashes, so it passes force on.)\n• Simply: big k, easy to squash."
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "layout": "content_diagram",
+   "title": "Example 1: a hydraulic press",
+   "diagram": "d_press",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "A press holds 250 L of oil."
+    },
+    {
+     "text": "Its pressure rises by 2300 psi."
+    },
+    {
+     "text": "Oil: $k = 2.0 \\times 10^{-5}$ per atm."
+    },
+    {
+     "text": "Find the bulk strain and how much the oil’s volume drops."
+    }
+   ],
+   "notes": "• Discuss: the book’s Example 12.5.1. 1 atm = 14.7 psi.\n• Ask: which formula links k to the strain? (strain = −k Δp.)\n• Simply: convert to atm, multiply by k, then by the volume."
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "layout": "content",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "body": [
+    {
+     "eq": "\\Delta p = \\frac{2300\\;\\mathrm{psi}}{14.7\\;\\mathrm{psi/atm}} = 156\\;\\mathrm{atm}"
+    },
+    {
+     "text": "In SI units that is $1.59 \\times 10^{7}$ Pa."
+    },
+    {
+     "eq": "\\frac{\\Delta V}{V_0} = -k\\,\\Delta p = -3.1 \\times 10^{-3}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta V = (-3.1 \\times 10^{-3})(250\\;\\mathrm{L}) = -0.78\\;\\mathrm{L}",
+     "answer": true
+    },
+    {
+     "text": "The minus sign means the oil’s volume drops by 0.78 L."
+    }
+   ],
+   "notes": "• Discuss: the volume drops by this amount; the sign is a decrease.\n• Ask: is the drop big compared with the whole tank? (No, well under one percent.)\n• Simply: oil barely shrinks, so the press works."
+  },
+  {
+   "id": "k05",
+   "section": "concepts2",
+   "layout": "content_diagram",
+   "title": "Shear stress and shear strain",
+   "diagram": "d_shear",
+   "minutes": 4,
+   "body": [
+    {
+     "text": "Shear: equal, opposite forces along two faces.",
+     "claim": "c_shear"
+    },
+    {
+     "eq": "\\text{shear stress} = \\frac{F_{\\parallel}}{A}"
+    },
+    {
+     "eq": "\\text{shear strain} = \\frac{\\Delta x}{L_0}"
+    },
+    {
+     "text": "$\\Delta x$: how far the top slides; $L_0$: the height.",
+     "level": 1
+    }
+   ],
+   "notes": "• Discuss: push the top of a thick book sideways while the bottom stays put.\n• Ask: which force keeps the bottom from sliding? (Friction from the table.)\n• Simply: the block leans over."
+  },
+  {
+   "id": "k06",
+   "section": "concepts2",
+   "layout": "content",
+   "title": "Shear modulus",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "Shear modulus: shear stress over shear strain.",
+     "claim": "c_S"
+    },
+    {
+     "eq": "S = \\frac{F_{\\parallel}/A}{\\Delta x / L_0}"
+    },
+    {
+     "text": "Steel: 75 GPa. Copper: 44 GPa. Aluminum: 25 GPa.",
+     "claim": "c_Svalues"
+    },
+    {
+     "text": "Liquids and gases have no shear modulus: they flow.",
+     "claim": "c_fluid"
+    }
+   ],
+   "notes": "• Discuss: S is smaller than Y for the same metal: sliding layers is easier than stretching.\n• Ask: why can’t you lean a glass of water over? (Water flows; it has no S.)\n• Simply: big S, hard to make lean."
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "layout": "content",
+   "title": "Example 2: a wobbly bookshelf",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "An old bookshelf is 180.0 cm tall; its top is 30.0 cm × 90.0 cm."
+    },
+    {
+     "text": "A 50.0 N sideways push on the top makes it lean 15.0 cm."
+    },
+    {
+     "text": "Find the shear stress, the shear strain and the shear modulus."
+    }
+   ],
+   "notes": "• Discuss: the book’s Example 12.5.2. The books’ weight is not part of the shear.\n• Ask: which area does the push act along? (The top face.)\n• Simply: stress, strain, then divide."
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "layout": "content",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "body": [
+    {
+     "eq": "\\text{stress} = \\frac{50.0}{0.270\\;\\mathrm{m}^{2}} = 185\\;\\mathrm{Pa}"
+    },
+    {
+     "eq": "\\text{strain} = \\frac{15.0}{180.0} = 0.0833"
+    },
+    {
+     "eq": "S = \\frac{\\text{stress}}{\\text{strain}} = 2.22 \\times 10^{3}\\;\\mathrm{Pa}",
+     "answer": true
+    }
+   ],
+   "notes": "• Discuss: compare with steel’s S in gigapascals: this shelf is very floppy.\n• Ask: why so small? (It is a loose frame, not a solid block.)\n• Simply: an easy lean means a small S."
+  },
+  {
+   "id": "y01",
+   "section": "example2",
+   "layout": "content",
+   "title": "Your turn: squeezing steel",
+   "minutes": 3,
+   "body": [
+    {
+     "text": "A steel cube of volume 1.0 m³ has faces of 1.0 m²."
+    },
+    {
+     "text": "The force on every face rises by $1.0 \\times 10^{7}$ N."
+    },
+    {
+     "text": "Find the change in volume. Steel: $B = 1.6 \\times 10^{11}$ Pa."
+    }
+   ],
+   "notes": "• Discuss: the book’s exercise after Example 12.5.1.\n• Ask: what is the extra pressure? (Force over area.)\n• Simply: Δp, then ΔV = −V₀ Δp / B."
+  },
+  {
+   "id": "y02",
+   "section": "example2",
+   "layout": "content",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "body": [
+    {
+     "eq": "\\Delta p = \\frac{1.0 \\times 10^{7}}{1.0} = 1.0 \\times 10^{7}\\;\\mathrm{Pa}"
+    },
+    {
+     "eq": "\\Delta V = -\\frac{V_0\\,\\Delta p}{B} = -6.3 \\times 10^{-5}\\;\\mathrm{m}^{3}",
+     "answer": true
+    },
+    {
+     "text": "That is 63 cm³ from a whole cubic metre."
+    }
+   ],
+   "notes": "• Discuss: the minus sign means the volume went down.\n• Ask: could you see this change? (No.)\n• Simply: steel hardly squashes at all."
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "layout": "summary",
+   "title": "Summary",
+   "minutes": 2,
+   "body": [
+    {
+     "text": "Bulk: $B = -\\Delta p\\,V_0/\\Delta V$; compressibility $k = 1/B$."
+    },
+    {
+     "text": "Shear: $S = (F_{\\parallel}/A)/(\\Delta x/L_0)$."
+    },
+    {
+     "text": "Every modulus is stress ÷ strain, in pascals."
+    },
+    {
+     "text": "Fluids resist squeezing but not shearing."
+    }
+   ],
+   "notes": "• Ask: which modulus does a liquid not have? (Shear.)\n• Discuss: next, section 12.6: what happens when we push too far.\n• Simply: squeeze, slide, same pattern."
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "layout": "references",
+   "title": "References",
+   "minutes": 1,
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0). The press figure is reused with credit; moduli are the book’s approximate values; examples are the book’s.\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_kinds",
+   "text": "Tensile/compressive, bulk and shear stress have elastic moduli Y, B and S.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_bulk",
+   "text": "Bulk stress is a uniform pressure increase; bulk strain is Delta V / V0.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_B",
+   "text": "Bulk modulus B = -Delta p V0 / Delta V.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_Bvalues",
+   "text": "Approximate bulk moduli from the book's table (GPa): steel 160, aluminum 75, water 2.2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_k",
+   "text": "Compressibility is the reciprocal of the bulk modulus.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_shear",
+   "text": "Shear stress is F parallel / A; shear strain is Delta x / L0.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_S",
+   "text": "Shear modulus S = (F/A) / (Delta x / L0).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_Svalues",
+   "text": "Approximate shear moduli from the book's table (GPa): steel 75, copper 44, aluminum 25.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_fluid",
+   "text": "Fluids have a bulk modulus but no shear (or Young's) modulus.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_bulk",
+   "kind": "concept:bulk_cube",
+   "caption": "A block squeezed by equal forces on every face shrinks from V0 by Delta V.",
+   "params": {}
+  },
+  {
+   "id": "d_press",
+   "kind": "image:up1/figures/12.05/press.png",
+   "caption": "A hydraulic press: a small push on a small piston raises the oil pressure, and a large piston presses up on an object.",
+   "credit": "Figure 12.5.2 (enlarged): Ling, Sanny & Moebs, University Physics Vol. 1, OpenStax, via LibreTexts, CC BY 4.0"
+  },
+  {
+   "id": "d_shear",
+   "kind": "concept:shear_block",
+   "caption": "A block fixed at the bottom and pushed sideways at the top leans over by Delta x across its height L0.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 12.5, stress, strain, and elastic modulus (part 2)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/12%3A_Static_Equilibrium_and_Elasticity/12.05%3A_Stress_Strain_and_Elastic_Modulus_(Part_2)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
