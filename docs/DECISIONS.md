@@ -64,3 +64,8 @@ and FBDs from the same model. The old `engine/problems.py` was removed.
 ## 2026-12-19: A slide's equation counts as 1.2 body lines when planning splits (2 with a fraction or root)
 The old estimate of 2 lines split slides that PowerPoint showed had plenty of room. PowerPoint still measures
 every slide after rendering, so a wrong estimate is caught.
+
+## 2026-12-19: Worked problems are spread through the concepts, with no break
+Chad's choice. Each problem follows the concepts it needs, and problems are numbered in teaching order. The first
+problem starts at about minute 58 instead of 85. The 'Worked problems' divider slide was dropped; sections in the spec
+stay as time budgets (concepts 75, problems 70). The deck has 59 slides.

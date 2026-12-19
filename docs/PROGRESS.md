@@ -9,8 +9,8 @@ Done:
 - `templates/tup-engineering.pptx` built by `engine/template.py`: theme, master, 8 layouts
 - Lesson spec schema (`engine/spec.py`) and hand-written spec `specs/statics-week04-equilibrium-particle-2d.json`
 - 12-slide sample approved by Chad (2026-12-17), footer kept as is
-- Full 180-minute deck, `dev-data/phase1/Slides v2.pptx`, 60 slides: intro 3, concepts 25, section 1, 7 problems x 4
-  slides, quiz section 1, summary, references. Minutes total 180.
+- Full 180-minute deck, `dev-data/phase1/Slides v2.pptx`, 59 slides: intro 3, concepts 25 with the 7 problems (4 slides
+  each) spread among them, quiz section, summary, references. Minutes total 180. No break (Chad's choice).
 - Generic particle solver (`engine/particle.py`), 7 problem templates (`engine/templates.py`), space diagrams and
   FBDs (`engine/figures.py`)
 - PowerPoint opens the file, all 60 slides rendered and looked at, overflow check passes

@@ -54,7 +54,6 @@
       "notes": "Quick recap from Week 3. Ask a student to resolve a force at 30 degrees on the board, and check the signs together. Remind them that sine and cosine swap if the angle is measured from the y axis.",
       "minutes": 5
     },
-
     {
       "id": "k01", "section": "concepts", "layout": "content",
       "title": "Where equilibrium shows up",
@@ -212,16 +211,99 @@
       "minutes": 3
     },
     {
-      "id": "k14", "section": "concepts", "layout": "content_diagram",
-      "title": "Frictionless pulleys",
-      "diagram": "d_pulley",
+      "id": "k22", "section": "concepts", "layout": "content",
+      "title": "Procedure for analysis",
       "body": [
-        {"text": "A cable over a frictionless pulley keeps the same tension on both sides.", "claim": "c_pulley"},
-        {"text": "If a weight hangs from one end, the tension equals that weight."},
-        {"text": "The pulley changes the direction of the force, not its size.", "level": 1}
+        {"text": "Draw the free-body diagram and choose axes.", "claim": "c_procedure"},
+        {"text": "Count the unknowns and the equations.", "claim": "c_procedure"},
+        {"text": "Write $\\sum F_x = 0$ and $\\sum F_y = 0$.", "claim": "c_procedure"},
+        {"text": "Solve, then interpret the signs.", "claim": "c_procedure"},
+        {"text": "Check the answer."}
       ],
-      "notes": "This is what makes pulley problems solvable: the tension on the far side is known from the hanging weight. We use it in worked problem 5.",
+      "notes": "Every worked problem today follows these five steps, shown as stages on the slides.",
       "minutes": 3
+    },
+    {
+      "id": "k23", "section": "concepts", "layout": "content",
+      "title": "Solving two equations",
+      "body": [
+        {"text": "Substitution: solve one equation for one unknown, substitute into the other."},
+        {"text": "Elimination: scale and add the equations to remove one unknown."},
+        {"text": "A calculator’s equation mode is fine for checking."},
+        {"text": "Keep full precision until the final answer.", "level": 1}
+      ],
+      "notes": "Show both methods once on the board. Rounding intermediate values is a common source of small errors in the final answers.",
+      "minutes": 3
+    },
+    {
+      "id": "k25", "section": "concepts", "layout": "content",
+      "title": "Checking your answer",
+      "body": [
+        {"text": "Substitute the answers back into the equation you did not use last."},
+        {"text": "Signs: cables in tension, normal forces pushing."},
+        {"text": "Limiting cases: what happens as an angle goes to 0° or 90°?"},
+        {"text": "Report three significant figures (four if the first digit is 1), with the unit."}
+      ],
+      "notes": "Every worked problem ends with a check. Make it a habit: it catches most arithmetic errors before the exam does.",
+      "minutes": 3
+    },
+    {
+      "id": "w01", "section": "problems", "layout": "problem", "problem": "p1",
+      "title": "Worked problem 1: sign on two cables",
+      "body": [
+        {"text": "A [[p1.W|.0f]] N sign hangs from ring A."},
+        {"text": "Cable AB makes [[p1.theta_left|.0f]]° and cable AC makes [[p1.theta_right|.0f]]° with the horizontal."},
+        {"text": "Find the tension in each cable."}
+      ],
+      "checks": [{"text": "The steeper cable, AC, carries more of the load, as expected."}],
+      "notes": "Give students one minute to read the problem and sketch the FBD themselves before revealing stage 1. Ask: which cable do you expect to carry more load?",
+      "stage_notes": [
+        "Draw the tensions pulling away from A along each cable. The weight acts straight down. Colour key: black arrows are known forces with their value; red arrows are unknowns with a symbol only.",
+        "Ask a student to give the sign of each term before writing it. Then solve the first equation for T_AC in terms of T_AB and substitute into the second.",
+        "Always check. Limiting case: for equal angles, as both cables approach vertical, each tension approaches half the weight."
+      ],
+      "minutes": 10
+    },
+    {
+      "id": "k20", "section": "concepts", "layout": "content",
+      "title": "Components from an angle",
+      "body": [
+        {"text": "Component along the axis the angle is measured from: $F\\cos\\theta$."},
+        {"text": "Component along the other axis: $F\\sin\\theta$."},
+        {"text": "Check which axis the angle is measured from before choosing sin or cos."},
+        {"text": "With angles from the nearest axis, take each sign from the sketch."}
+      ],
+      "notes": "Point at worked problem 2: there the angle is measured from the vertical, so the x component uses sine.",
+      "minutes": 3
+    },
+    {
+      "id": "k21", "section": "concepts", "layout": "content_diagram",
+      "title": "Components from a slope triangle",
+      "diagram": "d_slope",
+      "body": [
+        {"text": "Directions are often given as a slope, such as 3–4–5."},
+        {"text": "Each component is the force times its side over the hypotenuse."},
+        {"text": "No angle is needed.", "level": 1}
+      ],
+      "notes": "Slope triangles avoid rounding an angle. The sides of the triangle are proportional to the components.",
+      "minutes": 3
+    },
+    {
+      "id": "w03", "section": "problems", "layout": "problem", "problem": "p3",
+      "title": "Worked problem 2: lamp pushed sideways",
+      "body": [
+        {"text": "A [[p3.W|.0f]] N lamp hangs from cable AB."},
+        {"text": "A horizontal force $P$ pushes the lamp until AB makes [[p3.theta|.0f]]° with the vertical."},
+        {"text": "Find $P$ and the tension in AB."}
+      ],
+      "checks": [{"text": "$P$ is about a third of the weight, and the cable tilts 20°: a modest push gives a visible tilt."}],
+      "notes": "The angle is measured from the vertical this time. Ask which component of the tension uses sine.",
+      "stage_notes": [
+        "Because the angle is from the vertical, the horizontal component of the tension uses sine and the vertical component uses cosine.",
+        "Again the y equation has one unknown: solve it first.",
+        "Limiting case: with no push, the cable hangs vertically and the tension equals the weight."
+      ],
+      "minutes": 10
     },
     {
       "id": "k15", "section": "concepts", "layout": "content_diagram",
@@ -245,8 +327,68 @@
         {"text": "A spring gives one more relation: force and stretch are linked."},
         {"text": "Keep units consistent: N, m and N/m.", "level": 1}
       ],
-      "notes": "Unlike a cable, a spring can push. The spring law is the extra equation that lets us find a stretch as well as a force, as in worked problem 2.",
+      "notes": "Unlike a cable, a spring can push. The spring law is the extra equation that lets us find a stretch as well as a force, as in worked problem 3.",
       "minutes": 3
+    },
+    {
+      "id": "w02", "section": "problems", "layout": "problem", "problem": "p2",
+      "title": "Worked problem 3: cable and spring",
+      "body": [
+        {"text": "A [[p2.W|.0f]] N weight hangs from ring A."},
+        {"text": "Cable AB makes [[p2.theta|.0f]]° with the horizontal; spring AC is horizontal."},
+        {"text": "The spring stiffness is [[p2.k|.0f]] N/m."},
+        {"text": "Find the cable tension, the spring force and the stretch of the spring."}
+      ],
+      "checks": [{"text": "Check from the force triangle: $F_s = W/\\tan 40^\\circ$ gives the same spring force."}],
+      "notes": "Three unknowns this time: ask students where the third equation will come from before revealing stage 1.",
+      "stage_notes": [
+        "The spring is stretched, so it pulls ring A toward C. The spring law gives the third equation.",
+        "The y equation has only one unknown, so solve it first. Then the x equation gives the spring force.",
+        "Convert the stretch to millimetres for a sensible number. Remind students that s is the change in length, not the length."
+      ],
+      "minutes": 10
+    },
+    {
+      "id": "k14", "section": "concepts", "layout": "content_diagram",
+      "title": "Frictionless pulleys",
+      "diagram": "d_pulley",
+      "body": [
+        {"text": "A cable over a frictionless pulley keeps the same tension on both sides.", "claim": "c_pulley"},
+        {"text": "If a weight hangs from one end, the tension equals that weight."},
+        {"text": "The pulley changes the direction of the force, not its size.", "level": 1}
+      ],
+      "notes": "This is what makes pulley problems solvable: the tension on the far side is known from the hanging weight. We use it in worked problem 4.",
+      "minutes": 3
+    },
+    {
+      "id": "k24", "section": "concepts", "layout": "content",
+      "title": "When an angle is unknown",
+      "body": [
+        {"text": "If one force has unknown size and direction, both are unknowns."},
+        {"text": "Move the known terms to the right: $T\\cos\\theta = a$ and $T\\sin\\theta = b$."},
+        {"text": "Divide, then square and add:"},
+        {"eq": "\\tan\\theta = \\frac{b}{a} \\qquad T = \\sqrt{a^2 + b^2}"},
+        {"text": "Check that $\\theta$ lies in the quadrant you drew."}
+      ],
+      "notes": "This is the method for worked problem 4. Squaring and adding the two equations also works.",
+      "minutes": 3
+    },
+    {
+      "id": "w05", "section": "problems", "layout": "problem", "problem": "p5",
+      "title": "Worked problem 4: pulley and unknown angle",
+      "body": [
+        {"text": "Ring A carries a [[p5.W|.0f]] N load."},
+        {"text": "Cable AC passes over a frictionless pulley at C to a [[p5.W2|.0f]] N weight; AC makes [[p5.beta|.0f]]° with the horizontal."},
+        {"text": "Find the tension in cable AB and its angle $\\theta$."}
+      ],
+      "checks": [{"text": "The pulley keeps the tension in AC equal to the hanging weight."}],
+      "notes": "The new feature: an unknown angle. Ask students what the two unknowns are.",
+      "stage_notes": [
+        "The tension in AC is known from the hanging weight, so it is drawn black with its value. Cable AB has unknown size and direction.",
+        "Move the known terms to the right-hand side, then divide the y equation by the x equation to get tan theta.",
+        "Check the angle is between 0 and 90 degrees, as drawn, and that the tension is positive."
+      ],
+      "minutes": 10
     },
     {
       "id": "k17", "section": "concepts", "layout": "content",
@@ -281,146 +423,12 @@
         {"text": "The cable and the normal force then lie along the axes."},
         {"text": "Only the weight needs resolving.", "level": 1}
       ],
-      "notes": "Worked problem 4 uses horizontal and vertical axes so the method stays the same as the cable problems. Ask students afterwards to redo it with rotated axes and compare.",
+      "notes": "Worked problem 5 uses horizontal and vertical axes so the method stays the same as the cable problems. Ask students afterwards to redo it with rotated axes and compare.",
       "minutes": 3
-    },
-    {
-      "id": "k20", "section": "concepts", "layout": "content",
-      "title": "Components from an angle",
-      "body": [
-        {"text": "Component along the axis the angle is measured from: $F\\cos\\theta$."},
-        {"text": "Component along the other axis: $F\\sin\\theta$."},
-        {"text": "Check which axis the angle is measured from before choosing sin or cos."},
-        {"text": "With angles from the nearest axis, take each sign from the sketch."}
-      ],
-      "notes": "Point at worked problem 3: there the angle is measured from the vertical, so the x component uses sine.",
-      "minutes": 3
-    },
-    {
-      "id": "k21", "section": "concepts", "layout": "content_diagram",
-      "title": "Components from a slope triangle",
-      "diagram": "d_slope",
-      "body": [
-        {"text": "Directions are often given as a slope, such as 3–4–5."},
-        {"text": "Each component is the force times its side over the hypotenuse."},
-        {"text": "No angle is needed.", "level": 1}
-      ],
-      "notes": "Slope triangles avoid rounding an angle. The sides of the triangle are proportional to the components.",
-      "minutes": 3
-    },
-    {
-      "id": "k22", "section": "concepts", "layout": "content",
-      "title": "Procedure for analysis",
-      "body": [
-        {"text": "Draw the free-body diagram and choose axes.", "claim": "c_procedure"},
-        {"text": "Count the unknowns and the equations.", "claim": "c_procedure"},
-        {"text": "Write $\\sum F_x = 0$ and $\\sum F_y = 0$.", "claim": "c_procedure"},
-        {"text": "Solve, then interpret the signs.", "claim": "c_procedure"},
-        {"text": "Check the answer."}
-      ],
-      "notes": "Every worked problem today follows these five steps, shown as stages on the slides.",
-      "minutes": 3
-    },
-    {
-      "id": "k23", "section": "concepts", "layout": "content",
-      "title": "Solving two equations",
-      "body": [
-        {"text": "Substitution: solve one equation for one unknown, substitute into the other."},
-        {"text": "Elimination: scale and add the equations to remove one unknown."},
-        {"text": "A calculator’s equation mode is fine for checking."},
-        {"text": "Keep full precision until the final answer.", "level": 1}
-      ],
-      "notes": "Show both methods once on the board. Rounding intermediate values is a common source of small errors in the final answers.",
-      "minutes": 3
-    },
-    {
-      "id": "k24", "section": "concepts", "layout": "content",
-      "title": "When an angle is unknown",
-      "body": [
-        {"text": "If one force has unknown size and direction, both are unknowns."},
-        {"text": "Move the known terms to the right: $T\\cos\\theta = a$ and $T\\sin\\theta = b$."},
-        {"text": "Divide, then square and add:"},
-        {"eq": "\\tan\\theta = \\frac{b}{a} \\qquad T = \\sqrt{a^2 + b^2}"},
-        {"text": "Check that $\\theta$ lies in the quadrant you drew."}
-      ],
-      "notes": "This is the method for worked problem 5. Squaring and adding the two equations also works.",
-      "minutes": 3
-    },
-    {
-      "id": "k25", "section": "concepts", "layout": "content",
-      "title": "Checking your answer",
-      "body": [
-        {"text": "Substitute the answers back into the equation you did not use last."},
-        {"text": "Signs: cables in tension, normal forces pushing."},
-        {"text": "Limiting cases: what happens as an angle goes to 0° or 90°?"},
-        {"text": "Report three significant figures (four if the first digit is 1), with the unit."}
-      ],
-      "notes": "Every worked problem ends with a check. Make it a habit: it catches most arithmetic errors before the exam does.",
-      "minutes": 3
-    },
-
-    {
-      "id": "w00", "section": "problems", "layout": "section",
-      "title": "Worked problems",
-      "subtitle": "Seven problems, each solved in three stages",
-      "notes": "Each problem follows the same stages: free-body diagram, equations of equilibrium, then solve and check. Give students time to try each stage before revealing it.",
-      "minutes": 0
-    },
-    {
-      "id": "w01", "section": "problems", "layout": "problem", "problem": "p1",
-      "title": "Worked problem 1: sign on two cables",
-      "body": [
-        {"text": "A [[p1.W|.0f]] N sign hangs from ring A."},
-        {"text": "Cable AB makes [[p1.theta_left|.0f]]° and cable AC makes [[p1.theta_right|.0f]]° with the horizontal."},
-        {"text": "Find the tension in each cable."}
-      ],
-      "checks": [{"text": "The steeper cable, AC, carries more of the load, as expected."}],
-      "notes": "Give students one minute to read the problem and sketch the FBD themselves before revealing stage 1. Ask: which cable do you expect to carry more load?",
-      "stage_notes": [
-        "Draw the tensions pulling away from A along each cable. The weight acts straight down. Colour key: black arrows are known forces with their value; red arrows are unknowns with a symbol only.",
-        "Ask a student to give the sign of each term before writing it. Then solve the first equation for T_AC in terms of T_AB and substitute into the second.",
-        "Always check. Limiting case: for equal angles, as both cables approach vertical, each tension approaches half the weight."
-      ],
-      "minutes": 10
-    },
-    {
-      "id": "w02", "section": "problems", "layout": "problem", "problem": "p2",
-      "title": "Worked problem 2: cable and spring",
-      "body": [
-        {"text": "A [[p2.W|.0f]] N weight hangs from ring A."},
-        {"text": "Cable AB makes [[p2.theta|.0f]]° with the horizontal; spring AC is horizontal."},
-        {"text": "The spring stiffness is [[p2.k|.0f]] N/m."},
-        {"text": "Find the cable tension, the spring force and the stretch of the spring."}
-      ],
-      "checks": [{"text": "Check from the force triangle: $F_s = W/\\tan 40^\\circ$ gives the same spring force."}],
-      "notes": "Three unknowns this time: ask students where the third equation will come from before revealing stage 1.",
-      "stage_notes": [
-        "The spring is stretched, so it pulls ring A toward C. The spring law gives the third equation.",
-        "The y equation has only one unknown, so solve it first. Then the x equation gives the spring force.",
-        "Convert the stretch to millimetres for a sensible number. Remind students that s is the change in length, not the length."
-      ],
-      "minutes": 10
-    },
-    {
-      "id": "w03", "section": "problems", "layout": "problem", "problem": "p3",
-      "title": "Worked problem 3: lamp pushed sideways",
-      "body": [
-        {"text": "A [[p3.W|.0f]] N lamp hangs from cable AB."},
-        {"text": "A horizontal force $P$ pushes the lamp until AB makes [[p3.theta|.0f]]° with the vertical."},
-        {"text": "Find $P$ and the tension in AB."}
-      ],
-      "checks": [{"text": "$P$ is about a third of the weight, and the cable tilts 20°: a modest push gives a visible tilt."}],
-      "notes": "The angle is measured from the vertical this time. Ask which component of the tension uses sine.",
-      "stage_notes": [
-        "Because the angle is from the vertical, the horizontal component of the tension uses sine and the vertical component uses cosine.",
-        "Again the y equation has one unknown: solve it first.",
-        "Limiting case: with no push, the cable hangs vertically and the tension equals the weight."
-      ],
-      "minutes": 10
     },
     {
       "id": "w04", "section": "problems", "layout": "problem", "problem": "p4",
-      "title": "Worked problem 4: crate on a smooth incline",
+      "title": "Worked problem 5: crate on a smooth incline",
       "body": [
         {"text": "The [[p4.W|.0f]] N crate rests on a smooth incline at [[p4.alpha|.0f]]°."},
         {"text": "Cable AB, parallel to the incline, holds it in place."},
@@ -432,23 +440,6 @@
         "The normal force is a reaction from the removed surface, shown in blue. It is perpendicular to the incline, so it makes the incline angle with the vertical.",
         "With horizontal and vertical axes both unknowns appear in both equations. Ask: which axes would make this easier? Rotated axes along the slope.",
         "N is less than W because N balances only the component of W perpendicular to the slope."
-      ],
-      "minutes": 10
-    },
-    {
-      "id": "w05", "section": "problems", "layout": "problem", "problem": "p5",
-      "title": "Worked problem 5: pulley and unknown angle",
-      "body": [
-        {"text": "Ring A carries a [[p5.W|.0f]] N load."},
-        {"text": "Cable AC passes over a frictionless pulley at C to a [[p5.W2|.0f]] N weight; AC makes [[p5.beta|.0f]]° with the horizontal."},
-        {"text": "Find the tension in cable AB and its angle $\\theta$."}
-      ],
-      "checks": [{"text": "The pulley keeps the tension in AC equal to the hanging weight."}],
-      "notes": "The new feature: an unknown angle. Ask students what the two unknowns are.",
-      "stage_notes": [
-        "The tension in AC is known from the hanging weight, so it is drawn black with its value. Cable AB has unknown size and direction.",
-        "Move the known terms to the right-hand side, then divide the y equation by the x equation to get tan theta.",
-        "Check the angle is between 0 and 90 degrees, as drawn, and that the tension is positive."
       ],
       "minutes": 10
     },
@@ -487,7 +478,6 @@
       ],
       "minutes": 10
     },
-
     {
       "id": "q00", "section": "quiz", "layout": "section",
       "title": "Quiz",
@@ -495,7 +485,6 @@
       "notes": "Quiz questions are not generated yet; they arrive with the question bank in a later phase. Use your own quiz for now.",
       "minutes": 15
     },
-
     {
       "id": "z01", "section": "close", "layout": "summary",
       "title": "Summary",
