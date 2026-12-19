@@ -90,7 +90,8 @@ class RowIn(serializers.Serializer):
     id = serializers.CharField(max_length=24, allow_blank=True)
     week_from = serializers.IntegerField(min_value=1, max_value=30, allow_null=True)
     week_to = serializers.IntegerField(min_value=1, max_value=30, allow_null=True)
-    kind = serializers.ChoiceField(choices=["lesson", "exam", "other"])
+    kind = serializers.ChoiceField(choices=["lesson", "exam", "other"],  # never echo what was typed
+                                   error_messages={"invalid_choice": "Choose lesson, exam or other."})
     topic = serializers.CharField(max_length=300, allow_blank=True)
     subtopics = serializers.ListField(child=serializers.CharField(max_length=300), max_length=40)
     outcomes = serializers.ListField(child=serializers.CharField(max_length=400), max_length=30)

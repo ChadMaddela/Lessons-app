@@ -112,7 +112,8 @@ Done:
   claim, edit slides and notes, approve, which writes the lesson spec and unlocks Build slides.
 - Tests: 29 privacy tests (canaries in other lessons, specs, syllabus rows, private and no_ai sources never reach
   the wire, logs, errors or jobs). privacy-tester attacked the gate; its 9 findings were fixed with tests.
-  78 backend tests pass. `ui_check_draft.mjs` PASS (19 checks, fake network). A drafted deck built, rendered
+  A second attack found 4 more (Windows asyncio, no_ai lessons, labels not inherited from the syllabus, child
+  processes); all fixed with tests. 82 backend tests pass. `ui_check_draft.mjs` PASS (19 checks, fake network). A drafted deck built, rendered
   (10 slides, no overflow) and was looked at.
 
 Waiting for: Chad's GEMINI_API_KEY and TAVILY_API_KEY in `.env` for the live test (one lesson in 5 requests or

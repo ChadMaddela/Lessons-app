@@ -154,7 +154,10 @@ def released_hashes(lesson_id: int) -> set[str]:
     lesson = Lesson.objects.filter(pk=lesson_id).first()
     if lesson is None or not lesson.outline_approved_at:
         return set()
-    from core.syllabus import outline_hash
+    from core.syllabus import lesson_label, outline_hash
+
+    if lesson_label(lesson) == "no_ai":  # even an older release is void once the lesson or its syllabus is no_ai
+        return set()
 
     release = Release.objects.filter(lesson_id=lesson_id, revoked_at__isnull=True).first()
     if release is None or release.outline_hash != outline_hash(lesson) or release.outline_hash != \

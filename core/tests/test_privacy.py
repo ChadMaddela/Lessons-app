@@ -5,6 +5,9 @@ transport function is replaced by a fake that records every byte it is given."""
 from __future__ import annotations
 
 import ast
+import asyncio
+import subprocess
+import sys
 import io
 import json
 import logging
@@ -22,8 +25,9 @@ from django.utils import timezone
 
 from core import drafting
 from core.jobs import claim_next, enqueue, run_job
+from core.safe_errors import SafeError
 from core.models import Course, Draft, Job, Lesson, Source, SyllabusImport
-from core.syllabus import approve_outline, save_outline
+from core.syllabus import approve_outline, lesson_label, save_outline
 from core.tests.helpers import TempRootTestCase
 from engine.spec import Lesson as LessonSpec
 from privacy_gate import gate, guard
@@ -186,6 +190,39 @@ class GuardTests(TempRootTestCase):
             with self.assertRaises(guard.NetworkBlocked):
                 lookup()
 
+    def test_windows_asyncio_is_caught(self):
+        # the Windows proactor connects with _overlapped.ConnectEx, which raises no audit event: it is wrapped
+        listener = socket.socket()
+        listener.bind(("127.0.0.1", 0))
+        port = listener.getsockname()[1]
+        listener.close()
+        other = socket.socket()
+        other.bind(("127.0.0.1", port))  # named port: stands for another program's listener
+        other.listen(1)
+
+        async def reach(host, port):
+            _reader, writer = await asyncio.open_connection(host, port)
+            writer.write(CANARY.encode())
+            await writer.drain()
+
+        try:
+            for address in (("127.0.0.1", port), ("8.8.8.8", 53)):
+                with self.assertRaises(guard.NetworkBlocked):
+                    asyncio.run(reach(*address))
+        finally:
+            other.close()
+
+    def test_child_processes_are_blocked(self):
+        # a child process would run without the guard
+        with self.assertRaises(guard.ProcessBlocked):
+            subprocess.run([sys.executable, "-c", "pass"], check=False)
+        with self.assertRaises(guard.ProcessBlocked):
+            os.system("echo hi")
+        if hasattr(os, "startfile"):  # only an existing folder may be opened (Explorer)
+            for target in (f"https://example.com/?q={CANARY}", __file__):
+                with self.assertRaises(guard.ProcessBlocked):
+                    os.startfile(target)
+
     def test_proxy_settings_are_cleared(self):
         for var in guard.PROXY_VARS:
             self.assertNotIn(var, os.environ)
@@ -202,11 +239,11 @@ class GuardTests(TempRootTestCase):
         banned = {"socket", "_socket", "http.client", "urllib.request", "urllib3", "requests", "httpx", "aiohttp",
                   "ssl", "ftplib", "smtplib", "poplib", "imaplib", "telnetlib", "xmlrpc.client", "websocket",
                   "asyncio", "subprocess", "ctypes", "webbrowser", "win32com", "pythoncom", "importlib",
-                  "multiprocessing"}
+                  "multiprocessing", "_overlapped", "_winapi", "pty", "os.system"}
         banned_calls = {"system", "popen", "startfile", "spawnl", "spawnv", "execv", "execl", "__import__"}
         allowed = {  # file: the one thing it may use, and why
             "privacy_gate/gate.py": {"http.client", "ssl"},  # the gate itself
-            "privacy_gate/guard.py": {"socket"},  # the guard itself
+            "privacy_gate/guard.py": {"socket", "asyncio", "_overlapped"},  # the guard itself (wraps asyncio's proactor)
             "engine/render.py": {"win32com", "pythoncom"},  # PowerPoint renders slides on this PC
             "core/views.py": {"startfile"},  # "Open lesson folder" in Explorer
         }
@@ -283,6 +320,28 @@ class RefusalTests(GateBase):
     def test_no_ai_text_is_refused(self):
         self.release()
         self.assert_refused(self.draft_request(subtopics=(Text(f"x {NO_AI}", "no_ai", f"lesson:{self.lesson.pk}"),)))
+
+    def test_no_ai_lesson_cannot_be_released_or_sent(self):
+        self.release()
+        self.lesson.label = "no_ai"
+        self.lesson.save()
+        self.assert_refused(self.draft_request())  # an earlier release is void
+        with self.assertRaises(SafeError):
+            self.release()
+
+    def test_lesson_inherits_its_syllabus_label(self):
+        imp = SyllabusImport.objects.get(course=self.course, version=1)
+        lesson = Lesson.objects.create(course=self.course, week=7, title="Trusses", folder="c1/w7",
+                                       outline={"outcomes": ["Analyse a truss"], "subtopics": ["Joints"],
+                                                "sections": SPLIT, "problems": 7, "source": "syllabus v1",
+                                                "edited": False})
+        lesson = approve_outline(lesson)
+        self.assertEqual(lesson_label(lesson), "private")
+        imp.label = "no_ai"
+        imp.save()
+        self.assertEqual(lesson_label(lesson), "no_ai")
+        with self.assertRaises(SafeError):
+            self.release(lesson)
 
     def test_private_text_cannot_pose_as_app_text_or_source_text(self):
         self.release()

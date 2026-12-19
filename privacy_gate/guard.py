@@ -7,7 +7,9 @@ process has bound (the web server wakes itself through such a socket pair). Anyt
 refused, unless privacy_gate opened a window for exactly one host while it sends one request; then only that host
 name may be looked up and only the addresses it resolved to may be reached. A refused lookup never reaches DNS, so
 host names do not leak. Proxy settings are cleared, so no library can route around this through a local proxy.
-An audit hook cannot be removed once added.
+Windows asyncio connects through `_overlapped`, which raises no audit event: its proactor's connect and sendto are
+wrapped with the same check. Child processes are refused (a child is not guarded); the only launch allowed is
+opening an existing folder in Explorer. An audit hook cannot be removed once added.
 """
 
 from __future__ import annotations
@@ -89,7 +91,38 @@ def _own_ports() -> set[int]:
     return ports
 
 
+PROCESS_EVENTS = frozenset({"subprocess.Popen", "os.system", "os.exec", "os.spawn", "os.posix_spawn", "os.fork",
+                            "os.forkpty", "_winapi.CreateProcess", "pty.spawn"})
+
+
+class ProcessBlocked(OSError):
+    """A child process: it would run without this guard. The message names no program or data."""
+
+    def __init__(self) -> None:
+        super().__init__("Starting another program from the app was blocked.")
+
+
+def _check_startfile(args: tuple) -> None:
+    """os.startfile only opens an existing folder (in Explorer): a URL or a file could open a browser with data."""
+    path = args[0] if args else None
+    operation = args[1] if len(args) > 1 else None
+    extra = args[2] if len(args) > 2 else None
+    if operation not in (None, "", "open", "explore") or extra:
+        raise ProcessBlocked()
+    try:
+        is_dir = isinstance(path, (str, os.PathLike)) and os.path.isdir(path) and "://" not in os.fspath(path)
+    except (OSError, ValueError, TypeError):
+        is_dir = False
+    if not is_dir:
+        raise ProcessBlocked()
+
+
 def _hook(event: str, args: tuple) -> None:
+    if event in PROCESS_EVENTS:
+        raise ProcessBlocked()
+    if event == "os.startfile":
+        _check_startfile(args)
+        return
     if not event.startswith("socket."):
         return
     if event == "socket.bind":
@@ -125,6 +158,32 @@ def _getaddrinfo(host, *args, **kwargs):
     return result
 
 
+def _wrap_proactor() -> None:
+    """Windows asyncio (IocpProactor) connects with _overlapped.ConnectEx / WSASendTo / WSAConnect: no audit event."""
+    if sys.platform != "win32":
+        return
+    import _overlapped
+    from asyncio import windows_events
+
+    proactor = windows_events.IocpProactor
+    orig_connect, orig_sendto, orig_wsaconnect = proactor.connect, proactor.sendto, _overlapped.WSAConnect
+
+    def connect(self, conn, address):
+        check_address(address)
+        return orig_connect(self, conn, address)
+
+    def sendto(self, conn, buf, flags=0, addr=None):
+        if addr is not None:
+            check_address(addr)
+        return orig_sendto(self, conn, buf, flags, addr)
+
+    def wsaconnect(handle, address):
+        check_address(address)
+        return orig_wsaconnect(handle, address)
+
+    proactor.connect, proactor.sendto, _overlapped.WSAConnect = connect, sendto, wsaconnect
+
+
 def install() -> None:
     global _installed
     if _installed:
@@ -133,6 +192,7 @@ def install() -> None:
         os.environ.pop(var, None)
         os.environ.pop(var.lower(), None)
     socket.getaddrinfo = _getaddrinfo
+    _wrap_proactor()
     sys.addaudithook(_hook)
     _installed = True
 

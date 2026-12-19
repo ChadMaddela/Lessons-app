@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field, ValidationError
 from core.models import Draft, Lesson, Source
 from core.safe_errors import SafeError
 from core.specs import save_spec
-from core.syllabus import outline_hash, outline_state
+from core.syllabus import lesson_label, outline_hash, outline_state
 from privacy_gate import gate
 from privacy_gate.labels import Text, app_text, text_hash
 from privacy_gate.models import Release
@@ -59,6 +59,8 @@ def release_state(lesson: Lesson) -> dict:
 def release(lesson: Lesson) -> Release:
     if outline_state(lesson) != "approved":
         raise SafeError("Approve this lesson's outline first; only an approved outline can be released.")
+    if lesson_label(lesson) == "no_ai":
+        raise SafeError("This lesson is labelled no_ai, so none of its text can go to an AI service.")
     with transaction.atomic():
         Release.objects.filter(lesson=lesson, revoked_at__isnull=True).update(revoked_at=timezone.now())
         return Release.objects.create(lesson=lesson, hashes=[text_hash(i["text"]) for i in release_items(lesson)],
@@ -147,7 +149,7 @@ def run(draft_id: int) -> dict:
 
 
 def _lesson_text(lesson: Lesson, value: str) -> Text:
-    return Text(value, "private", f"lesson:{lesson.pk}")
+    return Text(value, lesson_label(lesson), f"lesson:{lesson.pk}")
 
 
 def _search(draft: Draft, lesson: Lesson) -> None:

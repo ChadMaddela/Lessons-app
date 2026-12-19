@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import zipfile
 from pathlib import Path
 
@@ -22,6 +23,7 @@ from core.safe_errors import SafeError
 from core.versioning import sha256_file
 from engine.syllabus.fit import default_split, fit, split_problems
 from engine.syllabus.read import read
+from privacy_gate.labels import strictest
 
 ROW_FIELDS = ["week_from", "week_to", "kind", "topic", "subtopics", "outcomes", "hours"]
 MAX_UNZIPPED = 200 * 1024 * 1024  # a .docx larger than this unpacked is refused (zip bomb guard)
@@ -171,6 +173,16 @@ def approval_state(imp: SyllabusImport) -> str | None:
 # ---------- approval into lessons ----------
 
 
+def lesson_label(lesson: Lesson) -> str:
+    """The lesson's own label, made stricter by the syllabus its outline came from (derived items inherit)."""
+    labels = [lesson.label]
+    m = re.fullmatch(r"syllabus v(\d+)", str((lesson.outline or {}).get("source", "")))
+    if m:
+        imp = SyllabusImport.objects.filter(course_id=lesson.course_id, version=int(m[1])).first()
+        labels.append(imp.label if imp else "private")
+    return strictest(*labels)
+
+
 def _new_outline(entry: dict, course: Course, version: int) -> dict:
     split = course_split(course)
     return {"outcomes": entry["outcomes"], "subtopics": entry["subtopics"], "sections": split,
@@ -195,12 +207,13 @@ def approve(imp: SyllabusImport) -> dict:
             if lesson is None:
                 rel = folders.lesson_folder(course.folder, week, title)
                 Lesson.objects.create(course=course, week=week, title=title, folder=rel, outline=outline,
-                                      outline_revision=1)
+                                      outline_revision=1, label=strictest("private", imp.label))
                 folders.make_lesson_folder(rel)
                 applied["created"].append(week)
             elif lesson.outline is None:  # made by hand: keep its title, add the outline
                 lesson.outline, lesson.outline_revision = outline, lesson.outline_revision + 1
-                lesson.save(update_fields=["outline", "outline_revision", "updated_at"])
+                lesson.label = strictest(lesson.label, imp.label)
+                lesson.save(update_fields=["outline", "outline_revision", "label", "updated_at"])
                 applied["outline_added"].append(week)
             elif lesson.outline.get("edited"):
                 applied["kept_edited"].append(week)
@@ -210,6 +223,7 @@ def approve(imp: SyllabusImport) -> dict:
                 changed = lesson.title != title or lesson.outline != outline
                 if changed:
                     lesson.title, lesson.outline = title, outline
+                    lesson.label = strictest(lesson.label, imp.label)
                     lesson.outline_revision += 1
                     lesson.outline_approved_at, lesson.outline_approved_hash = None, ""
                     lesson.save()

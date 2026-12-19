@@ -200,3 +200,9 @@ OpenStax is CC BY 4.0. A LibreTexts page that is an OpenStax copy is CC BY 4.0; 
 ## 2026-12-19: Drafted lessons and references
 A drafted lesson gets one "Worked problems" section slide until problem templates are approved. Web sources with no
 author use the publisher as the APA group author (IEEE: publisher, or no author).
+
+## 2026-12-19: Guard covers asyncio and child processes; lessons inherit labels
+Windows asyncio connects without an audit event, so its proactor's connect and sendto run the same check. A child
+process would run unguarded, so the app starts none; it may only open an existing folder in Explorer (a URL could
+open a browser carrying text). A lesson's label is the strictest of its own and its syllabus's; a no_ai lesson
+cannot be released, and an earlier release becomes void.
