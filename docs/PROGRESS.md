@@ -13,7 +13,7 @@ Done:
   each) spread among them, quiz section, summary, references. Minutes total 180. No break (Chad's choice).
 - Generic particle solver (`engine/particle.py`), 7 problem templates (`engine/templates.py`), space diagrams and
   FBDs (`engine/figures.py`)
-- PowerPoint opens the file, all 60 slides rendered and looked at, overflow check passes
+- PowerPoint opens the file, all 59 slides rendered and looked at, overflow check passes
 
 Waiting for: Chad's verdict ("would teach from it after only small edits").
 
