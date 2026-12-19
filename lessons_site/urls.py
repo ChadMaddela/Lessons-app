@@ -1,7 +1,7 @@
 from django.urls import include, path, re_path
 from django.views.static import serve
 
-from core import views, views_problems as vp
+from core import views, views_problems as vp, views_syllabus as vs
 from lessons_site.settings import FRONTEND_DIST
 
 api = [
@@ -25,6 +25,13 @@ api = [
     path("courses/<int:pk>/exams", vp.course_exams),
     path("exams/<int:pk>", vp.exam_detail),
     path("exams/<int:pk>/build", vp.exam_build),
+    path("courses/<int:pk>/plan", vs.course_plan_view),
+    path("courses/<int:pk>/syllabus", vs.course_syllabus),
+    path("syllabus/<int:pk>", vs.syllabus_detail),
+    path("syllabus/<int:pk>/approve", vs.syllabus_approve),
+    path("courses/<int:pk>/outlines", vs.course_outlines),
+    path("lessons/<int:pk>/outline", vs.lesson_outline),
+    path("lessons/<int:pk>/outline/approve", vs.lesson_outline_approve),
 ]
 
 urlpatterns = [

@@ -148,3 +148,25 @@ checked against a fresh solve before anything is moved into the exam folder. Fil
 ## 2026-12-19: Word layout for exams
 Segoe UI 11 pt, figures 3.2 in wide, the four choices on one tabbed line, each item kept together on a page.
 python-docx 1.2.0 (MIT) and Pint 0.26.2 (BSD-3) added.
+## 2026-12-19: Syllabus reading by rules, not AI
+Phase 4 comes before any AI is connected, and a syllabus is private. The reader finds the learning-plan table by its
+header words and reads cells by rules; whatever it gets wrong is fixed in the editable table, and the app counts
+those corrections (the Phase 4 test) without anyone else seeing the file.
+
+## 2026-12-19: pdfplumber for PDF syllabi
+pdfplumber 0.11.11 (MIT, on pdfminer.six) finds ruled tables in PDFs exported from Word, which is how syllabi are
+usually shared. It runs under Smart App Control. Scans (no text layer) wait for OCR in Phase 6.
+
+## 2026-12-19: Fitting topics to weeks
+One class a week. A topic over n weeks becomes n parts, its subtopics shared out in order; more topics than weeks
+are joined. Exam and "other" weeks have no lesson. Problems are flagged, not fixed silently. The section 7 split is
+the default per course, rescaled when the class length changes, and copied into each new outline.
+
+## 2026-12-19: Approval never overrides Chad's work
+Approving topics creates missing lessons. A lesson made by hand keeps its title and gains an outline; one with a
+lesson spec, or an outline Chad edited, is left alone and listed. Folder names stay as first made. Outline and
+syllabus approvals store a hash, so a later edit shows "changed since approval".
+
+## 2026-12-19: Syllabus reading runs in the request
+A syllabus reads in about a second, so it is read during the upload instead of as a job; the screen gets the
+table back at once.

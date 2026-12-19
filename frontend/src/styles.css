@@ -432,6 +432,38 @@ select {
   font-family: Consolas, 'Cascadia Mono', monospace;
   font-size: 0.88rem;
 }
+.tablewrap {
+  overflow-x: auto;
+}
+table.edit td {
+  padding-right: 0.5rem;
+}
+table.edit textarea {
+  min-width: 12rem;
+  font-size: 0.9rem;
+}
+table.edit td.weeks {
+  white-space: nowrap;
+}
+table.edit td.weeks input,
+table.edit input[type='number'] {
+  width: 4.2rem;
+}
+table.edit td.weeks span {
+  margin: 0 0.3rem;
+  color: var(--slate);
+}
+.flags {
+  padding-left: 1.25rem;
+}
+details.panel > summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.narrow {
+  max-width: 24rem;
+}
 .itemgrid td {
   vertical-align: middle;
 }

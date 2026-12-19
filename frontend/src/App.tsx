@@ -3,9 +3,15 @@ import CoursesPage from './pages/CoursesPage.tsx'
 import CoursePage from './pages/CoursePage.tsx'
 import LessonPage from './pages/LessonPage.tsx'
 import ExamPage from './pages/ExamPage.tsx'
+import OutlinePage from './pages/OutlinePage.tsx'
+import SyllabusPage from './pages/SyllabusPage.tsx'
 import TemplatesPage, { TemplatePage } from './pages/TemplatesPage.tsx'
 
 function Screen({ path }: { path: string }) {
+  const syllabus = path.match(/^\/courses\/(\d+)\/syllabus\/?$/)
+  if (syllabus) return <SyllabusPage key={syllabus[1]} courseId={Number(syllabus[1])} />
+  const outlines = path.match(/^\/courses\/(\d+)\/outlines\/?$/)
+  if (outlines) return <OutlinePage key={outlines[1]} courseId={Number(outlines[1])} />
   const course = path.match(/^\/courses\/(\d+)\/?$/)
   if (course) return <CoursePage id={Number(course[1])} />
   const lesson = path.match(/^\/lessons\/(\d+)\/?$/)

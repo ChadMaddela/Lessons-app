@@ -9,6 +9,7 @@ export type Course = {
   folder: string
   lesson_count: number
   instructor: string
+  weeks: number
 }
 
 export type LessonRow = {
@@ -19,9 +20,92 @@ export type LessonRow = {
   spec_version: number
   folder: string
   latest_slides: { version: number; approved: boolean } | null
+  outline_state: OutlineState
 }
 
-export type ExamRow = { id: number; name: string; kind: string; title: string; latest_version: number | null }
+export type OutlineState = 'none' | 'draft' | 'approved' | 'changed since approval'
+
+export type RowKind = 'lesson' | 'exam' | 'other'
+
+export type SyllabusRow = {
+  id: string
+  week_from: number | null
+  week_to: number | null
+  kind: RowKind
+  topic: string
+  subtopics: string[]
+  outcomes: string[]
+  hours: number | null
+}
+
+export type PlanEntry = {
+  week: number
+  kind: RowKind | 'empty'
+  title: string
+  subtopics: string[]
+  outcomes: string[]
+  minutes: number
+  rows: string[]
+}
+
+export type SplitPart = { part: string; minutes: number; slides: number }
+
+export type CoursePlan = {
+  id: number
+  name: string
+  term: string
+  weeks: number
+  minutes_per_class: number
+  split: SplitPart[]
+  problems: number
+}
+
+export type SyllabusDetail = {
+  id: number
+  version: number
+  file_type: 'docx' | 'pdf' | 'manual'
+  filename: string
+  label: string
+  notes: string[]
+  rows: SyllabusRow[]
+  revision: number
+  read_rows: number
+  corrections: number
+  plan: PlanEntry[]
+  flags: string[]
+  approval: 'approved' | 'changed since approval' | null
+  approved_at: string | null
+  applied: Partial<Record<'created' | 'updated' | 'outline_added' | 'kept_spec' | 'kept_edited' | 'not_in_plan', number[]>>
+  created_at: string
+}
+
+export type SyllabusPage = {
+  course: CoursePlan
+  current: SyllabusDetail | null
+  versions: { id: number; version: number; file_type: string; created_at: string; approved_at: string | null }[]
+}
+
+export type Outline = {
+  outcomes: string[]
+  subtopics: string[]
+  sections: SplitPart[]
+  problems: number
+  source?: string
+  edited?: boolean
+}
+
+export type OutlineRow = {
+  id: number
+  week: number
+  title: string
+  has_spec: boolean
+  outline: Outline | null
+  revision: number
+  state: OutlineState
+  approved_at: string | null
+}
+
+export type ExamRow ={ id: number; name: string; kind: string; title: string; latest_version: number | null }
 
 export type CourseDetail = Course & { lessons: LessonRow[]; exams: ExamRow[] }
 

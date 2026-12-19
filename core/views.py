@@ -19,6 +19,7 @@ from core import folders, jobs
 from core.models import Course, Job, Lesson, OutputFile
 from core.safe_errors import SafeError
 from core.specs import save_spec
+from core.syllabus import outline_state
 from core.versioning import output_path, sha256_file
 
 # ---------- shapes sent to the screens ----------
@@ -26,7 +27,7 @@ from core.versioning import output_path, sha256_file
 
 def course_row(c: Course) -> dict:
     return {"id": c.pk, "name": c.name, "code": c.code, "term": c.term, "minutes_per_class": c.minutes_per_class,
-            "folder": c.folder, "lesson_count": c.lessons.count(), "instructor": c.instructor}
+            "folder": c.folder, "lesson_count": c.lessons.count(), "instructor": c.instructor, "weeks": c.weeks}
 
 
 def output_row(o: OutputFile) -> dict:
@@ -50,7 +51,8 @@ def lesson_row(lesson: Lesson) -> dict:
     latest = lesson.outputs.filter(kind="slides").order_by("-version").first()
     return {"id": lesson.pk, "week": lesson.week, "title": lesson.title, "label": lesson.label,
             "spec_version": lesson.spec_version, "folder": lesson.folder,
-            "latest_slides": latest and {"version": latest.version, "approved": bool(latest.approved_at)}}
+            "latest_slides": latest and {"version": latest.version, "approved": bool(latest.approved_at)},
+            "outline_state": outline_state(lesson)}
 
 
 # ---------- courses ----------

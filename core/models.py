@@ -14,6 +14,8 @@ class Course(models.Model):
     term = models.CharField(max_length=60)  # "2026-2027 Sem 2"
     minutes_per_class = models.PositiveIntegerField(default=180, validators=[MinValueValidator(30)])
     instructor = models.CharField(max_length=120, blank=True)  # shown on exam headers
+    weeks = models.PositiveSmallIntegerField(default=18, validators=[MinValueValidator(1), MaxValueValidator(18)])
+    split = models.JSONField(default=list, blank=True)  # [{"part", "minutes", "slides"}]; empty = section 7 default
     folder = models.CharField(max_length=400, unique=True)  # relative to the teaching root; fixed at creation
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -30,6 +32,11 @@ class Lesson(models.Model):
     label = models.CharField(max_length=10, choices=LABELS, default="private")  # new items start private
     spec = models.JSONField(null=True, blank=True)  # current lesson spec (engine.spec.Lesson)
     spec_version = models.PositiveIntegerField(default=0)  # 0 = no spec yet
+    # Outline from the approved syllabus: {"outcomes", "subtopics", "sections", "problems", "source"}.
+    outline = models.JSONField(null=True, blank=True)
+    outline_revision = models.PositiveIntegerField(default=0)  # bumps on every save; a stale save is refused
+    outline_approved_at = models.DateTimeField(null=True, blank=True)
+    outline_approved_hash = models.CharField(max_length=64, blank=True)  # the exact outline (and title) approved
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -77,6 +84,32 @@ class OutputFile(models.Model):
             models.UniqueConstraint(fields=["lesson", "kind", "version"], name="output_version"),
             models.UniqueConstraint(fields=["exam", "kind", "set_label", "version"], name="exam_output_version"),
         ]
+
+
+class SyllabusImport(models.Model):
+    """One uploaded syllabus (or a table started by hand): the rows as read, and the rows as Chad corrected them."""
+
+    TYPES = [("docx", "Word"), ("pdf", "PDF"), ("manual", "Typed in")]
+
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="syllabi")
+    version = models.PositiveIntegerField()
+    file_type = models.CharField(max_length=10, choices=TYPES)
+    filename = models.CharField(max_length=200, blank=True)  # stored copy in "00 Syllabus"; never the upload's name
+    sha256 = models.CharField(max_length=64, blank=True)
+    size = models.PositiveBigIntegerField(default=0)
+    label = models.CharField(max_length=10, choices=LABELS, default="private")
+    parsed = models.JSONField(default=list)  # rows exactly as the reader gave them (to count corrections)
+    rows = models.JSONField(default=list)  # rows now, after Chad's edits
+    notes = models.JSONField(default=list)  # what the reader did, in counts only
+    revision = models.PositiveIntegerField(default=0)  # bumps on every save; a stale save is refused
+    created_at = models.DateTimeField(auto_now_add=True)
+    approved_at = models.DateTimeField(null=True, blank=True)
+    approved_hash = models.CharField(max_length=64, blank=True)  # rows (and weeks, minutes) that were approved
+    applied = models.JSONField(default=dict)  # what approval did to the lessons, by week numbers
+
+    class Meta:
+        ordering = ["course", "-version"]
+        constraints = [models.UniqueConstraint(fields=["course", "version"], name="syllabus_course_version")]
 
 
 class Job(models.Model):

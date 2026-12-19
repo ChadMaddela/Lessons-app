@@ -21,3 +21,12 @@ flexcache==0.3          # BSD-3-Clause (Pint dependency)
 flexparser==0.4         # BSD-3-Clause (Pint dependency)
 platformdirs==4.16.0    # MIT (Pint dependency)
 typing_extensions==4.16.0  # PSF-2.0 (Pint dependency)
+
+# Phase 4 (pinned 2026-12-19)
+pdfplumber==0.11.11     # MIT
+pdfminer.six==20260107  # MIT (pdfplumber dependency)
+pypdfium2==5.15.2       # BSD-3-Clause / Apache-2.0 (pdfplumber dependency)
+charset-normalizer==3.5.3  # MIT (pdfminer dependency)
+cryptography==51.0.1    # Apache-2.0 OR BSD-3-Clause (pdfminer dependency)
+cffi==2.1.1             # MIT-0 (cryptography dependency)
+pycparser==3.12         # BSD-3-Clause (cffi dependency)

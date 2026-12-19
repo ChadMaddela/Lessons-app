@@ -41,7 +41,7 @@ Approved by Chad 2026-12-19.
 
 Not tested automatically: the "Open" and "Open lesson folder" buttons (they open PowerPoint / Explorer on this PC).
 
-## Phase 3: Problems and Word exams (in progress)
+## Phase 3: Problems and Word exams (approved 2026-12-19)
 Done:
 - Problem engine (`engine/problems/`): three templates from PROMPT section 6 (two cables, simply supported beam with
   point load + UDL, ladder on smooth wall / rough floor). SymPy solves, a separate Pint-unit check per problem, the
@@ -61,10 +61,34 @@ Done:
 - `statics-checker` re-solved 20 generated problems (66 parts, `scripts/phase3_problems.py`) by other methods:
   20 of 20 agree, 0 wrong keys.
 
-Waiting for: Chad to sign off the three templates in the app.
+Approved by Chad 2026-12-19 (templates to be signed off by him in the app).
 
 Open (from the checker, not changed; Chad's call):
 - Wording hints for zero-background students (say what k is; the ladder weight acts at its midpoint; friction at A
   points toward the wall; the UDL resultant acts at L/2).
 - Near 75° a ladder wrong choice can sit 3.4% from the answer (rule is 2%).
 - Numbers with leading digit 1 show 4 significant figures (e.g. 175.0 N beside 450 N), by design.
+## Phase 4: Syllabus reader (in progress)
+Done:
+- Reader (`engine/syllabus/read.py`), rules only, no AI: Word and PDF learning-plan tables (header roles: week /
+  time frame, outcomes, topic, hours), merged cells, rows split by PDF page breaks, soft-wrapped PDF lines, repeated
+  headers, exam rows; falls back to "Week N: topic" lines. Scanned PDFs get a plain message (OCR is Phase 6);
+  old .doc files are refused with "save as .docx".
+- Fit (`engine/syllabus/fit.py`): one class a week; a multi-week topic is split into parts by its subtopics,
+  topics sharing a week are joined, exam and "other" weeks make no lesson; flags for empty weeks, rows with no
+  week, weeks outside the term and hours that do not match the class length.
+- Upload: .docx/.pdf only, 20 MB, magic bytes, zip-bomb guard; stored as `00 Syllabus/Syllabus vN.ext`
+  (never overwritten), label `private`; errors never quote the file.
+- Syllabus review screen: editable topic table, corrections counted against what was read, fit preview with
+  flags, class plan (weeks, minutes, split per section 7) and Approve topics. Approval makes lessons, folders and
+  draft outlines; lessons made by hand keep their titles, lessons with a spec or an edited outline are left alone.
+- Outline review screen: per lesson title, outcomes, subtopics, worked problems, minutes per part (must add up to
+  the class), Save and Approve; edits after approval show "changed since approval".
+- Fake syllabi in three layouts (`scripts/make_fake_syllabi.py`): `scripts/score_syllabi.py` reads all 6 files
+  (Word + PDF) with 100% of fields right. 45 backend tests pass. `scripts/ui_check_syllabus.mjs` PASS on the PDF
+  and the two-table Word file.
+
+Waiting for: Chad's test with his real syllabus ("needs only a few corrections"). The screen shows the
+corrections count and the flags; he can report those numbers without sharing the file.
+
+Not tested: real syllabi (only my fake ones; their layouts are guesses at common OBE formats).

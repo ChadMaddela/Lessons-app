@@ -3,6 +3,7 @@ import { api, type ApiError, type CourseDetail, type ExamRow, type LessonRow, ty
 import { ErrorBox, Loading, asError, useLoad } from '../common.tsx'
 import { Link, navigate } from '../router.tsx'
 import { StatusTag } from './TemplatesPage.tsx'
+import { OutlineTag } from './OutlinePage.tsx'
 
 export default function CoursePage({ id }: { id: number }) {
   const course = useLoad<CourseDetail>(`courses/${id}`)
@@ -20,9 +21,17 @@ export default function CoursePage({ id }: { id: number }) {
           <p className="muted">
             {c.term} · {c.minutes_per_class} minutes per class · folder <code>{c.folder}</code>
           </p>
+          <p className="buttons">
+            <Link className="button" href={`/courses/${c.id}/syllabus`}>
+              Syllabus review
+            </Link>
+            <Link className="button" href={`/courses/${c.id}/outlines`}>
+              Outline review
+            </Link>
+          </p>
           <h2>Lessons</h2>
           {c.lessons.length === 0 ? (
-            <p className="empty">No lessons yet. Add one below, then import its lesson spec.</p>
+            <p className="empty">No lessons yet. Read the syllabus and approve its topics, or add a lesson below.</p>
           ) : (
             <table>
               <thead>
@@ -31,6 +40,7 @@ export default function CoursePage({ id }: { id: number }) {
                     Week
                   </th>
                   <th scope="col">Topic</th>
+                  <th scope="col">Outline</th>
                   <th scope="col">Spec</th>
                   <th scope="col">Latest slides</th>
                 </tr>
@@ -41,6 +51,9 @@ export default function CoursePage({ id }: { id: number }) {
                     <td className="num">{l.week}</td>
                     <td>
                       <Link href={`/lessons/${l.id}`}>{l.title}</Link>
+                    </td>
+                    <td>
+                      <OutlineTag state={l.outline_state} />
                     </td>
                     <td>{l.spec_version ? `v${l.spec_version}` : <span className="muted">none yet</span>}</td>
                     <td>
