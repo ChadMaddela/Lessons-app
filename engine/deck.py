@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from lxml import etree
-from PIL import ImageFont
+from PIL import Image, ImageFont
 from pptx import Presentation
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.opc.package import Part
@@ -32,6 +32,7 @@ NUMBER_UNIT = re.compile(r"(\d)\s+(N|kN|m|mm|N/m|kN/m|N·m|kg|s)\b")
 SVG_EXT_URI = "{96DAC541-7B7A-43D3-8B79-37D633B846F1}"
 ASVG_NS = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"
 FONT_DIR = Path(r"C:\Windows\Fonts")
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
 EMU_PER_PT = 12700
 
 
@@ -106,10 +107,11 @@ def item_lines(item: Item, body_width_in: float) -> float:
 
 @dataclass
 class Figure:
-    kind: str            # "space", "fbd" or "concept:<name>"
+    kind: str            # "space", "fbd", "concept:<name>" or "image:<path under assets/>"
     caption: str
     problem: str | None = None
     with_key: bool = False
+    credit: str | None = None  # licence credit for a reused figure; replaces the footer on its slide
 
 
 @dataclass
@@ -233,7 +235,7 @@ def expand(lesson: Lesson, solved: dict, models: dict) -> list[VSlide]:
             figure = None
             if s.diagram:
                 dg = diagrams[s.diagram]
-                figure = Figure(dg.kind, dg.caption, dg.problem)
+                figure = Figure(dg.kind, dg.caption, dg.problem, credit=dg.credit)
             out.append(VSlide(s.id, layout_for(s), s.title, notes, s.minutes, s.subtitle, s.stage,
                               [resolve_item(i, solved) for i in s.body], figure))
             continue
@@ -373,7 +375,9 @@ def add_footer(slide, layout, footer_text: str) -> None:
                 add_run(p, footer_text)
 
 
-def draw_figure(fig: Figure, models: dict, solved: dict, box: d.Box, stem: Path) -> tuple[Path, Path]:
+def draw_figure(fig: Figure, models: dict, solved: dict, box: d.Box, stem: Path) -> tuple[Path | None, Path]:
+    if fig.kind.startswith("image:"):
+        return None, flat_png(ASSETS / fig.kind.split(":", 1)[1], stem)
     if fig.kind == "space":
         return figures.space_diagram(models[fig.problem], solved[fig.problem], box, stem)
     if fig.kind == "fbd":
@@ -385,9 +389,30 @@ def draw_figure(fig: Figure, models: dict, solved: dict, box: d.Box, stem: Path)
     raise KeyError(f"unknown diagram kind {fig.kind}")
 
 
+def flat_png(src: Path, stem: Path) -> Path:
+    """A reused figure, flattened onto white (book PNGs are often transparent)."""
+    out = stem.with_suffix(".png")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im = Image.open(src).convert("RGBA")
+    bg = Image.new("RGB", im.size, (255, 255, 255))
+    bg.paste(im, mask=im.split()[3])
+    bg.save(out)
+    return out
+
+
+def fit_box(png: Path, box: d.Box) -> d.Box:
+    """The largest box of the picture's own shape that fits inside the placeholder, centred. Never stretched."""
+    w, h = Image.open(png).size
+    k = min(box.width / w, box.height / h)
+    fw, fh = w * k, h * k
+    return d.Box(box.left + (box.width - fw) / 2, box.top + (box.height - fh) / 2, fw, fh)
+
+
 def insert_diagram(slide, fig: Figure, models: dict, solved: dict, box: d.Box, stem: Path) -> None:
     svg, png = draw_figure(fig, models, solved, box, stem)
     caption = fig.caption
+    if svg is None:
+        box = fit_box(png, box)
     ph = placeholder(slide, d.IDX_PIC)
     pic = ph.insert_picture(str(png))
     pic.crop_left = pic.crop_right = pic.crop_top = pic.crop_bottom = 0
@@ -398,7 +423,8 @@ def insert_diagram(slide, fig: Figure, models: dict, solved: dict, box: d.Box, s
     if sp_pr.find(qn("a:prstGeom")) is None:
         geom = etree.SubElement(sp_pr, qn("a:prstGeom"), prst="rect")
         etree.SubElement(geom, qn("a:avLst"))
-    embed_svg(slide, pic, svg)
+    if svg is not None:
+        embed_svg(slide, pic, svg)
 
 
 def embed_svg(slide, pic, svg: Path) -> None:
@@ -463,7 +489,8 @@ def build_deck(lesson: Lesson, template: Path, out_path: Path, work_dir: Path) -
             set_text(placeholder(slide, d.IDX_INSTRUCTOR), lesson.course.instructor)
         else:
             set_text(placeholder(slide, d.IDX_TITLE), title)
-            add_footer(slide, layout, footer_text)
+            credit = src.figure.credit if src.figure else None
+            add_footer(slide, layout, credit or footer_text)
 
         if ps.layout == d.LAYOUT_SECTION:
             body = placeholder(slide, d.IDX_BODY)

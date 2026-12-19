@@ -14,6 +14,8 @@ Done:
 - 16 concept diagrams (`engine/concepts.py`), independent coded check on every problem, plain-language notes
 - Generic particle solver (`engine/particle.py`), 7 problem templates (`engine/templates.py`), space diagrams and
   FBDs (`engine/figures.py`)
+- 3 OpenStax figures (CC BY 4.0) on slides 4, 7 and 13, from `assets/openstax/` (see SOURCES.md); their credit line
+  replaces the footer on those slides only
 - PowerPoint opens the file, all 62 slides rendered and looked at, overflow check passes
 
 Waiting for: Chad's verdict ("would teach from it after only small edits").

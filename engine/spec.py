@@ -101,9 +101,16 @@ class Problem(Strict):
 
 class Diagram(Strict):
     id: str
-    kind: str  # "concept:<name>"
+    kind: str  # "concept:<name>" (drawn in code) or "image:<path under assets/>" (a licensed figure)
     caption: str
     problem: str | None = None
+    credit: str | None = None  # licence credit line; shown in the footer of the slide that uses the figure
+
+    @model_validator(mode="after")
+    def _image_needs_credit(self):
+        if self.kind.startswith("image:") and not self.credit:
+            raise ValueError(f"diagram {self.id}: a reused figure needs its credit line")
+        return self
 
 
 class Lesson(Strict):

@@ -88,3 +88,7 @@ OpenStax books and their LibreTexts copies are CC BY 4.0. AI may read them; thei
 and credit line; text is still rewritten in new words. A figure inside the book that credits a third party is used
 only if its own licence allows. Other textbooks are unchanged (private, never copied). Supersedes the `no_ai` part of the
 entry above; PROMPT.md and CLAUDE.md are updated.
+## 2026-12-19: OpenStax figures are credited in the slide footer
+An `image:` diagram must carry a credit (spec validator). On that slide the credit replaces the lesson footer; every
+other slide keeps the footer Chad approved. Pictures keep their shape (no stretching). Photos and figures with
+third-party credits or tiny text were skipped. Files and source URLs: `assets/openstax/SOURCES.md`.
