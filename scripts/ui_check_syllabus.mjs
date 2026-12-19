@@ -81,7 +81,7 @@ const flags = await run(`document.querySelectorAll('.flags li').length`)
 console.log(`  fit flags: ${flags}`)
 await shot('1-read')
 
-await run(`$type(document.querySelector('[aria-label="Row 1 topic"]'), 'Introduction to Statics')`)
+await run(`(() => { const box = document.querySelector('[aria-label="Row 1 topic"]'); $type(box, box.value + ' (checked)') })()`)
 check('editing enables Save', await waitFor(`!!$click('Save changes')`))
 check('one correction counted', await waitFor(`/\\b1 correction since reading/.test(document.body.textContent)`))
 await run(`$click('Approve topics')`)

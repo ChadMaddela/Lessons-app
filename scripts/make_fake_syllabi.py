@@ -1,9 +1,11 @@
 """Make fake 18-week Statics syllabi for building and testing the syllabus reader (PROMPT section 2 default).
 
-Three layouts, each as .docx and (through Word, if installed) .pdf, plus one image-only PDF:
+Four layouts, each as .docx and (through Word, if installed) .pdf, plus one image-only PDF:
   obe_table   OBE learning-plan table: merged week cells, an exam row merged across columns, outcome lead-ins
   week_list   no table: "Week N: topic" paragraphs with bulleted subtopics
   two_tables  midterm and final tables, "Time Frame" and "Time Allotment" columns, repeated header rows
+  tup_style   state-university OBE plan: letterhead/footer tables, LO codes defined earlier, numbered topics with
+              bullets, two topics in one cell, overlapping week ranges (text is made up; only the layout is copied)
 truth.json holds the rows each file should give. Usage: .venv\\Scripts\\python scripts\\make_fake_syllabi.py [out-dir]
 """
 
@@ -198,6 +200,119 @@ def two_tables(out: Path) -> list[dict]:
     return truth
 
 
+LO_TEXT = {
+    1: "Describe forces and moments and the way they act on bodies.",
+    2: "Apply the equations of equilibrium to particles and rigid bodies.",
+    3: "Relate statics to structures and machines met in engineering practice.",
+}
+# (week cell, outcome cell, topic cell lines); None in the week cell = merged with the row above
+TUP_ROWS = [
+    ("1 - 2", "LO1", ["1. Introduction to Statics", "• Scalars, vectors and units",
+                      "• Idealisations: the particle and the rigid body"]),
+    ("2 - 3", "LO1-LO2", ["2. Force Systems", "• Concurrent, parallel and non-concurrent forces in a plane and in space",
+                          "• Resolution of a force into components"]),
+    (None, None, ["3. Moments", "• Moment of a force about a point", "• Varignon's theorem",
+                  "4. Couples and Resultants", "• Moment of a couple", "• Resultant of a coplanar force system"]),
+    ("5", "LO2", ["5.Equilibrium of Particles", "• Free-body diagrams",
+                  "• Two and three forces acting on a particle in a plane"]),
+    ("6", "", ["Preliminary Examination"]),
+    ("7", "LO2-LO3", ["6. Trusses", "• Method of joints", "• Method of sections"]),
+    ("8", "LO3", ["7. Frames and Machines", "• Members with more than two forces", "• Simple machines"]),
+    ("9-11", "LO2, LO3", ["8. Friction", "• Dry friction and the angle of friction", "• Wedges and screws",
+                          "• Belt friction"]),
+    ("12", "", ["Midterm Examination"]),
+    ("13-15", "LO3", ["9. Centroids", "• Centre of gravity of a flat plate", "• Centroids by integration",
+                      "• Composite areas"]),
+    ("16-17", "LO2-LO3", ["10. Area Moments of Inertia", "• Moment of inertia of an area",
+                          "• Parallel-axis theorem", "• Radius of gyration"]),
+    ("18", "", ["Final Examination"]),
+]
+
+
+def tup_style(out: Path) -> list[dict]:
+    """A state-university OBE layout: letterhead and footer tables on every page, an outcome table early on,
+    LO codes in the plan, numbered topics with bullets, two topics in one cell, and week ranges that overlap
+    (1-2 then 2-3) and skip a week (4)."""
+    doc = Document()
+    doc.styles["Normal"].font.name = "Arial"
+    doc.styles["Normal"].font.size = Pt(10)
+    section = doc.sections[0]
+    head = section.header.add_table(rows=2, cols=3, width=section.page_width - section.left_margin * 2)
+    head.style = "Table Grid"
+    for c, text in zip(head.rows[0].cells, ["SAMPLE STATE UNIVERSITY", "Index No.", "F-SYL-0.0"]):
+        c.text = text
+    for c, text in zip(head.rows[1].cells, ["College of Engineering", "Issue No.", "01"]):
+        c.text = text
+    foot = section.footer.add_table(rows=1, cols=4, width=section.page_width - section.left_margin * 2)
+    foot.style = "Table Grid"
+    for c, text in zip(foot.rows[0].cells, ["Course Title:\nMECH 1-S", "Date Effective:\n2026", "Revision: 02",
+                                            "Page 1"]):
+        c.text = text
+    doc.add_heading("Course Syllabus in Statics of Rigid Bodies", 1)
+    doc.add_paragraph("Class schedule: 3 hours a week")
+    lo = doc.add_table(rows=1, cols=1)
+    lo.style = "Table Grid"
+    lo.rows[0].cells[0].text = "Course Learning Outcomes"
+    for n, text in LO_TEXT.items():
+        lo.add_row().cells[0].text = f"LO{n}: {text}"
+    doc.add_page_break()
+    doc.add_paragraph("Learning Plan")
+    cols = ["Week\nNos.", "Learning\nOutcomes", "Content/ Topics", "Methodologies\n& Strategies", "Assessment\nTools"]
+    t = doc.add_table(rows=1, cols=len(cols))
+    t.style = "Table Grid"
+    for c, h in zip(t.rows[0].cells, cols):
+        c.text = h
+    prev = None
+    for week, outcome, topic in TUP_ROWS:
+        cells = t.add_row().cells
+        if week is None:
+            cells[0].merge(prev[0])
+            cells[1].merge(prev[1])
+        else:
+            cells[0].text, cells[1].text = week, outcome
+        _fill(cells[2], topic)
+        if len(topic) > 1:
+            _fill(cells[3], ["• Lecture", "• Board work"])
+            _fill(cells[4], ["• Recitation", "• Quiz"])
+        prev = cells
+    doc.save(out / "tup_style.docx")
+    return _tup_truth()
+
+
+def _tup_truth() -> list[dict]:
+    def outs(cell: str) -> list[str]:
+        nums = {"LO1": [1], "LO1-LO2": [1, 2], "LO2": [2], "LO2-LO3": [2, 3], "LO3": [3], "LO2, LO3": [2, 3]}[cell]
+        return [f"LO{n}: {LO_TEXT[n]}" for n in nums]
+
+    def lesson(a, b, topic, subs, cell):
+        return _row(a, b, "lesson", topic, subs, outs(cell) if cell else [], None)
+
+    def exam(w, topic):
+        return _row(w, w, "exam", topic, [], [], None)
+
+    return [
+        lesson(1, 2, "Introduction to Statics", ["Scalars, vectors and units",
+                                                 "Idealisations: the particle and the rigid body"], "LO1"),
+        lesson(2, 3, "Force Systems", ["Concurrent, parallel and non-concurrent forces in a plane and in space",
+                                       "Resolution of a force into components"], "LO1-LO2"),
+        lesson(2, 3, "Moments", ["Moment of a force about a point", "Varignon's theorem"], None),
+        lesson(2, 3, "Couples and Resultants", ["Moment of a couple", "Resultant of a coplanar force system"], None),
+        lesson(5, 5, "Equilibrium of Particles", ["Free-body diagrams",
+                                                  "Two and three forces acting on a particle in a plane"], "LO2"),
+        exam(6, "Preliminary Examination"),
+        lesson(7, 7, "Trusses", ["Method of joints", "Method of sections"], "LO2-LO3"),
+        lesson(8, 8, "Frames and Machines", ["Members with more than two forces", "Simple machines"], "LO3"),
+        lesson(9, 11, "Friction", ["Dry friction and the angle of friction", "Wedges and screws", "Belt friction"],
+               "LO2, LO3"),
+        exam(12, "Midterm Examination"),
+        lesson(13, 15, "Centroids", ["Centre of gravity of a flat plate", "Centroids by integration",
+                                     "Composite areas"], "LO3"),
+        lesson(16, 17, "Area Moments of Inertia", ["Moment of inertia of an area", "Parallel-axis theorem",
+                                                   "Radius of gyration"], "LO2-LO3"),
+        exam(18, "Final Examination"),
+    ]
+
+
 def to_pdf(paths: list[Path]) -> list[Path]:
     try:
         import pythoncom
@@ -234,7 +349,8 @@ def scan_pdf(out: Path) -> Path:
 
 def main(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    truth = {"obe_table": obe_table(out), "week_list": week_list(out), "two_tables": two_tables(out)}
+    truth = {"obe_table": obe_table(out), "week_list": week_list(out), "two_tables": two_tables(out),
+             "tup_style": tup_style(out)}
     pdfs = to_pdf([out / f"{name}.docx" for name in truth])
     scan_pdf(out)
     (out / "truth.json").write_text(json.dumps(truth, indent=1), encoding="utf-8")

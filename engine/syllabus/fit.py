@@ -44,6 +44,8 @@ def fit(rows: list[dict], n_weeks: int, minutes: int) -> tuple[list[dict], list[
             groups[-1][2].append(r)
         else:
             groups.append((a, b, [r]))
+    fixed = sorted({w for a, b, ms in groups for m in ms if m["kind"] != "lesson" for w in range(a, b + 1)})
+    periods: dict[int, list[tuple[int, int, list[dict]]]] = {}
     for a, b, members in groups:
         _check_hours(members, a, b, minutes, flags)
         lessons = [m for m in members if m["kind"] == "lesson"]
@@ -52,8 +54,20 @@ def fit(rows: list[dict], n_weeks: int, minutes: int) -> tuple[list[dict], list[
                 for w in range(a, b + 1):
                     _put(slots, w, {**_entry(m), "kind": m["kind"]}, flags, n_weeks)
         if lessons:
-            for w, entry in _spread(lessons, a, b):
-                _put(slots, w, entry, flags, n_weeks)
+            periods.setdefault(sum(1 for f in fixed if f < a), []).append((a, b, lessons))
+    for period in periods.values():
+        if _overlaps(period):
+            placed = _reflow(period, fixed)
+            first, last = min(a for a, _, _ in period), max(b for _, b, _ in period)
+            flags.append(f"Weeks {first}–{last}: the syllabus weeks overlap, so these topics were placed in order, "
+                         "one after another. Check them.")
+        else:
+            placed = [p for a, b, lessons in period for p in _spread(lessons, list(range(a, b + 1)))]
+        for w, entry in placed:
+            if entry.pop("_empty_part", False):
+                flags.append(f"Week {w}: “{entry['title'][:60]}” has no subtopics; add some or join it to "
+                             "the week before.")
+            _put(slots, w, entry, flags, n_weeks)
     plan = []
     for w in range(1, n_weeks + 1):
         entries = slots[w]
@@ -93,19 +107,39 @@ def _put(slots: dict, week: int, entry: dict, flags: list[str], n_weeks: int) ->
     slots[week].append(entry)
 
 
-def _spread(lessons: list[dict], a: int, b: int) -> list[tuple[int, dict]]:
-    """Place k lesson rows over weeks a..b: one each, split a topic over several weeks, or share weeks."""
-    n, k = b - a + 1, len(lessons)
+def _overlaps(period: list[tuple[int, int, list[dict]]]) -> bool:
+    spans = sorted((a, b) for a, b, _ in period)
+    return any(spans[i + 1][0] <= spans[i][1] for i in range(len(spans) - 1))
+
+
+def _reflow(period: list[tuple[int, int, list[dict]]], fixed: list[int]) -> list[tuple[int, dict]]:
+    """Overlapping week ranges: put the topics in their order over the period's free weeks. A topic's weight is
+    its share of its range, so a two-week topic still tends to get two weeks."""
+    first, last = min(a for a, _, _ in period), max(b for _, b, _ in period)
+    free = [w for w in range(first, last + 1) if w not in fixed]
+    lessons, weights = [], []
+    for a, b, members in period:
+        outcomes = next((r["outcomes"] for r in members if r["outcomes"]), [])
+        for r in members:
+            lessons.append({**r, "outcomes": list(r["outcomes"] or outcomes)})
+            weights.append((b - a + 1) / len(members))
+    return _spread(lessons, free, weights)
+
+
+def _spread(lessons: list[dict], weeks: list[int], weights: list[float] | None = None) -> list[tuple[int, dict]]:
+    """Place k lesson rows over the given weeks: one each, split a topic over several weeks, or share weeks."""
+    n, k = len(weeks), len(lessons)
     group_outcomes = next((r["outcomes"] for r in lessons if r["outcomes"]), [])  # one merged outcome cell
     if k >= n:  # share: consecutive rows fill the weeks as evenly as possible
         per = math.ceil(k / n)
-        return [(a + i // per, {**_entry(r), "outcomes": list(r["outcomes"] or group_outcomes)})
+        return [(weeks[i // per], {**_entry(r), "outcomes": list(r["outcomes"] or group_outcomes)})
                 for i, r in enumerate(lessons)]
-    weeks_for = [1] * k  # more weeks than topics: topics with more subtopics get more weeks
+    weight = weights or [len(r["subtopics"]) for r in lessons]  # by default, more subtopics get more weeks
+    weeks_for = [1] * k
     for _ in range(n - k):
-        i = max(range(k), key=lambda j: (len(lessons[j]["subtopics"]) / weeks_for[j], -j))
+        i = max(range(k), key=lambda j: (weight[j] / weeks_for[j], -j))
         weeks_for[i] += 1
-    out, week = [], a
+    out, at = [], 0
     for r, count in zip(lessons, weeks_for):
         subs = r["subtopics"]
         size = math.ceil(len(subs) / count) if subs else 0
@@ -115,8 +149,9 @@ def _spread(lessons: list[dict], a: int, b: int) -> list[tuple[int, dict]]:
             if count > 1:
                 e["title"] = f"{r['topic']} (part {part + 1} of {count})"
                 e["subtopics"] = subs[part * size:(part + 1) * size]
-            out.append((week, e))
-            week += 1
+                e["_empty_part"] = not e["subtopics"]
+            out.append((weeks[at], e))
+            at += 1
     return out
 
 

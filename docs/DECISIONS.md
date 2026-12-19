@@ -170,3 +170,11 @@ syllabus approvals store a hash, so a later edit shows "changed since approval".
 ## 2026-12-19: Syllabus reading runs in the request
 A syllabus reads in about a second, so it is read during the upload instead of as a job; the screen gets the
 table back at once.
+
+## 2026-12-19: PDF cells by position; overlapping weeks placed in order
+Chad's real (TUP OBE) syllabus PDF has thin phantom columns, text boxes drawn over cells and letterheads that touch
+the table, so cell index meant little. Cells now go to the header column they sit under, and text repeated on
+every page is dropped. Its week ranges overlap (1-2, 2-3) and skip week 4; when ranges in a term period overlap,
+the topics are placed in their order over the free weeks and the fit says so. Gaps alone stay flagged, not filled.
+LO codes ("LO1-LO2") are replaced by the LO wording found elsewhere in the file. The real file is not in the repo;
+the `tup_style` fake copies its layout with made-up text.

@@ -16,7 +16,8 @@ from core.models import Lesson, SyllabusImport
 from core.tests.helpers import MARKER, small_spec
 from core.tests.test_foundation import ApiBase
 from engine.syllabus.fit import default_split, fit
-from engine.syllabus.read import hours, items, read, weeks
+from engine.syllabus.read import (expand_outcome_codes, hours, items, outcome_definitions, read, split_topics,
+                                  weeks)
 
 ROOT = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location("fake_syllabi", ROOT / "scripts" / "make_fake_syllabi.py")
@@ -33,7 +34,7 @@ class FakeFiles:
         super().setUpClass()
         cls.dir = Path(tempfile.mkdtemp(prefix="syllabi-"))
         cls.truth = {"obe_table": fake.obe_table(cls.dir), "week_list": fake.week_list(cls.dir),
-                     "two_tables": fake.two_tables(cls.dir)}
+                     "two_tables": fake.two_tables(cls.dir), "tup_style": fake.tup_style(cls.dir)}
 
     @classmethod
     def tearDownClass(cls):
@@ -77,7 +78,24 @@ class ReaderTests(FakeFiles, SimpleTestCase):
                          ["Cables and springs in space", "Two-force members"])
         self.assertEqual([weeks("Weeks 6–7"), weeks("Wk 12 - 13"), weeks("9"), weeks("TBA")],
                          [(6, 7), (12, 13), (9, 9), (None, None)])
+        self.assertEqual([weeks("1 - 2"), weeks("Week\n9-11"), weeks("Course Title:\nES3-M"), weeks("Page 6 of 9")],
+                         [(1, 2), (9, 11), (None, None), (None, None)])
         self.assertEqual([hours("3 hrs"), hours("90 min"), hours(""), hours("6")], [3.0, 1.5, None, 6.0])
+
+    def test_numbered_topics_with_bullets_split(self):
+        cell = "3. Moments\n• About a point\n4. Couples\n• Moment of a couple"
+        self.assertEqual(split_topics(cell), ["3. Moments\n• About a point", "4. Couples\n• Moment of a couple"])
+        numbered_list = "Statics\n1. Add forces\n2. Resolve forces"
+        self.assertEqual(split_topics(numbered_list), [numbered_list])
+
+    def test_outcome_codes_get_their_wording(self):
+        defs = outcome_definitions(["LO1: Add forces in a plane. LO2 Apply the equilibrium equations", "LO3 x"])
+        self.assertEqual(defs, {"LO1": "Add forces in a plane.", "LO2": "Apply the equilibrium equations"})
+        rows = [{"outcomes": ["LO1-LO2"]}, {"outcomes": ["LO2, LO3"]}, {"outcomes": ["Draw a FBD"]}]
+        expand_outcome_codes(rows, defs)
+        self.assertEqual([r["outcomes"] for r in rows],
+                         [["LO1: Add forces in a plane.", "LO2: Apply the equilibrium equations"],
+                          ["LO2: Apply the equilibrium equations", "LO3"], ["Draw a FBD"]])
 
 
 class FitTests(FakeFiles, SimpleTestCase):
@@ -103,6 +121,23 @@ class FitTests(FakeFiles, SimpleTestCase):
         for expected in ("Week 5 has no topic", "Week 4 has 2 topics", "2 h for week 1", "has no week",
                          "outside the course", "Week 2 has no topic"):
             self.assertIn(expected, text)
+
+    def test_overlapping_weeks_are_placed_in_order(self):
+        plan, flags = fit(self.truth["tup_style"], 18, 180)  # 1-2, 2-3 (three topics), then 5: no week 4
+        self.assertEqual([p["title"] for p in plan[:6]], ["Introduction to Statics", "Force Systems", "Moments",
+                                                          "Couples and Resultants", "Equilibrium of Particles",
+                                                          "Preliminary Examination"])
+        self.assertTrue(plan[2]["outcomes"])  # inherited from the merged outcome cell
+        self.assertEqual([p["week"] for p in plan if p["kind"] == "exam"], [6, 12, 18])
+        self.assertEqual(plan[8]["title"], "Friction (part 1 of 3)")
+        self.assertEqual(len(flags), 1)
+        self.assertIn("Weeks 1–5", flags[0])
+
+    def test_a_part_with_no_subtopics_is_flagged(self):
+        rows = [{"id": "r1", "week_from": 1, "week_to": 3, "kind": "lesson", "topic": "Friction",
+                 "subtopics": ["Dry friction", "Wedges"], "outcomes": [], "hours": None}]
+        _, flags = fit(rows, 3, 180)
+        self.assertTrue(any("Week 3" in f and "no subtopics" in f for f in flags))
 
     def test_default_split(self):
         self.assertEqual([p["minutes"] for p in default_split(180)], [10, 75, 70, 15, 10])

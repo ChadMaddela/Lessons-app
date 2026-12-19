@@ -84,11 +84,13 @@ Done:
   draft outlines; lessons made by hand keep their titles, lessons with a spec or an edited outline are left alone.
 - Outline review screen: per lesson title, outcomes, subtopics, worked problems, minutes per part (must add up to
   the class), Save and Approve; edits after approval show "changed since approval".
-- Fake syllabi in three layouts (`scripts/make_fake_syllabi.py`): `scripts/score_syllabi.py` reads all 6 files
-  (Word + PDF) with 100% of fields right. 45 backend tests pass. `scripts/ui_check_syllabus.mjs` PASS on the PDF
-  and the two-table Word file.
+- Fake syllabi in four layouts (`scripts/make_fake_syllabi.py`): `scripts/score_syllabi.py` reads all 8 files
+  (Word + PDF) with 100% of fields right. 49 backend tests pass. `scripts/ui_check_syllabus.mjs` PASS on
+  obe_table.pdf, two_tables.docx and tup_style.pdf.
+- After Chad's real syllabus (shared by him in chat, 2026-12-19) read only 5 rows: PDF cells are now placed by
+  position under the header columns (extra thin columns and text boxes ignored), letterhead/footer text dropped,
+  strict week cells, "N." topics in one cell split, LO codes replaced by their wording, overlapping week ranges
+  placed in order (flagged), and a flag for a topic part with no subtopics. New fake layout `tup_style` copies that
+  layout with made-up text. His file now reads 13 rows, all matching the document; fit gives 18 weeks, 2 flags.
 
-Waiting for: Chad's test with his real syllabus ("needs only a few corrections"). The screen shows the
-corrections count and the flags; he can report those numbers without sharing the file.
-
-Not tested: real syllabi (only my fake ones; their layouts are guesses at common OBE formats).
+Waiting for: Chad to load his syllabus through the app and approve Phase 4.
