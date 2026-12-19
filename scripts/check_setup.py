@@ -93,6 +93,16 @@ def main() -> int:
     rows.append(("Phase 1", ".gitignore excludes .env", ".env" in (ROOT / ".gitignore").read_text(encoding="utf-8")
                  if (ROOT / ".gitignore").exists() else False, ""))
 
+    try:
+        import django
+        import rest_framework
+        web = f"Django {django.__version__}, DRF {rest_framework.__version__}"
+    except ImportError:
+        web = None
+    rows.append(("Phase 2", "Django + DRF installed", web is not None, web or "run pip install -r requirements.txt"))
+    built = (ROOT / "frontend" / "dist" / "index.html").exists()
+    rows.append(("Phase 2", "Screens built", built, "frontend/dist" if built else "cd frontend; npm install; npm run build"))
+
     tess = find_exe("tesseract", [Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")])
     rows.append(("Phase 6", "Tesseract OCR", tess is not None, "found" if tess else "not installed"))
 

@@ -92,3 +92,30 @@ entry above; PROMPT.md and CLAUDE.md are updated.
 An `image:` diagram must carry a credit (spec validator). On that slide the credit replaces the lesson footer; every
 other slide keeps the footer Chad approved. Pictures keep their shape (no stretching). Photos and figures with
 third-party credits or tiny text were skipped. Files and source URLs: `assets/openstax/SOURCES.md`.
+
+## 2026-12-19: Every build is a new file version; nothing is overwritten
+PROMPT asks to keep a user-edited file and write the next version. The app goes further: it never replaces any
+file (os.rename refuses to), so every build is `Slides v{N+1}.pptx`. N counts files, not spec versions; each file
+records the spec version it came from. A build is skipped when the newest deck is untouched and already matches the
+spec (the screen offers "Build a new version anyway").
+
+## 2026-12-19: Database lives in the teaching folder
+`<TEACHING_ROOT>/_app/lessons.sqlite3` (plus the secret key and build work files), so real data, its database and
+later backups stay together outside the repo. TEACHING_ROOT comes from the environment, then `.env`, default
+`./dev-data/Teaching`. Development commands always set it to dev-data.
+
+## 2026-12-19: CSRF enforced on the API although there is no login
+DRF only checks CSRF for logged-in users, so with no login it would check nothing. `core.csrf.EnforceCsrf` runs
+Django's CSRF check on every API request. Hosts other than 127.0.0.1/localhost are refused.
+
+## 2026-12-19: Errors carry the exception type and code location, never the message
+Messages can echo lesson text (pydantic echoes input). `core.safe_errors` filters logs, job errors and API replies;
+spec validation errors show the field path and rule only.
+
+## 2026-12-19: Vite 7 with rollup's WebAssembly build, not Vite 8
+Windows Smart App Control blocks the unsigned native files of Vite 8 (rolldown) and of rollup. esbuild runs. Vite 7.3
+(maintained) plus `@rollup/wasm-node` through npm `overrides` builds the screens without disabling any protection.
+
+## 2026-12-19: No router library; spec edits save the whole spec
+Three screens need only a small history-API router. The slide editor sends the whole spec with the version it was
+loaded from; a stale save gets 409 instead of overwriting someone's newer version.

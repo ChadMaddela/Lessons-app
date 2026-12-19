@@ -7,3 +7,10 @@ pydantic==2.14.4        # MIT
 pywin32==312            # PSF
 sympy==1.14.0           # BSD-3-Clause
 pillow==13.0.0          # MIT-CMU (HPND)
+# Phase 2 (pinned 2026-12-19)
+django==6.1.4           # BSD-3-Clause
+djangorestframework==3.18.3  # BSD-3-Clause
+waitress==3.0.2         # ZPL 2.1
+asgiref==3.14.0         # BSD-3-Clause (Django dependency)
+sqlparse==0.6.1         # BSD-3-Clause (Django dependency)
+tzdata==2026.6          # Apache-2.0 (Django dependency on Windows)
