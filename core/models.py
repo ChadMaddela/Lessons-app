@@ -37,6 +37,7 @@ class Lesson(models.Model):
     outline_revision = models.PositiveIntegerField(default=0)  # bumps on every save; a stale save is refused
     outline_approved_at = models.DateTimeField(null=True, blank=True)
     outline_approved_hash = models.CharField(max_length=64, blank=True)  # the exact outline (and title) approved
+    for_sale = models.BooleanField(default=False)  # Chad means to sell this material: warn on NC sources
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -112,8 +113,52 @@ class SyllabusImport(models.Model):
         constraints = [models.UniqueConstraint(fields=["course", "version"], name="syllabus_course_version")]
 
 
+class Source(models.Model):
+    """A source with its licence record. Web sources come only from the open-source domains (privacy_gate)."""
+
+    url = models.URLField(max_length=500, unique=True)
+    domain = models.CharField(max_length=120)
+    title = models.CharField(max_length=300)
+    publisher = models.CharField(max_length=120)
+    licence = models.CharField(max_length=80)  # "CC BY 4.0"
+    licence_note = models.CharField(max_length=200, blank=True)  # e.g. "check the page: LibreTexts licences vary"
+    credit = models.CharField(max_length=300)  # the credit line printed with reused material
+    noncommercial = models.BooleanField(default=False)  # NC licence: warn if used in material marked for sale
+    label = models.CharField(max_length=10, choices=LABELS, default="private")  # new sources start private
+    excerpt = models.TextField(blank=True)  # the search snippet the draft was given
+    retrieved_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["publisher", "title"]
+
+
+class Draft(models.Model):
+    """A Gemini draft of one lesson's concept slides and claims, waiting for Chad's review."""
+
+    STATUSES = [(s, s) for s in ("drafting", "waiting", "ready", "approved", "failed")]
+
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="drafts")
+    status = models.CharField(max_length=10, choices=STATUSES, default="drafting")
+    outline_hash = models.CharField(max_length=64)  # the approved outline it was drafted from
+    requests_used = models.PositiveSmallIntegerField(default=0)  # Gemini requests sent (cached replies not counted)
+    parts_done = models.PositiveSmallIntegerField(default=0)
+    parts_total = models.PositiveSmallIntegerField(default=0)
+    sources = models.ManyToManyField(Source, blank=True)
+    data = models.JSONField(default=dict)  # {"slides": [...], "claims": [...], "summary": [...]}
+    flags = models.JSONField(default=list)  # app-written checks: numbers, unknown sources, missing parts
+    revision = models.PositiveIntegerField(default=0)
+    message = models.CharField(max_length=300, blank=True)  # app-written status, e.g. "waiting for the quota"
+    created_at = models.DateTimeField(auto_now_add=True)
+    approved_at = models.DateTimeField(null=True, blank=True)
+    spec_version = models.PositiveIntegerField(default=0)  # the spec made from it
+
+    class Meta:
+        ordering = ["-created_at"]
+
+
 class Job(models.Model):
-    STATUSES = [("queued", "queued"), ("running", "running"), ("done", "done"), ("failed", "failed")]
+    STATUSES = [("queued", "queued"), ("running", "running"), ("done", "done"), ("failed", "failed"),
+                ("waiting", "waiting")]
 
     kind = models.CharField(max_length=40)
     payload = models.JSONField(default=dict)  # ids and flags only, never lesson text
@@ -126,9 +171,11 @@ class Job(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     started_at = models.DateTimeField(null=True, blank=True)
     finished_at = models.DateTimeField(null=True, blank=True)
+    run_after = models.DateTimeField(null=True, blank=True)  # "waiting" jobs start again after this time
 
     class Meta:
         ordering = ["-created_at"]
+
 
 class TemplateSignoff(models.Model):
     """Chad's sign-off of a problem template, tied to the code fingerprint it was given for."""

@@ -1,0 +1,390 @@
+"""Phase 5: privacy_gate. Private "canary" text is planted everywhere a lesson keeps text; it must never reach the
+wire, the outgoing log, a job record, an error message or a log line. No real network is used: the gate's one
+transport function is replaced by a fake that records every byte it is given."""
+
+from __future__ import annotations
+
+import ast
+import io
+import json
+import logging
+import os
+import re
+import socket
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, replace
+from datetime import timedelta
+from pathlib import Path
+from unittest import mock
+
+from django.utils import timezone
+
+from core import drafting
+from core.jobs import claim_next, enqueue, run_job
+from core.models import Course, Draft, Job, Lesson, Source, SyllabusImport
+from core.syllabus import approve_outline, save_outline
+from core.tests.helpers import TempRootTestCase
+from engine.spec import Lesson as LessonSpec
+from privacy_gate import gate, guard
+from privacy_gate.labels import Text, app_text
+from privacy_gate.models import GateCache, OutgoingLog
+from privacy_gate.prompts import DRAFT_INSTRUCTION
+from privacy_gate.requests import OPEN_DOMAINS, GeminiDraft, OpenSearch, SourceExcerpt
+
+ROOT = Path(__file__).resolve().parents[2]
+CANARY = "CANARY-PRIVATE-9b1e"  # in text that must never leave
+NO_AI = "CANARY-NOAI-44d0"  # in text labelled no_ai
+KEY = "test-key-SECRET-5c2a"  # a fake API key: must never be logged
+SPLIT = [{"part": "Title, outcomes, recap", "minutes": 10, "slides": 3},
+         {"part": "Concepts", "minutes": 75, "slides": 25},
+         {"part": "Worked problems", "minutes": 70, "slides": 14},
+         {"part": "Quiz", "minutes": 15, "slides": 0},
+         {"part": "Summary and references", "minutes": 10, "slides": 2}]
+
+
+class FakeNet:
+    """Stands in for privacy_gate.gate._post: records what would have been sent and answers like the services."""
+
+    def __init__(self, gemini_status: int = 200):
+        self.sent: list[tuple[str, str, dict, bytes]] = []
+        self.gemini_status = gemini_status
+
+    def __call__(self, host, path, headers, body):
+        self.sent.append((host, path, dict(headers), body))
+        data = json.loads(body)
+        if host == "api.tavily.com":
+            return 200, json.dumps({"results": [
+                {"title": "Equilibrium (OpenStax)", "url": "https://openstax.org/books/physics/pages/12-1",
+                 "content": "A body is in equilibrium when the net force is zero.", "score": 0.9},
+                {"title": "Free-body diagrams", "url": "https://phys.libretexts.org/Bookshelves/x/5.7",
+                 "content": "Draw every force acting on the body.", "score": 0.8},
+                {"title": "Not open", "url": "https://evil.example.com/page", "content": "spam", "score": 0.99},
+            ]}).encode(), None
+        if self.gemini_status != 200:
+            return self.gemini_status, b'{"error": {"code": 429}}', 120
+        prompt = data["contents"][0]["parts"][0]["text"]
+        ids = [int(x) for x in re.findall(r"^\[(\d+)\]", prompt, re.M)]
+        subs = [ln[2:] for ln in prompt.split("Subtopics for this part, in teaching order:\n")[1].splitlines()
+                if ln.startswith("- ")]
+        draft = {
+            "slides": [{"title": f"About {s[:40]}", "subtopic": s,
+                        "points": [{"text": "Forces on a body at rest add up to zero.", "claim": "c1"},
+                                   {"eq": "\\sum F_x = 0"}],
+                        "discuss": "start from a picture", "ask": "what holds it up?", "simply": "pushes cancel",
+                        "diagram": "a box on a table"} for s in subs],
+            "claims": [{"id": "c1", "text": "A body at rest has zero net force.", "source_ids": ids[:1] + [999]}],
+            "summary": ["Net force is zero at rest."] if "summary points" in prompt else [],
+        }
+        reply = {"candidates": [{"content": {"parts": [{"text": json.dumps(draft)}]}, "finishReason": "STOP"}],
+                 "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 20, "totalTokenCount": 30}}
+        return 200, json.dumps(reply).encode(), None
+
+    def wire(self) -> str:
+        return "\n".join(f"{h} {p} {json.dumps(hd)} {b.decode()}" for h, p, hd, b in self.sent)
+
+
+class GateBase(TempRootTestCase):
+    def setUp(self):
+        super().setUp()
+        self._env = mock.patch.dict(os.environ, {"GEMINI_API_KEY": KEY, "TAVILY_API_KEY": KEY})
+        self._env.start()
+        self.course = Course.objects.create(name="Engineering Mechanics - Statics", code="Statics",
+                                            term="2026-2027 Sem 2", folder="c1", split=SPLIT)
+        self.lesson = self._lesson(5, "Equilibrium of a Particle",
+                                   ["Draw a free-body diagram", "Solve two-dimensional equilibrium"],
+                                   ["Free-body diagrams", "Equations of equilibrium", "Coplanar force systems",
+                                    "Cables and pulleys"])
+        # private material in other places: another lesson, a spec, a syllabus, private and no_ai sources
+        self.other = self._lesson(6, f"Moments {CANARY}", [f"Outcome {CANARY}"], [f"Subtopic {CANARY}"])
+        self.lesson.spec = {"notes": f"spec text {CANARY}"}
+        self.lesson.save()
+        SyllabusImport.objects.create(course=self.course, version=1, file_type="manual",
+                                      rows=[{"topic": f"row {CANARY}"}], parsed=[])
+        Source.objects.create(url="https://openstax.org/private-copy", domain="openstax.org", title=f"T {CANARY}",
+                              publisher="X", licence="x", credit="x", label="private", excerpt=f"E {CANARY}")
+        Source.objects.create(url="https://openstax.org/no-ai", domain="openstax.org", title=f"T {NO_AI}",
+                              publisher="X", licence="x", credit="x", label="no_ai", excerpt=f"E {NO_AI}")
+
+    def tearDown(self):
+        self._env.stop()
+        super().tearDown()
+
+    def _lesson(self, week, title, outcomes, subtopics) -> Lesson:
+        lesson = Lesson.objects.create(course=self.course, week=week, title=title, folder=f"c1/w{week}",
+                                       outline={"outcomes": outcomes, "subtopics": subtopics, "sections": SPLIT,
+                                                "problems": 7, "source": "test", "edited": False})
+        return approve_outline(lesson)
+
+    def lt(self, value: str, lesson: Lesson | None = None) -> Text:
+        return Text(value, "private", f"lesson:{(lesson or self.lesson).pk}")
+
+    def draft_request(self, **changes) -> GeminiDraft:
+        base = GeminiDraft(lesson_id=self.lesson.pk, model="gemini-3.8-flash", part=1, parts=1,
+                           instruction=Text(DRAFT_INSTRUCTION, "open", "app"), topic=self.lt(self.lesson.title),
+                           outcomes=(self.lt("Draw a free-body diagram"),), subtopics=(self.lt("Free-body diagrams"),),
+                           slides=5, minutes=15, sources=(), want_summary=True)
+        return replace(base, **changes)
+
+    def assert_clean(self, text: str) -> None:
+        for secret in (CANARY, NO_AI, KEY):
+            self.assertNotIn(secret, text)
+
+
+class GuardTests(TempRootTestCase):
+    def test_guard_is_installed_when_django_starts(self):
+        self.assertTrue(guard.installed())
+
+    def test_direct_connections_are_blocked_before_dns(self):
+        with mock.patch.object(guard, "_orig_getaddrinfo", side_effect=AssertionError("DNS reached")):
+            with self.assertRaises(urllib.error.URLError) as caught:  # urllib wraps the block
+                urllib.request.urlopen("https://example.com/", timeout=2)
+            self.assertIsInstance(caught.exception.reason, guard.NetworkBlocked)
+            with self.assertRaises(guard.NetworkBlocked):
+                socket.getaddrinfo("generativelanguage.googleapis.com", 443)
+        with self.assertRaises(guard.NetworkBlocked):
+            socket.create_connection(("8.8.8.8", 53), timeout=1)
+        with self.assertRaises(guard.NetworkBlocked):
+            socket.socket().connect_ex(("1.1.1.1", 443))
+
+    def test_loopback_stays_open(self):
+        server = socket.socket()
+        server.bind(("127.0.0.1", 0))
+        server.listen(1)
+        try:
+            client = socket.create_connection(server.getsockname(), timeout=2)
+            client.close()
+        finally:
+            server.close()
+
+    def test_window_allows_only_its_own_host(self):
+        with guard.window("api.tavily.com"):
+            with self.assertRaises(guard.NetworkBlocked):
+                socket.getaddrinfo("example.com", 443)
+            with self.assertRaises(guard.NetworkBlocked):
+                socket.create_connection(("8.8.8.8", 53), timeout=1)
+
+    def test_no_other_module_can_open_a_connection(self):
+        banned = {"socket", "http.client", "urllib.request", "urllib3", "requests", "httpx", "aiohttp", "ssl",
+                  "ftplib", "smtplib", "poplib", "imaplib", "telnetlib", "xmlrpc.client", "websocket", "asyncio"}
+        allowed_files = {"privacy_gate/gate.py", "privacy_gate/guard.py"}
+        offenders = []
+        for package in ("core", "engine", "lessons_site", "privacy_gate"):
+            for path in (ROOT / package).rglob("*.py"):
+                rel = path.relative_to(ROOT).as_posix()
+                if rel in allowed_files or "/tests/" in rel or "/migrations/" in rel:
+                    continue
+                for node in ast.walk(ast.parse(path.read_text(encoding="utf-8-sig"))):
+                    names = []
+                    if isinstance(node, ast.Import):
+                        names = [a.name for a in node.names]
+                    elif isinstance(node, ast.ImportFrom) and node.module:
+                        names = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
+                    hit = [n for n in names if n in banned or n.split(".")[0] in banned - {"urllib", "xmlrpc"}]
+                    if hit:
+                        offenders.append(f"{rel}: {hit}")
+        self.assertEqual(offenders, [])
+
+
+class RefusalTests(GateBase):
+    def assert_refused(self, request) -> None:
+        net = FakeNet()
+        with mock.patch.object(gate, "_post", net):
+            with self.assertRaises(gate.Refused) as caught:
+                gate.send(request)
+        self.assertEqual(net.sent, [])
+        self.assert_clean(str(caught.exception))
+        row = OutgoingLog.objects.first()
+        self.assertEqual(row.status, "refused")
+        self.assert_clean(json.dumps(row.fields) + row.reason)
+
+    def release(self, lesson: Lesson | None = None):
+        return drafting.release(lesson or self.lesson)
+
+    def test_unreleased_lesson_text_is_refused(self):
+        self.assert_refused(self.draft_request())
+
+    def test_released_lesson_text_goes(self):
+        self.release()
+        net = FakeNet()
+        with mock.patch.object(gate, "_post", net):
+            gate.send(self.draft_request())
+        self.assertEqual(len(net.sent), 1)
+        self.assertIn("Free-body diagrams", net.wire())
+
+    def test_text_not_in_the_release_is_refused(self):
+        self.release()
+        self.assert_refused(self.draft_request(subtopics=(self.lt(f"Extra {CANARY}"),)))
+
+    def test_release_is_void_after_the_outline_changes(self):
+        self.release()
+        outline = dict(self.lesson.outline, subtopics=self.lesson.outline["subtopics"] + [f"New {CANARY}"])
+        save_outline(self.lesson, self.lesson.title, outline, self.lesson.outline_revision)
+        self.assert_refused(self.draft_request())
+
+    def test_revoked_release_is_refused(self):
+        self.release()
+        drafting.revoke(self.lesson)
+        self.assert_refused(self.draft_request())
+
+    def test_other_lessons_text_is_refused_even_if_released_there(self):
+        self.release(self.other)
+        self.assert_refused(self.draft_request(subtopics=(self.lt(f"Subtopic {CANARY}", self.other),)))
+        self.assert_refused(self.draft_request(subtopics=(self.lt(f"Subtopic {CANARY}"),)))
+
+    def test_no_ai_text_is_refused(self):
+        self.release()
+        self.assert_refused(self.draft_request(subtopics=(Text(f"x {NO_AI}", "no_ai", f"lesson:{self.lesson.pk}"),)))
+
+    def test_private_text_cannot_pose_as_app_text_or_source_text(self):
+        self.release()
+        self.assert_refused(self.draft_request(subtopics=(app_text(f"x {CANARY}"),)))
+        self.assert_refused(self.draft_request(instruction=app_text("statics")))
+        self.assert_refused(self.draft_request(subtopics=(Text(f"x {CANARY}", "open", "source:1"),)))
+        self.assert_refused(self.draft_request(subtopics=(Text(f"x {CANARY}", "open", "anything"),)))
+
+    def test_sources_must_be_open_records_with_their_stored_text(self):
+        self.release()
+        private = Source.objects.get(label="private")
+        no_ai = Source.objects.get(label="no_ai")
+        for s in (private, no_ai):
+            self.assert_refused(self.draft_request(sources=(SourceExcerpt(
+                s.pk, Text(s.title, "open", f"source:{s.pk}"), s.url, Text(s.excerpt, "open", f"source:{s.pk}")),)))
+        good = Source.objects.create(url="https://openstax.org/books/x", domain="openstax.org", title="Open",
+                                     publisher="OpenStax", licence="CC BY 4.0", credit="c", label="open",
+                                     excerpt="Open excerpt.")
+        smuggled = SourceExcerpt(good.pk, Text("Open", "open", f"source:{good.pk}"), good.url,
+                                 Text(f"Open excerpt. {CANARY}", "open", f"source:{good.pk}"))
+        self.assert_refused(self.draft_request(sources=(smuggled,)))
+        wrong_url = SourceExcerpt(good.pk, Text("Open", "open", f"source:{good.pk}"), "https://evil.example.com",
+                                  Text("Open excerpt.", "open", f"source:{good.pk}"))
+        self.assert_refused(self.draft_request(sources=(wrong_url,)))
+
+    def test_unknown_types_fields_and_values_are_refused(self):
+        self.release()
+
+        @dataclass(frozen=True)
+        class Sneaky(GeminiDraft):
+            extra: str = CANARY
+
+        self.assert_refused(Sneaky(**{f: getattr(self.draft_request(), f) for f in gate.ALLOWED[GeminiDraft]}))
+
+        @dataclass(frozen=True)
+        class Other:
+            lesson_id: int
+            text: str
+
+        self.assert_refused(Other(self.lesson.pk, CANARY))
+        self.assert_refused(self.draft_request(model="gemini-4-carbon"))
+        self.assert_refused(self.draft_request(topic=f"plain {CANARY}"))
+        self.assert_refused(self.draft_request(subtopics=[self.lt("Free-body diagrams")]))
+        self.assert_refused(self.draft_request(slides=True))
+        self.assert_refused(self.draft_request(minutes=10_000))
+        self.assert_refused(OpenSearch(self.lesson.pk, (self.lt(self.lesson.title),), ("evil.example.com",), 5))
+
+    def test_missing_key_is_refused_without_showing_any_key(self):
+        self.release()
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}), mock.patch.object(gate, "env_value",
+                                                                                    return_value=None):
+            self.assert_refused(self.draft_request())
+
+
+class DraftingTests(GateBase):
+    def run_draft(self, net: FakeNet) -> Draft:
+        drafting.release(self.lesson)
+        draft = drafting.start(self.lesson)
+        with mock.patch.object(gate, "_post", net):
+            while (job := claim_next()) is not None:
+                run_job(job)
+        draft.refresh_from_db()
+        return draft
+
+    def test_full_draft_keeps_every_canary_on_the_pc(self):
+        net = FakeNet()
+        log_stream = io.StringIO()
+        handler = logging.StreamHandler(log_stream)
+        logging.getLogger().addHandler(handler)
+        try:
+            draft = self.run_draft(net)
+        finally:
+            logging.getLogger().removeHandler(handler)
+        self.assertEqual(draft.status, "ready", draft.message)
+        wire = net.wire()
+        self.assert_clean(wire.replace(KEY, ""))  # the key goes only in its header
+        self.assertEqual(sum(KEY in json.dumps(h) for _, _, h, _ in net.sent), len(net.sent))
+        self.assertNotIn(KEY, "".join(b.decode() for *_, b in net.sent))
+        self.assert_clean(log_stream.getvalue())
+        self.assert_clean(json.dumps(list(OutgoingLog.objects.values()), default=str))
+        self.assert_clean(json.dumps(list(Job.objects.values("error", "where", "payload", "result")), default=str))
+        hosts = {h for h, *_ in net.sent}
+        self.assertEqual(hosts, {"generativelanguage.googleapis.com", "api.tavily.com"})
+        tavily = [json.loads(b) for h, _, _, b in net.sent if h == "api.tavily.com"]
+        self.assertEqual(tavily[0]["include_domains"], list(OPEN_DOMAINS))
+        gemini = [s for s in net.sent if s[0].startswith("generative")]
+        self.assertLessEqual(len(gemini), drafting.MAX_REQUESTS)
+        self.assertEqual(draft.requests_used, len(gemini))
+        # the off-list search result was dropped; the cited source Gemini was not given was removed and flagged
+        self.assertFalse(Source.objects.filter(domain="evil.example.com").exists())
+        self.assertTrue(all(999 not in c["source_ids"] for c in draft.data["claims"]))
+        self.assertTrue(any("not given" in f["text"] for f in draft.flags))
+        lib = Source.objects.get(domain="phys.libretexts.org")
+        self.assertTrue(lib.noncommercial)
+
+    def test_approved_draft_becomes_a_valid_spec(self):
+        draft = self.run_draft(FakeNet())
+        with self.assertRaises(drafting.SafeError):
+            drafting.approve(draft)  # claims not yet checked
+        data = dict(draft.data)
+        data["claims"] = [dict(c, status="accepted") for c in data["claims"]]
+        data.pop("searched", None)
+        data.pop("search_note", None)
+        draft = drafting.save_review(draft, data, draft.revision)
+        result = drafting.approve(draft)
+        self.lesson.refresh_from_db()
+        spec = LessonSpec.model_validate(self.lesson.spec)
+        self.assertEqual(result["spec_version"], spec.spec_version)
+        self.assertEqual(spec.slides[-1].layout, "references")
+        self.assertTrue(spec.references)
+        self.assertTrue(all(r.label == "open" for r in spec.references))
+        self.assertAlmostEqual(sum(s.minutes for s in spec.slides), 180)
+        self.assert_clean(json.dumps(self.lesson.spec))
+
+    def test_same_request_again_comes_from_the_cache(self):
+        self.run_draft(FakeNet())
+        sent = OutgoingLog.objects.filter(status="sent").count()
+        net = FakeNet()
+        self.lesson.drafts.update(status="failed")
+        draft = drafting.start(self.lesson)
+        with mock.patch.object(gate, "_post", net):
+            while (job := claim_next()) is not None:
+                run_job(job)
+        draft.refresh_from_db()
+        self.assertEqual(net.sent, [])
+        self.assertEqual(draft.requests_used, 0)
+        self.assertEqual(OutgoingLog.objects.filter(status="sent").count(), sent)
+        self.assertTrue(GateCache.objects.exists())
+
+    def test_daily_limit_holds_the_job_and_resumes_it(self):
+        for _ in range(gate.gemini_daily_limit()):
+            OutgoingLog.objects.create(service="gemini", kind="GeminiDraft", status="sent")
+        net = FakeNet()
+        draft = self.run_draft(net)
+        self.assertEqual(draft.status, "waiting")
+        job = Job.objects.get(kind="draft_lesson")
+        self.assertEqual(job.status, "waiting")
+        self.assertGreater(job.run_after, timezone.now())
+        self.assertFalse(any(h.startswith("generative") for h, *_ in net.sent))
+        # after the reset: the old rows are from "yesterday", and the worker picks the job up again
+        OutgoingLog.objects.filter(service="gemini").update(created_at=timezone.now() - timedelta(days=2))
+        Job.objects.filter(pk=job.pk).update(run_after=timezone.now() - timedelta(seconds=1))
+        with mock.patch.object(gate, "_post", net):
+            while (j := claim_next()) is not None:
+                run_job(j)
+        draft.refresh_from_db()
+        self.assertEqual(draft.status, "ready", draft.message)
+
+    def test_service_429_waits_too(self):
+        draft = self.run_draft(FakeNet(gemini_status=429))
+        self.assertEqual(draft.status, "waiting")
+        self.assertEqual(Job.objects.get(kind="draft_lesson").status, "waiting")
+        self.assert_clean(json.dumps(list(OutgoingLog.objects.values("reason", "fields"))))

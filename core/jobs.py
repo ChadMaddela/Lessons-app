@@ -13,6 +13,7 @@ from core.models import Job, Lesson
 from core.safe_errors import code_location, safe_message
 from core.exam_build import build_exam
 from core.versioning import build_slides
+from privacy_gate.gate import QuotaWait
 
 log = logging.getLogger("core.worker")
 MAX_ATTEMPTS = 3
@@ -20,7 +21,14 @@ MAX_ATTEMPTS = 3
 HANDLERS: dict[str, Callable[[dict], dict]] = {
     "build_slides": lambda p: build_slides(int(p["lesson_id"]), force=bool(p.get("force", False))),
     "build_exam": lambda p: build_exam(int(p["exam_id"]), new_numbers=bool(p.get("new_numbers", False))),
+    "draft_lesson": lambda p: _draft(int(p["draft_id"])),
 }
+
+
+def _draft(draft_id: int) -> dict:
+    from core.drafting import run
+
+    return run(draft_id)
 
 
 def enqueue(kind: str, payload: dict, lesson: Lesson | None = None) -> Job:
@@ -53,6 +61,7 @@ def requeue_interrupted() -> int:
 
 def claim_next() -> Job | None:
     """Take the oldest queued job. The conditional UPDATE makes the claim safe if two workers ever run."""
+    Job.objects.filter(status="waiting", run_after__lte=timezone.now()).update(status="queued")  # quota reset
     with transaction.atomic():
         job = Job.objects.filter(status="queued").order_by("created_at", "id").first()
         if job is None:
@@ -69,6 +78,12 @@ def run_job(job: Job) -> Job:
     try:
         job.result = HANDLERS[job.kind](job.payload)
         job.status = "done"
+    except QuotaWait as exc:  # saved where it stopped; the worker starts it again after the reset
+        job.status, job.run_after, job.error = "waiting", exc.resume_at, str(exc)[:600]
+        job.attempts = 0
+        job.save()
+        log.info("job %s %s: waiting", job.pk, job.kind)
+        return job
     except Exception as exc:  # noqa: BLE001 - every failure is recorded on the job, safely
         job.status, job.error, job.where = "failed", safe_message(exc)[:600], code_location(exc.__traceback__)[:600]
     job.finished_at = timezone.now()

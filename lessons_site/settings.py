@@ -17,6 +17,7 @@ INSTALLED_APPS = [
     "django.contrib.auth",  # DRF needs AnonymousUser; there is no login
     "rest_framework",
     "core",
+    "privacy_gate",  # the only code allowed online; its ready() blocks every other connection
 ]
 
 MIDDLEWARE = [
