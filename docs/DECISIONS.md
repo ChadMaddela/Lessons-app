@@ -49,3 +49,18 @@ APA 7 requires italic book titles; the citation style wins.
 ## 2026-12-16: Smart App Control is on
 The first load of lxml's DLL was blocked once, then allowed. If a newly installed package fails with
 "Application Control policy has blocked this file", retry once before changing anything.
+
+## 2026-12-19: Each worked problem is 4 slides, not 2
+The approved sample showed a problem as statement + Stage 1 (FBD) + Stage 2 (equations) + Stage 3 (solve and
+check). The full deck keeps that format, so 7 problems take 28 slides instead of the 14 in PROMPT.md's table.
+The minutes stay the same (10 per problem). The full deck has 60 slides.
+
+## 2026-12-19: One generic particle solver and one figure drawer replace per-problem code
+`engine/particle.py` describes particles and forces, solves the equilibrium equations with SymPy, keeps the one
+physical solution and checks residuals. It also writes the equation LaTeX, so slide equations and numbers come
+from the same model. `engine/templates.py` holds 7 problem templates. `engine/figures.py` draws space diagrams
+and FBDs from the same model. The old `engine/problems.py` was removed.
+
+## 2026-12-19: A slide's equation counts as 1.2 body lines when planning splits (2 with a fraction or root)
+The old estimate of 2 lines split slides that PowerPoint showed had plenty of room. PowerPoint still measures
+every slide after rendering, so a wrong estimate is caught.

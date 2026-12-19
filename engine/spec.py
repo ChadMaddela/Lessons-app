@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, model_validator
 SCHEMA_VERSION = 1
 
 Label = Literal["open", "private", "no_ai"]
-Layout = Literal["title", "section", "content", "content_diagram", "stage", "summary", "references"]
+Layout = Literal["title", "section", "content", "content_diagram", "stage", "summary", "references", "problem"]
 
 
 class Strict(BaseModel):
@@ -61,6 +61,10 @@ class Slide(Strict):
     diagram: str | None = None
     notes: str = Field(min_length=1)
     minutes: float = Field(ge=0)
+    # layout "problem" only: expands into statement + three stage slides
+    problem: str | None = None
+    stage_notes: list[str] = []
+    checks: list[Item] = []
 
 
 class Claim(Strict):
@@ -97,9 +101,9 @@ class Problem(Strict):
 
 class Diagram(Strict):
     id: str
-    kind: str
-    problem: str | None = None
+    kind: str  # "concept:<name>"
     caption: str
+    problem: str | None = None
 
 
 class Lesson(Strict):
@@ -135,6 +139,17 @@ class Lesson(Strict):
             for item in slide.body:
                 if item.claim and item.claim not in claim_ids:
                     errors.append(f"slide {slide.id}: unknown claim {item.claim}")
+            if slide.layout == "problem":
+                if slide.problem not in problem_ids:
+                    errors.append(f"slide {slide.id}: unknown problem {slide.problem}")
+                if len(slide.stage_notes) != 3 or not all(n.strip() for n in slide.stage_notes):
+                    errors.append(f"slide {slide.id}: a problem needs speaker notes for each of its 3 stages")
+        for section in self.sections:
+            used = sum(s.minutes for s in self.slides if s.section == section.id)
+            if abs(used - section.minutes) > 0.01:
+                errors.append(f"section {section.id}: slides add up to {used:g} min, section has {section.minutes:g}")
+        if abs(sum(s.minutes for s in self.sections) - self.minutes) > 0.01:
+            errors.append("section minutes do not add up to the class length")
         for claim in self.claims:
             for src in claim.sources:
                 if src not in ref_ids:

@@ -24,7 +24,7 @@ HOST, PORT = "127.0.0.1", 8765
 
 
 def deck_path() -> Path | None:
-    decks = sorted(SERVE_DIR.glob("Sample v*.pptx"))
+    decks = sorted(SERVE_DIR.glob("*.pptx"), key=lambda p: p.stat().st_mtime)
     return decks[-1] if decks else None
 
 

@@ -50,7 +50,7 @@ def main() -> int:
     spec_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SPEC
     lesson = load_lesson(spec_path)
     template = build_template()
-    deck_path = OUT / f"Sample v{lesson.spec_version}.pptx"
+    deck_path = OUT / f"Slides v{lesson.spec_version}.pptx"
     report = build_deck(lesson, template, deck_path, OUT / "work")
     print(f"Built {deck_path.relative_to(ROOT)}: {report.slides} slides")
     for line in report.splits:

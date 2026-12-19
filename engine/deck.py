@@ -20,11 +20,11 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
 from engine import design as d
-from engine import omml
+from engine import figures, omml
 from engine.citations import apa7, sort_key
-from engine.diagrams import DRAWERS
-from engine.problems import solve
+from engine.particle import Force, Model, answer_latex, equation_latex, numeric_x_check
 from engine.spec import Item, Lesson, Slide
+from engine.templates import solve_problem
 
 TOKEN = re.compile(r"\[\[(\w+)\.(\w+)(?:\|([^\]]+))?\]\]")
 INLINE_MATH = re.compile(r"\$([^$]+)\$")
@@ -37,7 +37,7 @@ EMU_PER_PT = 12700
 
 @dataclass
 class PlannedSlide:
-    source: Slide
+    source: VSlide
     layout: str
     title: str
     body: list[Item] = field(default_factory=list)
@@ -50,6 +50,8 @@ class BuildReport:
     slides: int = 0
     splits: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    models: dict = field(default_factory=dict)
+    solved: dict = field(default_factory=dict)
 
 
 # ---------- text helpers ----------
@@ -91,15 +93,38 @@ def wrapped_lines(text: str, size_pt: int, width_pt: float) -> int:
     return lines
 
 
-def item_lines(item: Item, body_width_in: float) -> int:
+def item_lines(item: Item, body_width_in: float) -> float:
+    """Estimated height in body lines. PowerPoint re-measures every slide after rendering."""
     if item.eq is not None:
-        return 3 if "\\frac" in item.eq else 2
+        return 2.0 if "\\frac" in item.eq or "\\sqrt" in item.eq else 1.2
     size = d.BODY_L1_PT if item.level == 0 else d.BODY_L2_PT
     indent_in = 0.32 if item.level == 0 else 0.80
     return wrapped_lines(item.text or "", size, (body_width_in - indent_in) * 72)
 
 
 # ---------- planning ----------
+
+@dataclass
+class Figure:
+    kind: str            # "space", "fbd" or "concept:<name>"
+    caption: str
+    problem: str | None = None
+    with_key: bool = False
+
+
+@dataclass
+class VSlide:
+    """One slide before overflow splitting. Problem slides expand into four of these."""
+    id: str
+    layout: str
+    title: str
+    notes: str
+    minutes: float
+    subtitle: str | None = None
+    stage: str | None = None
+    body: list[Item] = field(default_factory=list)
+    figure: Figure | None = None
+
 
 def layout_for(slide: Slide) -> str:
     return {
@@ -122,27 +147,131 @@ BODY_WIDTH = {
 }
 
 
-def plan(lesson: Lesson, solved: dict, report: BuildReport) -> list[PlannedSlide]:
-    planned: list[PlannedSlide] = []
-    for slide in lesson.slides:
-        layout = layout_for(slide)
-        items = [resolve_item(i, solved) for i in slide.body]
-        if layout not in BODY_WIDTH:
-            planned.append(PlannedSlide(slide, layout, slide.title, items))
+def _join(names: list[str]) -> str:
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def _known_phrase(f: Force) -> str:
+    n = f"{f.magnitude:.0f} N"  # no-break space: a value never wraps away from its unit
+    if f.kind == "weight":
+        return f"the {n} weight"
+    if f.kind == "pulley":
+        return f"${f.label}$ = {n} (set by the weight over the pulley)"
+    return f"${f.label}$ = {n}"
+
+
+def stage1_items(model: Model) -> list[Item]:
+    parts = model.particles
+    noun = parts[0].noun
+    if len(parts) == 1:
+        first = f"Isolate {noun} {parts[0].name}."
+    else:
+        first = f"Isolate {noun}s {_join([p.name for p in parts])}, each on its own diagram."
+    forces = {f.key: f for p in parts for f in p.forces}
+    known = [f for f in forces.values() if f.magnitude is not None]
+    unknown = [f"${f.label}$" for f in forces.values() if f.magnitude is None]
+    unknown += [f"${f.angle_label}$" for f in forces.values() if f.direction is None and f.angle_key]
+    unknown += [f"${k}$" for k in model.extra_unknowns]
+    n_eq = 2 * len(parts) + len(model.relations)
+    items = [Item(text=first)]
+    if known:
+        items.append(Item(text="Known: " + _join([_known_phrase(f) for f in known]) + "."))
+    items.append(Item(text="Unknown: " + _join(unknown) + "."))
+    if model.stage3 is None:
+        items.append(Item(text=f"{len(unknown)} unknowns and {n_eq} equations: the problem can be solved.", level=1))
+    else:
+        items.append(Item(text="Keep $W$ as a symbol and find each tension as a multiple of it.", level=1))
+    return items
+
+
+def stage2_items(model: Model) -> list[Item]:
+    items: list[Item] = []
+    many = len(model.particles) > 1
+    if not many:
+        items.append(Item(text="Sum the forces in x, then in y:"))
+    for p in model.particles:
+        if many:
+            items.append(Item(text=f"{p.noun.capitalize()} {p.name}:"))
+        items.append(Item(eq=equation_latex(p, "x")))
+        items.append(Item(eq=equation_latex(p, "y")))
+    for latex, _ in model.relations:
+        items.append(Item(text="Spring law:"))
+        items.append(Item(eq=latex))
+    has_angle = any(f.direction is None for p in model.particles for f in p.forces)
+    if has_angle:
+        items.append(Item(text="Divide one equation by the other to find $\\tan\\theta$ first."))
+    else:
+        items.append(Item(text="Solve the equations simultaneously."))
+    return items
+
+
+def stage3_items(model: Model, values: dict, checks: list[Item], pid: str, solved: dict) -> list[Item]:
+    if model.stage3 is not None:
+        items = [Item.model_validate(x) for x in model.stage3(values)]
+    else:
+        answers = list(model.answers)
+        items = []
+        for i in range(0, len(answers), 2):
+            chunk = Model(particles=[], answers=answers[i:i + 2])
+            items.append(Item(eq=answer_latex(chunk, values), answer=True))
+        items.append(Item(text=f"Check: the x equation of {model.particles[0].noun} {model.particles[0].name} balances."))
+        items.append(Item(eq=numeric_x_check(model.particles[0], values)))
+    items += [resolve_item(c, solved) for c in checks]
+    return items
+
+
+def expand(lesson: Lesson, solved: dict, models: dict) -> list[VSlide]:
+    out: list[VSlide] = []
+    first_fbd = True
+    diagrams = {dg.id: dg for dg in lesson.diagrams}
+    for s in lesson.slides:
+        notes = fill_tokens(s.notes, solved)
+        if s.layout != "problem":
+            figure = None
+            if s.diagram:
+                dg = diagrams[s.diagram]
+                figure = Figure(dg.kind, dg.caption, dg.problem)
+            out.append(VSlide(s.id, layout_for(s), s.title, notes, s.minutes, s.subtitle, s.stage,
+                              [resolve_item(i, solved) for i in s.body], figure))
             continue
-        limit, width = d.MAX_LINES[layout], BODY_WIDTH[layout]
+        model, values = models[s.problem], solved[s.problem]
+        m = s.minutes
+        statement = [resolve_item(i, solved) for i in s.body]
+        caption = fill_tokens(f"Space diagram for {s.title}", solved)
+        out.append(VSlide(f"{s.id}a", d.LAYOUT_CONTENT_DIAGRAM, s.title, notes, round(m * 0.2, 2),
+                          body=statement, figure=Figure("space", caption, s.problem)))
+        out.append(VSlide(f"{s.id}b", d.LAYOUT_STAGE_DIAGRAM, s.title, fill_tokens(s.stage_notes[0], solved),
+                          round(m * 0.3, 2), stage="Stage 1 of 3: Free-body diagram", body=stage1_items(model),
+                          figure=Figure("fbd", f"Free-body diagram for {s.title}", s.problem, with_key=first_fbd)))
+        first_fbd = False
+        out.append(VSlide(f"{s.id}c", d.LAYOUT_STAGE, s.title, fill_tokens(s.stage_notes[1], solved),
+                          round(m * 0.3, 2), stage="Stage 2 of 3: Equations of equilibrium", body=stage2_items(model)))
+        out.append(VSlide(f"{s.id}d", d.LAYOUT_STAGE, s.title, fill_tokens(s.stage_notes[2], solved),
+                          round(m * 0.2, 2), stage="Stage 3 of 3: Solve and check",
+                          body=stage3_items(model, values, s.checks, s.problem, solved)))
+    return out
+
+
+def plan(vslides: list[VSlide], report: BuildReport) -> list[PlannedSlide]:
+    planned: list[PlannedSlide] = []
+    for vs in vslides:
+        if vs.layout not in BODY_WIDTH:
+            planned.append(PlannedSlide(vs, vs.layout, vs.title, vs.body))
+            continue
+        limit, width = d.MAX_LINES[vs.layout], BODY_WIDTH[vs.layout]
         chunk: list[Item] = []
         used = 0
-        for item in items:
+        for item in vs.body:
             n = item_lines(item, width)
             if chunk and used + n > limit:
-                planned.append(PlannedSlide(slide, layout, slide.title, chunk, continued=bool(planned and planned[-1].source is slide)))
-                report.splits.append(f"slide {slide.id} split: more than {limit} lines")
+                planned.append(PlannedSlide(vs, vs.layout, vs.title, chunk,
+                                            continued=bool(planned and planned[-1].source is vs)))
+                report.splits.append(f"slide {vs.id} split: more than {limit} lines")
                 chunk, used = [], 0
             chunk.append(item)
             used += n
-        planned.append(PlannedSlide(slide, layout, slide.title, chunk,
-                                    continued=bool(planned and planned[-1].source is slide)))
+        planned.append(PlannedSlide(vs, vs.layout, vs.title, chunk,
+                                    continued=bool(planned and planned[-1].source is vs)))
     return planned
 
 
@@ -241,8 +370,19 @@ def add_footer(slide, layout, footer_text: str) -> None:
                 add_run(p, footer_text)
 
 
-def insert_diagram(slide, kind: str, values: dict, box: d.Box, out_dir: Path, caption: str, name: str) -> None:
-    svg, png = DRAWERS[kind](values, box, out_dir / name)
+def draw_figure(fig: Figure, models: dict, solved: dict, box: d.Box, stem: Path) -> tuple[Path, Path]:
+    if fig.kind == "space":
+        return figures.space_diagram(models[fig.problem], solved[fig.problem], box, stem)
+    if fig.kind == "fbd":
+        return figures.fbd(models[fig.problem], solved[fig.problem], box, stem, with_key=fig.with_key)
+    if fig.kind.startswith("concept:"):
+        return figures.CONCEPTS[fig.kind.split(":", 1)[1]](box, stem)
+    raise KeyError(f"unknown diagram kind {fig.kind}")
+
+
+def insert_diagram(slide, fig: Figure, models: dict, solved: dict, box: d.Box, stem: Path) -> None:
+    svg, png = draw_figure(fig, models, solved, box, stem)
+    caption = fig.caption
     ph = placeholder(slide, d.IDX_PIC)
     pic = ph.insert_picture(str(png))
     pic.crop_left = pic.crop_right = pic.crop_top = pic.crop_bottom = 0
@@ -298,13 +438,15 @@ def fill_references(slide, lesson: Lesson, shape) -> None:
 
 def build_deck(lesson: Lesson, template: Path, out_path: Path, work_dir: Path) -> BuildReport:
     report = BuildReport(out_path)
-    solved = {p.id: solve(p.template, p.params) for p in lesson.problems}
-    diagrams = {dg.id: dg for dg in lesson.diagrams}
+    models, solved = {}, {}
+    for p in lesson.problems:
+        models[p.id], solved[p.id] = solve_problem(p.template, p.params)
     prs = Presentation(str(template))
     layouts = {layout.name: layout for layout in prs.slide_layouts}
     footer_text = f"{lesson.course.code}: {lesson.title}"
+    report.models, report.solved = models, solved
 
-    for ps in plan(lesson, solved, report):
+    for n, ps in enumerate(plan(expand(lesson, solved, models), report), 1):
         src, layout = ps.source, layouts[ps.layout]
         slide = prs.slides.add_slide(layout)
         title = ps.title + (" (continued)" if ps.continued else "")
@@ -335,9 +477,9 @@ def build_deck(lesson: Lesson, template: Path, out_path: Path, work_dir: Path) -
 
         if ps.layout in (d.LAYOUT_CONTENT_DIAGRAM, d.LAYOUT_STAGE_DIAGRAM):
             box = d.PIC_RIGHT if ps.layout == d.LAYOUT_CONTENT_DIAGRAM else d.STAGE_PIC
-            dg = diagrams[src.diagram]
-            values = solved[dg.problem] if dg.problem else {}
-            insert_diagram(slide, dg.kind, values, box, work_dir / "diagrams", dg.caption, f"{src.id}-{dg.id}")
+            if src.figure is None:
+                raise ValueError(f"slide {src.id}: layout {ps.layout} needs a diagram")
+            insert_diagram(slide, src.figure, models, solved, box, work_dir / "diagrams" / f"{n:02d}-{src.id}")
 
         set_notes(slide, src.notes)
         report.slides += 1

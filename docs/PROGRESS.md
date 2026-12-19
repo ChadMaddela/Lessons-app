@@ -8,12 +8,15 @@ Done:
 - `docs/DESIGN.md` (TUP cardinal red + grey, from the design agent)
 - `templates/tup-engineering.pptx` built by `engine/template.py`: theme, master, 8 layouts
 - Lesson spec schema (`engine/spec.py`) and hand-written spec `specs/statics-week04-equilibrium-particle-2d.json`
-- 12-slide sample: editable Office Math equations, FBD diagram (SVG + PNG), staged worked problem solved by SymPy
-  (366.0 N, 448.3 N), speaker notes on every slide, APA references last
-- Overflow split, PowerPoint render + overflow measurement, static checks: all pass
-- Local preview: `scripts/preview_server.py` on http://127.0.0.1:8765
+- 12-slide sample approved by Chad (2026-12-17), footer kept as is
+- Full 180-minute deck, `dev-data/phase1/Slides v2.pptx`, 60 slides: intro 3, concepts 25, section 1, 7 problems x 4
+  slides, quiz section 1, summary, references. Minutes total 180.
+- Generic particle solver (`engine/particle.py`), 7 problem templates (`engine/templates.py`), space diagrams and
+  FBDs (`engine/figures.py`)
+- PowerPoint opens the file, all 60 slides rendered and looked at, overflow check passes
 
-Waiting for: Chad's verdict on the sample look.
-Next (after approval): the full 180-minute deck (3 + 25 + 14 + 0 + 2 slides).
+Waiting for: Chad's verdict ("would teach from it after only small edits").
 
-Not done yet: `lesson-reviewer` has not reviewed the sample; Chad reviews the look first.
+Open:
+- Claims are all `suggested`; no textbook pages are checked yet (Chad's textbooks are not read by Claude).
+- The quiz section has no questions yet (quizzes are a later phase).
