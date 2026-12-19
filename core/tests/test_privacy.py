@@ -34,7 +34,8 @@ from privacy_gate import gate, guard
 from privacy_gate.labels import Text, app_text
 from privacy_gate.models import GateCache, OutgoingLog
 from privacy_gate.prompts import DRAFT_INSTRUCTION
-from privacy_gate.requests import OPEN_DOMAINS, GeminiDraft, OpenSearch, SourceExcerpt
+from engine import up1
+from privacy_gate.requests import GeminiDraft, SourceExcerpt
 
 ROOT = Path(__file__).resolve().parents[2]
 CANARY = "CANARY-PRIVATE-9b1e"  # in text that must never leave
@@ -47,6 +48,10 @@ SPLIT = [{"part": "Title, outcomes, recap", "minutes": 10, "slides": 3},
          {"part": "Summary and references", "minutes": 10, "slides": 2}]
 
 
+def section(number: str) -> dict:
+    return next(s for s in up1.catalog()["sections"] if s["id"] == number)
+
+
 class FakeNet:
     """Stands in for privacy_gate.gate._post: records what would have been sent and answers like the services."""
 
@@ -57,14 +62,6 @@ class FakeNet:
     def __call__(self, host, path, headers, body):
         self.sent.append((host, path, dict(headers), body))
         data = json.loads(body)
-        if host == "api.tavily.com":
-            return 200, json.dumps({"results": [
-                {"title": "Equilibrium (OpenStax)", "url": "https://openstax.org/books/physics/pages/12-1",
-                 "content": "A body is in equilibrium when the net force is zero.", "score": 0.9},
-                {"title": "Free-body diagrams", "url": "https://phys.libretexts.org/Bookshelves/x/5.7",
-                 "content": "Draw every force acting on the body.", "score": 0.8},
-                {"title": "Not open", "url": "https://evil.example.com/page", "content": "spam", "score": 0.99},
-            ]}).encode(), None
         if self.gemini_status != 200:
             return self.gemini_status, b'{"error": {"code": 429}}', 120
         prompt = data["contents"][0]["parts"][0]["text"]
@@ -91,7 +88,7 @@ class FakeNet:
 class GateBase(TempRootTestCase):
     def setUp(self):
         super().setUp()
-        self._env = mock.patch.dict(os.environ, {"GEMINI_API_KEY": KEY, "TAVILY_API_KEY": KEY})
+        self._env = mock.patch.dict(os.environ, {"GEMINI_API_KEY": KEY})
         self._env.start()
         self.course = Course.objects.create(name="Engineering Mechanics - Statics", code="Statics",
                                             term="2026-2027 Sem 2", folder="c1", split=SPLIT)
@@ -105,9 +102,10 @@ class GateBase(TempRootTestCase):
         self.lesson.save()
         SyllabusImport.objects.create(course=self.course, version=1, file_type="manual",
                                       rows=[{"topic": f"row {CANARY}"}], parsed=[])
-        Source.objects.create(url="https://openstax.org/private-copy", domain="openstax.org", title=f"T {CANARY}",
+        # private and no_ai records at the very pages the local list would pick for this lesson
+        Source.objects.create(url=section("5.08")["url"], domain="phys.libretexts.org", title=f"T {CANARY}",
                               publisher="X", licence="x", credit="x", label="private", excerpt=f"E {CANARY}")
-        Source.objects.create(url="https://openstax.org/no-ai", domain="openstax.org", title=f"T {NO_AI}",
+        Source.objects.create(url=section("12.02")["url"], domain="phys.libretexts.org", title=f"T {NO_AI}",
                               publisher="X", licence="x", credit="x", label="no_ai", excerpt=f"E {NO_AI}")
 
     def tearDown(self):
@@ -229,7 +227,7 @@ class GuardTests(TempRootTestCase):
             self.assertNotIn(var.lower(), os.environ)
 
     def test_window_allows_only_its_own_host(self):
-        with guard.window("api.tavily.com"):
+        with guard.window("generativelanguage.googleapis.com"):
             with self.assertRaises(guard.NetworkBlocked):
                 socket.getaddrinfo("example.com", 443)
             with self.assertRaises(guard.NetworkBlocked):
@@ -357,7 +355,7 @@ class RefusalTests(GateBase):
         for s in (private, no_ai):
             self.assert_refused(self.draft_request(sources=(SourceExcerpt(
                 s.pk, Text(s.title, "open", f"source:{s.pk}"), s.url, Text(s.excerpt, "open", f"source:{s.pk}")),)))
-        good = Source.objects.create(url="https://openstax.org/books/x", domain="openstax.org", title="Open",
+        good = Source.objects.create(url="https://phys.libretexts.org/x", domain="phys.libretexts.org", title="Open",
                                      publisher="OpenStax", licence="CC BY 4.0", credit="c", label="open",
                                      excerpt="Open excerpt.")
         smuggled = SourceExcerpt(good.pk, Text("Open", "open", f"source:{good.pk}"), good.url,
@@ -387,7 +385,6 @@ class RefusalTests(GateBase):
         self.assert_refused(self.draft_request(subtopics=[self.lt("Free-body diagrams")]))
         self.assert_refused(self.draft_request(slides=True))
         self.assert_refused(self.draft_request(minutes=10_000))
-        self.assert_refused(OpenSearch(self.lesson.pk, (self.lt(self.lesson.title),), ("evil.example.com",), 5))
 
     def test_string_subclasses_cannot_fake_a_check(self):
         self.release()
@@ -450,18 +447,18 @@ class DraftingTests(GateBase):
         self.assert_clean(json.dumps(list(OutgoingLog.objects.values()), default=str))
         self.assert_clean(json.dumps(list(Job.objects.values("error", "where", "payload", "result")), default=str))
         hosts = {h for h, *_ in net.sent}
-        self.assertEqual(hosts, {"generativelanguage.googleapis.com", "api.tavily.com"})
-        tavily = [json.loads(b) for h, _, _, b in net.sent if h == "api.tavily.com"]
-        self.assertEqual(tavily[0]["include_domains"], list(OPEN_DOMAINS))
+        self.assertEqual(hosts, {"generativelanguage.googleapis.com"})  # sources are picked on this PC
         gemini = [s for s in net.sent if s[0].startswith("generative")]
         self.assertLessEqual(len(gemini), drafting.MAX_REQUESTS)
         self.assertEqual(draft.requests_used, len(gemini))
-        # the off-list search result was dropped; the cited source Gemini was not given was removed and flagged
-        self.assertFalse(Source.objects.filter(domain="evil.example.com").exists())
+        # sources come from the local list, never the private or no_ai records at the same pages; the source id
+        # Gemini was not given was removed and flagged
+        sources = list(draft.sources.all())
+        self.assertTrue(sources)
+        self.assertTrue(all(s.label == "open" and s.licence == "CC BY 4.0" and up1.by_url(s.url) for s in sources))
+        self.assertFalse(draft.sources.exclude(label="open").exists())
         self.assertTrue(all(999 not in c["source_ids"] for c in draft.data["claims"]))
         self.assertTrue(any("not given" in f["text"] for f in draft.flags))
-        lib = Source.objects.get(domain="phys.libretexts.org")
-        self.assertTrue(lib.noncommercial)
 
     def test_approved_draft_becomes_a_valid_spec(self):
         draft = self.run_draft(FakeNet())
@@ -481,8 +478,8 @@ class DraftingTests(GateBase):
         self.assertTrue(all(r.label == "open" for r in spec.references))
         from engine.citations import apa7, ieee
 
-        apa = "".join(t for t, _ in apa7(spec.references[0]))  # web pages have no person as author
-        self.assertTrue(apa.startswith(f"{spec.references[0].publisher}. (n.d.). "), apa)
+        apa = "".join(t for t, _ in apa7(spec.references[0]))  # authors and year come from the local list
+        self.assertTrue(apa.startswith("Ling, S. J., Sanny, J., & Moebs, W. (2016). "), apa)
         self.assertIn(spec.references[0].url, apa)
         self.assertTrue("".join(t for t, _ in ieee(spec.references[0], 1)).startswith("[1] "))
         self.assertAlmostEqual(sum(s.minutes for s in spec.slides), 180)
@@ -503,12 +500,14 @@ class DraftingTests(GateBase):
         self.assertEqual(OutgoingLog.objects.filter(status="sent").count(), sent)
         self.assertTrue(GateCache.objects.exists())
 
-    def test_search_results_never_relabel_a_source(self):
+    def test_the_local_list_never_relabels_a_source(self):
         private = Source.objects.get(label="private")
-        for url in (private.url, Source.objects.get(label="no_ai").url):
-            self.assertIsNone(drafting.record_source({"url": url, "title": "public", "content": "public words"}))
+        for number in ("5.08", "12.02"):  # the private and no_ai records sit at these pages
+            self.assertIsNone(drafting.record_source(section(number)))
         private.refresh_from_db()
         self.assertEqual((private.label, private.excerpt), ("private", f"E {CANARY}"))
+        with self.assertRaises(drafting.SafeError):  # only pages on the local list
+            drafting.record_source({"id": "1", "title": "x", "url": "https://evil.example.com/page"})
 
     def test_every_attempt_is_logged_and_counted(self):
         import http.client

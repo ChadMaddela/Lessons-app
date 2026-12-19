@@ -2,7 +2,10 @@
 
 All from OpenStax, *University Physics Volume 1* (Ling, Sanny & Moebs, 2016), CC BY 4.0,
 via the LibreTexts copy. Credit shown in the footer of each slide that uses a figure:
-"Figure: Ling, Sanny & Moebs, University Physics Vol. 1, OpenStax, CC BY 4.0. Access for free at openstax.org"
+"Figure: Ling, Sanny & Moebs, University Physics Vol. 1, OpenStax, via LibreTexts, CC BY 4.0"
+
+Only the LibreTexts copy is used: openstax.org now shows CC BY-NC-SA 4.0 and forbids AI use without permission
+(checked 2026-12-19). The LibreTexts copy still states CC BY 4.0.
 
 | File | Book section | Image URL |
 |---|---|---|

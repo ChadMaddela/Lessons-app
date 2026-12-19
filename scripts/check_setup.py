@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = ROOT / ".env"
-KEY_NAMES = ("GEMINI_API_KEY", "TAVILY_API_KEY", "YOUTUBE_API_KEY")
+KEY_NAMES = ("GEMINI_API_KEY", "YOUTUBE_API_KEY")
 
 
 def run_version(cmd: list[str]) -> str | None:
@@ -111,7 +111,7 @@ def main() -> int:
 
     env_exists = ENV_FILE.exists()
     rows.append(("Phase 5", ".env file", env_exists, "present" if env_exists else "copy .env.example to .env"))
-    phase_for = {"GEMINI_API_KEY": "Phase 5", "TAVILY_API_KEY": "Phase 5", "YOUTUBE_API_KEY": "Phase 8"}
+    phase_for = {"GEMINI_API_KEY": "Phase 5", "YOUTUBE_API_KEY": "Phase 8"}
     for name, is_set in keys_set().items():
         rows.append((phase_for[name], name, is_set, "set" if is_set else "empty"))
 

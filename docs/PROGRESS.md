@@ -106,7 +106,9 @@ Done:
 - Outgoing log (service, field names, byte counts, status; never the text) and its screen; every attempt is logged
   before it is sent. Valid replies are cached. Budget: 20 Gemini requests a day, 5 per lesson a day, 1000 Tavily a
   month; at the limit or on a 429 the job waits and resumes after midnight Pacific.
-- Open-source search (OpenStax, LibreTexts) with licence records; non-commercial warning when a lesson is for sale.
+- Open sources from a list on the PC (University Physics Vol. 1, LibreTexts copy, CC BY 4.0, 111 sections,
+  links checked), matched to each lesson without sending anything; licence records; references with authors.
+  Tavily removed (not free).
 - Drafting job: one search, then one Gemini request per part (at most 4 parts + 1 retry = 5); claims carry source
   ids; code flags numbers, untypeset equations, unsourced claims and missing subtopics. Review screen: decide each
   claim, edit slides and notes, approve, which writes the lesson spec and unlocks Build slides.
@@ -116,5 +118,5 @@ Done:
   processes); all fixed with tests. 82 backend tests pass. `ui_check_draft.mjs` PASS (19 checks, fake network). A drafted deck built, rendered
   (10 slides, no overflow) and was looked at.
 
-Waiting for: Chad's GEMINI_API_KEY and TAVILY_API_KEY in `.env` for the live test (one lesson in 5 requests or
+Waiting for: Chad's GEMINI_API_KEY in `.env` for the live test (one lesson in 5 requests or
 fewer), then approval.

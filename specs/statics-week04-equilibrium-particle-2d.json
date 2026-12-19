@@ -571,9 +571,9 @@
     {"id": "p7", "template": "two_rings", "params": {"W_A": 300, "theta_A": 50, "theta_B": 35}}
   ],
   "diagrams": [
-    {"id": "d_ox_tightrope", "kind": "image:openstax/tightrope.png", "caption": "A tightrope walker stands still on a wire that sags 5 degrees on each side; the free-body diagram shows the two wire tensions and the weight.", "credit": "Figure: Ling, Sanny & Moebs, University Physics Vol. 1, OpenStax, CC BY 4.0. Access for free at openstax.org"},
-    {"id": "d_ox_dogfood", "kind": "image:openstax/dog-food-table.png", "caption": "A bag of dog food held up by a hand and resting on a table; in both free-body diagrams an upward force balances the weight.", "credit": "Figure: Ling, Sanny & Moebs, University Physics Vol. 1, OpenStax, CC BY 4.0. Access for free at openstax.org"},
-    {"id": "d_ox_traffic", "kind": "image:openstax/traffic-light-fbd.png", "caption": "A traffic light hung from two wires at 30 and 45 degrees: the sketch, the forces, the system of interest, and the free-body diagram.", "credit": "Figure: Ling, Sanny & Moebs, University Physics Vol. 1, OpenStax, CC BY 4.0. Access for free at openstax.org"},
+    {"id": "d_ox_tightrope", "kind": "image:openstax/tightrope.png", "caption": "A tightrope walker stands still on a wire that sags 5 degrees on each side; the free-body diagram shows the two wire tensions and the weight.", "credit": "Figure: Ling, Sanny & Moebs, University Physics Vol. 1, OpenStax, via LibreTexts, CC BY 4.0"},
+    {"id": "d_ox_dogfood", "kind": "image:openstax/dog-food-table.png", "caption": "A bag of dog food held up by a hand and resting on a table; in both free-body diagrams an upward force balances the weight.", "credit": "Figure: Ling, Sanny & Moebs, University Physics Vol. 1, OpenStax, via LibreTexts, CC BY 4.0"},
+    {"id": "d_ox_traffic", "kind": "image:openstax/traffic-light-fbd.png", "caption": "A traffic light hung from two wires at 30 and 45 degrees: the sketch, the forces, the system of interest, and the free-body diagram.", "credit": "Figure: Ling, Sanny & Moebs, University Physics Vol. 1, OpenStax, via LibreTexts, CC BY 4.0"},
     {"id": "d_components_x", "kind": "concept:components_x", "caption": "A force F at angle theta from the x axis, split into F cos theta along x and F sin theta along y."},
     {"id": "d_components_y", "kind": "concept:components_y", "caption": "A force F at angle theta from the y axis, split into F sin theta along x and F cos theta along y."},
     {"id": "d_particle", "kind": "concept:particle", "caption": "A ring with three cables whose lines all meet at the ring's centre."},
@@ -609,10 +609,10 @@
         {"family": "Moebs", "given": "William"}
       ],
       "year": 2016, "title": "University physics: Volume 1",
-      "publisher": "OpenStax",
-      "url": "https://openstax.org/details/books/university-physics-volume-1",
+      "publisher": "OpenStax (via LibreTexts)",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
       "label": "open",
-      "licence": "CC BY 4.0", "credit": "Access for free at openstax.org"
+      "licence": "CC BY 4.0", "credit": "LibreTexts copy, CC BY 4.0"
     }
   ]
 }

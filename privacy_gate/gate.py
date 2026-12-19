@@ -26,12 +26,11 @@ from privacy_gate import guard
 from privacy_gate.labels import Text, strictest, text_hash
 from privacy_gate.models import GateCache, OutgoingLog, Release
 from privacy_gate.prompts import APP_TEXTS, DRAFT_INSTRUCTION, DRAFT_SCHEMA
-from privacy_gate.requests import (ALLOWED, GEMINI_MODELS, HOSTS, OPEN_DOMAINS, SERVICE, GeminiDraft, OpenSearch,
-                                   SourceExcerpt)
+from privacy_gate.requests import ALLOWED, GEMINI_MODELS, HOSTS, OPEN_DOMAINS, SERVICE, GeminiDraft, SourceExcerpt
 
 PACIFIC = ZoneInfo("America/Los_Angeles")  # Gemini daily quotas reset at midnight Pacific time
 MAX_REPLY = 5 * 1024 * 1024
-KEY_NAMES = {"gemini": "GEMINI_API_KEY", "tavily": "TAVILY_API_KEY"}
+KEY_NAMES = {"gemini": "GEMINI_API_KEY"}
 
 
 class Refused(SafeError):
@@ -69,34 +68,26 @@ def check(request) -> list[tuple[str, Text]]:
     if type(lesson_id) is not int:
         raise Refused("The request has no valid lesson.")
     texts: list[tuple[str, Text]] = []
-    if kind is OpenSearch:
-        _tuple_of(request.query, Text, "query", 1, 6)
-        texts += [("query", t) for t in request.query]
-        _tuple_of(request.domains, str, "domains", 1, len(OPEN_DOMAINS))
-        if not set(request.domains) <= set(OPEN_DOMAINS):
-            raise Refused("Search is allowed only on the open-source sites.")
-        _int(request.max_results, "max_results", 1, 10)
-    else:
-        if type(request.model) is not str or request.model not in GEMINI_MODELS:
-            raise Refused("That model is not on the allowed list.")
-        _int(request.parts, "parts", 1, 5)
-        _int(request.part, "part", 1, request.parts)
-        _int(request.slides, "slides", 1, 40)
-        _int(request.minutes, "minutes", 1, 300)
-        if type(request.want_summary) is not bool:
+    if type(request.model) is not str or request.model not in GEMINI_MODELS:
+        raise Refused("That model is not on the allowed list.")
+    _int(request.parts, "parts", 1, 5)
+    _int(request.part, "part", 1, request.parts)
+    _int(request.slides, "slides", 1, 40)
+    _int(request.minutes, "minutes", 1, 300)
+    if type(request.want_summary) is not bool:
+        raise Refused("The request has a value of the wrong type.")
+    for name in ("instruction", "topic"):
+        if type(getattr(request, name)) is not Text:
             raise Refused("The request has a value of the wrong type.")
-        for name in ("instruction", "topic"):
-            if type(getattr(request, name)) is not Text:
-                raise Refused("The request has a value of the wrong type.")
-            texts.append((name, getattr(request, name)))
-        if request.instruction != Text(DRAFT_INSTRUCTION, "open", "app"):
-            raise Refused("The drafting instruction is not the app's own.")
-        for name, low in (("outcomes", 0), ("subtopics", 1)):
-            _tuple_of(getattr(request, name), Text, name, low, 30)
-            texts += [(name, t) for t in getattr(request, name)]
-        _tuple_of(request.sources, SourceExcerpt, "sources", 0, 12)
-        for s in request.sources:
-            texts += _check_source(s)
+        texts.append((name, getattr(request, name)))
+    if request.instruction != Text(DRAFT_INSTRUCTION, "open", "app"):
+        raise Refused("The drafting instruction is not the app's own.")
+    for name, low in (("outcomes", 0), ("subtopics", 1)):
+        _tuple_of(getattr(request, name), Text, name, low, 30)
+        texts += [(name, t) for t in getattr(request, name)]
+    _tuple_of(request.sources, SourceExcerpt, "sources", 0, 12)
+    for s in request.sources:
+        texts += _check_source(s)
     for name, t in texts:
         _check_text(t, lesson_id, name)
     return texts
@@ -171,16 +162,6 @@ def released_hashes(lesson_id: int) -> set[str]:
 
 def build(request) -> tuple[str, str, dict]:
     """(service, path, JSON body), built only from checked fields."""
-    if type(request) is OpenSearch:
-        return "tavily", "/search", {
-            "query": " ".join(t.value for t in request.query)[:400],
-            "search_depth": "basic",
-            "max_results": request.max_results,
-            "include_domains": list(request.domains),
-            "include_answer": False,
-            "include_raw_content": False,
-            "include_images": False,
-        }
     r: GeminiDraft = request
     lines = [f"Topic: {r.topic.value}",
              f"Write {r.slides} concept slides for about {r.minutes} minutes of class "
@@ -239,11 +220,7 @@ def send(request) -> dict:
         _log(service, kind, lesson_id, "refused", reason=f"{KEY_NAMES[service]} is not set in .env.", fields=fields,
              model=model)
         raise Refused(f"{KEY_NAMES[service]} is not set in .env. Add it there yourself, then try again.")
-    headers = {"Content-Type": "application/json"}
-    if service == "gemini":
-        headers["x-goog-api-key"] = secret
-    else:
-        headers["Authorization"] = f"Bearer {secret}"
+    headers = {"Content-Type": "application/json", "x-goog-api-key": secret}
     # logged before anything leaves; every attempt from here on counts against the quota
     row = _log(service, kind, lesson_id, "sending", fields=fields, bytes_out=len(raw), model=model, reached=True)
     try:
@@ -294,14 +271,6 @@ def _parse(service: str, data: bytes) -> dict:
         body = json.loads(data.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError):
         raise ServiceError("The service sent a reply that is not JSON.") from None
-    if service == "tavily":
-        results = []
-        for r in body.get("results") or []:
-            url = str(r.get("url") or "")
-            if _domain(url) in OPEN_DOMAINS and url.startswith("https://"):
-                results.append({"title": str(r.get("title") or "")[:300], "url": url[:500],
-                                "content": str(r.get("content") or "")[:1500], "score": float(r.get("score") or 0)})
-        return {"results": results}
     cands = body.get("candidates") or []
     parts = ((cands[0].get("content") or {}).get("parts") or []) if cands else []
     text = "".join(str(p.get("text") or "") for p in parts if not p.get("thought"))
@@ -319,18 +288,10 @@ def _parse(service: str, data: bytes) -> dict:
                                                             "totalTokenCount")}}
 
 
-def _domain(url: str) -> str:
-    from urllib.parse import urlsplit  # parsing only: urllib.parse opens no connection
-
-    return (urlsplit(url).hostname or "").lower()
-
-
 def _status_reason(service: str, status: int) -> str:
-    name = {"gemini": "Gemini", "tavily": "Tavily"}[service]
+    name = "Gemini"
     if status in (401, 403):
         return f"{name} refused the key ({status}). Check {KEY_NAMES[service]} in .env."
-    if status in (432, 433):
-        return f"{name}: the plan's monthly credits are used up ({status})."
     if status == 400:
         return f"{name} said the request was not valid (400)."
     return f"{name} answered with an error ({status}). Try again later."
@@ -342,11 +303,6 @@ def _status_reason(service: str, status: int) -> str:
 def gemini_daily_limit() -> int:
     raw = env_value("GEMINI_DAILY_LIMIT")
     return int(raw) if raw and raw.isdigit() else 20  # PROMPT section 5: assume 20 a day
-
-
-def tavily_monthly_limit() -> int:
-    raw = env_value("TAVILY_MONTHLY_LIMIT")
-    return int(raw) if raw and raw.isdigit() else 1000
 
 
 def pacific_day_start(now: datetime | None = None) -> datetime:
@@ -363,11 +319,6 @@ def gemini_used_today(lesson_id: int | None = None) -> int:
     return (rows.filter(lesson_id=lesson_id) if lesson_id is not None else rows).count()
 
 
-def tavily_used_this_month() -> int:
-    start = timezone.now().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-    return OutgoingLog.objects.filter(service="tavily", reached=True, created_at__gte=start).count()
-
-
 def _check_budget(service: str, kind: str, lesson_id, fields: dict, model: str) -> None:
     resume = pacific_day_start() + timedelta(days=1, minutes=5)
     if service == "gemini" and gemini_used_today() >= gemini_daily_limit():
@@ -379,9 +330,6 @@ def _check_budget(service: str, kind: str, lesson_id, fields: dict, model: str) 
              fields=fields, model=model)
         raise QuotaWait(f"This lesson has used its {LESSON_DAILY_LIMIT} Gemini requests for today; the job "
                         "resumes after midnight Pacific time.", resume)
-    if service == "tavily" and tavily_used_this_month() >= tavily_monthly_limit():
-        _log(service, kind, lesson_id, "refused", reason="Monthly Tavily limit reached.", fields=fields)
-        raise Refused("This month's Tavily searches are used up; drafting continues without new sources.")
 
 
 # ---------- log ----------

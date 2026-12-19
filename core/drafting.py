@@ -1,7 +1,7 @@
 """Drafting a lesson's concept slides with Gemini, only through privacy_gate.
 
 Flow: Chad approves the outline, reads exactly what would leave the PC and releases it (privacy_gate.Release). A job
-searches the open-source sites once (Tavily) and asks Gemini for the concept slides in at most 4 parts, saving after
+picks open sources from the local list (engine/up1.py, on this PC) and asks Gemini for the concept slides in at most 4 parts, saving after
 each part, so a quota stop resumes where it left off. At most 5 Gemini requests per lesson. Gemini writes slide text,
 notes and claims; code checks every reply (numbers, equations, source ids), writes the references from the Sources
 table, and makes the lesson spec only when Chad approves the reviewed draft.
@@ -21,10 +21,11 @@ from core.safe_errors import SafeError
 from core.specs import save_spec
 from core.syllabus import lesson_label, outline_hash, outline_state
 from privacy_gate import gate
-from privacy_gate.labels import Text, app_text, text_hash
+from privacy_gate.labels import Text, text_hash
 from privacy_gate.models import Release
 from privacy_gate.prompts import DRAFT_INSTRUCTION
-from privacy_gate.requests import GEMINI_MODELS, OPEN_DOMAINS, GeminiDraft, OpenSearch, SourceExcerpt
+from engine import up1
+from privacy_gate.requests import GEMINI_MODELS, OPEN_DOMAINS, GeminiDraft, SourceExcerpt
 
 MAX_REQUESTS = 5  # PROMPT section 5: at most 5 Gemini requests per lesson
 MAX_PARTS = 4  # leaves one request for a retry
@@ -53,7 +54,7 @@ def release_state(lesson: Lesson) -> dict:
     items = release_items(lesson)
     return {"outline": outline_state(lesson), "released": bool(hashes) and all(
         text_hash(i["text"]) in hashes for i in items), "items": items,
-            "search_domains": list(OPEN_DOMAINS), "models": list(GEMINI_MODELS)}
+            "models": list(GEMINI_MODELS)}
 
 
 def release(lesson: Lesson) -> Release:
@@ -153,45 +154,36 @@ def _lesson_text(lesson: Lesson, value: str) -> Text:
 
 
 def _search(draft: Draft, lesson: Lesson) -> None:
-    request = OpenSearch(lesson_id=lesson.pk, query=(_lesson_text(lesson, lesson.title), app_text("statics")),
-                         domains=OPEN_DOMAINS, max_results=MAX_SOURCES)
-    try:
-        results = gate.send(request)["results"]
-    except SafeError as exc:  # Refused or ServiceError: app-written text only
-        draft.data["search_note"] = f"No open sources: {exc}"[:300]
-        results = []
-    for r in results:
-        source = record_source(r)
+    """Open sources from the local list. Runs on this PC: no lesson text is sent anywhere to find them."""
+    outline = lesson.outline or {}
+    sections = up1.match(lesson.title, [s for s in outline.get("subtopics", []) if s.strip()], MAX_SOURCES)
+    if not sections:
+        draft.data["search_note"] = "No section of the open book (University Physics Volume 1) matched this topic."
+    for section in sections:
+        source = record_source(section)
         if source is not None:
             draft.sources.add(source)
     draft.data["searched"] = True
     draft.save()
 
 
-def record_source(result: dict) -> Source | None:
-    """A licence record for an open-source search result. LibreTexts licences vary by page, so a page that is not
-    an OpenStax copy is kept as non-commercial until Chad checks it."""
+def record_source(section: dict) -> Source | None:
+    """The licence record for one section of the local list (LibreTexts copy of University Physics Vol. 1)."""
     from urllib.parse import urlsplit  # parsing only
 
-    url, title = result["url"], (result.get("title") or "").strip() or result["url"]
-    domain = (urlsplit(url).hostname or "").lower()
-    if domain not in OPEN_DOMAINS:
-        raise SafeError("A search result came from a site that is not on the open list.")
-    openstax_copy = "openstax" in (url + " " + title).lower()
-    if domain == "openstax.org":
-        publisher, licence, note, nc = "OpenStax", "CC BY 4.0", "", False
-    elif openstax_copy:
-        publisher, licence, note, nc = "LibreTexts", "CC BY 4.0", "LibreTexts copy of an OpenStax book.", False
-    else:
-        publisher, licence, note, nc = ("LibreTexts", "See page", "LibreTexts licences vary by page; check the "
-                                        "page before reusing figures. Treated as non-commercial until checked.", True)
-    credit = f"“{title[:200]}”, {publisher}, {url}" + (f", {licence}" if licence != "See page" else "")
-    existing = Source.objects.filter(url=url[:500]).first()
-    if existing is not None:  # a search never changes a record: not its label, licence or text
+    known = up1.by_url(section.get("url", ""))
+    if known is None or (urlsplit(known["url"]).hostname or "").lower() not in OPEN_DOMAINS:
+        raise SafeError("A source is not on the local list of open sources.")
+    book = up1.book()
+    title = f"{known['id']} {known['title']}"
+    existing = Source.objects.filter(url=known["url"]).first()
+    if existing is not None:  # never changes a record: not its label, licence or text
         return existing if existing.label == "open" else None
-    return Source.objects.create(url=url[:500], domain=domain, title=title[:300], publisher=publisher,
-                                 licence=licence, licence_note=note, credit=credit[:300], noncommercial=nc,
-                                 label="open", excerpt=(result.get("content") or "")[:1200])
+    return Source.objects.create(
+        url=known["url"], domain=book["domain"], title=title[:300], publisher="OpenStax (via LibreTexts)",
+        licence=book["licence"], licence_note="LibreTexts copy of University Physics Volume 1, CC BY 4.0.",
+        credit=f"{title}, {book['credit']}, {known['url']}"[:300], noncommercial=False, label="open",
+        excerpt=up1.excerpt(known))
 
 
 def _ask(draft: Draft, lesson: Lesson, parts: list[dict], i: int) -> dict:
@@ -410,6 +402,19 @@ def _notes(*lines: tuple[str, str]) -> str:
     return "\n".join(f"• {k}: {v}" for k, v in lines if v) or "• Discuss: (add your key points)."
 
 
+def _reference(source: Source) -> dict:
+    """A reference written by code from the Sources table (and the local list, for authors and year)."""
+    known = up1.by_url(source.url)
+    authors = []
+    if known is not None:
+        for name in up1.book()["authors"]:
+            family, _, given = name.partition(", ")
+            authors.append({"family": family, "given": given})
+    return {"id": f"src{source.pk}", "kind": "web", "authors": authors,
+            "year": up1.book()["year"] if known else None, "title": source.title, "publisher": source.publisher,
+            "url": source.url, "label": "open", "licence": source.licence, "credit": source.credit}
+
+
 def build_spec(draft: Draft) -> dict:
     lesson = draft.lesson
     course = lesson.course
@@ -421,9 +426,7 @@ def build_spec(draft: Draft) -> dict:
     rejected = {c["id"] for c in draft.data.get("claims", []) if c["status"] == "rejected"}
     sources = {s.pk: s for s in draft.sources.all()}
     used = sorted({sid for c in accepted.values() for sid in c["source_ids"] if sid in sources})
-    references = [{"id": f"src{pk}", "kind": "web", "authors": [], "year": None, "title": sources[pk].title,
-                   "publisher": sources[pk].publisher, "url": sources[pk].url, "label": "open",
-                   "licence": sources[pk].licence, "credit": sources[pk].credit} for pk in used]
+    references = [_reference(sources[pk]) for pk in used]
     claims = [{"id": c["id"], "text": c["text"], "sources": [f"src{x}" for x in c["source_ids"] if x in sources],
                "status": "suggested" if c["source_ids"] else "unsourced"} for c in accepted.values()]
 

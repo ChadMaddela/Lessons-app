@@ -14,9 +14,7 @@ DRAFT_INSTRUCTION = (
     "class) and simply (the idea in the simplest words). Suggest a diagram in words when one would help."
 )
 
-SEARCH_WORDS = ("statics", "engineering mechanics", "physics")
-
-APP_TEXTS = frozenset({DRAFT_INSTRUCTION, *SEARCH_WORDS})
+APP_TEXTS = frozenset({DRAFT_INSTRUCTION})
 
 DRAFT_SCHEMA = {
     "type": "OBJECT",

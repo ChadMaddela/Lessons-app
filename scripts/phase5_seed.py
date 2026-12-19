@@ -60,7 +60,7 @@ def fake_draft(lesson_id: int) -> None:
     draft = Draft.objects.create(lesson=lesson, outline_hash=outline_hash(lesson),
                                  parts_total=len(drafting.plan_parts(lesson)),
                                  data={"slides": [], "claims": [], "summary": []})
-    with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "fake", "TAVILY_API_KEY": "fake"}), \
+    with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "fake"}), \
             mock.patch.object(gate, "_post", FakeNet()):
         drafting.run(draft.pk)
     draft.refresh_from_db()

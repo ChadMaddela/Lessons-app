@@ -36,10 +36,6 @@ Type each key into `.env` yourself (copy `.env.example` to `.env`). Never paste 
 4. Your actual free limits are shown in AI Studio (usage / rate-limit page for the project) and summarised at https://ai.google.dev/gemini-api/docs/rate-limits.
 5. Note: on the free tier Google may use prompts to improve its products. The app sends only `open` material, so this is acceptable, but it is one more reason the privacy gate matters.
 
-### Tavily: Phase 5
-1. Sign up at https://app.tavily.com/ on the free plan (no card).
-2. Copy the API key from the dashboard into `TAVILY_API_KEY`.
-
 ### YouTube Data API v3: Phase 8
 1. Go to https://console.cloud.google.com/ and create a project. You can reuse the Gemini project. Do not add billing.
 2. APIs & Services, then Library, then "YouTube Data API v3", then Enable.

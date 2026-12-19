@@ -206,3 +206,11 @@ Windows asyncio connects without an audit event, so its proactor's connect and s
 process would run unguarded, so the app starts none; it may only open an existing folder in Explorer (a URL could
 open a browser carrying text). A lesson's label is the strictest of its own and its syllabus's; a no_ai lesson
 cannot be released, and an earlier release becomes void.
+
+## 2026-12-19: No Tavily; open sources from a list on the PC; LibreTexts copy only
+Tavily is not free (Chad), so the app has no web search. Open sources come from `assets/up1/catalog.json`: the 111
+numbered sections of University Physics Volume 1 in its LibreTexts copy (all links checked), matched to a lesson
+on this PC (`engine/up1.py`), so no lesson text leaves for a search. openstax.org now shows CC BY-NC-SA 4.0 and says
+the book may not be put into AI tools without OpenStax's permission; the LibreTexts copy still states CC BY 4.0
+with no such clause, and a CC licence cannot be withdrawn from copies already released under it. Chad chose to use
+the LibreTexts copy only, credited "OpenStax, via LibreTexts, CC BY 4.0"; nothing is taken from openstax.org.

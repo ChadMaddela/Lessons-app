@@ -34,8 +34,7 @@ def draft_row(d: Draft) -> dict:
 
 def budget() -> dict:
     return {"gemini_used_today": gate.gemini_used_today(), "gemini_daily_limit": gate.gemini_daily_limit(),
-            "tavily_used_month": gate.tavily_used_this_month(), "tavily_monthly_limit": gate.tavily_monthly_limit(),
-            "gemini_key_set": bool(env_value("GEMINI_API_KEY")), "tavily_key_set": bool(env_value("TAVILY_API_KEY")),
+            "gemini_key_set": bool(env_value("GEMINI_API_KEY")),
             "rate_limit_page": RATE_LIMIT_PAGE}
 
 

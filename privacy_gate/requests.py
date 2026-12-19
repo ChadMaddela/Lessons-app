@@ -8,10 +8,11 @@ from dataclasses import dataclass
 from privacy_gate.labels import Text
 
 # Hosts the gate may connect to, by service. Nothing else is reachable from the app.
-HOSTS = {"gemini": "generativelanguage.googleapis.com", "tavily": "api.tavily.com"}
+HOSTS = {"gemini": "generativelanguage.googleapis.com"}
 
-# Open sources: Chad's rule (PROMPT section 6) makes OpenStax and its LibreTexts copies `open`.
-OPEN_DOMAINS = ("openstax.org", "phys.libretexts.org", "eng.libretexts.org")
+# Open sources: the LibreTexts copy of University Physics Volume 1 (CC BY 4.0), listed on this PC (engine/up1.py).
+# Not openstax.org: it now shows CC BY-NC-SA 4.0 and forbids AI use without permission.
+OPEN_DOMAINS = ("phys.libretexts.org",)
 
 GEMINI_MODELS = ("gemini-3.8-flash", "gemini-3.5-flash-lite")  # checked on ai.google.dev, 2026-12-19
 
@@ -24,16 +25,6 @@ class SourceExcerpt:
     title: Text
     url: str
     excerpt: Text
-
-
-@dataclass(frozen=True)
-class OpenSearch:
-    """Search the open-source domains for one lesson topic (Tavily, basic search: 1 credit)."""
-
-    lesson_id: int
-    query: tuple[Text, ...]  # joined with spaces; topic text from the lesson needs Chad's release
-    domains: tuple[str, ...]
-    max_results: int
 
 
 @dataclass(frozen=True)
@@ -55,8 +46,7 @@ class GeminiDraft:
 
 
 ALLOWED = {
-    OpenSearch: ("lesson_id", "query", "domains", "max_results"),
     GeminiDraft: ("lesson_id", "model", "part", "parts", "instruction", "topic", "outcomes", "subtopics", "slides",
                   "minutes", "sources", "want_summary"),
 }
-SERVICE = {OpenSearch: "tavily", GeminiDraft: "gemini"}
+SERVICE = {GeminiDraft: "gemini"}

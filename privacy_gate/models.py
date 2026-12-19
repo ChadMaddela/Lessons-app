@@ -12,7 +12,7 @@ class OutgoingLog(models.Model):
     STATUSES = [(s, s) for s in ("sending", "sent", "cached", "refused", "failed", "waiting")]
 
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
-    service = models.CharField(max_length=20)  # "gemini", "tavily"
+    service = models.CharField(max_length=20)  # "gemini"
     kind = models.CharField(max_length=40)  # request type, e.g. "GeminiDraft"
     lesson_id = models.IntegerField(null=True, blank=True)
     status = models.CharField(max_length=10, choices=STATUSES)

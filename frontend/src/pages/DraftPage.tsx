@@ -52,15 +52,12 @@ type Draft = {
 export type Budget = {
   gemini_used_today: number
   gemini_daily_limit: number
-  tavily_used_month: number
-  tavily_monthly_limit: number
   gemini_key_set: boolean
-  tavily_key_set: boolean
   rate_limit_page: string
 }
 type Page = {
   lesson: { id: number; week: number; title: string; course_id: number; for_sale: boolean; spec_version: number }
-  release: { outline: string; released: boolean; items: { field: string; text: string }[]; search_domains: string[]; models: string[] }
+  release: { outline: string; released: boolean; items: { field: string; text: string }[]; models: string[] }
   draft: Draft | null
   job: { id: number; status: string; run_after: string | null; error: string } | null
   budget: Budget
@@ -69,9 +66,8 @@ type Page = {
 export function BudgetLine({ b }: { b: Budget }) {
   return (
     <p className="muted">
-      Gemini today: {b.gemini_used_today} of {b.gemini_daily_limit} requests · Tavily this month: {b.tavily_used_month} of{' '}
-      {b.tavily_monthly_limit} searches · Keys in .env: Gemini {b.gemini_key_set ? 'set' : <span className="warn">missing</span>},
-      Tavily {b.tavily_key_set ? 'set' : <span className="warn">missing</span>} ·{' '}
+      Gemini today: {b.gemini_used_today} of {b.gemini_daily_limit} requests · Key in .env: Gemini{' '}
+      {b.gemini_key_set ? 'set' : <span className="warn">missing</span>} ·{' '}
       <a href={b.rate_limit_page} target="_blank" rel="noreferrer">
         your real Gemini limits (AI Studio)
       </a>
@@ -176,8 +172,9 @@ function Release({ page, busy, call }: { page: Page; busy: boolean; call: (path:
       ) : (
         <>
           <p>
-            Only these texts from your outline go out: to Tavily (the topic, to search {r.search_domains.join(', ')}) and to Google
-            Gemini ({r.models.join(', then ')}). Nothing else from your files is sent.
+            Only these texts from your outline go out, to Google Gemini ({r.models.join(', then ')}). Open sources are picked on
+            this PC from the local list (University Physics Volume 1, LibreTexts copy, CC BY 4.0). Nothing else from your
+            files is sent.
           </p>
           <table className="itemgrid">
             <caption className="sr-only">Texts that would be sent</caption>

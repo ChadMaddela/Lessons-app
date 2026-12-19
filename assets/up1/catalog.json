@@ -1,0 +1,775 @@
+{
+ "book": {
+  "title": "University Physics Volume 1",
+  "authors": [
+   "Ling, S. J.",
+   "Sanny, J.",
+   "Moebs, W."
+  ],
+  "publisher": "OpenStax",
+  "year": 2016,
+  "host": "LibreTexts",
+  "domain": "phys.libretexts.org",
+  "book_url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Ling, Sanny & Moebs, University Physics Volume 1, OpenStax, via LibreTexts, CC BY 4.0",
+  "note": "Use only this LibreTexts copy (CC BY 4.0). openstax.org now shows CC BY-NC-SA 4.0 and forbids AI use without permission, so nothing is taken from openstax.org.",
+  "checked": "2026-12-19"
+ },
+ "chapters": [
+  {
+   "number": 1,
+   "title": "Units and Measurement",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement"
+  },
+  {
+   "number": 2,
+   "title": "Vectors",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors"
+  },
+  {
+   "number": 3,
+   "title": "Motion Along a Straight Line",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line"
+  },
+  {
+   "number": 4,
+   "title": "Motion in Two and Three Dimensions",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/04%3A_Motion_in_Two_and_Three_Dimensions"
+  },
+  {
+   "number": 5,
+   "title": "Newton's Laws of Motion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion"
+  },
+  {
+   "number": 6,
+   "title": "Applications of Newton's Laws",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws"
+  },
+  {
+   "number": 7,
+   "title": "Work and Kinetic Energy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/07%3A_Work_and_Kinetic_Energy"
+  },
+  {
+   "number": 8,
+   "title": "Potential Energy and Conservation of Energy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy"
+  },
+  {
+   "number": 9,
+   "title": "Linear Momentum and Collisions",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions"
+  },
+  {
+   "number": 10,
+   "title": "Fixed-Axis Rotation",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction"
+  },
+  {
+   "number": 11,
+   "title": "Angular Momentum",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/11%3A__Angular_Momentum"
+  },
+  {
+   "number": 12,
+   "title": "Static Equilibrium and Elasticity",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/12%3A_Static_Equilibrium_and_Elasticity"
+  },
+  {
+   "number": 13,
+   "title": "Gravitation",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation"
+  },
+  {
+   "number": 14,
+   "title": "Fluid Mechanics",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics"
+  },
+  {
+   "number": 15,
+   "title": "Oscillations",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations"
+  },
+  {
+   "number": 16,
+   "title": "Waves",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/16%3A_Waves"
+  },
+  {
+   "number": 17,
+   "title": "Sound",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound"
+  }
+ ],
+ "sections": [
+  {
+   "id": "1.02",
+   "chapter": 1,
+   "title": "The Scope and Scale of Physics",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/02%3A_The_Scope_and_Scale_of_Physics"
+  },
+  {
+   "id": "1.03",
+   "chapter": 1,
+   "title": "Units and Standards",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/03%3A_Units_and_Standards"
+  },
+  {
+   "id": "1.04",
+   "chapter": 1,
+   "title": "Unit Conversion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/04%3A_Unit_Conversion"
+  },
+  {
+   "id": "1.05",
+   "chapter": 1,
+   "title": "Dimensional Analysis",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/05%3A_Dimensional_Analysis"
+  },
+  {
+   "id": "1.06",
+   "chapter": 1,
+   "title": "Estimates and Fermi Calculations",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/06%3A_Estimates_and_Fermi_Calculations"
+  },
+  {
+   "id": "1.07",
+   "chapter": 1,
+   "title": "Significant Figures",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/07%3A_Significant_Figures"
+  },
+  {
+   "id": "1.08",
+   "chapter": 1,
+   "title": "Solving Problems in Physics",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/08%3A_Solving_Problems_in_Physics"
+  },
+  {
+   "id": "2.02",
+   "chapter": 2,
+   "title": "Scalars and Vectors (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.02%3A_Scalars_and_Vectors_(Part_1)"
+  },
+  {
+   "id": "2.03",
+   "chapter": 2,
+   "title": "Scalars and Vectors (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.03%3A_Scalars_and_Vectors_(Part_2)"
+  },
+  {
+   "id": "2.04",
+   "chapter": 2,
+   "title": "Coordinate Systems and Components of a Vector (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.04%3A__Coordinate_Systems_and_Components_of_a_Vector_(Part_1)"
+  },
+  {
+   "id": "2.05",
+   "chapter": 2,
+   "title": "Coordinate Systems and Components of a Vector (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.05%3A__Coordinate_Systems_and_Components_of_a_Vector_(Part_2)"
+  },
+  {
+   "id": "2.06",
+   "chapter": 2,
+   "title": "Algebra of Vectors",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.06%3A_Algebra_of_Vectors"
+  },
+  {
+   "id": "2.07",
+   "chapter": 2,
+   "title": "Algebra of Vectors Examples",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.07%3A_Algebra_of_Vectors_Examples"
+  },
+  {
+   "id": "2.08",
+   "chapter": 2,
+   "title": "Products of Vectors (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.08%3A_Products_of_Vectors_(Part_1)"
+  },
+  {
+   "id": "2.09",
+   "chapter": 2,
+   "title": "Products of Vectors (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.09%3A_Products_of_Vectors_(Part_2)"
+  },
+  {
+   "id": "3.02",
+   "chapter": 3,
+   "title": "Position, Displacement, and Average Velocity",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.02%3A_Position_Displacement_and_Average_Velocity"
+  },
+  {
+   "id": "3.03",
+   "chapter": 3,
+   "title": "Instantaneous Velocity and Speed",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.03%3A_Instantaneous_Velocity_and_Speed"
+  },
+  {
+   "id": "3.04",
+   "chapter": 3,
+   "title": "Average and Instantaneous Acceleration",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.04%3A_Average_and_Instantaneous_Acceleration"
+  },
+  {
+   "id": "3.05",
+   "chapter": 3,
+   "title": "Motion with Constant Acceleration (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.05%3A_Motion_with_Constant_Acceleration_(Part_1)"
+  },
+  {
+   "id": "3.06",
+   "chapter": 3,
+   "title": "Motion with Constant Acceleration (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.06%3A_Motion_with_Constant_Acceleration_(Part_2)"
+  },
+  {
+   "id": "3.07",
+   "chapter": 3,
+   "title": "Free Fall",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.07%3A_Free_Fall"
+  },
+  {
+   "id": "3.08",
+   "chapter": 3,
+   "title": "Finding Velocity and Displacement from Acceleration",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.08%3A_Finding_Velocity_and_Displacement_from_Acceleration"
+  },
+  {
+   "id": "4.02",
+   "chapter": 4,
+   "title": "Displacement and Velocity Vectors",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/04%3A_Motion_in_Two_and_Three_Dimensions/4.02%3A_Displacement_and_Velocity_Vectors"
+  },
+  {
+   "id": "4.03",
+   "chapter": 4,
+   "title": "Acceleration Vector",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/04%3A_Motion_in_Two_and_Three_Dimensions/4.03%3A_Acceleration_Vector"
+  },
+  {
+   "id": "4.04",
+   "chapter": 4,
+   "title": "Projectile Motion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/04%3A_Motion_in_Two_and_Three_Dimensions/4.04%3A_Projectile_Motion"
+  },
+  {
+   "id": "4.05",
+   "chapter": 4,
+   "title": "Uniform Circular Motion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/04%3A_Motion_in_Two_and_Three_Dimensions/4.05%3A_Uniform_Circular_Motion"
+  },
+  {
+   "id": "4.06",
+   "chapter": 4,
+   "title": "Relative Motion in One and Two Dimensions",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/04%3A_Motion_in_Two_and_Three_Dimensions/4.06%3A_Relative_Motion_in_One_and_Two_Dimensions"
+  },
+  {
+   "id": "5.02",
+   "chapter": 5,
+   "title": "Forces",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.02%3A_Forces"
+  },
+  {
+   "id": "5.03",
+   "chapter": 5,
+   "title": "Newton's First Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.03%3A_Newton's_First_Law"
+  },
+  {
+   "id": "5.04",
+   "chapter": 5,
+   "title": "Newton's Second Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.04%3A_Newton's_Second_Law"
+  },
+  {
+   "id": "5.05",
+   "chapter": 5,
+   "title": "Mass and Weight",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.05%3A_Mass_and_Weight"
+  },
+  {
+   "id": "5.06",
+   "chapter": 5,
+   "title": "Newton's Third Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.06%3A_Newtons_Third_Law"
+  },
+  {
+   "id": "5.07",
+   "chapter": 5,
+   "title": "Common Forces",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.07%3A_Common_Forces"
+  },
+  {
+   "id": "5.08",
+   "chapter": 5,
+   "title": "Drawing Free-Body Diagrams",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.08%3A_Drawing_Free-Body_Diagrams"
+  },
+  {
+   "id": "6.02",
+   "chapter": 6,
+   "title": "Solving Problems with Newton's Laws (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.02%3A_Solving_Problems_with_Newton's_Laws_(Part_1)"
+  },
+  {
+   "id": "6.03",
+   "chapter": 6,
+   "title": "Solving Problems with Newton's Laws (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.03%3A_Solving_Problems_with_Newton's_Laws_(Part_2)"
+  },
+  {
+   "id": "6.04",
+   "chapter": 6,
+   "title": "Friction (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.04%3A_Friction_(Part_1)"
+  },
+  {
+   "id": "6.05",
+   "chapter": 6,
+   "title": "Friction (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.05%3A_Friction_(Part_2)"
+  },
+  {
+   "id": "6.06",
+   "chapter": 6,
+   "title": "Centripetal Force",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.06%3A_Centripetal_Force"
+  },
+  {
+   "id": "6.07",
+   "chapter": 6,
+   "title": "Drag Force and Terminal Speed",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.07%3A_Drag_Force_and_Terminal_Speed"
+  },
+  {
+   "id": "7.02",
+   "chapter": 7,
+   "title": "Work",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/07%3A_Work_and_Kinetic_Energy/7.02%3A_Work"
+  },
+  {
+   "id": "7.03",
+   "chapter": 7,
+   "title": "Kinetic Energy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/07%3A_Work_and_Kinetic_Energy/7.03%3A_Kinetic_Energy"
+  },
+  {
+   "id": "7.04",
+   "chapter": 7,
+   "title": "Work-Energy Theorem",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/07%3A_Work_and_Kinetic_Energy/7.04%3A_Work-Energy_Theorem"
+  },
+  {
+   "id": "7.05",
+   "chapter": 7,
+   "title": "Power",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/07%3A_Work_and_Kinetic_Energy/7.05%3A_Power"
+  },
+  {
+   "id": "8.02",
+   "chapter": 8,
+   "title": "Potential Energy of a System",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.02%3A_Potential_Energy_of_a_System"
+  },
+  {
+   "id": "8.03",
+   "chapter": 8,
+   "title": "Conservative and Non-Conservative Forces",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.03%3A_Conservative_and_Non-Conservative_Forces"
+  },
+  {
+   "id": "8.04",
+   "chapter": 8,
+   "title": "Conservation of Energy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.04%3A_Conservation_of_Energy"
+  },
+  {
+   "id": "8.05",
+   "chapter": 8,
+   "title": "Potential Energy Diagrams and Stability",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.05%3A_Potential_Energy_Diagrams_and_Stability"
+  },
+  {
+   "id": "8.06",
+   "chapter": 8,
+   "title": "Sources of Energy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.06%3A_Sources_of_Energy"
+  },
+  {
+   "id": "9.02",
+   "chapter": 9,
+   "title": "Linear Momentum",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.02%3A_Linear_Momentum"
+  },
+  {
+   "id": "9.03",
+   "chapter": 9,
+   "title": "Impulse and Collisions (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.03%3A_Impulse_and_Collisions_(Part_1)"
+  },
+  {
+   "id": "9.04",
+   "chapter": 9,
+   "title": "Impulse and Collisions (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.04%3A_Impulse_and_Collisions_(Part_2)"
+  },
+  {
+   "id": "9.05",
+   "chapter": 9,
+   "title": "Conservation of Linear Momentum (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.05%3A_Conservation_of_Linear_Momentum_(Part_1)"
+  },
+  {
+   "id": "9.06",
+   "chapter": 9,
+   "title": "Conservation of Linear Momentum (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.06%3A_Conservation_of_Linear_Momentum_(Part_2)"
+  },
+  {
+   "id": "9.07",
+   "chapter": 9,
+   "title": "Types of Collisions",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.07%3A_Types_of_Collisions"
+  },
+  {
+   "id": "9.08",
+   "chapter": 9,
+   "title": "Collisions in Multiple Dimensions",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.08%3A_Collisions_in_Multiple_Dimensions"
+  },
+  {
+   "id": "9.09",
+   "chapter": 9,
+   "title": "Center of Mass (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.09%3A_Center_of_Mass_(Part_1)"
+  },
+  {
+   "id": "9.10",
+   "chapter": 9,
+   "title": "Center of Mass (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.10%3A_Center_of_Mass_(Part_2)"
+  },
+  {
+   "id": "9.11",
+   "chapter": 9,
+   "title": "Rocket Propulsion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.11%3A_Rocket_Propulsion"
+  },
+  {
+   "id": "10.02",
+   "chapter": 10,
+   "title": "Rotational Variables",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.02%3A_Rotational_Variables"
+  },
+  {
+   "id": "10.03",
+   "chapter": 10,
+   "title": "Rotation with Constant Angular Acceleration",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.03%3A_Rotation_with_Constant_Angular_Acceleration"
+  },
+  {
+   "id": "10.04",
+   "chapter": 10,
+   "title": "Relating Angular and Translational Quantities",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.04%3A_Relating_Angular_and_Translational_Quantities"
+  },
+  {
+   "id": "10.05",
+   "chapter": 10,
+   "title": "Moment of Inertia and Rotational Kinetic Energy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.05%3A_Moment_of_Inertia_and_Rotational_Kinetic_Energy"
+  },
+  {
+   "id": "10.06",
+   "chapter": 10,
+   "title": "Calculating Moments of Inertia",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.06%3A_Calculating_Moments_of_Inertia"
+  },
+  {
+   "id": "10.07",
+   "chapter": 10,
+   "title": "Torque",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.07%3A_Torque"
+  },
+  {
+   "id": "10.08",
+   "chapter": 10,
+   "title": "Newton's Second Law for Rotation",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.08%3A_Newtons_Second_Law_for_Rotation"
+  },
+  {
+   "id": "10.09",
+   "chapter": 10,
+   "title": "Work and Power for Rotational Motion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.09%3A_Work_and_Power_for_Rotational_Motion"
+  },
+  {
+   "id": "11.02",
+   "chapter": 11,
+   "title": "Rolling Motion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/11%3A__Angular_Momentum/11.02%3A_Rolling_Motion"
+  },
+  {
+   "id": "11.03",
+   "chapter": 11,
+   "title": "Angular Momentum",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/11%3A__Angular_Momentum/11.03%3A_Angular_Momentum"
+  },
+  {
+   "id": "11.04",
+   "chapter": 11,
+   "title": "Conservation of Angular Momentum",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/11%3A__Angular_Momentum/11.04%3A_Conservation_of_Angular_Momentum"
+  },
+  {
+   "id": "11.05",
+   "chapter": 11,
+   "title": "Precession of a Gyroscope",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/11%3A__Angular_Momentum/11.05%3A_Precession_of_a_Gyroscope"
+  },
+  {
+   "id": "12.02",
+   "chapter": 12,
+   "title": "Conditions for Static Equilibrium",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/12%3A_Static_Equilibrium_and_Elasticity/12.02%3A_Conditions_for_Static_Equilibrium"
+  },
+  {
+   "id": "12.03",
+   "chapter": 12,
+   "title": "Examples of Static Equilibrium",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/12%3A_Static_Equilibrium_and_Elasticity/12.03%3A_Examples_of_Static_Equilibrium"
+  },
+  {
+   "id": "12.04",
+   "chapter": 12,
+   "title": "Stress, Strain, and Elastic Modulus (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/12%3A_Static_Equilibrium_and_Elasticity/12.04%3A_Stress_Strain_and_Elastic_Modulus_(Part_1)"
+  },
+  {
+   "id": "12.05",
+   "chapter": 12,
+   "title": "Stress, Strain, and Elastic Modulus (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/12%3A_Static_Equilibrium_and_Elasticity/12.05%3A_Stress_Strain_and_Elastic_Modulus_(Part_2)"
+  },
+  {
+   "id": "12.06",
+   "chapter": 12,
+   "title": "Elasticity and Plasticity",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/12%3A_Static_Equilibrium_and_Elasticity/12.06%3A_Elasticity_and_Plasticity"
+  },
+  {
+   "id": "13.02",
+   "chapter": 13,
+   "title": "Newton's Law of Universal Gravitation",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.02%3A_Newton's_Law_of_Universal_Gravitation"
+  },
+  {
+   "id": "13.03",
+   "chapter": 13,
+   "title": "Gravitation Near Earth's Surface",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.03%3A_Gravitation_Near_Earth's_Surface"
+  },
+  {
+   "id": "13.04",
+   "chapter": 13,
+   "title": "Gravitational Potential Energy and Total Energy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.04%3A_Gravitational_Potential_Energy_and_Total_Energy"
+  },
+  {
+   "id": "13.05",
+   "chapter": 13,
+   "title": "Satellite Orbits and Energy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.05%3A_Satellite_Orbits_and_Energy"
+  },
+  {
+   "id": "13.06",
+   "chapter": 13,
+   "title": "Kepler's Laws of Planetary Motion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.06%3A_Kepler's_Laws_of_Planetary_Motion"
+  },
+  {
+   "id": "13.07",
+   "chapter": 13,
+   "title": "Tidal Forces",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.07%3A_Tidal_Forces"
+  },
+  {
+   "id": "13.08",
+   "chapter": 13,
+   "title": "Einstein's Theory of Gravity",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/13%3A_Gravitation/13.08%3A_Einstein's_Theory_of_Gravity"
+  },
+  {
+   "id": "14.02",
+   "chapter": 14,
+   "title": "Fluids, Density, and Pressure (Part 1)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.02%3A_Fluids_Density_and_Pressure_(Part_1)"
+  },
+  {
+   "id": "14.03",
+   "chapter": 14,
+   "title": "Fluids, Density, and Pressure (Part 2)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.03%3A_Fluids_Density_and_Pressure_(Part_2)"
+  },
+  {
+   "id": "14.04",
+   "chapter": 14,
+   "title": "Measuring Pressure",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.04%3A_Measuring_Pressure"
+  },
+  {
+   "id": "14.05",
+   "chapter": 14,
+   "title": "Pascal's Principle and Hydraulics",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.05%3A_Pascal's_Principle_and_Hydraulics"
+  },
+  {
+   "id": "14.06",
+   "chapter": 14,
+   "title": "Archimedes' Principle and Buoyancy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.06%3A_Archimedes_Principle_and_Buoyancy"
+  },
+  {
+   "id": "14.07",
+   "chapter": 14,
+   "title": "Fluid Dynamics",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.07%3A_Fluid_Dynamics"
+  },
+  {
+   "id": "14.08",
+   "chapter": 14,
+   "title": "Bernoulli's Equation",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.08%3A_Bernoullis_Equation"
+  },
+  {
+   "id": "14.09",
+   "chapter": 14,
+   "title": "Viscosity and Turbulence",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.09%3A_Viscosity_and_Turbulence"
+  },
+  {
+   "id": "15.02",
+   "chapter": 15,
+   "title": "Simple Harmonic Motion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations/15.02%3A_Simple_Harmonic_Motion"
+  },
+  {
+   "id": "15.03",
+   "chapter": 15,
+   "title": "Energy in Simple Harmonic Motion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations/15.03%3A_Energy_in_Simple_Harmonic_Motion"
+  },
+  {
+   "id": "15.04",
+   "chapter": 15,
+   "title": "Comparing Simple Harmonic Motion and Circular Motion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations/15.04%3A_Comparing_Simple_Harmonic_Motion_and_Circular_Motion"
+  },
+  {
+   "id": "15.05",
+   "chapter": 15,
+   "title": "Pendulums",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations/15.05%3A_Pendulums"
+  },
+  {
+   "id": "15.06",
+   "chapter": 15,
+   "title": "Damped Oscillations",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations/15.06%3A_Damped_Oscillations"
+  },
+  {
+   "id": "15.07",
+   "chapter": 15,
+   "title": "Forced Oscillations",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations/15.07%3A_Forced_Oscillations"
+  },
+  {
+   "id": "16.02",
+   "chapter": 16,
+   "title": "Traveling Waves",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/16%3A_Waves/16.02%3A_Traveling_Waves"
+  },
+  {
+   "id": "16.03",
+   "chapter": 16,
+   "title": "Mathematics of Waves",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/16%3A_Waves/16.03%3A_Mathematics_of_Waves"
+  },
+  {
+   "id": "16.04",
+   "chapter": 16,
+   "title": "Wave Speed on a Stretched String",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/16%3A_Waves/16.04%3A_Wave_Speed_on_a_Stretched_String"
+  },
+  {
+   "id": "16.05",
+   "chapter": 16,
+   "title": "Energy and Power of a Wave",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/16%3A_Waves/16.05%3A_Energy_and_Power_of_a_Wave"
+  },
+  {
+   "id": "16.06",
+   "chapter": 16,
+   "title": "Interference of Waves",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/16%3A_Waves/16.06%3A_Interference_of_Waves"
+  },
+  {
+   "id": "16.07",
+   "chapter": 16,
+   "title": "Standing Waves and Resonance",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/16%3A_Waves/16.07%3A_Standing_Waves_and_Resonance"
+  },
+  {
+   "id": "17.02",
+   "chapter": 17,
+   "title": "Sound Waves",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.02%3A_Sound_Waves"
+  },
+  {
+   "id": "17.03",
+   "chapter": 17,
+   "title": "Speed of Sound",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.03%3A_Speed_of_Sound"
+  },
+  {
+   "id": "17.04",
+   "chapter": 17,
+   "title": "Sound Intensity",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.04%3A_Sound_Intensity"
+  },
+  {
+   "id": "17.05",
+   "chapter": 17,
+   "title": "Normal Modes of a Standing Sound Wave",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.05%3A_Normal_Modes_of_a_Standing_Sound_Wave"
+  },
+  {
+   "id": "17.06",
+   "chapter": 17,
+   "title": "Sources of Musical Sound",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.06%3A_Sources_of_Musical_Sound"
+  },
+  {
+   "id": "17.07",
+   "chapter": 17,
+   "title": "Beats",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.07%3A_Beats"
+  },
+  {
+   "id": "17.08",
+   "chapter": 17,
+   "title": "The Doppler Effect",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.08%3A_The_Doppler_Effect"
+  },
+  {
+   "id": "17.09",
+   "chapter": 17,
+   "title": "Shock Waves",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.09%3A_Shock_Waves"
+  }
+ ]
+}

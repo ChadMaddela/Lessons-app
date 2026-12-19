@@ -93,7 +93,7 @@ If these are installed, use them too: `web-developer` (tell it this is React wit
 | PDF reading | pypdf or pdfplumber; offline OCR with Tesseract for scans |
 | Offline AI | Ollama with `qwen3.5:4b`; `qwen3.5:9b` for overnight jobs. PC has 16 GB RAM and a 4 GB NVIDIA GPU. |
 | Online drafting | Gemini API: `gemini-3.8-flash`, then `gemini-3.5-flash-lite` as backup |
-| Web search | Tavily free plan, 1,000 credits a month |
+| Web search | None. Open sources come from a list kept on the PC (Changed by Chad, 2026-12-19: Tavily is not free) |
 | Video search | YouTube Data API v3, 100 searches a day |
 
 - Runs on Windows. Bind to `127.0.0.1` only. Single user, no login, but keep CSRF protection and check uploaded file types and sizes.
@@ -113,7 +113,7 @@ One versioned, validated JSON record per lesson is the source for every output. 
 - One module, `privacy_gate`, is the only code allowed to use the internet.
 - It accepts only typed requests with an explicit list of allowed fields. Everything else is refused by default.
 - Each source and each piece of text has a label: `open`, `private`, or `no_ai`. New sources start as `private`. Anything derived from a private item is private.
-- `no_ai` means no AI at all, online or offline. OpenStax books, and their LibreTexts copies, are `open` (CC BY 4.0): AI may read them, and their figures may be reused with the licence and credit line. (Changed by Chad, 2026-12-19; they were `no_ai` before.)
+- `no_ai` means no AI at all, online or offline. OpenStax books, and their LibreTexts copies, are `open` (CC BY 4.0): AI may read them, and their figures may be reused with the licence and credit line. (Changed by Chad, 2026-12-19; they were `no_ai` before.) Update 2026-12-19: openstax.org now shows CC BY-NC-SA 4.0 and forbids AI use without permission, so only the LibreTexts copy of University Physics Volume 1 (still CC BY 4.0) is used; nothing from openstax.org.
 - Exam and PDF work runs in a separate worker that may connect only to Ollama on `127.0.0.1`. Use an allowlist of downloaded models, and turn off Ollama's cloud features.
 - Log everything sent out and show that log in the app. Keep private text out of logs and error messages.
 

@@ -87,8 +87,8 @@ export function SourcesPage() {
     <section>
       <h1>Sources</h1>
       <p className="muted">
-        Each source with its licence and credit line. Web sources come only from the open-source sites. LibreTexts licences vary by
-        page: a page that is not an OpenStax copy stays marked non-commercial until you check it.
+        Each source with its licence and credit line. Sources come only from the local list: University Physics Volume 1
+        (Ling, Sanny & Moebs, OpenStax), the LibreTexts copy, CC BY 4.0.
       </p>
       {list.loading && <Loading what="the sources" />}
       <ErrorBox error={list.error} title="Could not load the sources." />
