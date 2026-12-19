@@ -118,5 +118,10 @@ Done:
   processes); all fixed with tests. 82 backend tests pass. `ui_check_draft.mjs` PASS (19 checks, fake network). A drafted deck built, rendered
   (10 slides, no overflow) and was looked at.
 
-Waiting for: Chad's GEMINI_API_KEY in `.env` for the live test (one lesson in 5 requests or
-fewer), then approval.
+- Live test 2026-12-20 (fake dev lesson 88, draft 16, through the running app's worker): ready in 2 parts,
+  4 Gemini requests (gemini-3.8-flash returned 503 twice; the backup gemini-3.5-flash-lite answered both).
+  24 slides, 72 claims pending review, 6 open CC BY 4.0 sources from the local list. Outgoing log: 4 rows,
+  all to Gemini, fields only from the released outline. App log: no blocked calls or errors.
+  Commands: `phase5_seed.py lesson`, `phase5_seed.py live <lesson>`, `phase5_seed.py report <draft>`.
+
+Waiting for: Chad's approval of Phase 5.

@@ -3,6 +3,9 @@
   phase5_seed.py lesson        -> makes a course and a week-5 lesson with an approved outline; prints the lesson id
   phase5_seed.py draft <id>    -> drafts that lesson with the test suite's fake network (no internet); the lesson
                                   must already be released in the app
+  phase5_seed.py live <id>     -> releases the lesson and queues a real draft for the running app's worker (uses
+                                  real Gemini requests); prints the draft id
+  phase5_seed.py report <id>   -> draft status, requests used and the lesson's Outgoing log rows (no text)
 
 Never run with TEACHING_ROOT pointing at real data: it refuses unless the root is under dev-data.
 """
@@ -67,10 +70,35 @@ def fake_draft(lesson_id: int) -> None:
     print(draft.status, draft.requests_used)
 
 
+def live_draft(lesson_id: int) -> None:
+    """Release the fake lesson and queue a real draft; the running app's worker sends it through the gate."""
+    lesson = Lesson.objects.get(pk=lesson_id)
+    drafting.release(lesson)
+    print(drafting.start(lesson).pk)
+
+
+def report(draft_id: int) -> None:
+    """Status, requests used and the Outgoing log rows: counts and statuses only, no text."""
+    from privacy_gate.models import OutgoingLog
+
+    draft = Draft.objects.get(pk=draft_id)
+    print("draft", draft.status, "parts", draft.parts_done,
+          "of", draft.parts_total, "requests_used", draft.requests_used,
+          "slides", len(draft.data.get("slides", [])), "sources", draft.sources.count(), "open", draft.sources.filter(label="open").count())
+    for row in OutgoingLog.objects.filter(lesson_id=draft.lesson_id).order_by("pk"):
+        labels = sorted({f.get("label") for f in row.fields.values()}) if row.fields else []
+        print(row.pk, row.service, row.kind, row.status, row.http_status, row.model, "reached", row.reached,
+              "out", row.bytes_out, "in", row.bytes_in, "labels", labels)
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["lesson"]:
         make_lesson()
     elif sys.argv[1:2] == ["draft"]:
         fake_draft(int(sys.argv[2]))
+    elif sys.argv[1:2] == ["live"]:
+        live_draft(int(sys.argv[2]))
+    elif sys.argv[1:2] == ["report"]:
+        report(int(sys.argv[2]))
     else:
         sys.exit(__doc__)
