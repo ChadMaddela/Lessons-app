@@ -17,7 +17,7 @@ def jet() -> dict:
     """The book's Example 4.10: a jet at 134.1 m/s turns with a_c = 1 g = 9.8 m/s^2. r = v^2 / a_c."""
     v = data(4)["jet"]["v"]
     r = v * v / G
-    return {"v": sf(v, 4), "g": g(G), "r": f"{r:,.0f}", "rk": sf(r / 1000, 3)}
+    return {"v": sf(v, 4), "g": g(G), "r": f"{r:,.0f}", "rk": sf(r / 1000, 2)}
 
 
 def proton() -> dict:

@@ -115,7 +115,9 @@ def circular(box: d.Box, stem: Path, tangential: bool = False) -> tuple[Path, Pa
     p = (r * math.cos(th), r * math.sin(th))
     tang = (-math.sin(th), math.cos(th))
     cv.line((0, 0), p, d.GRAPHITE, 0.8, dashed=True)
-    cv.label((p[0] / 2 + 0.15, p[1] / 2 - 0.2), "$r$", SMALL, d.GRAPHITE)
+    q = 0.3 * r
+    cv.label((q * math.cos(th) - 0.2 * math.sin(th), q * math.sin(th) + 0.2 * math.cos(th)), "$r$", SMALL,
+             d.GRAPHITE)
     arrow = "-|>,head_length=9,head_width=3.5"
 
     def arr(a, b, colour):
@@ -126,11 +128,14 @@ def circular(box: d.Box, stem: Path, tangential: bool = False) -> tuple[Path, Pa
     cv.label((v_end[0] - 0.15, v_end[1] + 0.2), "$\\vec{v}$", LABEL_PT, d.BLUE)
     ac = (p[0] - 0.85 * math.cos(th), p[1] - 0.85 * math.sin(th))
     arr(p, ac, d.CARDINAL)
-    cv.label((ac[0] - 0.05, ac[1] - 0.25), "$\\vec{a}_c$", LABEL_PT, d.CARDINAL)
+    mid = ((p[0] + ac[0]) / 2, (p[1] + ac[1]) / 2)
+    cv.label((mid[0] + 0.3 * math.sin(th), mid[1] - 0.3 * math.cos(th)), "$\\vec{a}_c$", LABEL_PT, d.CARDINAL)
     if tangential:
-        at = (p[0] + 0.55 * tang[0], p[1] + 0.55 * tang[1])
-        arr(p, at, d.GRAPHITE)
-        cv.label((at[0] + 0.25, at[1] + 0.05), "$\\vec{a}_T$", SMALL, d.GRAPHITE)
+        out = (0.22 * math.cos(th), 0.22 * math.sin(th))  # drawn just outside v, parallel to it
+        a0 = (p[0] + out[0], p[1] + out[1])
+        at = (a0[0] + 0.6 * tang[0], a0[1] + 0.6 * tang[1])
+        arr(a0, at, d.GRAPHITE)
+        cv.label((at[0] + 0.3 * math.cos(th), at[1] + 0.3 * math.sin(th)), "$\\vec{a}_T$", LABEL_PT, d.GRAPHITE)
         tot = (ac[0] + 0.55 * tang[0], ac[1] + 0.55 * tang[1])
         arr(p, tot, d.INK)
         cv.label((tot[0] - 0.2, tot[1] + 0.1), "$\\vec{a}$", LABEL_PT, d.INK)

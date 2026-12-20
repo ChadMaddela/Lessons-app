@@ -143,14 +143,15 @@ def spec() -> dict:
                T("It explodes at its highest point."),
                T("Find the height and time of the explosion, how far across it is, and the total displacement.")]),
         slide("e1b", "example", "Example 1: solution", 4,
-              (f"use g = {f['g']} m/s², as the book does; it gets {f['s_r']} m from the rounded {f['x']} and "
-               f"{f['h']} m.", "is the displacement along the launch line? (No: "
+              (f"use g = {f['g']} m/s², as the book does; t = v₀y/g. Unrounded values give {f['s']} m; the slide "
+               f"uses the rounded {f['x']} and {f['h']} m, as the book does.", "is the displacement along the launch line? (No: "
                "the path curves.)", "vertical first, then horizontal."),
               [EQ(f"v_{{0y}} = {f['v0y']}, \\quad v_{{0x}} = {f['v0x']}\\;\\mathrm{{m/s}}"),
-               EQ(f"h = \\frac{{{f['v0y']}^2}}{{2({f['g']})}} = {f['h']}\\;\\mathrm{{m}}, \\quad t = {f['t']}"
-                  "\\;\\mathrm{s}", answer=True),
+               EQ(f"h = \\frac{{{f['v0y']}^2}}{{2({f['g']})}} = {f['h']}\\;\\mathrm{{m}}", answer=True),
+               EQ(f"t = \\frac{{v_{{0y}}}}{{g}} = {f['t']}\\;\\mathrm{{s}}", answer=True),
                EQ(f"x = ({f['v0x']})({f['t']}) = {f['x']}\\;\\mathrm{{m}}", answer=True),
-               T(f"Displacement: {f['s']} m at {f['ang']}° above the horizontal.")], diagram="d_fw"),
+               T(f"Displacement: √({f['x']}² + {f['h']}²) = {f['s_r']} m at {f['ang']}° above the horizontal.")],
+              diagram="d_fw"),
 
         slide("e2a", "example", "Example 2: a tennis ball", 2,
               ("the book's Example 4.8; it lands higher than it started.", "can we use the level-ground range? "

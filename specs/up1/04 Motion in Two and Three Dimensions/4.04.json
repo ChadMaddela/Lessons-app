@@ -191,13 +191,17 @@
    "title": "Example 1: solution",
    "minutes": 4,
    "layout": "content_diagram",
-   "notes": "• Discuss: use g = 9.80 m/s², as the book does; it gets 264 m from the rounded 125 and 233 m.\n• Ask: is the displacement along the launch line? (No: the path curves.)\n• Simply: vertical first, then horizontal.",
+   "notes": "• Discuss: use g = 9.80 m/s², as the book does; t = v₀y/g. Unrounded values give 265 m; the slide uses the rounded 125 and 233 m, as the book does.\n• Ask: is the displacement along the launch line? (No: the path curves.)\n• Simply: vertical first, then horizontal.",
    "body": [
     {
      "eq": "v_{0y} = 67.6, \\quad v_{0x} = 18.1\\;\\mathrm{m/s}"
     },
     {
-     "eq": "h = \\frac{67.6^2}{2(9.80)} = 233\\;\\mathrm{m}, \\quad t = 6.90\\;\\mathrm{s}",
+     "eq": "h = \\frac{67.6^2}{2(9.80)} = 233\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "t = \\frac{v_{0y}}{g} = 6.90\\;\\mathrm{s}",
      "answer": true
     },
     {
@@ -205,7 +209,7 @@
      "answer": true
     },
     {
-     "text": "Displacement: 265 m at 61.8° above the horizontal."
+     "text": "Displacement: √(125² + 233²) = 264 m at 61.8° above the horizontal."
     }
    ],
    "diagram": "d_fw"

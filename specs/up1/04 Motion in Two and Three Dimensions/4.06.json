@@ -206,17 +206,17 @@
      "eq": "\\vec{v}_{PG} = \\vec{v}_{PA} + \\vec{v}_{AG}"
     },
     {
-     "text": "East parts cancel:"
+     "text": "Wind east part: −90 sin 45° = −63.64 km/h."
     },
     {
-     "eq": "300\\sin\\theta = 63.64"
+     "text": "θ = heading east of north. East parts cancel:"
     },
     {
-     "eq": "\\theta = 12.2^\\circ",
+     "eq": "300\\sin\\theta = 63.64 \\;\\Rightarrow\\; \\theta = 12.2^\\circ",
      "answer": true
     },
     {
-     "text": "That is east of north. North parts:"
+     "text": "North parts:"
     },
     {
      "eq": "v_{PG} = 293.2 - 63.64 = 230\\;\\mathrm{km/h}",
@@ -360,7 +360,7 @@
       63.639610306789294,
       293.17230428538096,
       "blue",
-      1.0
+      -1.0
      ],
      [
       "$\\vec{v}_{AG}$",
@@ -374,7 +374,7 @@
     "resultant": [
      "$\\vec{v}_{PG}$",
      "red",
-     -1.0,
+     1.0,
      0.4
     ],
     "axes": [

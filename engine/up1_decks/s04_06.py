@@ -36,14 +36,14 @@ def plane() -> dict:
     The book takes the heading as tan^-1(63.64/300) = 12 deg; sin^-1 gives 12.2 deg (both round to 12 deg)."""
     p = data(4)["plane_wind"]
     air, wind = p["air"], p["wind"]
-    w = vec.polar(wind, 225)
+    w = vec.polar(wind, 225)  # from the northeast = toward 225 deg
     th = math.asin(-w[0] / air)
     pa = (air * math.sin(th), air * math.cos(th))
     pg = vec.add(pa, w)
     assert abs(pg[0]) < 1e-9
     return {"air": g(air), "wind": g(wind), "wc": sf(abs(w[0]), 4), "th": sf(math.degrees(th), 3),
-            "th2": sf(math.degrees(th), 2), "pg": sf(pg[1], 3), "pg2": sf(pg[1], 2), "pan": sf(pa[1], 4),
-            "plot": [["$\\vec{v}_{PA}$", *pa, "blue", 1.0], ["$\\vec{v}_{AG}$", *w, "blue", -1.0]]}
+            "th2": sf(math.degrees(th), 2), "wd": g(225 - 180), "pg": sf(pg[1], 3), "pg2": sf(pg[1], 2), "pan": sf(pa[1], 4),
+            "plot": [["$\\vec{v}_{PA}$", *pa, "blue", -1.0], ["$\\vec{v}_{AG}$", *w, "blue", -1.0]]}
 
 
 def boat() -> dict:
@@ -109,10 +109,10 @@ def spec() -> dict:
               (f"the book uses tan for the heading and also gets about {p['th2']}°.",
                "why is the ground speed less than 300? (A head wind part.)", "cancel the east part."),
               [EQ("\\vec{v}_{PG} = \\vec{v}_{PA} + \\vec{v}_{AG}"),
-               T("East parts cancel:"),
-               EQ(f"{p['air']}\\sin\\theta = {p['wc']}"),
-               EQ(f"\\theta = {p['th']}^\\circ", answer=True),
-               T("That is east of north. North parts:"),
+               T(f"Wind east part: −{p['wind']} sin {p['wd']}° = −{p['wc']} km/h."),
+               T("θ = heading east of north. East parts cancel:"),
+               EQ(f"{p['air']}\\sin\\theta = {p['wc']} \\;\\Rightarrow\\; \\theta = {p['th']}^\\circ", answer=True),
+               T("North parts:"),
                EQ(f"v_{{PG}} = {p['pan']} - {p['wc']} = {p['pg']}\\;\\mathrm{{km/h}}", answer=True)],
               diagram="d_wind"),
 
@@ -153,5 +153,5 @@ def spec() -> dict:
                            vecs=c["plot"], mode="chain", resultant=["$\\vec{v}_{CT}$", "red", 1.0],
                            axes=["E", "N"]),
                    drawing("d_wind", "vector_plot", "Air velocity plus wind gives a ground velocity due north.",
-                           vecs=p["plot"], mode="chain", resultant=["$\\vec{v}_{PG}$", "red", -1.0, 0.4],
+                           vecs=p["plot"], mode="chain", resultant=["$\\vec{v}_{PG}$", "red", 1.0, 0.4],
                            axes=["E", "N"])])

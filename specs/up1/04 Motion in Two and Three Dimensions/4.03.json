@@ -213,7 +213,10 @@
    "notes": "• Discuss: like the book, round the components of a to two figures first.\n• Ask: about how fast is that? (25 m/s, roughly highway speed.)\n• Simply: two sets of equations.",
    "body": [
     {
-     "eq": "a_x = 2.0, \\quad a_y = -0.54\\;\\mathrm{m/s^2}"
+     "eq": "a_x = 2.1\\cos 15^\\circ = 2.0\\;\\mathrm{m/s^2}"
+    },
+    {
+     "eq": "a_y = -2.1\\sin 15^\\circ = -0.54\\;\\mathrm{m/s^2}"
     },
     {
      "eq": "x = 75.0 + 4.1t + 1.0t^2 \\;\\Rightarrow\\; x = 216.0\\;\\mathrm{m}",
@@ -222,6 +225,9 @@
     {
      "eq": "y = -50.0 -1.1t -0.27t^2 \\;\\Rightarrow\\; y = -88.0\\;\\mathrm{m}",
      "answer": true
+    },
+    {
+     "eq": "v_x = 4.1 + 2.0(10.0), \\quad v_y = -1.1 -0.54(10.0)"
     },
     {
      "eq": "\\vec{v} = (24.1\\,\\hat{i} -6.5\\,\\hat{j})\\;\\mathrm{m/s}",
