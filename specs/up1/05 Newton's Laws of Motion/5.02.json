@@ -153,7 +153,7 @@
    "notes": "• Discuss: a stretched spring gives a standard force; a spring scale uses this.\n• Ask: about how heavy is a small apple? (About 1 N.)\n• Simply: 1 N moves 1 kg at 1 m/s².",
    "body": [
     {
-     "eq": "1\\;\\mathrm{N} = 1\\;\\mathrm{kg\\cdot m/s^2}"
+     "eq": "1\\;\\mathrm{N} = 1\\;\\mathrm{kg}\\cdot\\mathrm{m/s^2}"
     },
     {
      "text": "A spring stretched a set amount gives a standard force.",
@@ -174,10 +174,10 @@
    "notes": "• Discuss: the book's skater example; the two pushes are at 90°.\n• Ask: will the net force be 70 N? (No: they are at right angles.)\n• Simply: add as vectors.",
    "body": [
     {
-     "text": "One skater pushes with 30 N along x."
+     "text": "One skater pushes with 30.0 N along x."
     },
     {
-     "text": "The other pushes with 40 N along y."
+     "text": "The other pushes with 40.0 N along y."
     },
     {
      "text": "Find the net force on the third skater."
@@ -196,11 +196,11 @@
      "eq": "\\vec{F}_{net} = \\left(30.0\\hat{i} + 40.0\\hat{j}\\right)\\;\\mathrm{N}"
     },
     {
-     "eq": "F_{net} = \\sqrt{30^2 + 40.0^2} = 50.0\\;\\mathrm{N}",
+     "eq": "F_{net} = \\sqrt{30.0^2 + 40.0^2} = 50.0\\;\\mathrm{N}",
      "answer": true
     },
     {
-     "eq": "\\theta = \\tan^{-1}\\frac{40.0}{30} = 53.1^\\circ",
+     "eq": "\\theta = \\tan^{-1}\\frac{40.0}{30.0} = 53.1^\\circ",
      "answer": true
     },
     {
@@ -433,14 +433,14 @@
       3.0,
       8.0,
       "blue",
-      -1.0
+      1.0
      ],
      [
       "$\\vec{F}_2$",
       5.0,
       4.0,
       "blue",
-      -1.0
+      1.0
      ]
     ],
     "mode": "chain",

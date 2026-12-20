@@ -1,0 +1,381 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.5",
+ "title": "Mass and Weight",
+ "minutes": 27,
+ "outcomes": [
+  "Explain the difference between mass and weight.",
+  "Explain why falling objects on Earth are never truly in free fall.",
+  "Describe the concept of weightlessness."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Mass and Weight",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: in daily talk mass and weight mean the same; in physics they do not.\n• Ask: would you weigh the same on the Moon? (No, less.)\n• Simply: mass is stuff, weight is pull."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: weight is a force: w = mg.\n• Ask: what is the unit of weight? (The newton.)\n• Simply: w = mg.",
+   "body": [
+    {
+     "text": "Tell mass from weight."
+    },
+    {
+     "text": "Explain why falling objects share the same acceleration."
+    },
+    {
+     "text": "Find weight from mass, and mass from weight."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Mass is not weight",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: mass is the amount of matter; weight is gravity's pull on it.\n• Ask: does your mass change on the Moon? (No.)\n• Simply: stuff versus pull.",
+   "body": [
+    {
+     "text": "Mass: the amount of matter; it is the same everywhere.",
+     "claim": "c_mass"
+    },
+    {
+     "text": "Weight: the pull of gravity on the object; it is a force.",
+     "claim": "c_weight"
+    },
+    {
+     "text": "Weight points down, toward the centre of the Earth.",
+     "claim": "c_weight"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Weight from the second law",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: in free fall the only force is weight, so the acceleration is g.\n• Ask: a heavy and a light ball dropped together, no air: which lands first? (Same time.)\n• Simply: w = mg.",
+   "body": [
+    {
+     "eq": "\\vec{w} = m\\vec{g}, \\quad w = mg"
+    },
+    {
+     "text": "Near the Earth's surface $g = 9.8$ m/s².",
+     "claim": "c_weight"
+    },
+    {
+     "text": "Without air, all objects fall with the same acceleration.",
+     "claim": "c_fall"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Free fall and 'weightless'",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: astronauts are not weightless; they are falling with their ship.\n• Ask: is there gravity on the space station? (Yes, almost as much as here.)\n• Simply: falling, not weightless.",
+   "body": [
+    {
+     "text": "Free fall: gravity is the only force acting.",
+     "claim": "c_fall"
+    },
+    {
+     "text": "'Weightless' astronauts are in free fall, not free of gravity.",
+     "claim": "c_fall"
+    },
+    {
+     "text": "Weight changes with place because $g$ does.",
+     "claim": "c_weight"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: Earth and Moon",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's numbers from the text.\n• Ask: which one changes, mass or weight? (Weight.)\n• Simply: w = mg twice.",
+   "body": [
+    {
+     "text": "An object has a mass of 5.0 kg."
+    },
+    {
+     "text": "On the Moon, $g = 1.67$ m/s²."
+    },
+    {
+     "text": "Find its weight on the Earth and on the Moon."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: same mass, different g.\n• Ask: about what fraction of Earth weight? (About one sixth.)\n• Simply: w = mg.",
+   "body": [
+    {
+     "eq": "w_E = (5.0)(9.8) = 49\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "w_M = (5.0)(1.67) = 8.4\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "The mass is still 5.0 kg."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: lifting a stone",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 5.9.\n• Ask: is the lifting force more or less than the weight? (More: it accelerates up.)\n• Simply: net force = ma.",
+   "body": [
+    {
+     "text": "A farmer lifts a stone that weighs 180 N."
+    },
+    {
+     "text": "It speeds up upward at 1.5 m/s²."
+    },
+    {
+     "text": "What force does the farmer apply?"
+    }
+   ],
+   "diagram": "d_stone"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book rounds m to 18 kg first and gets 207 N; both round to 210 N.\n• Ask: what force would hold it still? (The weight.)\n• Simply: find m, then F − w = ma.",
+   "body": [
+    {
+     "eq": "m = \\frac{w}{g} = \\frac{180}{9.8} = 18.4\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "F - w = ma \\;\\Rightarrow\\; F = 180 + 27.6"
+    },
+    {
+     "eq": "F = 208\\;\\mathrm{N} \\approx 210\\;\\mathrm{N}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_stone"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a harder lift",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise after Example 5.9.\n• Ask: is the stone's mass the same? (Yes.)\n• Simply: net force = ma.",
+   "body": [
+    {
+     "text": "The farmer now lifts the same stone with 230.0 N."
+    },
+    {
+     "text": "Find its acceleration."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: subtract the weight, divide by the mass.\n• Ask: which way? (Up.)\n• Simply: a = (F − w)/m.",
+   "body": [
+    {
+     "eq": "a = \\frac{230.0 - 180}{18.4} = 2.7\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "Upward."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: Newton's third law.\n• Ask: what is your weight if your mass is 50 kg? (About 490 N.)\n• Simply: w = mg.",
+   "body": [
+    {
+     "text": "Mass is the amount of matter; weight is a force."
+    },
+    {
+     "text": "$w = mg$, pointing down."
+    },
+    {
+     "text": "In free fall every object has acceleration $g$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the Moon values are from the text, the stone is the book's Example 5.9 and its exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_mass",
+   "text": "Mass is the amount of matter in an object and does not change with location.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_weight",
+   "text": "Weight is the gravitational force on an object, w = m g, directed down; it changes with g.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_fall",
+   "text": "With gravity the only force (free fall), all objects have acceleration g; 'weightless' astronauts are in free fall.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_stone",
+   "kind": "concept:fbd",
+   "caption": "Free-body diagram of the stone: the lift up and the weight down.",
+   "params": {
+    "forces": [
+     [
+      "$\\vec{F}$",
+      90,
+      0.9,
+      "blue"
+     ],
+     [
+      "$\\vec{w}$",
+      -90,
+      0.75,
+      "red"
+     ]
+    ],
+    "accel": [
+     90,
+     "$\\vec{a}$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 5.5, mass and weight",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.05%3A_Mass_and_Weight",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

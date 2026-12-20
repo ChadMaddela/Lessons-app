@@ -1,0 +1,437 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.3",
+ "title": "Newton's First Law",
+ "minutes": 31,
+ "outcomes": [
+  "Describe Newton's first law of motion.",
+  "Recognize friction as an external force.",
+  "Define inertia.",
+  "Identify inertial reference frames.",
+  "Calculate equilibrium for a system."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Newton's First Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a puck on ice slides a long way; with no friction it would never stop.\n• Ask: why does a rolling ball stop? (Friction and air.)\n• Simply: things keep doing what they are doing."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one law, three ideas: inertia, frames, equilibrium.\n• Ask: what is inertia? (Resistance to change.)\n• Simply: no net force, no change.",
+   "body": [
+    {
+     "text": "State Newton's first law."
+    },
+    {
+     "text": "Explain inertia and how mass measures it."
+    },
+    {
+     "text": "Say what an inertial frame is."
+    },
+    {
+     "text": "Spot static and dynamic equilibrium."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The first law",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a body keeps its velocity unless a net outside force acts.\n• Ask: a hockey puck slides on ice: what slows it? (A little friction.)\n• Simply: no push, no change.",
+   "body": [
+    {
+     "text": "A body at rest stays at rest.",
+     "claim": "c_law"
+    },
+    {
+     "text": "A moving body keeps a constant velocity.",
+     "claim": "c_law"
+    },
+    {
+     "text": "Both hold unless a net outside force acts.",
+     "claim": "c_law"
+    },
+    {
+     "eq": "\\vec{F}_{net} = 0 \\;\\Rightarrow\\; \\vec{v} = \\mathrm{constant}"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Inertia and mass",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: inertia is how hard it is to change an object's motion; mass measures it.\n• Ask: which is harder to push from rest, a bike or a car? (The car.)\n• Simply: more mass, more inertia.",
+   "body": [
+    {
+     "text": "Inertia: a body resists changes to its motion.",
+     "claim": "c_inertia"
+    },
+    {
+     "text": "Mass measures inertia; the first law is the law of inertia.",
+     "claim": "c_inertia"
+    },
+    {
+     "text": "Weight is the pull of gravity; it is not the same as mass.",
+     "claim": "c_inertia"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Inertial frames",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the law holds only in frames that are not accelerating.\n• Ask: in a bus that brakes, a ball rolls forward with no push. Why? (The bus frame is accelerating.)\n• Simply: a non-accelerating viewpoint.",
+   "body": [
+    {
+     "text": "An inertial frame is one where the first law holds.",
+     "claim": "c_frame"
+    },
+    {
+     "text": "A frame moving at constant velocity relative to it is also inertial.",
+     "claim": "c_frame"
+    },
+    {
+     "text": "An accelerating frame is not inertial.",
+     "claim": "c_frame"
+    },
+    {
+     "text": "The Earth is close enough for most problems.",
+     "claim": "c_frame"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Equilibrium",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: balanced forces mean no acceleration, at rest or moving.\n• Ask: a car on cruise control on a straight road: equilibrium? (Yes, dynamic.)\n• Simply: balanced forces.",
+   "body": [
+    {
+     "text": "Equilibrium: the net force is zero.",
+     "claim": "c_eq"
+    },
+    {
+     "text": "Static equilibrium: at rest.",
+     "claim": "c_eq"
+    },
+    {
+     "text": "Dynamic equilibrium: moving at constant velocity.",
+     "claim": "c_eq"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: when does the law apply?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 5.1.\n• Ask: is a moving car in equilibrium? (It can be.)\n• Simply: check the velocity.",
+   "body": [
+    {
+     "text": "(a) A car is parked outside a house."
+    },
+    {
+     "text": "(b) A car moves down a straight street at a steady 50 km/h."
+    },
+    {
+     "text": "Does the first law apply in each case?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: constant velocity, including zero, means zero net force.\n• Ask: in (b), which forces balance? (Engine drive and friction.)\n• Simply: steady means balanced.",
+   "body": [
+    {
+     "text": "(a) Yes: the velocity stays zero; net force 0 N: static equilibrium."
+    },
+    {
+     "text": "(b) Yes: the velocity is constant; net force 0 N."
+    },
+    {
+     "text": "The forward drive equals the friction: dynamic equilibrium."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a balancing force",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: use the two skaters of section 5.2.\n• Ask: what force would stop the third skater accelerating? (One equal and opposite to the net force.)\n• Simply: cancel the net force.",
+   "body": [
+    {
+     "eq": "\\vec{F}_R = \\left(30.0\\hat{i} + 40.0\\hat{j}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "text": "That is 50.0 N at 53.1°."
+    },
+    {
+     "text": "What one extra force puts the skater in equilibrium?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: add the negative of the resultant.\n• Ask: what is the net force now? (Zero.)\n• Simply: same size, opposite way.",
+   "body": [
+    {
+     "eq": "-\\vec{F}_R = \\left(-30.0\\hat{i} - 40.0\\hat{j}\\right)\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "Size 50.0 N, at 233.1° from +x."
+    },
+    {
+     "text": "The three forces now add to zero."
+    }
+   ],
+   "diagram": "d_bal"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a crate at steady speed",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own numbers.\n• Ask: is a net force needed to keep it moving? (No.)\n• Simply: steady means balanced.",
+   "body": [
+    {
+     "text": "You push a crate across a floor with 120 N."
+    },
+    {
+     "text": "It moves at a constant velocity."
+    },
+    {
+     "text": "How big is the friction force on the crate?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: constant velocity means zero net force.\n• Ask: what if you push harder? (It speeds up.)\n• Simply: balanced.",
+   "body": [
+    {
+     "eq": "f = 120\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "It points opposite to the motion."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: Newton's second law, when forces do not balance.\n• Ask: what does zero net force mean? (Constant velocity.)\n• Simply: no net force, no change.",
+   "body": [
+    {
+     "text": "No net force: the velocity stays the same."
+    },
+    {
+     "text": "Mass measures inertia."
+    },
+    {
+     "text": "The law holds in inertial frames."
+    },
+    {
+     "text": "Equilibrium can be static or dynamic."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the car is the book's Example 5.1 and the skaters are from section 5.2; the crate uses our own numbers.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_law",
+   "text": "A body at rest stays at rest and a moving body keeps a constant velocity unless a net external force acts on it.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_inertia",
+   "text": "Inertia is resistance to a change in motion; mass measures it.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_frame",
+   "text": "An inertial frame is one in which the first law holds; frames moving at constant velocity relative to it are also inertial.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eq",
+   "text": "Equilibrium means zero net force: static if at rest, dynamic if moving at constant velocity.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_bal",
+   "kind": "concept:vector_plot",
+   "caption": "The two pushes and the balancing force close the triangle.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{F}_1$",
+      30.0,
+      0.0,
+      "blue",
+      -1.0
+     ],
+     [
+      "$\\vec{F}_2$",
+      0.0,
+      40.0,
+      "blue",
+      -1.0
+     ],
+     [
+      "$-\\vec{F}_R$",
+      -30.0,
+      -40.0,
+      "red",
+      -1.0
+     ]
+    ],
+    "mode": "chain",
+    "axes": [
+     "x",
+     "y"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 5.3, Newton's first law",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.03%3A_Newton's_First_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

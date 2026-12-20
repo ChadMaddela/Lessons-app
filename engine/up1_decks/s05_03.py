@@ -71,10 +71,9 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 3,
               ("constant velocity, including zero, means zero net force.", "in (b), which forces balance? (Engine "
                "drive and friction.)", "steady means balanced."),
-              [T("(a) Yes: the velocity is zero and stays zero; net force 0 N."),
-               T("Static equilibrium.", None, 1),
+              [T("(a) Yes: the velocity stays zero; net force 0 N: static equilibrium."),
                T("(b) Yes: the velocity is constant; net force 0 N."),
-               T("The forward drive equals the friction: dynamic equilibrium.", None, 1)]),
+               T("The forward drive equals the friction: dynamic equilibrium.")]),
 
         slide("e2a", "example", "Example 2: a balancing force", 2,
               ("use the two skaters of section 5.2.", "what force would stop the third skater accelerating? "

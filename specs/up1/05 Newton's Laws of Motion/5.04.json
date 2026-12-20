@@ -1,0 +1,463 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.4",
+ "title": "Newton's Second Law",
+ "minutes": 36,
+ "outcomes": [
+  "Distinguish between external and internal forces.",
+  "Describe Newton's second law of motion.",
+  "Explain the dependence of acceleration on net force and mass.",
+  "Use the component form of the second law.",
+  "Relate force to the rate of change of momentum."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 19
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Newton's Second Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: the law that links force, mass and acceleration.\n• Ask: push an empty cart and a full one equally: which speeds up more? (The empty one.)\n• Simply: force makes acceleration."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one equation, used along each axis.\n• Ask: what is the unit of force? (The newton.)\n• Simply: F = ma.",
+   "body": [
+    {
+     "text": "Tell outside forces from inside forces."
+    },
+    {
+     "text": "State and use Newton's second law."
+    },
+    {
+     "text": "Use it in component form."
+    },
+    {
+     "text": "Relate force to change of momentum."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Force, mass and acceleration",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a bigger net force gives more acceleration; more mass gives less.\n• Ask: the same push on a ball and on a car: which accelerates more? (The ball.)\n• Simply: push harder, faster change.",
+   "body": [
+    {
+     "text": "Acceleration is in the direction of the net force.",
+     "claim": "c_law"
+    },
+    {
+     "eq": "a \\propto F_{net}, \\quad a \\propto \\frac{1}{m}"
+    },
+    {
+     "eq": "\\vec{F}_{net} = \\sum\\vec{F} = m\\vec{a}"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Choose the system first",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: only forces from outside the system change its motion.\n• Ask: can you lift yourself by your belt? (No: an inside force.)\n• Simply: outside forces only.",
+   "body": [
+    {
+     "text": "External forces act on the system from outside.",
+     "claim": "c_sys"
+    },
+    {
+     "text": "Internal forces act between its parts and cancel.",
+     "claim": "c_sys"
+    },
+    {
+     "text": "Pick the system before listing forces.",
+     "claim": "c_sys"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "One axis at a time",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the vector equation is three ordinary equations.\n• Ask: if the x forces balance, what is a_x? (Zero.)\n• Simply: per axis.",
+   "body": [
+    {
+     "eq": "\\sum F_x = ma_x, \\quad \\sum F_y = ma_y, \\quad \\sum F_z = ma_z"
+    },
+    {
+     "text": "Each axis is solved on its own.",
+     "claim": "c_comp"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Newton's own form: momentum",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: momentum is mass times velocity; force is its rate of change.\n• Ask: which has more momentum, a train at 10 m/s or at 2 m/s? (At 10 m/s.)\n• Simply: force changes momentum.",
+   "body": [
+    {
+     "eq": "\\vec{p} = m\\vec{v}"
+    },
+    {
+     "eq": "\\vec{F}_{net} = \\frac{d\\vec{p}}{dt} = m\\frac{d\\vec{v}}{dt} = m\\vec{a}"
+    },
+    {
+     "text": "The last step holds when the mass is constant.",
+     "claim": "c_mom"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: pushing a lawn mower",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 5.2; the net force is given.\n• Ask: which way does it accelerate? (Along the net force.)\n• Simply: a = F/m.",
+   "body": [
+    {
+     "text": "The net force on a 24 kg mower is 51 N, horizontal."
+    },
+    {
+     "text": "Find its acceleration."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: divide the net force by the mass.\n• Ask: is that a big acceleration? (About a fifth of g.)\n• Simply: a = F/m.",
+   "body": [
+    {
+     "eq": "a = \\frac{F_{net}}{m} = \\frac{51}{24} = 2.1\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "In the direction of the net force."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a rocket sled",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 5.4.\n• Ask: which forces are horizontal? (Thrust and friction.)\n• Simply: net force = ma, solve for thrust.",
+   "body": [
+    {
+     "text": "4 rockets, each with thrust $T$, push a 2100 kg sled."
+    },
+    {
+     "text": "Friction is 650 N; the acceleration is 49 m/s²."
+    },
+    {
+     "text": "Find the thrust of each rocket."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: weight and normal force cancel; only the horizontal forces matter.\n• Ask: why add the friction? (The rockets must beat it too.)\n• Simply: net force = ma.",
+   "body": [
+    {
+     "eq": "4T - f = ma"
+    },
+    {
+     "eq": "4T = (2100)(49) + 650 = 1.0 \\times 10^{5}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "T = 2.6 \\times 10^{4}\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: four forces on a particle",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 5.7.\n• Ask: which forces have both x and y parts? (Only F₁.)\n• Simply: split, then add.",
+   "body": [
+    {
+     "text": "A 4.0 kg particle feels four forces:"
+    },
+    {
+     "text": "$F_1 = 10.0$ N at 30° above +x; $F_2 = 40.0$ N down;"
+    },
+    {
+     "text": "$F_3 = 5.0$ N left; $F_4 = 2.0$ N up."
+    },
+    {
+     "text": "Find its acceleration."
+    }
+   ],
+   "diagram": "d_four"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: unrounded parts give 8.30 m/s²; the book rounds the parts first and prints 8.4.\n• Ask: why is a_y negative? (The 40 N pull down wins.)\n• Simply: per axis, then combine.",
+   "body": [
+    {
+     "eq": "a_x = \\frac{10.0\\cos 30^\\circ - 5.0}{4.0} = 0.915\\;\\mathrm{m/s^2}"
+    },
+    {
+     "eq": "a_y = \\frac{10.0\\sin 30^\\circ + 2.0 - 40.0}{4.0} = -8.25\\;\\mathrm{m/s^2}"
+    },
+    {
+     "eq": "a = 8.30\\;\\mathrm{m/s^2}, \\quad 276^\\circ",
+     "answer": true
+    },
+    {
+     "text": "The angle is measured from +x."
+    }
+   ],
+   "diagram": "d_four"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: kicking a ball",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 5.5.\n• Ask: which way does the force point? (Along a.)\n• Simply: F = ma, per part.",
+   "body": [
+    {
+     "text": "A 0.400 kg ball has acceleration"
+    },
+    {
+     "eq": "\\vec{a} = \\left(3.00\\hat{i} + 7.00\\hat{j}\\right)\\;\\mathrm{m/s^2}"
+    },
+    {
+     "text": "Find the net force, its size and direction."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: multiply each part by the mass.\n• Ask: is the angle the same as a's? (Yes.)\n• Simply: F = ma.",
+   "body": [
+    {
+     "eq": "\\vec{F}_{net} = \\left(1.20\\hat{i} + 2.80\\hat{j}\\right)\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "F_{net} = 3.05\\;\\mathrm{N}, \\quad \\theta = 66.8^\\circ",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: mass and weight.\n• Ask: what does doubling the mass do to a? (Halves it.)\n• Simply: F = ma.",
+   "body": [
+    {
+     "text": "$\\vec{F}_{net} = m\\vec{a}$, outside forces only."
+    },
+    {
+     "text": "Use it one axis at a time."
+    },
+    {
+     "text": "$\\vec{F}_{net} = d\\vec{p}/dt$; for constant mass, $m\\vec{a}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 5.2, 5.4, 5.5 and 5.7.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_law",
+   "text": "Acceleration is in the direction of the net external force, proportional to it and inversely proportional to mass: F_net = m a.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sys",
+   "text": "External forces act from outside the system; internal forces cancel.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_comp",
+   "text": "The second law holds along each axis separately.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mom",
+   "text": "The net force equals the rate of change of momentum p = m v; for constant mass this is m a.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_four",
+   "kind": "concept:fbd",
+   "caption": "The four forces on the particle (lengths grow with size).",
+   "params": {
+    "forces": [
+     [
+      "$\\vec{F}_1$",
+      30,
+      0.475,
+      "blue"
+     ],
+     [
+      "$\\vec{F}_2$",
+      -90,
+      1.0,
+      "blue"
+     ],
+     [
+      "$\\vec{F}_3$",
+      180,
+      0.38749999999999996,
+      "blue"
+     ],
+     [
+      "$\\vec{F}_4$",
+      90,
+      0.33499999999999996,
+      "blue"
+     ]
+    ],
+    "axes": [
+     "$x$",
+     "$y$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 5.4, Newton's second law",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.04%3A_Newton's_Second_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

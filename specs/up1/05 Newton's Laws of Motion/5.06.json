@@ -1,0 +1,390 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.6",
+ "title": "Newton's Third Law",
+ "minutes": 29,
+ "outcomes": [
+  "State Newton's third law of motion.",
+  "Identify the action and reaction forces in different situations.",
+  "Apply Newton's third law to define systems and solve problems of motion."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Newton's Third Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: forces always come in pairs.\n• Ask: push on a wall: does the wall push you? (Yes.)\n• Simply: every push gets a push back."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the pair acts on two different bodies.\n• Ask: why don't the pair cancel? (Different bodies.)\n• Simply: pairs, on different bodies.",
+   "body": [
+    {
+     "text": "State Newton's third law."
+    },
+    {
+     "text": "Identify force pairs."
+    },
+    {
+     "text": "Choose a system and use only its outside forces."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The third law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: if A pushes B, B pushes A back, equally and oppositely.\n• Ask: a swimmer pushes the wall back: which way does she go? (Forward.)\n• Simply: equal and opposite.",
+   "body": [
+    {
+     "eq": "\\vec{F}_{AB} = -\\vec{F}_{BA}"
+    },
+    {
+     "text": "The two forces are equal in size and opposite in direction.",
+     "claim": "c_law"
+    },
+    {
+     "text": "They act on different bodies, so they never cancel.",
+     "claim": "c_pair"
+    }
+   ],
+   "diagram": "d_pair"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Pairs all around us",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: walking, driving and flying all use the third law.\n• Ask: how does a rocket move in empty space? (It pushes gas back; the gas pushes it forward.)\n• Simply: push back, go forward.",
+   "body": [
+    {
+     "text": "A runner pushes the ground back; the ground pushes the runner forward.",
+     "claim": "c_examples"
+    },
+    {
+     "text": "Car tyres push the road back; the road pushes the car forward.",
+     "claim": "c_examples"
+    },
+    {
+     "text": "A rocket pushes gas back; the gas pushes the rocket forward.",
+     "claim": "c_examples"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Choose the system",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: draw a boundary; only forces across it count.\n• Ask: is the professor's push on the cart an outside force for system 1? (No, it is inside.)\n• Simply: outside forces only.",
+   "body": [
+    {
+     "text": "Outside forces cross the boundary of the system.",
+     "claim": "c_sys"
+    },
+    {
+     "text": "Inside forces come in pairs and cancel.",
+     "claim": "c_sys"
+    },
+    {
+     "text": "Never put both forces of a pair on one free-body diagram.",
+     "claim": "c_sys"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a professor and a cart",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 5.10.\n• Ask: what pushes the system forward? (The floor, reacting to her foot.)\n• Simply: pick the whole group.",
+   "body": [
+    {
+     "text": "A 65.0 kg professor pushes a 12.0 kg cart holding 7.0 kg of equipment."
+    },
+    {
+     "text": "Her foot pushes back on the floor with 150 N."
+    },
+    {
+     "text": "Friction and air resistance total 24.0 N."
+    },
+    {
+     "text": "Find the acceleration."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: system 1 is professor, cart and equipment.\n• Ask: why don't her hands appear? (Inside force.)\n• Simply: net force over total mass.",
+   "body": [
+    {
+     "text": "The floor pushes the system forward with 150 N."
+    },
+    {
+     "eq": "F_{net} = 150 - 24.0 = 126\\;\\mathrm{N}"
+    },
+    {
+     "eq": "m = 65.0 + 12.0 + 7.0 = 84\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "a = \\frac{126}{84} = 1.5\\;\\mathrm{m/s^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: the force on the cart",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 5.11: same motion, new system.\n• Ask: is her push on the cart outside system 2? (Yes.)\n• Simply: pick the cart and equipment.",
+   "body": [
+    {
+     "text": "Now take the cart and equipment as the system."
+    },
+    {
+     "text": "They move with the same 1.5 m/s²."
+    },
+    {
+     "text": "Find the force the professor exerts on the cart."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: much less than 150 N: part of the floor's push speeds up the professor.\n• Ask: why add friction? (Her push must beat it too.)\n• Simply: net force = ma, then add friction.",
+   "body": [
+    {
+     "eq": "m = 12.0 + 7.0 = 19.0\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "F_{net} = (19.0)(1.5) = 29\\;\\mathrm{N}"
+    },
+    {
+     "eq": "F_{prof} = 29 + 24.0 = 53\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: blocks in contact",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Exercise 5.7.\n• Ask: do both blocks have the same acceleration? (Yes, together.)\n• Simply: treat both as one system.",
+   "body": [
+    {
+     "text": "Blocks of 2.0 kg and 6.0 kg touch on a frictionless floor."
+    },
+    {
+     "text": "A 24 N force pushes the 2.0 kg block."
+    },
+    {
+     "text": "Find the acceleration, and the force on the 6.0 kg block."
+    }
+   ],
+   "diagram": "d_blocks"
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: whole system first, then one block.\n• Ask: why is the force on the big block less than 24 N? (Part of the push accelerates the small block.)\n• Simply: system, then part.",
+   "body": [
+    {
+     "eq": "a = \\frac{24}{2.0 + 6.0} = 3.0\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "eq": "F = (6.0)(3.0) = 18\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: common forces.\n• Ask: do a pair ever cancel? (No, different bodies.)\n• Simply: equal and opposite.",
+   "body": [
+    {
+     "text": "$\\vec{F}_{AB} = -\\vec{F}_{BA}$."
+    },
+    {
+     "text": "The pair acts on different bodies."
+    },
+    {
+     "text": "Choose a system; use only outside forces."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the professor is the book's Examples 5.10 and 5.11 and the blocks are its Exercise 5.7.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_law",
+   "text": "If body A exerts a force on body B, B exerts an equal and opposite force on A.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_pair",
+   "text": "The two forces of a pair act on different bodies and do not cancel.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_examples",
+   "text": "Runners, cars and rockets move forward because the ground, road or exhaust pushes them forward in reaction.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sys",
+   "text": "Only external forces enter a system's free-body diagram; internal pairs cancel.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_pair",
+   "kind": "concept:contact",
+   "caption": "Two blocks pulled apart to show the pair of contact forces.",
+   "params": {
+    "pairs": true
+   }
+  },
+  {
+   "id": "d_blocks",
+   "kind": "concept:contact",
+   "caption": "A push on the small block moves both blocks.",
+   "params": {
+    "left": "$m_1$",
+    "right": "$m_2$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 5.6, Newton's third law",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.06%3A_Newtons_Third_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

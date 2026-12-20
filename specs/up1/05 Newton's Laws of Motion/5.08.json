@@ -1,0 +1,497 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.8",
+ "title": "Drawing Free-Body Diagrams",
+ "minutes": 35,
+ "outcomes": [
+  "Explain the rules for drawing a free-body diagram.",
+  "Construct free-body diagrams for different situations."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 20
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Drawing Free-Body Diagrams",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a good free-body diagram is half the solution.\n• Ask: what goes on a free-body diagram? (Only the forces on the object.)\n• Simply: picture the forces first."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: four steps, every time.\n• Ask: one diagram for two objects? (No, one each.)\n• Simply: four steps.",
+   "body": [
+    {
+     "text": "Follow the four steps to draw a free-body diagram."
+    },
+    {
+     "text": "Split forces into components."
+    },
+    {
+     "text": "Draw one diagram per object, with third-law pairs on different diagrams."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Four steps",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: same four steps for every problem.\n• Ask: do we draw the acceleration on the diagram? (No, beside it.)\n• Simply: dot, arrows, parts, one each.",
+   "body": [
+    {
+     "text": "1. Draw the object as a dot; circle it if that helps.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "2. Draw every force on it: weight, normal, friction, tension, spring, pushes.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "3. If useful, replace forces by their x and y parts.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "4. Two or more objects: one diagram each.",
+     "claim": "c_steps"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "What to leave out",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: only forces on the object belong.\n• Ask: the box pushes down on the table: on the box's diagram? (No.)\n• Simply: on it, not by it.",
+   "body": [
+    {
+     "text": "Not the net force: it is the result, not a new force.",
+     "claim": "c_out"
+    },
+    {
+     "text": "Not the forces the object exerts on other things.",
+     "claim": "c_out"
+    },
+    {
+     "text": "Never both forces of a third-law pair.",
+     "claim": "c_out"
+    },
+    {
+     "text": "Friction opposes the motion, or the slide it would make.",
+     "claim": "c_out"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "First or second law?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: after the diagram, ask whether it accelerates.\n• Ask: a lamp hanging still: which law? (The first.)\n• Simply: still or steady: zero; else ma.",
+   "body": [
+    {
+     "text": "At rest or constant velocity: $\\sum\\vec{F} = 0$.",
+     "claim": "c_which"
+    },
+    {
+     "text": "Accelerating: $\\sum\\vec{F} = m\\vec{a}$.",
+     "claim": "c_which"
+    },
+    {
+     "text": "On a slope, tilt the axes along and across the slope.",
+     "claim": "c_which"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: pulling a sled",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's sled with our own pull of 40.0 N.\n• Ask: does the rope help hold the sled up? (Yes, a bit.)\n• Simply: dot, three forces.",
+   "body": [
+    {
+     "text": "A 15 kg sled is pulled across flat snow by a rope."
+    },
+    {
+     "text": "The rope pulls with 40.0 N at 30° above the horizontal; ignore friction."
+    },
+    {
+     "text": "Draw the free-body diagram; find the normal force."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: split P; the vertical parts balance.\n• Ask: is N equal to the weight? (No, less.)\n• Simply: split, then balance.",
+   "body": [
+    {
+     "eq": "P_x = 40.0\\cos 30^\\circ = 34.6\\;\\mathrm{N}"
+    },
+    {
+     "eq": "P_y = 40.0\\sin 30^\\circ = 20.0\\;\\mathrm{N}"
+    },
+    {
+     "eq": "N + P_y - mg = 0 \\;\\Rightarrow\\; N = 147 - 20.0"
+    },
+    {
+     "eq": "N = 127\\;\\mathrm{N}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_sled"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: two blocks in contact",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's second worked example here.\n• Ask: how many diagrams? (Two.)\n• Simply: one diagram each.",
+   "body": [
+    {
+     "text": "A force $\\vec{F}$ pushes block 1, which pushes block 2."
+    },
+    {
+     "text": "Draw a free-body diagram for each block."
+    },
+    {
+     "text": "Show the forces between them."
+    }
+   ],
+   "diagram": "d_contact"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the contact forces are a third-law pair, on different blocks.\n• Ask: which block feels F? (Only block 1.)\n• Simply: pair split across two diagrams.",
+   "body": [
+    {
+     "text": "Block 1: $\\vec{F}$, the push $\\vec{A}_{21}$ from block 2, weight, normal force."
+    },
+    {
+     "text": "Block 2: the push $\\vec{A}_{12}$ from block 1, weight, normal force."
+    },
+    {
+     "eq": "\\vec{A}_{21} = -\\vec{A}_{12}"
+    }
+   ],
+   "diagram": "d_pairs"
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a block, a pulley, a hanging block",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's third worked example here.\n• Ask: same tension on both blocks? (Yes: one light string, smooth pulley.)\n• Simply: one diagram each.",
+   "body": [
+    {
+     "text": "Block 1 sits on a table; a string over a pulley holds hanging block 2."
+    },
+    {
+     "text": "Draw a free-body diagram for each block."
+    }
+   ],
+   "diagram": "d_tp"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the tension pulls block 1 sideways and block 2 up.\n• Ask: do the blocks have the same size of acceleration? (Yes, if the string stays tight.)\n• Simply: tension on both.",
+   "body": [
+    {
+     "text": "Block 1: weight $m_1g$ down, normal $N$ up, tension $T$ toward the pulley."
+    },
+    {
+     "text": "Block 2: weight $m_2g$ down, tension $T$ up."
+    },
+    {
+     "text": "The same $T$ acts on both blocks."
+    }
+   ],
+   "diagram": "d_tp2"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: two carts on a hill",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise at the end of the section.\n• Ask: which axes? (Along each ramp.)\n• Simply: one each.",
+   "body": [
+    {
+     "text": "Two carts sit on the two slopes of a hill."
+    },
+    {
+     "text": "A rope over a pulley at the top joins them."
+    },
+    {
+     "text": "Draw a free-body diagram for each cart, with axes along its ramp."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: each cart has three forces.\n• Ask: why tilt each axis? (So only the weight needs splitting.)\n• Simply: weight, normal, tension.",
+   "body": [
+    {
+     "text": "Each cart: weight down, normal force out of its ramp, tension up its ramp."
+    },
+    {
+     "text": "Split the weight: $mg\\sin\\theta$ along the ramp, $mg\\cos\\theta$ into it."
+    },
+    {
+     "text": "The same tension pulls both carts."
+    }
+   ],
+   "diagram": "d_cart"
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next chapter: using Newton's laws with friction and circles.\n• Ask: what never goes on one diagram? (Both forces of a pair.)\n• Simply: four steps.",
+   "body": [
+    {
+     "text": "Dot, every force on it, components, one diagram per object."
+    },
+    {
+     "text": "Leave out the net force and forces the object exerts."
+    },
+    {
+     "text": "Then use $\\sum\\vec{F} = 0$ or $\\sum\\vec{F} = m\\vec{a}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the sled is the book's figure with our own pull; Examples 2 and 3 and the carts are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_steps",
+   "text": "Draw the object as a point, add every external force, resolve into components if useful, and draw a separate diagram for each object.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_out",
+   "text": "A free-body diagram leaves out the net force, forces the object exerts, and never shows both forces of an action-reaction pair; friction opposes motion.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_which",
+   "text": "Use the first law if the object is in equilibrium and the second law if it accelerates.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_sled",
+   "kind": "concept:fbd",
+   "caption": "The sled: rope pull at an angle, normal force and weight.",
+   "params": {
+    "forces": [
+     [
+      "$\\vec{P}$",
+      30,
+      0.6,
+      "blue"
+     ],
+     [
+      "$\\vec{N}$",
+      90,
+      0.75,
+      "blue"
+     ],
+     [
+      "$\\vec{w}$",
+      -90,
+      0.95,
+      "red"
+     ]
+    ],
+    "axes": [
+     "$x$",
+     "$y$"
+    ]
+   }
+  },
+  {
+   "id": "d_contact",
+   "kind": "concept:contact",
+   "caption": "A push on block 1 moves both blocks.",
+   "params": {}
+  },
+  {
+   "id": "d_pairs",
+   "kind": "concept:contact",
+   "caption": "The blocks drawn apart: the contact forces are a pair.",
+   "params": {
+    "pairs": true
+   }
+  },
+  {
+   "id": "d_tp",
+   "kind": "concept:table_pulley",
+   "caption": "Block 1 on a table, tied over a pulley to hanging block 2.",
+   "params": {}
+  },
+  {
+   "id": "d_tp2",
+   "kind": "concept:table_pulley",
+   "caption": "The same tension acts on both blocks.",
+   "params": {
+    "forces": true
+   }
+  },
+  {
+   "id": "d_cart",
+   "kind": "concept:incline",
+   "caption": "One cart on its ramp: weight, normal force and tension.",
+   "params": {
+    "theta": 30,
+    "angle_text": "$\\theta$",
+    "forces": [
+     [
+      "$\\vec{w}$",
+      "weight",
+      1.0,
+      "red"
+     ],
+     [
+      "$\\vec{N}$",
+      "normal",
+      0.85,
+      "blue"
+     ],
+     [
+      "$\\vec{T}$",
+      "up",
+      0.7,
+      "blue"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 5.8, drawing free-body diagrams",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.08%3A_Drawing_Free-Body_Diagrams",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -35,7 +35,7 @@ def tightrope() -> dict:
     w = t["m"] * t["g"]
     s = math.sin(math.radians(t["deg"]))
     T_ = w / (2 * s)
-    return {"m": sf(t["m"], 3), "deg": sf(t["deg"], 2), "w": sf(w, 3), "s": sf(s, 3), "T": sf(T_, 3),
+    return {"m": sf(t["m"], 3), "deg": sf(t["deg"], 2), "w": sf(w, 3), "s": sf(s, 4), "T": sf(T_, 3), "bs": g(t["book_sin"]),
             "book": sf(w / (2 * t["book_sin"]), 3), "ratio": sf(T_ / w, 1)}
 
 
@@ -62,9 +62,9 @@ def spec() -> dict:
               ("a surface pushes back, at right angles to itself.", "on a slope, is N bigger or smaller than the "
                "weight? (Smaller.)", "the push of a surface."),
               [T("A surface pushes on a load at right angles to itself.", "c_normal"),
-               EQ("N = mg \\quad \\mathrm{(flat)}"),
-               EQ("N = mg\\cos\\theta \\quad \\mathrm{(slope)}"),
-               EQ("w_x = mg\\sin\\theta \\quad \\mathrm{(along\\ the\\ slope)}")], diagram="d_slope"),
+               T("Flat ground: $N = mg$.", "c_normal"),
+               T("On a slope: $N = mg\\cos\\theta$.", "c_normal"),
+               T("Along the slope: $w_x = mg\\sin\\theta$.", "c_normal")], diagram="d_slope"),
         slide("k02", "concepts", "Tension", 3,
               ("a rope can only pull, along its own length.", f"a {h['m']} kg mass hangs still: the tension? "
                f"({h['T']} N.)", "ropes pull along themselves."),
@@ -95,9 +95,11 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 4,
               ("across the slope N and mg cos θ cancel; only the along-slope part pushes.", "does the mass matter in "
                "(a)? (No, it cancels.)", "along the slope only."),
-              [EQ(f"(a)\\;\\; a = g\\sin\\theta = ({sk['g']})\\sin {sk['deg']}^\\circ = {sk['a1']}\\;\\mathrm{{m/s^2}}",
+              [T("(a) No friction: $a = g\\sin\\theta$."),
+               EQ(f"a = ({sk['g']})\\sin {sk['deg']}^\\circ = {sk['a1']}\\;\\mathrm{{m/s^2}}",
                   answer=True),
-               EQ(f"(b)\\;\\; a = \\frac{{mg\\sin\\theta - f}}{{m}} = \\frac{{{sk['wx']} - {sk['f']}}}{{{sk['m']}}}"),
+               T("(b) With friction:"),
+               EQ(f"a =\\frac{{mg\\sin\\theta - f}}{{m}} = \\frac{{{sk['wx']} - {sk['f']}}}{{{sk['m']}}}"),
                EQ(f"a = {sk['a2']}\\;\\mathrm{{m/s^2}}", answer=True),
                T("Both are down the slope.")], diagram="d_ski"),
 
@@ -108,7 +110,7 @@ def spec() -> dict:
                T(f"Each half dips {tr['deg']}° below the horizontal."),
                T("Find the tension in the wire.")], diagram="d_rope"),
         slide("e2b", "example", "Example 2: solution", 4,
-              (f"the book rounds sin 5.0° to 0.0872 and gets {tr['book']} N.", "why so big? (Only a small upward "
+              (f"the book rounds sin {tr['deg']}° to {tr['bs']} and gets {tr['book']} N.", "why so big? (Only a small upward "
                "part of each pull holds the weight.)", "small angle, huge tension."),
               [T("Sideways parts cancel, so both halves have the same $T$."),
                EQ("2T\\sin\\theta = mg"),

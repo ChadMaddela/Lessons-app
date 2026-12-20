@@ -1,0 +1,492 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.7",
+ "title": "Common Forces",
+ "minutes": 34,
+ "outcomes": [
+  "Define normal and tension forces.",
+  "Distinguish between real and fictitious forces.",
+  "Apply Newton's laws of motion to solve problems involving a variety of forces."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 17
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Common Forces",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a few forces show up in almost every problem.\n• Ask: name a force acting on you now. (Weight, the chair pushing up.)\n• Simply: the usual suspects."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: learn each force's direction and its formula.\n• Ask: which way does a normal force point? (Straight out of the surface.)\n• Simply: know the usual forces.",
+   "body": [
+    {
+     "text": "Find normal forces, on flat ground and on slopes."
+    },
+    {
+     "text": "Find tension in ropes."
+    },
+    {
+     "text": "Use Hooke's law for springs."
+    },
+    {
+     "text": "Tell real forces from fictitious ones."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Normal force",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a surface pushes back, at right angles to itself.\n• Ask: on a slope, is N bigger or smaller than the weight? (Smaller.)\n• Simply: the push of a surface.",
+   "body": [
+    {
+     "text": "A surface pushes on a load at right angles to itself.",
+     "claim": "c_normal"
+    },
+    {
+     "text": "Flat ground: $N = mg$.",
+     "claim": "c_normal"
+    },
+    {
+     "text": "On a slope: $N = mg\\cos\\theta$.",
+     "claim": "c_normal"
+    },
+    {
+     "text": "Along the slope: $w_x = mg\\sin\\theta$.",
+     "claim": "c_normal"
+    }
+   ],
+   "diagram": "d_slope"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Tension",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a rope can only pull, along its own length.\n• Ask: a 5.00 kg mass hangs still: the tension? (49.0 N.)\n• Simply: ropes pull along themselves.",
+   "body": [
+    {
+     "text": "A rope, cable or chain pulls along its length; it cannot push.",
+     "claim": "c_tension"
+    },
+    {
+     "text": "Over a smooth pulley the tension keeps its size; only its direction turns.",
+     "claim": "c_tension"
+    },
+    {
+     "eq": "T = mg = (5.00)(9.80) = 49.0\\;\\mathrm{N}"
+    },
+    {
+     "text": "(For a 5.00 kg mass hanging still.)"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Springs: Hooke's law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a spring pulls back toward its relaxed length.\n• Ask: stretch a spring twice as far: the force? (Twice as big.)\n• Simply: stretch more, pull more.",
+   "body": [
+    {
+     "eq": "F = -kx"
+    },
+    {
+     "text": "$x$ is measured from the relaxed length.",
+     "claim": "c_spring"
+    },
+    {
+     "text": "$k$ is the stiffness, in N/m.",
+     "claim": "c_spring"
+    },
+    {
+     "text": "The minus sign: the force opposes the stretch.",
+     "claim": "c_spring"
+    }
+   ],
+   "diagram": "d_spring"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Real and fictitious forces",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a real force has a source and a reaction pair.\n• Ask: you lurch forward when a bus brakes: is a force pushing you? (No: the bus slows, you don't.)\n• Simply: real forces have a source.",
+   "body": [
+    {
+     "text": "A real force has a source and a third-law partner.",
+     "claim": "c_fict"
+    },
+    {
+     "text": "Fictitious forces appear only in accelerating frames.",
+     "claim": "c_fict"
+    },
+    {
+     "text": "The Earth's spin gives a small one: the Coriolis effect, seen in storms.",
+     "claim": "c_fict"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a skier on a slope",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 5.12.\n• Ask: which axes make this easy? (Along and across the slope.)\n• Simply: tilt the axes.",
+   "body": [
+    {
+     "text": "A 60.0 kg skier slides down a 25° slope."
+    },
+    {
+     "text": "(a) Find the acceleration with no friction."
+    },
+    {
+     "text": "(b) Find it with a friction force of 45.0 N."
+    }
+   ],
+   "diagram": "d_ski"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: across the slope N and mg cos θ cancel; only the along-slope part pushes.\n• Ask: does the mass matter in (a)? (No, it cancels.)\n• Simply: along the slope only.",
+   "body": [
+    {
+     "text": "(a) No friction: $a = g\\sin\\theta$."
+    },
+    {
+     "eq": "a = (9.80)\\sin 25^\\circ = 4.14\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "(b) With friction:"
+    },
+    {
+     "eq": "a =\\frac{mg\\sin\\theta - f}{m} = \\frac{248 - 45.0}{60.0}"
+    },
+    {
+     "eq": "a = 3.39\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "Both are down the slope."
+    }
+   ],
+   "diagram": "d_ski"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a tightrope",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 5.13.\n• Ask: will the tension be more or less than the weight? (Much more.)\n• Simply: vertical parts hold the weight.",
+   "body": [
+    {
+     "text": "A 70.0 kg walker stands in the middle of a wire."
+    },
+    {
+     "text": "Each half dips 5.0° below the horizontal."
+    },
+    {
+     "text": "Find the tension in the wire."
+    }
+   ],
+   "diagram": "d_rope"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book rounds sin 5.0° to 0.0872 and gets 3930 N.\n• Ask: why so big? (Only a small upward part of each pull holds the weight.)\n• Simply: small angle, huge tension.",
+   "body": [
+    {
+     "text": "Sideways parts cancel, so both halves have the same $T$."
+    },
+    {
+     "eq": "2T\\sin\\theta = mg"
+    },
+    {
+     "eq": "T = \\frac{686}{2(0.08716)} = 3940\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "About 6 times the walker's weight."
+    }
+   ],
+   "diagram": "d_rope"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a safe up a ramp",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 5.8.\n• Ask: which part of the weight resists? (mg sin θ.)\n• Simply: along the ramp.",
+   "body": [
+    {
+     "text": "A 1,150 N force along a 17° ramp pushes a 250 kg safe up it."
+    },
+    {
+     "text": "(a) Find the acceleration with no friction."
+    },
+    {
+     "text": "(b) Find it with 120 N of friction."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: net force along the ramp, over the mass.\n• Ask: what if the push were less than mg sin θ? (It would slide back.)\n• Simply: along the ramp.",
+   "body": [
+    {
+     "eq": "mg\\sin\\theta = 716\\;\\mathrm{N}"
+    },
+    {
+     "eq": "(a)\\;\\; a = \\frac{1150 - 716}{250} = 1.73\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; a = \\frac{1150 - 716 - 120}{250} = 1.25\\;\\mathrm{m/s^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: drawing free-body diagrams.\n• Ask: what does a rope never do? (Push.)\n• Simply: know each force.",
+   "body": [
+    {
+     "text": "Normal force: at right angles to the surface."
+    },
+    {
+     "text": "Tension: along the rope, pulling only."
+    },
+    {
+     "text": "Spring: $F = -kx$."
+    },
+    {
+     "text": "Real forces have a source; fictitious ones do not."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the skier and tightrope are the book's Examples 5.12 and 5.13, the safe is its Exercise 5.8.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_normal",
+   "text": "The normal force is perpendicular to the surface; N = m g on level ground and m g cos(theta) on an incline.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_tension",
+   "text": "Tension pulls along a flexible connector, which cannot push; a frictionless pulley changes only its direction.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_spring",
+   "text": "A spring's restoring force is F = -k x, with x measured from the relaxed position.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_fict",
+   "text": "Real forces have a physical origin and a reaction; fictitious forces appear only in noninertial frames, such as the Coriolis effect.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_slope",
+   "kind": "concept:incline",
+   "caption": "A block on a slope: weight, normal force and the weight's parts.",
+   "params": {
+    "theta": 30,
+    "angle_text": "$\\theta$",
+    "forces": [
+     [
+      "$\\vec{w}$",
+      "weight",
+      1.0,
+      "red"
+     ],
+     [
+      "$\\vec{N}$",
+      "normal",
+      0.85,
+      "blue"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_spring",
+   "kind": "concept:spring_block",
+   "caption": "A stretched spring pulls the block back toward x = 0.",
+   "params": {
+    "stretch": 0.8
+   }
+  },
+  {
+   "id": "d_ski",
+   "kind": "concept:incline",
+   "caption": "The skier on the slope: weight, normal force and friction.",
+   "params": {
+    "theta": 25.0,
+    "forces": [
+     [
+      "$\\vec{w}$",
+      "weight",
+      1.0,
+      "red"
+     ],
+     [
+      "$\\vec{N}$",
+      "normal",
+      0.9,
+      "blue"
+     ],
+     [
+      "$\\vec{f}$",
+      "up",
+      0.5,
+      "grey"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_rope",
+   "kind": "concept:tightrope",
+   "caption": "The walker's weight hangs from the middle; each half pulls along itself (angle exaggerated).",
+   "params": {
+    "theta": 5.0
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 5.7, common forces",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.07%3A_Common_Forces",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
