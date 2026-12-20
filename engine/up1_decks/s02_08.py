@@ -56,7 +56,7 @@ def spec() -> dict:
         slide("k02", "concepts", "What it means", 3,
               ("A cos φ is the shadow of $\\vec{A}$ on the line of $\\vec{B}$.",
                "what is $\\vec{A} \\cdot \\vec{A}$? ($A^2$.)", "shadow × length."),
-              [T("$\\vec{A} \\cdot \\vec{B}$ = (length of $\\vec{B}$) × (shadow of $\\vec{A}$ on $\\vec{B}$).", "c_proj"),
+              [T("$\\vec{A} \\cdot \\vec{B} = B$ × (shadow of $\\vec{A}$ on $\\vec{B}$).", "c_proj"),
                T("$\\vec{A} \\cdot \\vec{A} = A^2$.", "c_proj"),
                T("Order does not matter: $\\vec{A} \\cdot \\vec{B} = \\vec{B} \\cdot \\vec{A}$.", "c_proj")],
               diagram="d_proj"),
@@ -99,7 +99,7 @@ def spec() -> dict:
                   f"{g['w3J']}\\;\\mathrm{{J}}", answer=True)]),
 
         slide("y01", "example", "Your turn: more dot products", 3,
-              ("the book's Exercises 2.13 and 2.14, same dogs.", "sign of the work by dog 1? (Try it.)",
+              ("the book's Exercises 2.13 and 2.14, same dogs.", f"sign of the work by dog 1? (Positive: {g['w1J']} J.)",
                "multiply matching parts, add."),
               [T("Using the same forces and displacement:"),
                T("(a) Find the angle between $\\vec{F}_1$ and $\\vec{F}_3$."),

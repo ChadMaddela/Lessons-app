@@ -1,0 +1,571 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.2",
+ "title": "Position, Displacement, and Average Velocity",
+ "minutes": 31,
+ "outcomes": [
+  "Define position, displacement, and distance traveled.",
+  "Calculate the total displacement given the position as a function of time.",
+  "Determine the total distance traveled.",
+  "Calculate the average velocity given the displacement and elapsed time."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Position, Displacement, and Average Velocity",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: to describe motion we first need: where is it, and how far did it move?\n• Ask: if you walk to the store and back, how far have you moved? (Depends what we mean.)\n• Simply: position, change in position, rate."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three new words today: displacement, distance, average velocity.\n• Ask: which of these can be negative? (Displacement and velocity.)\n• Simply: words first, then numbers.",
+   "body": [
+    {
+     "text": "Define position, displacement and distance traveled."
+    },
+    {
+     "text": "Find the total displacement from a list of positions."
+    },
+    {
+     "text": "Find the total distance traveled."
+    },
+    {
+     "text": "Calculate the average velocity."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Position",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: position needs a reference point (the origin) and a positive direction.\n• Ask: where is 0 in this room? (We choose it.)\n• Simply: a number on a line you chose.",
+   "body": [
+    {
+     "text": "Position $x$: where an object is, measured from a chosen origin.",
+     "claim": "c_pos"
+    },
+    {
+     "text": "Pick a positive direction; the other way is negative.",
+     "claim": "c_pos"
+    },
+    {
+     "text": "The choice is yours, but keep it for the whole problem.",
+     "claim": "c_pos"
+    }
+   ],
+   "diagram": "d_line"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Displacement",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: displacement is final position minus starting position: it has a sign.\n• Ask: you go 5 m east then 5 m west: displacement? (Zero.)\n• Simply: end minus start.",
+   "body": [
+    {
+     "eq": "\\Delta x = x_f - x_0"
+    },
+    {
+     "text": "Displacement can be positive or negative: its sign is its direction.",
+     "claim": "c_disp"
+    },
+    {
+     "text": "Total displacement is the sum of all the displacements.",
+     "claim": "c_disp"
+    },
+    {
+     "eq": "\\Delta x_{\\mathrm{total}} = \\sum \\Delta x_i"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Distance traveled",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: distance adds up the length of every leg, ignoring direction.\n• Ask: can distance be smaller than the displacement's size? (No.)\n• Simply: odometer reading.",
+   "body": [
+    {
+     "text": "Distance traveled: add the sizes of every leg.",
+     "claim": "c_dist"
+    },
+    {
+     "eq": "x_{\\mathrm{total}} = \\sum |\\Delta x_i|"
+    },
+    {
+     "text": "Distance is a scalar and never negative.",
+     "claim": "c_dist"
+    },
+    {
+     "text": "It is at least as large as the size of the displacement.",
+     "claim": "c_dist"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Average velocity",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: average velocity = displacement ÷ time; it carries the sign of the displacement.\n• Ask: a round trip in 1 hour: average velocity? (Zero.)\n• Simply: net change ÷ time.",
+   "body": [
+    {
+     "eq": "\\bar{v} = \\frac{\\Delta x}{\\Delta t} = \\frac{x_2 - x_1}{t_2 - t_1}"
+    },
+    {
+     "text": "Unit: m/s. It can be negative.",
+     "claim": "c_vavg"
+    },
+    {
+     "text": "It says nothing about what happened between the two times.",
+     "claim": "c_vavg"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: delivering flyers",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 3.1; east is positive and home is 0.\n• Ask: what is her last position? (Read it from the arrows.)\n• Simply: follow the arrows.",
+   "body": [
+    {
+     "text": "Jill walks from home, east positive. Her four legs:"
+    },
+    {
+     "text": "Displacements (km): 0.5, −0.5, 1, −1.75.",
+     "level": 1
+    },
+    {
+     "text": "The trip takes 58 min.",
+     "level": 1
+    },
+    {
+     "text": "Find her total displacement, its size, her average velocity and her distance traveled."
+    }
+   ],
+   "diagram": "d_jill"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: in m/s the average velocity is -0.22 m/s: slow, because she ended close to home.\n• Ask: why is distance bigger than displacement? (She turned back.)\n• Simply: sum with signs, then without.",
+   "body": [
+    {
+     "eq": "\\Delta x_{\\mathrm{total}} = (0.5) + (-0.5) + (1) + (-1.75) = -0.75\\;\\mathrm{km}",
+     "answer": true
+    },
+    {
+     "text": "Size of displacement: 0.75 km (west of home)."
+    },
+    {
+     "eq": "\\bar{v} = \\frac{-0.75\\;\\mathrm{km}}{58\\;\\mathrm{min}} = -0.013\\;\\mathrm{km/min}",
+     "answer": true
+    },
+    {
+     "text": "Distance traveled: 3.75 km."
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: the position graph",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: each straight piece is one leg; up means moving east.\n• Ask: where is she furthest east? (At 33 min.)\n• Simply: a picture of the whole trip.",
+   "body": [
+    {
+     "text": "Plot position against time and join the points."
+    },
+    {
+     "text": "Rising lines: moving east. Falling lines: moving west."
+    },
+    {
+     "text": "Her last point is below zero: she ends west of home."
+    }
+   ],
+   "diagram": "d_jill_graph"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a cyclist",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: east positive.\n• Ask: will the distance or the displacement be bigger? (Distance.)\n• Simply: signs first.",
+   "body": [
+    {
+     "text": "A cyclist rides 3 km west, then 2 km east."
+    },
+    {
+     "text": "Find (a) the displacement, (b) the distance traveled, (c) the size of the displacement."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: west is negative.\n• Ask: which answer can never be negative? (Distance and size.)\n• Simply: with and without signs.",
+   "body": [
+    {
+     "eq": "(a)\\;\\Delta x = -1\\;\\mathrm{km}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\mathrm{distance} = 5\\;\\mathrm{km}",
+     "answer": true
+    },
+    {
+     "eq": "(c)\\;|\\Delta x| = 1\\;\\mathrm{km}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 3.3: velocity at one instant.\n• Ask: what is the average velocity of a round trip? (Zero.)\n• Simply: end minus start, over time.",
+   "body": [
+    {
+     "text": "Displacement: end minus start; it has a sign."
+    },
+    {
+     "text": "Distance: sum of the sizes of every leg."
+    },
+    {
+     "text": "Average velocity: displacement ÷ elapsed time."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Example 1 is the book's Example 3.1 and the cyclist is its Exercise 3.1.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_pos",
+   "text": "Position is measured from a chosen origin along a chosen positive direction.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_disp",
+   "text": "Displacement is the change in position; total displacement is the sum of the individual displacements and can be negative.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_dist",
+   "text": "Distance traveled is the sum of the magnitudes of the individual displacements.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_vavg",
+   "text": "Average velocity is displacement divided by elapsed time.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_line",
+   "kind": "concept:number_line",
+   "caption": "A position axis with the origin at 0; east is positive.",
+   "params": {
+    "ticks": [
+     [
+      -2,
+      "−2"
+     ],
+     [
+      -1,
+      "−1"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ],
+     [
+      2,
+      "2"
+     ]
+    ],
+    "marks": [
+     [
+      0,
+      "origin"
+     ]
+    ],
+    "unit": "x (m)"
+   }
+  },
+  {
+   "id": "d_jill",
+   "kind": "concept:number_line",
+   "caption": "Jill's four legs, drawn in order from the bottom.",
+   "params": {
+    "ticks": [
+     [
+      -0.75,
+      "−0.75"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0.5,
+      "0.5"
+     ],
+     [
+      1.0,
+      "1"
+     ]
+    ],
+    "legs": [
+     [
+      0,
+      0.5,
+      "0.5 km",
+      "blue"
+     ],
+     [
+      0.5,
+      0,
+      "−0.5 km",
+      "blue"
+     ],
+     [
+      0,
+      1.0,
+      "1 km",
+      "blue"
+     ],
+     [
+      1.0,
+      -0.75,
+      "−1.75 km",
+      "blue"
+     ]
+    ],
+    "marks": [
+     [
+      0,
+      "home"
+     ]
+    ],
+    "unit": "x (km)"
+   }
+  },
+  {
+   "id": "d_jill_graph",
+   "kind": "concept:graph",
+   "caption": "Jill's position against time.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0,
+       9,
+       18,
+       33,
+       58
+      ],
+      [
+       0,
+       0.5,
+       0,
+       1.0,
+       -0.75
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      0,
+      0,
+      ""
+     ],
+     [
+      9,
+      0.5,
+      ""
+     ],
+     [
+      18,
+      0,
+      ""
+     ],
+     [
+      33,
+      1.0,
+      ""
+     ],
+     [
+      58,
+      -0.75,
+      ""
+     ]
+    ],
+    "xlabel": "$t$ (min)",
+    "ylabel": "$x$ (km)",
+    "xticks": [
+     [
+      9,
+      "9"
+     ],
+     [
+      18,
+      "18"
+     ],
+     [
+      33,
+      "33"
+     ],
+     [
+      58,
+      "58"
+     ]
+    ],
+    "yticks": [
+     [
+      -0.75,
+      "−0.75"
+     ],
+     [
+      0.5,
+      "0.5"
+     ],
+     [
+      1.0,
+      "1"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 3.2, position, displacement, and average velocity",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.02%3A_Position_Displacement_and_Average_Velocity",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

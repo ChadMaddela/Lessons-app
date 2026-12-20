@@ -91,7 +91,7 @@
    "title": "The parallelogram rule",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: same answer, drawn from a common starting point.\n• Ask: what is the other diagonal? ($\\vec{A} - \\vec{B}$.)\n• Simply: two diagonals: sum and difference.",
+   "notes": "• Discuss: same answer, drawn from a common starting point.\n• Ask: what is the other diagonal? (A - B.)\n• Simply: two diagonals: sum and difference.",
    "body": [
     {
      "text": "Draw $\\vec{A}$ and $\\vec{B}$ from the same point; complete the parallelogram.",
@@ -120,7 +120,7 @@
      "eq": "\\vec{A} + \\vec{B} = \\vec{B} + \\vec{A}"
     },
     {
-     "eq": "(\\vec{A} + \\vec{B}) + \\vec{C} = \\vec{A} + (\\vec{B} + \\vec{C})"
+     "eq": "\\left(\\vec{A} + \\vec{B}\\right) + \\vec{C} = \\vec{A} + \\left(\\vec{B} + \\vec{C}\\right)"
     },
     {
      "text": "Subtracting means adding the negative: $\\vec{A} - \\vec{B} = \\vec{A} + (-\\vec{B})$.",
@@ -159,7 +159,7 @@
    "notes": "• Discuss: the book's Example 2.3.1.\n• Ask: which moves are negative? (Toward the top.)\n• Simply: add signed numbers.",
    "body": [
     {
-     "text": "A ladybug starts at the 100 cm mark of a stick leaning on a wall."
+     "text": "A ladybug starts at the 100 cm mark of a stick leaning on a wall; the 200 cm end is on the floor."
     },
     {
      "text": "$\\hat{u}$ points down the stick, toward the floor."
@@ -266,7 +266,7 @@
    "title": "Summary",
    "minutes": 2,
    "layout": "summary",
-   "notes": "• Discuss: next, section 2.4: components, the number method.\n• Ask: what does the parallelogram's other diagonal give? ($\\vec{A} - \\vec{B}$.)\n• Simply: draw tail to head.",
+   "notes": "• Discuss: next, section 2.4: components, the number method.\n• Ask: what does the parallelogram's other diagonal give? (A - B.)\n• Simply: draw tail to head.",
    "body": [
     {
      "text": "Tail to head: resultant from the first tail to the last head."

@@ -52,7 +52,7 @@
    "title": "What you will be able to do",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: the vector product is used for torque and magnetic force.\n• Ask: where have you used a wrench? \n• Simply: cross product = a vector.",
+   "notes": "• Discuss: the vector product is used for torque and magnetic force.\n• Ask: where have you used a wrench? (Turning a nut: torque.)\n• Simply: cross product = a vector.",
    "body": [
     {
      "text": "Calculate the vector (cross) product of two vectors."
@@ -116,7 +116,7 @@
    "title": "Unit vectors",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: go round the circle i → j → k → i: forward gives +, backward gives −.\n• Ask: what is $\\hat{j} \\times \\hat{i}$? ($-\\hat{k}$.)\n• Simply: i, j, k in a circle.",
+   "notes": "• Discuss: go round the circle i → j → k → i: forward gives +, backward gives −.\n• Ask: what is ĵ × î? (-k̂.)\n• Simply: i, j, k in a circle.",
    "body": [
     {
      "text": "$\\hat{i}\\times\\hat{i} = \\hat{j}\\times\\hat{j} = \\hat{k}\\times\\hat{k} = 0$.",
@@ -139,8 +139,11 @@
    "title": "With components",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: each component uses the other two axes.\n• Ask: which components give $C_z$? (x and y only.)\n• Simply: pattern: y z, z x, x y.",
+   "notes": "• Discuss: each component uses the other two axes.\n• Ask: which components give Cz? (x and y only.)\n• Simply: pattern: y z, z x, x y.",
    "body": [
+    {
+     "text": "For $\\vec{C} = \\vec{A} \\times \\vec{B}$:"
+    },
     {
      "eq": "C_x = A_yB_z - A_zB_y"
     },
@@ -158,7 +161,7 @@
    "title": "Example 1: torque on a nut",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: the book's Example 2.9.1. Torque is $\\vec{\\tau} = \\vec{R} \\times \\vec{F}$.\n• Ask: which angle gives the most torque? (90°.)\n• Simply: R F sin φ.",
+   "notes": "• Discuss: the book's Example 2.9.1. Torque is τ = R × F.\n• Ask: which angle gives the most torque? (90°.)\n• Simply: R F sin φ.",
    "body": [
     {
      "text": "A force of 20.00 N acts on a wrench at 0.25 m from the nut."
@@ -177,7 +180,7 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: out of the page means the nut turns counterclockwise. The book prints 3.53 N·m for (b), rounding differently.\n• Ask: what does the direction of the torque mean? (Which way it turns.)\n• Simply: R F sin φ, then right-hand rule.",
+   "notes": "• Discuss: out of the page means the nut turns counterclockwise. The book prints 3.53 N·m for (b), a misprint: the product is 3.536.\n• Ask: what does the direction of the torque mean? (Which way it turns.)\n• Simply: R F sin φ, then right-hand rule.",
    "body": [
     {
      "eq": "(a)\\;\\tau = (0.25)(20.00)\\sin 40^\\circ = 3.21\\;\\mathrm{N}\\cdot\\mathrm{m}, \\text{ out of the page}",
@@ -198,8 +201,11 @@
    "title": "Example 2: magnetic force",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: the book's Example 2.9.2: $\\vec{F} = \\zeta\\,\\vec{u} \\times \\vec{B}$, ζ a positive constant.\n• Ask: which way must F point compared with B? (At 90°.)\n• Simply: use the component formulas.",
+   "notes": "• Discuss: the book's Example 2.9.2: F = ζ u × B, ζ a positive constant.\n• Ask: which way must F point compared with B? (At 90°.)\n• Simply: use the component formulas.",
    "body": [
+    {
+     "eq": "\\vec{F} = \\zeta\\,\\vec{u} \\times \\vec{B}, \\quad \\zeta > 0"
+    },
     {
      "eq": "\\vec{u} = -5.0\\hat{i} - 2.0\\hat{j} + 3.5\\hat{k}"
     },
@@ -217,7 +223,7 @@
    "title": "Example 2: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: check: $\\vec{F} \\cdot \\vec{B} = 0$ in both cases, so F is at 90° to B.\n• Ask: how could you check your answer? (Dot it with B.)\n• Simply: component pattern.",
+   "notes": "• Discuss: check: F · B = 0 in both cases, so F is at 90° to B.\n• Ask: how could you check your answer? (Dot it with B.)\n• Simply: component pattern.",
    "body": [
     {
      "eq": "(a)\\;\\vec{F} = \\zeta\\left(8.3\\hat{i} + 13.2\\hat{j} + 19.4\\hat{k}\\right), \\; F = 24.9\\zeta",
@@ -251,7 +257,7 @@
    "title": "Your turn: answers",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: both vectors lie in the xy plane, so the product points along z.\n• Ask: check: does $AB\\sin\\varphi$ give the same size? (Yes.)\n• Simply: in the plane → along z.",
+   "notes": "• Discuss: both vectors lie in the xy plane, so the product points along z.\n• Ask: check: does ABsinφ give the same size? (Yes.)\n• Simply: in the plane → along z.",
    "body": [
     {
      "eq": "\\vec{A} \\times \\vec{B} = -2\\hat{k}, \\quad |\\vec{A} \\times \\vec{B}| = 2",

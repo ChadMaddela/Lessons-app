@@ -40,7 +40,8 @@ def vector_plot(box: d.Box, stem: Path, vecs: list | None = None, mode: str = "c
                 resultant: list | None = None, axes: list | None = None) -> tuple[Path, Path]:
     """Vectors drawn to scale. vecs = [[label, x, y, colour, side], ...] in any one unit.
     mode "chain": tail to head from the origin; "origin": every vector starts at the origin.
-    resultant = [label, colour]: arrow from the origin to the last head (chain mode).
+    resultant = [label, colour, side, fraction]: arrow from the origin to the last head (chain mode); its label
+    sits beside the point `fraction` of the way along (default 0.5).
     axes = [x name, y name] draws thin axes through the origin (e.g. ["E", "N"])."""
     vecs = vecs or []
     pts, tails, p = [(0.0, 0.0)], [], (0.0, 0.0)
@@ -71,7 +72,9 @@ def vector_plot(box: d.Box, stem: Path, vecs: list | None = None, mode: str = "c
     if resultant and mode == "chain":
         b = (pts[-1][0] * k, pts[-1][1] * k)
         _arrow(cv, (0, 0), b, COLORS[resultant[1]] if len(resultant) > 1 else d.CARDINAL)
-        _side_label(cv, (0, 0), b, resultant[0], COLORS[resultant[1]] if len(resultant) > 1 else d.CARDINAL,
+        f = resultant[3] if len(resultant) > 3 else 0.5
+        _side_label(cv, (0, 0), (2 * f * b[0], 2 * f * b[1]), resultant[0],
+                    COLORS[resultant[1]] if len(resultant) > 1 else d.CARDINAL,
                     resultant[2] if len(resultant) > 2 else -1.0)
     cv.ax.plot([0], [0], "o", color=c(d.INK), ms=4, zorder=5)
     return cv.save(stem)

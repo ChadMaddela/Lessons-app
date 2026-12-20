@@ -51,7 +51,7 @@ def spec() -> dict:
               "an axis.", "which way does that axis point? (Along the bolt.)", "a product that gives a new direction."),
               layout="title"),
         slide("s02", "intro", "What you will be able to do", 1,
-              ("the vector product is used for torque and magnetic force.", "where have you used a wrench? ",
+              ("the vector product is used for torque and magnetic force.", "where have you used a wrench? (Turning a nut: torque.)",
                "cross product = a vector."),
               [T("Calculate the vector (cross) product of two vectors."),
                T("Find its direction with the right-hand rule.")]),
@@ -79,7 +79,7 @@ def spec() -> dict:
         slide("k04", "concepts", "With components", 3,
               ("each component uses the other two axes.", "which components give $C_z$? (x and y only.)",
                "pattern: y z, z x, x y."),
-              [EQ("C_x = A_yB_z - A_zB_y"), EQ("C_y = A_zB_x - A_xB_z"), EQ("C_z = A_xB_y - A_yB_x")]),
+              [T("For $\\vec{C} = \\vec{A} \\times \\vec{B}$:"), EQ("C_x = A_yB_z - A_zB_y"), EQ("C_y = A_zB_x - A_xB_z"), EQ("C_z = A_xB_y - A_yB_x")]),
 
         slide("e1a", "example", "Example 1: torque on a nut", 1,
               ("the book's Example 2.9.1. Torque is $\\vec{\\tau} = \\vec{R} \\times \\vec{F}$.",
@@ -88,8 +88,8 @@ def spec() -> dict:
                T(f"(a) At {w['pa']}° counterclockwise from $\\vec{{R}}$. (b) At {w['pb']}° clockwise from $\\vec{{R}}$."),
                T("Find the torque in each case, and the largest possible torque.")]),
         slide("e1b", "example", "Example 1: solution", 3,
-              ("out of the page means the nut turns counterclockwise. The book prints 3.53 N·m for (b), rounding "
-               "differently.", "what does the direction of the torque mean? (Which way it turns.)",
+              ("out of the page means the nut turns counterclockwise. The book prints 3.53 N·m for (b), a "
+               "misprint: the product is 3.536.", "what does the direction of the torque mean? (Which way it turns.)",
                "R F sin φ, then right-hand rule."),
               [EQ(f"(a)\\;\\tau = ({w['R']})({w['F']})\\sin {w['pa']}^\\circ = {w['ta']}\\;\\mathrm{{N}}\\cdot\\mathrm{{m}}, "
                   "\\text{ out of the page}", answer=True),
@@ -98,7 +98,8 @@ def spec() -> dict:
         slide("e2a", "example", "Example 2: magnetic force", 1,
               ("the book's Example 2.9.2: $\\vec{F} = \\zeta\\,\\vec{u} \\times \\vec{B}$, ζ a positive constant.",
                "which way must F point compared with B? (At 90°.)", "use the component formulas."),
-              [EQ(f"\\vec{{u}} = {pt['u']}"),
+              [EQ("\\vec{F} = \\zeta\\,\\vec{u} \\times \\vec{B}, \\quad \\zeta > 0"),
+               EQ(f"\\vec{{u}} = {pt['u']}"),
                T(f"(a) $\\vec{{B}} = {pt['Ba']}$. (b) $\\vec{{B}} = {pt['Bb']}$."),
                T("Find $\\vec{F}/\\zeta$ in each case.")]),
         slide("e2b", "example", "Example 2: solution", 3,

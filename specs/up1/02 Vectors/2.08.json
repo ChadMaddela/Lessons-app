@@ -98,10 +98,10 @@
    "title": "What it means",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: A cos φ is the shadow of $\\vec{A}$ on the line of $\\vec{B}$.\n• Ask: what is $\\vec{A} \\cdot \\vec{A}$? ($A^2$.)\n• Simply: shadow × length.",
+   "notes": "• Discuss: A cos φ is the shadow of A on the line of B.\n• Ask: what is A · A? (A².)\n• Simply: shadow × length.",
    "body": [
     {
-     "text": "$\\vec{A} \\cdot \\vec{B}$ = (length of $\\vec{B}$) × (shadow of $\\vec{A}$ on $\\vec{B}$).",
+     "text": "$\\vec{A} \\cdot \\vec{B} = B$ × (shadow of $\\vec{A}$ on $\\vec{B}$).",
      "claim": "c_proj"
     },
     {
@@ -121,7 +121,7 @@
    "title": "With components",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: unit vectors at 90° give zero; the same unit vector gives 1.\n• Ask: what is $\\hat{i} \\cdot \\hat{j}$? (0.)\n• Simply: multiply matching parts, add.",
+   "notes": "• Discuss: unit vectors at 90° give zero; the same unit vector gives 1.\n• Ask: what is î · ĵ? (0.)\n• Simply: multiply matching parts, add.",
    "body": [
     {
      "text": "$\\hat{i}\\cdot\\hat{i} = \\hat{j}\\cdot\\hat{j} = \\hat{k}\\cdot\\hat{k} = 1$; $\\hat{i}\\cdot\\hat{j} = \\hat{j}\\cdot\\hat{k} = \\hat{k}\\cdot\\hat{i} = 0$.",
@@ -238,7 +238,7 @@
    "title": "Your turn: more dot products",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the book's Exercises 2.13 and 2.14, same dogs.\n• Ask: sign of the work by dog 1? (Try it.)\n• Simply: multiply matching parts, add.",
+   "notes": "• Discuss: the book's Exercises 2.13 and 2.14, same dogs.\n• Ask: sign of the work by dog 1? (Positive: 1.53 J.)\n• Simply: multiply matching parts, add.",
    "body": [
     {
      "text": "Using the same forces and displacement:"
@@ -257,7 +257,7 @@
    "title": "Your turn: answers",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: $F_3$ = 13.5 N.\n• Ask: is (b) positive? (Yes: $\\vec{F}_1$ points partly along the motion.)\n• Simply: components do the work.",
+   "notes": "• Discuss: F₃ = 13.5 N.\n• Ask: is (b) positive? (Yes: F₁ points partly along the motion.)\n• Simply: components do the work.",
    "body": [
     {
      "eq": "\\vec{F}_1 \\cdot \\vec{F}_3 = -205.0\\;\\mathrm{N^2}, \\quad \\varphi = 131.9^\\circ",

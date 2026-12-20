@@ -1,0 +1,679 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.4",
+ "title": "Average and Instantaneous Acceleration",
+ "minutes": 33,
+ "outcomes": [
+  "Calculate the average acceleration between two points in time.",
+  "Calculate the instantaneous acceleration given the functional form of velocity.",
+  "Explain the vector nature of instantaneous acceleration and velocity.",
+  "Explain the difference between average acceleration and instantaneous acceleration.",
+  "Find instantaneous acceleration at a specified time on a graph of velocity versus time."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 12
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 15
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Average and Instantaneous Acceleration",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: acceleration is how fast velocity changes: speeding up, slowing down or turning.\n• Ask: is a car braking accelerating? (Yes: its velocity is changing.)\n• Simply: change of velocity."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: same idea as velocity, one level up.\n• Ask: velocity is the slope of x(t); acceleration is the slope of? (v(t).)\n• Simply: slope of velocity.",
+   "body": [
+    {
+     "text": "Calculate the average acceleration between two times."
+    },
+    {
+     "text": "Find the acceleration at an instant from $v(t)$."
+    },
+    {
+     "text": "Read the acceleration from a velocity graph."
+    },
+    {
+     "text": "Tell speeding up from slowing down using signs."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Average acceleration",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: change in velocity divided by the time it took.\n• Ask: unit? (m/s per s = m/s².)\n• Simply: velocity change ÷ time.",
+   "body": [
+    {
+     "eq": "\\bar{a} = \\frac{\\Delta v}{\\Delta t} = \\frac{v_f - v_0}{t_f - t_0}"
+    },
+    {
+     "text": "Unit: m/s².",
+     "claim": "c_aavg"
+    },
+    {
+     "text": "It points the way the velocity changed, which may not be the way of motion.",
+     "claim": "c_aavg"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Instantaneous acceleration",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: same limit idea as velocity: the slope of the v–t graph.\n• Ask: where is the acceleration zero on this graph? (At the top.)\n• Simply: slope of the velocity graph.",
+   "body": [
+    {
+     "eq": "a(t) = \\frac{dv}{dt}"
+    },
+    {
+     "text": "It is the slope of the $v$–$t$ graph at that instant.",
+     "claim": "c_ainst"
+    },
+    {
+     "text": "At the top of the curve the slope, and so $a$, is zero.",
+     "claim": "c_ainst"
+    }
+   ],
+   "diagram": "d_v"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Speeding up or slowing down?",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: compare the signs of v and a, not the sign of a alone.\n• Ask: negative a and negative v: speeding up or slowing? (Speeding up.)\n• Simply: same sign = faster.",
+   "body": [
+    {
+     "text": "$v$ and $a$ have the same sign: speeding up.",
+     "claim": "c_sign"
+    },
+    {
+     "text": "$v$ and $a$ have opposite signs: slowing down.",
+     "claim": "c_sign"
+    },
+    {
+     "text": "A negative acceleration alone does not mean slowing down.",
+     "claim": "c_sign"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "How big are accelerations?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: everyday accelerations are a few m/s²; impacts are huge but short.\n• Ask: which is bigger, a cheetah or free fall? (Free fall.)\n• Simply: compare to 9.8.",
+   "body": [
+    {
+     "text": "Typical sizes (m/s²):",
+     "claim": "c_table"
+    },
+    {
+     "text": "High-speed train: 0.25",
+     "level": 1
+    },
+    {
+     "text": "Elevator: 2",
+     "level": 1
+    },
+    {
+     "text": "Cheetah: 5",
+     "level": 1
+    },
+    {
+     "text": "Free fall near Earth: 9.8",
+     "level": 1
+    },
+    {
+     "text": "Baseball struck by a bat: 30,000",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a racehorse leaves the gate",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 3.5; east is positive.\n• Ask: what sign will the answer have? (Negative: west.)\n• Simply: signs from directions.",
+   "body": [
+    {
+     "text": "A racehorse goes from rest to 15.0 m/s due west in 1.80 s."
+    },
+    {
+     "text": "Find its average acceleration (east positive)."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the minus sign means the acceleration points west, the same way the horse runs: it speeds up.\n• Ask: is the horse slowing down? (No: v and a have the same sign.)\n• Simply: Δv ÷ Δt with signs.",
+   "body": [
+    {
+     "eq": "\\bar{a} = \\frac{-15.0 - 0}{1.80} = -8.33\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "That is 8.33 m/s² due west."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: acceleration from v(t)",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 3.6.\n• Ask: use the slope rule on v(t).\n• Simply: differentiate v.",
+   "body": [
+    {
+     "eq": "v(t) = 20t - 5t^2\\;\\mathrm{m/s}"
+    },
+    {
+     "text": "Find $a(t)$, then $v$ and $a$ at 1, 2, 3 and 5 s."
+    },
+    {
+     "text": "Is the particle speeding up or slowing down at each time?"
+    }
+   ],
+   "diagram": "d_v"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: compare the signs of v and a at each time.\n• Ask: at the last time v and a are both negative: what happens? (Speeds up backward.)\n• Simply: signs decide.",
+   "body": [
+    {
+     "eq": "a(t) = 20 - 10t\\;\\mathrm{m/s^2}"
+    },
+    {
+     "text": "($v$ in m/s, $a$ in m/s².)"
+    },
+    {
+     "text": "$t = 1$ s: $v = 15$, $a = 10$: speeding up."
+    },
+    {
+     "text": "$t = 2$ s: $v = 20$, $a = 0$: at its top speed."
+    },
+    {
+     "text": "$t = 3$ s: $v = 15$, $a = -10$: slowing down."
+    },
+    {
+     "text": "$t = 5$ s: $v = -25$, $a = -30$: speeding up."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: fast protons",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 3.3.\n• Ask: will the answer be large? (Very.)\n• Simply: Δv ÷ Δt.",
+   "body": [
+    {
+     "text": "Protons go from rest to $2.0 \\times 10^{7}$ m/s in $1.0 \\times 10^{-4}$ s."
+    },
+    {
+     "text": "Find their average acceleration."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: powers of ten: divide by 10⁻⁴ means multiply by 10⁴.\n• Ask: compare with free fall. (Far bigger.)\n• Simply: Δv ÷ Δt.",
+   "body": [
+    {
+     "eq": "\\bar{a} = \\frac{2.0 \\times 10^{7}\\;\\mathrm{m/s}}{1.0 \\times 10^{-4}\\;\\mathrm{s}} = 2.0 \\times 10^{11}\\;\\mathrm{m/s^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 3.5: motion with constant acceleration.\n• Ask: what is a on a v–t graph? (The slope.)\n• Simply: slope of velocity.",
+   "body": [
+    {
+     "text": "Average acceleration: $\\Delta v / \\Delta t$, in m/s²."
+    },
+    {
+     "text": "Instantaneous acceleration: $dv/dt$, the slope of $v(t)$."
+    },
+    {
+     "text": "Same signs: speeding up. Opposite signs: slowing down."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 3.5 and 3.6, the sizes are from its Table 3.2, and the protons are its Exercise 3.3.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_aavg",
+   "text": "Average acceleration is the change in velocity divided by elapsed time, in the direction of the change in velocity.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ainst",
+   "text": "Instantaneous acceleration is dv/dt, the slope of the velocity-time graph.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sign",
+   "text": "An object speeds up when velocity and acceleration have the same sign and slows down when they have opposite signs.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_table",
+   "text": "Typical accelerations span many powers of ten, from trains to struck baseballs.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_v",
+   "kind": "concept:graph",
+   "caption": "The velocity rises, peaks, then falls below zero.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       0.05,
+       0.1,
+       0.15000000000000002,
+       0.2,
+       0.25,
+       0.30000000000000004,
+       0.35000000000000003,
+       0.4,
+       0.45,
+       0.5,
+       0.55,
+       0.6000000000000001,
+       0.65,
+       0.7000000000000001,
+       0.75,
+       0.8,
+       0.8500000000000001,
+       0.9,
+       0.9500000000000001,
+       1.0,
+       1.05,
+       1.1,
+       1.1500000000000001,
+       1.2000000000000002,
+       1.25,
+       1.3,
+       1.35,
+       1.4000000000000001,
+       1.4500000000000002,
+       1.5,
+       1.55,
+       1.6,
+       1.6500000000000001,
+       1.7000000000000002,
+       1.75,
+       1.8,
+       1.85,
+       1.9000000000000001,
+       1.9500000000000002,
+       2.0,
+       2.0500000000000003,
+       2.1,
+       2.15,
+       2.2,
+       2.25,
+       2.3000000000000003,
+       2.35,
+       2.4000000000000004,
+       2.45,
+       2.5,
+       2.5500000000000003,
+       2.6,
+       2.6500000000000004,
+       2.7,
+       2.75,
+       2.8000000000000003,
+       2.85,
+       2.9000000000000004,
+       2.95,
+       3.0,
+       3.0500000000000003,
+       3.1,
+       3.1500000000000004,
+       3.2,
+       3.25,
+       3.3000000000000003,
+       3.35,
+       3.4000000000000004,
+       3.45,
+       3.5,
+       3.5500000000000003,
+       3.6,
+       3.6500000000000004,
+       3.7,
+       3.75,
+       3.8000000000000003,
+       3.85,
+       3.9000000000000004,
+       3.95,
+       4.0,
+       4.05,
+       4.1000000000000005,
+       4.15,
+       4.2,
+       4.25,
+       4.3,
+       4.3500000000000005,
+       4.4,
+       4.45,
+       4.5,
+       4.55,
+       4.6000000000000005,
+       4.65,
+       4.7,
+       4.75,
+       4.800000000000001,
+       4.8500000000000005,
+       4.9,
+       4.95,
+       5.0
+      ],
+      [
+       0.0,
+       0.9875,
+       1.95,
+       2.8875000000000006,
+       3.8,
+       4.6875,
+       5.550000000000001,
+       6.387500000000001,
+       7.2,
+       7.9875,
+       8.75,
+       9.4875,
+       10.200000000000001,
+       10.8875,
+       11.55,
+       12.1875,
+       12.799999999999999,
+       13.3875,
+       13.95,
+       14.4875,
+       15.0,
+       15.4875,
+       15.95,
+       16.387500000000003,
+       16.8,
+       17.1875,
+       17.549999999999997,
+       17.8875,
+       18.200000000000003,
+       18.4875,
+       18.75,
+       18.987499999999997,
+       19.199999999999996,
+       19.387499999999996,
+       19.549999999999997,
+       19.6875,
+       19.799999999999997,
+       19.8875,
+       19.95,
+       19.987499999999997,
+       20.0,
+       19.9875,
+       19.95,
+       19.887500000000003,
+       19.799999999999997,
+       19.6875,
+       19.550000000000004,
+       19.387499999999996,
+       19.2,
+       18.987499999999994,
+       18.75,
+       18.487500000000004,
+       18.199999999999996,
+       17.887499999999996,
+       17.549999999999997,
+       17.1875,
+       16.799999999999997,
+       16.387499999999996,
+       15.949999999999996,
+       15.487499999999997,
+       15.0,
+       14.487499999999997,
+       13.949999999999996,
+       13.387499999999996,
+       12.79999999999999,
+       12.1875,
+       11.54999999999999,
+       10.887500000000003,
+       10.199999999999989,
+       9.48749999999999,
+       8.75,
+       7.987499999999983,
+       7.199999999999989,
+       6.387499999999989,
+       5.549999999999997,
+       4.6875,
+       3.799999999999997,
+       2.8874999999999886,
+       1.9499999999999886,
+       0.9874999999999972,
+       0.0,
+       -1.0125000000000028,
+       -2.0500000000000114,
+       -3.1125000000000114,
+       -4.200000000000003,
+       -5.3125,
+       -6.449999999999989,
+       -7.612499999999997,
+       -8.800000000000011,
+       -10.012500000000017,
+       -11.25,
+       -12.512499999999989,
+       -13.799999999999997,
+       -15.112500000000011,
+       -16.450000000000017,
+       -17.8125,
+       -19.200000000000017,
+       -20.61250000000001,
+       -22.050000000000026,
+       -23.512500000000003,
+       -25.0
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      1,
+      15,
+      "",
+      "blue"
+     ],
+     [
+      2,
+      20,
+      "",
+      "blue"
+     ],
+     [
+      3,
+      15,
+      "",
+      "blue"
+     ],
+     [
+      5,
+      -25,
+      "",
+      "blue"
+     ]
+    ],
+    "xlabel": "$t$ (s)",
+    "ylabel": "$v$ (m/s)",
+    "xticks": [
+     [
+      1,
+      "1"
+     ],
+     [
+      2,
+      "2"
+     ],
+     [
+      3,
+      "3"
+     ],
+     [
+      4,
+      "4"
+     ],
+     [
+      5,
+      "5"
+     ]
+    ],
+    "yticks": [
+     [
+      20,
+      "20"
+     ],
+     [
+      -25,
+      "−25"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 3.4, average and instantaneous acceleration",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.04%3A_Average_and_Instantaneous_Acceleration",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

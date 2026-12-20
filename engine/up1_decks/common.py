@@ -45,6 +45,16 @@ def sci(v: float, digits: int = 3) -> str:
     return mant if exp == 0 else f"{mant} \\times 10^{{{exp}}}"
 
 
+def gnum(v: float) -> str:
+    """Shortest plain form of a book value: 0.5 -> "0.5", 1.0 -> "1", -0.75 -> "-0.75"."""
+    return f"{v:g}"
+
+
+def minus(text: str) -> str:
+    """Typeset minus signs for slide text and drawing labels (not for LaTeX)."""
+    return text.replace("-", "\u2212")
+
+
 def p10(v: float) -> str:
     """The order of magnitude of v as LaTeX: the power of ten nearest on a log scale, 800 -> "10^{3}"."""
     return f"10^{{{round(math.log10(abs(v)))}}}"
@@ -101,6 +111,41 @@ def claim(cid: str, text: str) -> dict:
     return {"id": cid, "text": text, "sources": [SECTION_REF], "status": "suggested"}
 
 
+_SUP = str.maketrans("0123456789-+n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ")
+_SUB = str.maketrans("0123456789xyzk", "₀₁₂₃₄₅₆₇₈₉ₓᵧzₖ")
+_WORDS = {"\\times": "×", "\\cdot": "·", "\\pm": "±", "\\varphi": "φ", "\\phi": "φ", "\\theta": "θ",
+          "\\zeta": "ζ", "\\alpha": "α", "\\beta": "β", "\\Delta": "Δ", "\\tau": "τ", "\\sum": "Σ",
+          "\\omega": "ω", "\\rho": "ρ", "\\mu": "µ", "\\pi": "π", "\\lambda": "λ", "\\sigma": "σ",
+          "\\infty": "∞", "\\approx": "≈", "\\neq": "≠", "\\leq": "≤", "\\geq": "≥", "\\to": "→",
+          "\\Rightarrow": "⇒", "\\int": "∫", "\\,": " ", "\\;": " ", "\\quad": " ", "\\qquad": " ",
+          "\\left": "", "\\right": "", "\\ ": " ", "\\max": "max", "\\min": "min", "\\sin": "sin",
+          "\\cos": "cos", "\\tan": "tan", "\\ln": "ln", "\\log": "log", "\\ldots": "…", "\\%": "%"}
+
+
+def plain(text: str) -> str:
+    """Speaker notes are plain text in PowerPoint: turn the small LaTeX we write inside $...$ into Unicode."""
+    def conv(m: re.Match) -> str:
+        t = m[1]
+        t = re.sub(r"\^\\circ", "°", t)
+        t = re.sub(r"\\(?:mathrm|text|mathbf)\{([^{}]*)\}", r"\1", t)
+        t = re.sub(r"\\(?:vec|overrightarrow)\{([^{}]*)\}", r"\1", t)
+        t = re.sub(r"\\hat\{([^{}]*)\}", lambda k: k[1] + "\u0302", t)
+        t = re.sub(r"\\bar\{([^{}]*)\}", lambda k: k[1] + "\u0304", t)
+        t = re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1)/(\2)", t)
+        t = re.sub(r"\\tfrac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t)
+        t = re.sub(r"\\sqrt\{([^{}]*)\}", r"√(\1)", t)
+        for k in sorted(_WORDS, key=len, reverse=True):
+            t = t.replace(k, _WORDS[k])
+        t = re.sub(r"\^\{([-+0-9n]+)\}", lambda k: k[1].translate(_SUP), t)
+        t = re.sub(r"\^([-+0-9n])", lambda k: k[1].translate(_SUP), t)
+        t = re.sub(r"_\{([0-9xyzk]+)\}", lambda k: k[1].translate(_SUB), t)
+        t = re.sub(r"_([0-9xyzk])", lambda k: k[1].translate(_SUB), t)
+        t = re.sub(r"\(([A-Za-z0-9.]+)\)/\(([A-Za-z0-9.]+)\)", r"\1/\2", t)
+        return t.replace("{", "").replace("}", "")
+    text = re.sub(r"\$([^$]*)\$", conv, text)
+    return re.sub(r"\\times 10\^\{(-?\d+)\}", lambda k: "×10" + k[1].translate(_SUP), text)
+
+
 def slide(sid: str, section: str, title: str, minutes: int, notes: tuple[str, str, str], body: list | None = None,
           diagram: str | None = None, layout: str | None = None) -> dict:
     """One slide. notes = (discuss, ask, simply). Layout: content_diagram when a diagram is given, else content."""
@@ -149,4 +194,6 @@ def finish(spec: dict) -> dict:
     for s in spec["sections"]:
         s["minutes"] = sum(sl["minutes"] for sl in spec["slides"] if sl["section"] == s["id"])
     spec["minutes"] = sum(s["minutes"] for s in spec["sections"])
+    for sl in spec["slides"]:
+        sl["notes"] = plain(sl["notes"])
     return spec

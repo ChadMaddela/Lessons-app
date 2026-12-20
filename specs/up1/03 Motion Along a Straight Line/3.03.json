@@ -1,0 +1,716 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.3",
+ "title": "Instantaneous Velocity and Speed",
+ "minutes": 36,
+ "outcomes": [
+  "Explain the difference between average velocity and instantaneous velocity.",
+  "Describe the difference between velocity and speed.",
+  "Calculate the instantaneous velocity given the mathematical equation for the velocity.",
+  "Calculate the speed given the instantaneous velocity."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 20
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Instantaneous Velocity and Speed",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a speedometer shows your speed right now, not your average for the trip.\n• Ask: what does a car's speedometer show? (Speed at this instant.)\n• Simply: average vs right now."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: velocity at an instant, and how speed differs from velocity.\n• Ask: can speed be negative? (No.)\n• Simply: instant, not average.",
+   "body": [
+    {
+     "text": "Tell average velocity from instantaneous velocity."
+    },
+    {
+     "text": "Tell velocity from speed."
+    },
+    {
+     "text": "Find the velocity at an instant from a formula for $x(t)$."
+    },
+    {
+     "text": "Find the speed from the velocity."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Instantaneous velocity",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: shrink the time interval: the average velocity becomes the velocity at that instant.\n• Ask: on a graph of x against t, what is velocity? (The slope.)\n• Simply: slope of the position graph.",
+   "body": [
+    {
+     "text": "Make the time interval smaller and smaller around one instant.",
+     "claim": "c_inst"
+    },
+    {
+     "eq": "v(t) = \\frac{dx}{dt}"
+    },
+    {
+     "text": "It is the slope of the $x$–$t$ graph at that instant.",
+     "claim": "c_inst"
+    },
+    {
+     "text": "Where $v = 0$, the graph has a peak or a dip.",
+     "claim": "c_inst"
+    }
+   ],
+   "diagram": "d_tangent"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Finding the slope from a formula",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: one rule is enough for now: bring the power down, lower it by one.\n• Ask: what is the slope of $t^2$? ($2t$.)\n• Simply: power down, power minus one.",
+   "body": [
+    {
+     "eq": "\\frac{d}{dt}\\left(At^n\\right) = Ant^{n-1}"
+    },
+    {
+     "text": "Do it term by term; a constant term gives 0.",
+     "claim": "c_power"
+    },
+    {
+     "text": "Example: $x = 4t^2$ gives $v = 8t$.",
+     "claim": "c_power"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Velocity and speed",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: speed has no direction; velocity does.\n• Ask: a car moving west, east positive: is its velocity negative? (Yes; its speed is not.)\n• Simply: speed = size of velocity.",
+   "body": [
+    {
+     "text": "Instantaneous speed = $|v(t)|$, never negative.",
+     "claim": "c_speed"
+    },
+    {
+     "text": "Average speed = total distance ÷ elapsed time.",
+     "claim": "c_speed"
+    },
+    {
+     "text": "Some speeds (m/s):",
+     "claim": "c_speed"
+    },
+    {
+     "text": "Brisk walk: 1.7",
+     "level": 1
+    },
+    {
+     "text": "Cyclist: 4.4",
+     "level": 1
+    },
+    {
+     "text": "Sprint runner: 12.2",
+     "level": 1
+    },
+    {
+     "text": "Speed of sound at sea level: 343",
+     "level": 1
+    },
+    {
+     "text": "Escape speed from Earth: 11,200",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: velocity from a graph",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 3.2; each piece is a straight line.\n• Ask: where is the object not moving? (The flat piece.)\n• Simply: slope of each piece.",
+   "body": [
+    {
+     "text": "An object's position follows the graph."
+    },
+    {
+     "text": "Find its velocity on each straight piece and draw $v$ against $t$."
+    }
+   ],
+   "diagram": "d_steps_x"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: slope = rise ÷ run on each piece; a flat piece has slope 0.\n• Ask: why is the last value negative? (It moves back toward 0.)\n• Simply: one slope per piece.",
+   "body": [
+    {
+     "text": "0 s to 0.5 s: $v = 1.0$ m/s"
+    },
+    {
+     "text": "0.5 s to 1 s: $v = 0$ m/s"
+    },
+    {
+     "text": "1 s to 2 s: $v = -0.50$ m/s"
+    },
+    {
+     "text": "The velocity graph is a set of flat steps."
+    }
+   ],
+   "diagram": "d_steps_v"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: instant vs average",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 3.3.\n• Ask: will the two answers be the same? (No, but close.)\n• Simply: slope vs chord.",
+   "body": [
+    {
+     "eq": "x(t) = 3.0t + 0.5t^3\\;\\mathrm{m}"
+    },
+    {
+     "text": "(a) Find the velocity at $t = 2.0$ s."
+    },
+    {
+     "text": "(b) Find the average velocity from 1.0 s to 3.0 s."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: (a) uses the slope rule; (b) uses two positions.\n• Ask: why is the average bigger? (The motion speeds up.)\n• Simply: slope at a point vs over an interval.",
+   "body": [
+    {
+     "eq": "v(t) = 3.0 + 1.5t^2\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "(a)\\;v(2.0) = 9.0\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "x(1.0) = 3.5\\;\\mathrm{m}, \\quad x(3.0) = 22.5\\;\\mathrm{m}"
+    },
+    {
+     "eq": "(b)\\;\\bar{v} = \\frac{22.5 - 3.5}{3.0 - 1.0} = 9.5\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: velocity and speed",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 3.4: the particle goes out, stops and comes back.\n• Ask: when does it stop? (When v = 0.)\n• Simply: find v, then its size.",
+   "body": [
+    {
+     "eq": "x(t) = 3.0t - 3t^2\\;\\mathrm{m}"
+    },
+    {
+     "text": "Find the velocity and the speed at 0.25 s, 0.5 s and 1 s."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the velocity changes sign; the speed does not.\n• Ask: what is the speed when v is negative? (Drop the sign.)\n• Simply: speed = |v|.",
+   "body": [
+    {
+     "eq": "v(t) = 3.0 - 6.0t\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "v(0.25) = 1.50\\;\\mathrm{m/s}, \\quad \\mathrm{speed} = 1.50\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "v(0.5) = 0\\;\\mathrm{m/s}, \\quad \\mathrm{speed} = 0\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "v(1) = -3.0\\;\\mathrm{m/s}, \\quad \\mathrm{speed} = 3.0\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: velocity from x(t)",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: use the slope rule.\n• Ask: can this velocity ever be positive for t > 0? (Think about the sign.)\n• Simply: power down, power minus one.",
+   "body": [
+    {
+     "eq": "x(t) = -3t^2\\;\\mathrm{m}"
+    },
+    {
+     "text": "(a) Find $v(t)$. (b) Is the velocity ever positive?"
+    },
+    {
+     "text": "(c) Find the velocity and speed at $t = 1.0$ s."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the velocity is negative for every t > 0.\n• Ask: speed? (Same number, no sign.)\n• Simply: sign vs size.",
+   "body": [
+    {
+     "eq": "(a)\\;v(t) = -6t\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "(b) No: for $t > 0$ it is always negative."
+    },
+    {
+     "eq": "(c)\\;v = -6\\;\\mathrm{m/s}, \\quad \\mathrm{speed} = 6\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 3.4: acceleration.\n• Ask: what is velocity on an x–t graph? (The slope.)\n• Simply: slope, and its size.",
+   "body": [
+    {
+     "text": "Instantaneous velocity = slope of $x(t)$ = $dx/dt$."
+    },
+    {
+     "text": "Speed = size of the velocity; never negative."
+    },
+    {
+     "text": "Average speed = distance ÷ time."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 3.2 to 3.4, the speeds are from its Table 3.1, and the exercise is its Exercise 3.2.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_inst",
+   "text": "Instantaneous velocity is the limit of average velocity as the time interval goes to zero, the slope of x(t); zeros of v mark maxima and minima of x.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_power",
+   "text": "The derivative of A t^n is A n t^(n-1).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_speed",
+   "text": "Instantaneous speed is the magnitude of instantaneous velocity; average speed is total distance divided by elapsed time.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_tangent",
+   "kind": "concept:graph",
+   "caption": "The slope of the tangent to x(t) is the velocity at that instant.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       0.05,
+       0.1,
+       0.15000000000000002,
+       0.2,
+       0.25,
+       0.30000000000000004,
+       0.35000000000000003,
+       0.4,
+       0.45,
+       0.5,
+       0.55,
+       0.6000000000000001,
+       0.65,
+       0.7000000000000001,
+       0.75,
+       0.8,
+       0.8500000000000001,
+       0.9,
+       0.9500000000000001,
+       1.0,
+       1.05,
+       1.1,
+       1.1500000000000001,
+       1.2000000000000002,
+       1.25,
+       1.3,
+       1.35,
+       1.4000000000000001,
+       1.4500000000000002,
+       1.5,
+       1.55,
+       1.6,
+       1.6500000000000001,
+       1.7000000000000002,
+       1.75,
+       1.8,
+       1.85,
+       1.9000000000000001,
+       1.9500000000000002,
+       2.0,
+       2.0500000000000003,
+       2.1,
+       2.15,
+       2.2,
+       2.25,
+       2.3000000000000003,
+       2.35,
+       2.4000000000000004,
+       2.45,
+       2.5,
+       2.5500000000000003,
+       2.6,
+       2.6500000000000004,
+       2.7,
+       2.75,
+       2.8000000000000003,
+       2.85,
+       2.9000000000000004,
+       2.95,
+       3.0
+      ],
+      [
+       0.0,
+       0.15006250000000002,
+       0.30050000000000004,
+       0.4516875000000001,
+       0.6040000000000001,
+       0.7578125,
+       0.9135000000000001,
+       1.0714375,
+       1.2320000000000002,
+       1.3955625,
+       1.5625,
+       1.7331875,
+       1.9080000000000004,
+       2.0873125000000003,
+       2.2715,
+       2.4609375,
+       2.6560000000000006,
+       2.8570625000000005,
+       3.0645000000000002,
+       3.2786875,
+       3.5,
+       3.7288125000000005,
+       3.9655000000000005,
+       4.2104375,
+       4.464000000000001,
+       4.7265625,
+       4.9985,
+       5.280187500000001,
+       5.572000000000001,
+       5.874312500000001,
+       6.1875,
+       6.5119375,
+       6.848000000000001,
+       7.196062500000001,
+       7.5565000000000015,
+       7.9296875,
+       8.316,
+       8.715812500000002,
+       9.1295,
+       9.557437500000002,
+       10.0,
+       10.457562500000002,
+       10.930500000000002,
+       11.4191875,
+       11.924000000000003,
+       12.4453125,
+       12.983500000000003,
+       13.538937500000001,
+       14.112000000000005,
+       14.703062500000001,
+       15.3125,
+       15.940687500000003,
+       16.588,
+       17.254812500000007,
+       17.941500000000005,
+       18.6484375,
+       19.376000000000005,
+       20.124562500000003,
+       20.894500000000008,
+       21.686187500000003,
+       22.5
+      ],
+      "red"
+     ]
+    ],
+    "dashed": [
+     [
+      1.3,
+      3.7,
+      2.7,
+      16.3
+     ]
+    ],
+    "points": [
+     [
+      2.0,
+      10.0,
+      "slope = $v$",
+      "blue",
+      "right"
+     ]
+    ],
+    "xlabel": "$t$",
+    "ylabel": "$x$"
+   }
+  },
+  {
+   "id": "d_steps_x",
+   "kind": "concept:graph",
+   "caption": "Position against time, in three straight pieces.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0,
+       0.5,
+       1.0,
+       2.0
+      ],
+      [
+       0,
+       0.5,
+       0.5,
+       0.0
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      0,
+      0,
+      ""
+     ],
+     [
+      0.5,
+      0.5,
+      ""
+     ],
+     [
+      1.0,
+      0.5,
+      ""
+     ],
+     [
+      2.0,
+      0.0,
+      ""
+     ]
+    ],
+    "xlabel": "$t$ (s)",
+    "ylabel": "$x$ (m)",
+    "xticks": [
+     [
+      0.5,
+      "0.5"
+     ],
+     [
+      1.0,
+      "1"
+     ],
+     [
+      2.0,
+      "2"
+     ]
+    ],
+    "yticks": [
+     [
+      0.5,
+      "0.5"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_steps_v",
+   "kind": "concept:graph",
+   "caption": "Velocity against time: one flat step per piece.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0,
+       0.5,
+       0.5,
+       1.0,
+       1.0,
+       2.0
+      ],
+      [
+       1.0,
+       1.0,
+       0.0,
+       0.0,
+       -0.5,
+       -0.5
+      ],
+      "blue"
+     ]
+    ],
+    "xlabel": "$t$ (s)",
+    "ylabel": "$v$ (m/s)",
+    "xticks": [
+     [
+      0.5,
+      "0.5"
+     ],
+     [
+      1.0,
+      "1"
+     ],
+     [
+      2.0,
+      "2"
+     ]
+    ],
+    "yticks": [
+     [
+      -0.5,
+      "−0.50"
+     ],
+     [
+      1.0,
+      "1.0"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 3.3, instantaneous velocity and speed",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.03%3A_Instantaneous_Velocity_and_Speed",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

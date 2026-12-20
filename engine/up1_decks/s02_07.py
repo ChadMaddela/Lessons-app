@@ -89,13 +89,13 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: three vectors", 1,
               ("the book's Example 2.7.1; we drew these in section 2.3.", "guess the direction of the sum.",
                "split, add, rebuild."),
-              [T(f"$\\vec{{A}}$: {r['A'][0]} cm at {r['A'][1]}°; $\\vec{{B}}$: {r['B'][0]} cm at {r['B'][1]}°; "
-                 f"$\\vec{{C}}$: {r['C'][0]} cm at {r['C'][1]}°."),
+              [T(f"$\\vec{{A}}$: {r['A'][0]} cm at {r['A'][1]}°."), T(f"$\\vec{{B}}$: {r['B'][0]} cm at {r['B'][1]}°."),
+               T(f"$\\vec{{C}}$: {r['C'][0]} cm at {r['C'][1]}°."),
                T("Find $\\vec{R} = \\vec{A} + \\vec{B} + \\vec{C}$.")], diagram="d_abc"),
         slide("e1b", "example", "Example 1: solution", 3,
               ("each row is one vector split into x and y.", "which vector pulls the sum down? ($\\vec{B}$.)",
                "add the columns."),
-              [EQ(f"\\vec{{A}} = {r['a']}"), EQ(f"\\vec{{B}} = {r['b']}"), EQ(f"\\vec{{C}} = {r['c']}\\;(\\mathrm{{cm}})"),
+              [T("Components in cm:"), EQ(f"\\vec{{A}} = {r['a']}"), EQ(f"\\vec{{B}} = {r['b']}"), EQ(f"\\vec{{C}} = {r['c']}"),
                EQ(f"\\vec{{R}} = {r['r']}", answer=True),
                T(f"$R = {r['R']}$ cm at $\\theta_R = {r['t']}°$.")], diagram="d_abc"),
         slide("e2a", "example", "Example 2: tug of war", 1,
@@ -109,8 +109,8 @@ def spec() -> dict:
               ("the fourth force must be the negative of the other three's resultant.",
                "why the negative? (Total must be zero.)", "equal and opposite to the sum."),
               [EQ(f"\\vec{{R}}_{{3}} = {t['r']}"),
-               EQ(f"\\vec{{D}} = -\\vec{{R}}_{{3}} = {t['dug']}"),
-               EQ(f"D = {t['D']}\\;\\mathrm{{N}}, \\; {t['deg']}^\\circ \\text{{ south of west}}", answer=True)]),
+               EQ(f"\\vec{{F}}_4 = -\\vec{{R}}_{{3}} = {t['dug']}"),
+               EQ(f"F_4 = {t['D']}\\;\\mathrm{{N}}, \\; {t['deg']}^\\circ \\text{{ south of west}}", answer=True)]),
         slide("e3a", "example", "Example 3: a skier", 1,
               ("the book's Example 2.7.4.", "what angle is southwest? (225°.)", "add the legs."),
               [T(f"A skier goes {sk['legs'][0][0]} km north, {sk['legs'][1][0]} km west, then "
@@ -152,4 +152,4 @@ def spec() -> dict:
                   [claim("c_method", "The analytical method resolves vectors into components, adds them, and finds "
                                      "the resultant's magnitude and direction.")],
                   [drawing("d_abc", "vector_plot", "A, B and C tail to head; R from the first tail to the last head.",
-                           vecs=r["plot"], mode="chain", resultant=["$\\vec{R}$", "red", -1.0], axes=["$x$", "$y$"])])
+                           vecs=r["plot"], mode="chain", resultant=["$\\vec{R}$", "red", -1.0, 0.3], axes=["$x$", "$y$"])])

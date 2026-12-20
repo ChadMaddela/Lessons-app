@@ -1,0 +1,104 @@
+"""Motion diagrams (University Physics chapters 3 and 4), drawn in code. Each drawer takes the picture box and an
+output stem and returns (svg, png). The deck module computes every plotted point and every tick label; the drawers
+only place them."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from matplotlib.patches import FancyArrowPatch
+
+from engine import design as d
+from engine.diagrams import ANGLE_PT, LABEL_PT, Canvas, c
+
+SMALL = ANGLE_PT * 0.85
+AXIS = "-|>,head_length=8,head_width=3"
+COLORS = {"blue": d.BLUE, "red": d.CARDINAL, "grey": d.GRAPHITE, "ink": d.INK}
+
+
+def _axis(cv: Canvas, a, b) -> None:
+    cv.ax.add_patch(FancyArrowPatch(a, b, arrowstyle=AXIS, mutation_scale=1, color=c(d.INK), lw=1.25,
+                                    shrinkA=0, shrinkB=0, zorder=2))
+
+
+def graph(box: d.Box, stem: Path, curves: list | None = None, points: list | None = None,
+          xlabel: str = "$t$", ylabel: str = "$x$", xticks: list | None = None, yticks: list | None = None,
+          dashed: list | None = None) -> tuple[Path, Path]:
+    """A graph of one or more curves. curves = [[label, xs, ys, colour, label_index, label_ha], ...] in data units;
+    points = [[x, y, text, colour, ha], ...] marked dots; xticks/yticks = [[value, text], ...];
+    dashed = [[x0, y0, x1, y1], ...] thin guide lines. The horizontal axis is drawn at y = 0."""
+    curves, points = curves or [], points or []
+    xs = [x for cu in curves for x in cu[1]] + [p[0] for p in points] + [0.0]
+    ys = [y for cu in curves for y in cu[2]] + [p[1] for p in points] + [0.0]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    left, right, bottom, top = 0.85, 1.45, 0.55, 0.6
+    kx = (box.width - left - right) / ((x1 - x0) or 1.0)
+    ky = (box.height - bottom - top) / ((y1 - y0) or 1.0)
+    cv = Canvas(box.width, box.height, origin=(left - x0 * kx, bottom - y0 * ky))
+
+    def p(x: float, y: float) -> tuple[float, float]:
+        return x * kx, y * ky
+
+    _axis(cv, p(x0, 0), (x1 * kx + 0.35, 0))
+    _axis(cv, (x0 * kx, y0 * ky - 0.15), (x0 * kx, y1 * ky + 0.4))
+    cv.label((x1 * kx + 0.42, 0), xlabel, LABEL_PT, ha="left")
+    cv.label((x0 * kx + 0.12, y1 * ky + 0.35), ylabel, LABEL_PT, ha="left")
+    for v, text in xticks or []:
+        cv.line(p(v, 0), (v * kx, -0.07), d.INK, 1.0)
+        cv.label((v * kx, -0.25), text, SMALL, d.GRAPHITE)
+    for v, text in yticks or []:
+        cv.line((x0 * kx, v * ky), (x0 * kx - 0.07, v * ky), d.INK, 1.0)
+        cv.label((x0 * kx - 0.12, v * ky), text, SMALL, d.GRAPHITE, ha="right")
+    for a, b, e, f in dashed or []:
+        cv.line(p(a, b), p(e, f), d.GRAPHITE, 0.8, dashed=True)
+    for label, cx, cy, *rest in curves:
+        colour = COLORS[rest[0]] if rest else d.CARDINAL
+        cv.ax.plot([x * kx for x in cx], [y * ky for y in cy], color=c(colour), lw=2.5, zorder=4)
+        if label:
+            i = rest[1] if len(rest) > 1 else len(cx) - 1
+            ha = rest[2] if len(rest) > 2 else "left"
+            dx = 0.1 if ha == "left" else -0.1
+            cv.label((cx[i] * kx + dx, cy[i] * ky + 0.22), label, SMALL, colour, ha=ha)
+    for x, y, text, *rest in points:
+        colour = COLORS[rest[0]] if rest else d.INK
+        cv.ax.plot([x * kx], [y * ky], "o", color=c(colour), ms=5, zorder=6)
+        if text:
+            ha = rest[1] if len(rest) > 1 else "left"
+            dx = 0.12 if ha == "left" else -0.12 if ha == "right" else 0.0
+            cv.label((x * kx + dx, y * ky + 0.25), text, SMALL, colour, ha=ha)
+    return cv.save(stem)
+
+
+def number_line(box: d.Box, stem: Path, ticks: list | None = None, legs: list | None = None,
+                marks: list | None = None, unit: str = "") -> tuple[Path, Path]:
+    """A position axis with displacement legs stacked above it. ticks = [[x, text], ...];
+    legs = [[x_from, x_to, label, colour], ...] drawn bottom to top in order; marks = [[x, text], ...] dots on the
+    axis. All x in data units."""
+    ticks, legs, marks = ticks or [], legs or [], marks or []
+    xs = [t[0] for t in ticks] + [v for leg in legs for v in leg[:2]] + [m[0] for m in marks] + [0.0]
+    lo, hi = min(xs), max(xs)
+    k = (box.width - 1.3) / ((hi - lo) or 1.0)
+    step = min(0.75, (box.height - 1.4) / max(len(legs), 1))
+    base = box.height / 2 - step * len(legs) / 2
+    cv = Canvas(box.width, box.height, origin=(0.65 - lo * k, base))
+    _axis(cv, (lo * k - 0.3, 0), (hi * k + 0.45, 0))
+    if unit:
+        cv.label((hi * k + 0.45, -0.5), unit, SMALL, d.GRAPHITE, ha="right")
+    for x, text in ticks:
+        cv.line((x * k, 0.07), (x * k, -0.07), d.INK, 1.0)
+        cv.label((x * k, -0.28), text, SMALL, d.GRAPHITE)
+    for i, (a, b, label, *rest) in enumerate(legs):
+        colour = COLORS[rest[0]] if rest else d.BLUE
+        y = step * (i + 1)
+        cv.line((a * k, y - 0.12), (a * k, y + 0.12), colour, 1.0)
+        cv.ax.add_patch(FancyArrowPatch((a * k, y), (b * k, y), arrowstyle="-|>,head_length=9,head_width=3.5",
+                                        mutation_scale=1, color=c(colour), lw=2.5, shrinkA=0, shrinkB=0, zorder=4))
+        cv.label(((a + b) / 2 * k, y + 0.24), label, SMALL, colour)
+    for x, text in marks:
+        cv.ax.plot([x * k], [0], "o", color=c(d.CARDINAL), ms=6, zorder=6)
+        if text:
+            cv.label((x * k, -0.55), text, SMALL, d.CARDINAL)
+    return cv.save(stem)
+
+
+DRAWERS = {"graph": graph, "number_line": number_line}

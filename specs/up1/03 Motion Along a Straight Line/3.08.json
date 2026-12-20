@@ -1,0 +1,677 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.8",
+ "title": "Finding Velocity and Displacement from Acceleration",
+ "minutes": 29,
+ "outcomes": [
+  "Derive the kinematic equations for constant acceleration using integral calculus.",
+  "Use the integral formulation of the kinematic equations in analyzing motion.",
+  "Find the functional form of velocity versus time given the acceleration function.",
+  "Find the functional form of position versus time given the velocity function."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Finding Velocity and Displacement from Acceleration",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: so far a was constant. Now a can change with time, and we work backwards from a to v to x.\n• Ask: if you know how fast speed changes, can you find the speed? (Yes, if you know where it started.)\n• Simply: undo the slope."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: integration undoes differentiation.\n• Ask: what undoes taking a slope? (Adding up: integrating.)\n• Simply: a → v → x.",
+   "body": [
+    {
+     "text": "Find $v(t)$ from $a(t)$ by integrating."
+    },
+    {
+     "text": "Find $x(t)$ from $v(t)$ by integrating."
+    },
+    {
+     "text": "Get back the constant-acceleration equations."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Working backwards",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: v is the slope of x and a is the slope of v; integrating goes the other way.\n• Ask: what fixes the constant? (The starting value.)\n• Simply: integrate, then use the start.",
+   "body": [
+    {
+     "eq": "v(t) = \\int a(t)\\,dt + C_1"
+    },
+    {
+     "eq": "x(t) = \\int v(t)\\,dt + C_2"
+    },
+    {
+     "text": "The constants come from the starting values $v_0$ and $x_0$.",
+     "claim": "c_int"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The power rule, backwards",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: raise the power by one and divide by the new power.\n• Ask: what is the integral of t? (t²/2.)\n• Simply: power up, divide.",
+   "body": [
+    {
+     "eq": "\\int At^n\\,dt = \\frac{A\\,t^{n+1}}{n+1} + C"
+    },
+    {
+     "text": "Check by taking the slope: you get back $At^n$.",
+     "claim": "c_power"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Constant acceleration, again",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: integrate a constant a twice and the old equations appear.\n• Ask: where does v₀ come from? (The first constant.)\n• Simply: same results, new route.",
+   "body": [
+    {
+     "eq": "v(t) = v_0 + at"
+    },
+    {
+     "eq": "x(t) = x_0 + v_0t + \\frac{1}{2}at^2"
+    },
+    {
+     "text": "The two constants are just $v_0$ and $x_0$.",
+     "claim": "c_const"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a motorboat slows",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 3.17.\n• Ask: is the acceleration constant? (No: it grows with time.)\n• Simply: integrate twice.",
+   "body": [
+    {
+     "text": "A boat moving at 5.0 m/s starts to slow at $t = 0$ with"
+    },
+    {
+     "eq": "a(t) = -\\frac{1}{4}t\\;\\mathrm{m/s^2}"
+    },
+    {
+     "text": "Find $v(t)$, when it stops, $x(t)$, and how far it goes before stopping."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: velocity",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: integrate a, then use v(0) = 5.0 m/s.\n• Ask: is the velocity graph a straight line? (No: a changes.)\n• Simply: integrate, then the start value.",
+   "body": [
+    {
+     "eq": "v(t) = 5.0 - \\frac{1}{8}t^2\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "v = 0 \\;\\Rightarrow\\; t^2 = 40 \\;\\Rightarrow\\; t = 6.3\\;\\mathrm{s}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_boat_v"
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: position",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: integrate v, with x(0) = 0; then put in the stopping time.\n• Ask: after it stops, what would this formula say? (It moves back; the boat does not.)\n• Simply: integrate again.",
+   "body": [
+    {
+     "eq": "x(t) = 5.0t - \\frac{1}{24}t^3\\;\\mathrm{m}"
+    },
+    {
+     "eq": "x(6.3) = 21.1\\;\\mathrm{m}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_boat_x"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: from a to v to x",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 3.8; start from rest at x = 0.\n• Ask: both constants are 0 here. Why? (Starts from rest at 0.)\n• Simply: integrate twice.",
+   "body": [
+    {
+     "text": "A particle starts from rest at $x = 0$ with"
+    },
+    {
+     "eq": "a(t) = 5 - 10t\\;\\mathrm{m/s^2}"
+    },
+    {
+     "text": "Find $v(t)$, $x(t)$, and when the velocity is zero again."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: factor v(t) to find its zeros.\n• Ask: why two zeros? (At the start and when it stops.)\n• Simply: integrate, factor.",
+   "body": [
+    {
+     "eq": "v(t) = 5t - 5t^2\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "x(t) = \\frac{5}{2}t^2 - \\frac{5}{3}t^3\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "v = 0 \\;\\mathrm{at}\\; t = 1\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, chapter 4: motion in two and three dimensions.\n• Ask: what fixes the integration constants? (The starting values.)\n• Simply: integrate, then the start.",
+   "body": [
+    {
+     "text": "$v(t) = \\int a\\,dt + C_1$; $x(t) = \\int v\\,dt + C_2$."
+    },
+    {
+     "text": "The constants come from $v_0$ and $x_0$."
+    },
+    {
+     "text": "Constant $a$ gives back the familiar equations."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's Example 3.17 and the exercise is its Exercise 3.8.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_int",
+   "text": "Velocity is the integral of acceleration and position the integral of velocity, each with a constant fixed by initial conditions.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_power",
+   "text": "The integral of A t^n is A t^(n+1)/(n+1) plus a constant.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_const",
+   "text": "For constant acceleration the constants of integration are v0 and x0.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_boat_v",
+   "kind": "concept:graph",
+   "caption": "The boat's velocity falls along a curve to zero.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       0.10540925533894599,
+       0.21081851067789198,
+       0.31622776601683794,
+       0.42163702135578396,
+       0.5270462766947299,
+       0.6324555320336759,
+       0.737864787372622,
+       0.8432740427115679,
+       0.9486832980505138,
+       1.0540925533894598,
+       1.159501808728406,
+       1.2649110640673518,
+       1.3703203194062976,
+       1.475729574745244,
+       1.5811388300841898,
+       1.6865480854231358,
+       1.7919573407620817,
+       1.8973665961010275,
+       2.002775851439974,
+       2.1081851067789197,
+       2.2135943621178655,
+       2.319003617456812,
+       2.4244128727957577,
+       2.5298221281347035,
+       2.63523138347365,
+       2.7406406388125952,
+       2.8460498941515415,
+       2.951459149490488,
+       3.0568684048294332,
+       3.1622776601683795,
+       3.2676869155073254,
+       3.3730961708462717,
+       3.4785054261852175,
+       3.5839146815241634,
+       3.6893239368631097,
+       3.794733192202055,
+       3.9001424475410014,
+       4.005551702879948,
+       4.110960958218893,
+       4.216370213557839,
+       4.321779468896785,
+       4.427188724235731,
+       4.532597979574677,
+       4.638007234913624,
+       4.743416490252569,
+       4.848825745591515,
+       4.954235000930462,
+       5.059644256269407,
+       5.165053511608353,
+       5.2704627669473,
+       5.375872022286245,
+       5.4812812776251905,
+       5.586690532964138,
+       5.692099788303083,
+       5.7975090436420285,
+       5.902918298980976,
+       6.008327554319921,
+       6.1137368096588665,
+       6.219146064997814,
+       6.324555320336759,
+       6.429964575675705,
+       6.535373831014651,
+       6.640783086353597,
+       6.746192341692543,
+       6.851601597031489,
+       6.957010852370435
+      ],
+      [
+       5.0,
+       4.998611111111111,
+       4.9944444444444445,
+       4.9875,
+       4.977777777777778,
+       4.965277777777778,
+       4.95,
+       4.9319444444444445,
+       4.911111111111111,
+       4.8875,
+       4.861111111111111,
+       4.831944444444445,
+       4.8,
+       4.7652777777777775,
+       4.727777777777778,
+       4.6875,
+       4.644444444444444,
+       4.598611111111111,
+       4.55,
+       4.498611111111111,
+       4.444444444444445,
+       4.3875,
+       4.3277777777777775,
+       4.2652777777777775,
+       4.2,
+       4.131944444444445,
+       4.061111111111111,
+       3.9875,
+       3.9111111111111105,
+       3.831944444444445,
+       3.75,
+       3.665277777777778,
+       3.5777777777777775,
+       3.4875,
+       3.3944444444444444,
+       3.2986111111111107,
+       3.2,
+       3.098611111111111,
+       2.994444444444444,
+       2.8875,
+       2.7777777777777777,
+       2.6652777777777783,
+       2.55,
+       2.431944444444444,
+       2.3111111111111104,
+       2.1875,
+       2.0611111111111104,
+       1.9319444444444436,
+       1.7999999999999998,
+       1.6652777777777774,
+       1.5277777777777768,
+       1.3874999999999997,
+       1.244444444444445,
+       1.09861111111111,
+       0.9499999999999993,
+       0.7986111111111116,
+       0.644444444444443,
+       0.4874999999999998,
+       0.3277777777777784,
+       0.16527777777777608,
+       -8.881784197001252e-16,
+       -0.16805555555555696,
+       -0.33888888888888946,
+       -0.5125000000000011,
+       -0.68888888888889,
+       -0.8680555555555562,
+       -1.0500000000000007
+      ],
+      "blue"
+     ]
+    ],
+    "points": [
+     [
+      6.324555320336759,
+      0,
+      ""
+     ]
+    ],
+    "xlabel": "$t$ (s)",
+    "ylabel": "$v$ (m/s)",
+    "xticks": [
+     [
+      6.324555320336759,
+      "6.3"
+     ]
+    ],
+    "yticks": [
+     [
+      5.0,
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_boat_x",
+   "kind": "concept:graph",
+   "caption": "The boat's position rises to its furthest point when v = 0.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       0.10540925533894599,
+       0.21081851067789198,
+       0.31622776601683794,
+       0.42163702135578396,
+       0.5270462766947299,
+       0.6324555320336759,
+       0.737864787372622,
+       0.8432740427115679,
+       0.9486832980505138,
+       1.0540925533894598,
+       1.159501808728406,
+       1.2649110640673518,
+       1.3703203194062976,
+       1.475729574745244,
+       1.5811388300841898,
+       1.6865480854231358,
+       1.7919573407620817,
+       1.8973665961010275,
+       2.002775851439974,
+       2.1081851067789197,
+       2.2135943621178655,
+       2.319003617456812,
+       2.4244128727957577,
+       2.5298221281347035,
+       2.63523138347365,
+       2.7406406388125952,
+       2.8460498941515415,
+       2.951459149490488,
+       3.0568684048294332,
+       3.1622776601683795,
+       3.2676869155073254,
+       3.3730961708462717,
+       3.4785054261852175,
+       3.5839146815241634,
+       3.6893239368631097,
+       3.794733192202055,
+       3.9001424475410014,
+       4.005551702879948,
+       4.110960958218893,
+       4.216370213557839,
+       4.321779468896785,
+       4.427188724235731,
+       4.532597979574677,
+       4.638007234913624,
+       4.743416490252569,
+       4.848825745591515,
+       4.954235000930462,
+       5.059644256269407,
+       5.165053511608353,
+       5.2704627669473,
+       5.375872022286245,
+       5.4812812776251905,
+       5.586690532964138,
+       5.692099788303083,
+       5.7975090436420285,
+       5.902918298980976,
+       6.008327554319921,
+       6.1137368096588665,
+       6.219146064997814,
+       6.324555320336759,
+       6.429964575675705,
+       6.535373831014651,
+       6.640783086353597,
+       6.746192341692543,
+       6.851601597031489,
+       6.957010852370435
+      ],
+      [
+       0.0,
+       0.5269974761135545,
+       1.0537021487400564,
+       1.579821214392453,
+       2.105061869583692,
+       2.6291313108267196,
+       3.151736734634485,
+       3.6725853375199344,
+       4.191384315996015,
+       4.707840866575674,
+       5.22166218577186,
+       5.732555470097521,
+       6.240227916065602,
+       6.744386720189051,
+       7.2447390789808175,
+       7.740992188953846,
+       8.232853246621085,
+       8.720029448495481,
+       9.202227991089984,
+       9.679156070917541,
+       10.150520884491094,
+       10.616029628323597,
+       11.075389498927995,
+       11.528307692817235,
+       11.974491406504264,
+       12.413647836502031,
+       12.845484179323478,
+       13.269707631481563,
+       13.686025389489224,
+       14.09414464985941,
+       14.493772609105074,
+       14.884616463739155,
+       15.266383410274607,
+       15.638780645224372,
+       16.001515365101405,
+       16.354294766418647,
+       16.696826045689043,
+       17.028816399425548,
+       17.349973024141107,
+       17.660003116348662,
+       17.958613872561166,
+       18.245512489291567,
+       18.520406163052808,
+       18.78300209035784,
+       19.03300746771961,
+       19.270129491651062,
+       19.49407535866515,
+       19.70455226527481,
+       19.901267407993004,
+       20.083927983332664,
+       20.252241187806753,
+       20.405914217928206,
+       20.544654270209975,
+       20.66816854116501,
+       20.776164227306253,
+       20.868348525146658,
+       20.944428631199163,
+       21.004111741976722,
+       21.047105053992283,
+       21.073115763758793,
+       21.081851067789195,
+       21.073018162596444,
+       21.04632424469348,
+       21.001476510593246,
+       20.938182156808704,
+       20.856148379852794,
+       20.755082376238462
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      6.324555320336759,
+      21.081851067789195,
+      "furthest",
+      "ink",
+      "center"
+     ]
+    ],
+    "xlabel": "$t$ (s)",
+    "ylabel": "$x$ (m)",
+    "xticks": [
+     [
+      6.324555320336759,
+      "6.3"
+     ]
+    ],
+    "yticks": [
+     [
+      21.081851067789195,
+      "21.1"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 3.8, finding velocity and displacement from acceleration",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.08%3A_Finding_Velocity_and_Displacement_from_Acceleration",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

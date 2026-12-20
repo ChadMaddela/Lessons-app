@@ -1,0 +1,676 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.7",
+ "title": "Free Fall",
+ "minutes": 36,
+ "outcomes": [
+  "Use the kinematic equations with the variables y and g to analyze free-fall motion.",
+  "Describe how the values of the position, velocity, and acceleration change during a free fall.",
+  "Solve for the position, velocity, and acceleration as functions of time when an object is in a free fall."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 22
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Free Fall",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: without air, a feather and a hammer fall together.\n• Ask: drop a book and a sheet of paper: which lands first? (The book, because of air.)\n• Simply: gravity alone."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: free fall is constant acceleration with a = −g.\n• Ask: is a ball thrown up in free fall? (Yes.)\n• Simply: same equations, y and g.",
+   "body": [
+    {
+     "text": "Use the motion equations with $y$ and $g$."
+    },
+    {
+     "text": "Describe how position, velocity and acceleration change in free fall."
+    },
+    {
+     "text": "Solve for position and velocity during a free fall."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What free fall is",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: only gravity acts; we ignore air.\n• Ask: is a ball at the top of its path accelerating? (Yes, 9.8 down.)\n• Simply: gravity only.",
+   "body": [
+    {
+     "text": "Free fall: moving up or down under gravity alone, with no air resistance.",
+     "claim": "c_ff"
+    },
+    {
+     "text": "The acceleration is $g = 9.8$ m/s², straight down, for every object.",
+     "claim": "c_g"
+    },
+    {
+     "text": "It is the same going up, at the top and coming down.",
+     "claim": "c_g"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The free-fall equations",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: take up as positive, so a = −g; then use the same equations with y.\n• Ask: if down were positive, what would a be? (+g.)\n• Simply: a = −g, x becomes y.",
+   "body": [
+    {
+     "text": "Up positive, so $a = -g$:",
+     "claim": "c_eq"
+    },
+    {
+     "eq": "v = v_0 - gt"
+    },
+    {
+     "eq": "y = y_0 + v_0t - \\frac{1}{2}gt^2"
+    },
+    {
+     "eq": "v^2 = v_0^2 - 2g(y - y_0)"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "A strategy",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the same four steps every time.\n• Ask: what do you decide first? (Which way is positive.)\n• Simply: sign, sketch, list, choose.",
+   "body": [
+    {
+     "text": "1. Choose up or down as positive.",
+     "claim": "c_strat"
+    },
+    {
+     "text": "2. Sketch the motion and mark the origin.",
+     "claim": "c_strat"
+    },
+    {
+     "text": "3. List the knowns and the unknown.",
+     "claim": "c_strat"
+    },
+    {
+     "text": "4. Choose the equation that fits.",
+     "claim": "c_strat"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a ball thrown down",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 3.14; origin at the top of the building.\n• Ask: is v₀ positive or negative? (Negative: it is thrown down.)\n• Simply: signs first.",
+   "body": [
+    {
+     "text": "A ball is thrown down at 4.9 m/s from the top of a 98 m building."
+    },
+    {
+     "text": "Up is positive and the origin is at the top."
+    },
+    {
+     "text": "Find the time to reach the ground and the velocity there."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the ground is at y = −98 m; the quadratic simplifies when divided by 4.9.\n• Ask: why reject the negative root? (Before the throw.)\n• Simply: quadratic, then v = v₀ − gt.",
+   "body": [
+    {
+     "eq": "-98 = (-4.9)t - 4.9t^2"
+    },
+    {
+     "eq": "t^2 + t - 20 = 0 \\;\\Rightarrow\\; t = 4.0\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "eq": "v = -4.9 - (9.8)(4.0) = -44.1\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a baseball straight up",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 3.15.\n• Ask: how long does the way up take? (Half the total, by symmetry.)\n• Simply: up and down mirror each other.",
+   "body": [
+    {
+     "text": "A ball is hit straight up and caught 5.0 s later at the same height."
+    },
+    {
+     "text": "Find its starting velocity, its highest point, its acceleration at the top and its velocity when caught."
+    }
+   ],
+   "diagram": "d_up"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: at the top v = 0 but a is still g down.\n• Ask: speed when caught? (Same as at the start.)\n• Simply: symmetry.",
+   "body": [
+    {
+     "eq": "0 = v_0 - (9.8)(2.5)"
+    },
+    {
+     "eq": "v_0 = 24.5\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "y_{\\mathrm{max}} = \\frac{v_0^2}{2g} = 30.6\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "At the top: $v = 0$, $a = 9.8$ m/s² down."
+    },
+    {
+     "text": "Caught with $v = -24.5$ m/s."
+    }
+   ],
+   "diagram": "d_up"
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a rocket booster",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 3.16; origin at the release point.\n• Ask: after release, what acts on the booster? (Only gravity.)\n• Simply: free fall from a moving start.",
+   "body": [
+    {
+     "text": "A rocket at 5.0 km altitude, moving up at 200.0 m/s, drops its booster."
+    },
+    {
+     "text": "Find the booster's highest point."
+    },
+    {
+     "text": "Find its velocity when it is at 6.0 km altitude."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: both signs are real: going up, and later coming down.\n• Ask: why two answers? (It passes that height twice.)\n• Simply: v² equation, two roots.",
+   "body": [
+    {
+     "eq": "y_{\\mathrm{max}} = \\frac{200.0^2}{2(9.8)} = 2040.8\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "That is about 7.0 km altitude."
+    },
+    {
+     "eq": "v = \\pm\\sqrt{200.0^2 - 2(9.8)(1000)} = \\pm 142.8\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: falling ice",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 3.7, plus the impact speed.\n• Ask: which equation for t? (The y one, v₀ = 0.)\n• Simply: dropped from rest.",
+   "body": [
+    {
+     "text": "A chunk of ice falls 30.0 m from rest into the water."
+    },
+    {
+     "text": "How long does it fall, and how fast is it going at the water?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: down positive here makes the numbers positive.\n• Ask: does it matter which way is positive? (No, if you are consistent.)\n• Simply: ½gt².",
+   "body": [
+    {
+     "eq": "t = \\sqrt{\\frac{2(30.0)}{9.8}} = 2.47\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "eq": "v = gt = 24.2\\;\\mathrm{m/s}\\;\\mathrm{(down)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 3.8: when the acceleration is not constant.\n• Ask: what is a at the top? (g, down.)\n• Simply: a = −g everywhere.",
+   "body": [
+    {
+     "text": "Free fall: $a = 9.8$ m/s² down, the whole time."
+    },
+    {
+     "text": "Up positive: $v = v_0 - gt$, $y = y_0 + v_0t - \\frac{1}{2}gt^2$."
+    },
+    {
+     "text": "At the top $v = 0$; the trip down mirrors the trip up."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 3.14 to 3.16, and the ice is its Exercise 3.7.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_ff",
+   "text": "Free fall is motion under gravity alone, with no air resistance, upward or downward.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_g",
+   "text": "Near Earth's surface the free-fall acceleration is 9.8 m/s^2 downward for all objects at every point of the motion.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eq",
+   "text": "With up positive, a = -g in the kinematic equations.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_strat",
+   "text": "Choose the sign of g, sketch, list knowns and unknowns, then pick an equation.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_up",
+   "kind": "concept:graph",
+   "caption": "Height against time for a ball thrown straight up: a symmetric arch.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       0.05,
+       0.1,
+       0.15,
+       0.2,
+       0.25,
+       0.3,
+       0.35,
+       0.4,
+       0.45,
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75,
+       0.8,
+       0.85,
+       0.9,
+       0.95,
+       1.0,
+       1.05,
+       1.1,
+       1.15,
+       1.2,
+       1.25,
+       1.3,
+       1.35,
+       1.4,
+       1.45,
+       1.5,
+       1.55,
+       1.6,
+       1.65,
+       1.7,
+       1.75,
+       1.8,
+       1.85,
+       1.9,
+       1.95,
+       2.0,
+       2.05,
+       2.1,
+       2.15,
+       2.2,
+       2.25,
+       2.3,
+       2.35,
+       2.4,
+       2.45,
+       2.5,
+       2.55,
+       2.6,
+       2.65,
+       2.7,
+       2.75,
+       2.8,
+       2.85,
+       2.9,
+       2.95,
+       3.0,
+       3.05,
+       3.1,
+       3.15,
+       3.2,
+       3.25,
+       3.3,
+       3.35,
+       3.4,
+       3.45,
+       3.5,
+       3.55,
+       3.6,
+       3.65,
+       3.7,
+       3.75,
+       3.8,
+       3.85,
+       3.9,
+       3.95,
+       4.0,
+       4.05,
+       4.1,
+       4.15,
+       4.2,
+       4.25,
+       4.3,
+       4.35,
+       4.4,
+       4.45,
+       4.5,
+       4.55,
+       4.6,
+       4.65,
+       4.7,
+       4.75,
+       4.8,
+       4.85,
+       4.9,
+       4.95,
+       5.0
+      ],
+      [
+       0.0,
+       1.21275,
+       2.4010000000000002,
+       3.5647499999999996,
+       4.704000000000001,
+       5.81875,
+       6.909,
+       7.974749999999999,
+       9.016,
+       10.03275,
+       11.025,
+       11.992750000000001,
+       12.936,
+       13.85475,
+       14.748999999999999,
+       15.61875,
+       16.464000000000002,
+       17.28475,
+       18.081,
+       18.85275,
+       19.6,
+       20.32275,
+       21.021,
+       21.69475,
+       22.343999999999998,
+       22.96875,
+       23.569,
+       24.144750000000002,
+       24.695999999999998,
+       25.222749999999998,
+       25.725,
+       26.20275,
+       26.656,
+       27.084749999999996,
+       27.488999999999997,
+       27.86875,
+       28.224,
+       28.55475,
+       28.860999999999997,
+       29.14275,
+       29.4,
+       29.632749999999998,
+       29.841,
+       30.024749999999997,
+       30.184,
+       30.318749999999998,
+       30.429,
+       30.51475,
+       30.575999999999997,
+       30.61275,
+       30.625,
+       30.61275,
+       30.575999999999993,
+       30.514749999999992,
+       30.428999999999995,
+       30.318749999999994,
+       30.183999999999997,
+       30.024749999999997,
+       29.840999999999994,
+       29.632749999999994,
+       29.4,
+       29.14275,
+       28.860999999999997,
+       28.55475,
+       28.223999999999997,
+       27.86875,
+       27.48899999999999,
+       27.084749999999993,
+       26.656,
+       26.20275,
+       25.724999999999994,
+       25.222749999999998,
+       24.695999999999998,
+       24.144749999999988,
+       23.56899999999999,
+       22.96875,
+       22.343999999999994,
+       21.69475,
+       21.021,
+       20.322749999999985,
+       19.599999999999994,
+       18.85275,
+       18.081000000000003,
+       17.28474999999999,
+       16.464,
+       15.618749999999991,
+       14.748999999999995,
+       13.854749999999996,
+       12.935999999999993,
+       11.992749999999987,
+       11.024999999999991,
+       10.032749999999993,
+       9.016000000000005,
+       7.974749999999986,
+       6.908999999999992,
+       5.818749999999994,
+       4.7039999999999935,
+       3.5647499999999894,
+       2.400999999999982,
+       1.2127499999999856,
+       0.0
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      2.5,
+      30.624999999999996,
+      "top: $v = 0$",
+      "blue",
+      "center"
+     ],
+     [
+      5.0,
+      0,
+      "caught",
+      "ink",
+      "right"
+     ]
+    ],
+    "dashed": [
+     [
+      2.5,
+      0,
+      2.5,
+      30.624999999999996
+     ]
+    ],
+    "xlabel": "$t$ (s)",
+    "ylabel": "$y$ (m)",
+    "xticks": [
+     [
+      2.5,
+      "2.5"
+     ],
+     [
+      5.0,
+      "5.0"
+     ]
+    ],
+    "yticks": [
+     [
+      30.624999999999996,
+      "30.6"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 3.7, free fall",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.07%3A_Free_Fall",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -27,7 +27,9 @@ def turn() -> dict:
     m = vec.mag(s)
     unit = vec.mul(1 / m, s)
     assert abs(vec.mag(unit) - 1) < 1e-12
-    return {"A": vec.vtex(a, dp=1, unit="m"), "B": vec.vtex(b, dp=1, unit="m"), "S": vec.vtex(s, dp=1, unit="m"),
+    sizes = {"A + B": vec.mag(s), "A − B": vec.mag(dif), "2A − B": vec.mag(comb)}
+    big = max(sizes, key=sizes.get)
+    return {"longest": f"{big}, {sf(sizes[big], 3)} m", "A": vec.vtex(a, dp=1, unit="m"), "B": vec.vtex(b, dp=1, unit="m"), "S": vec.vtex(s, dp=1, unit="m"),
             "D": vec.vtex(dif, dp=1, unit="m"), "C": vec.vtex(comb, dp=1, unit="m"), "m": sf(m, 3),
             "u": vec.vtex(unit, dp=3), "plot": [["$\\vec{A}$", *a, "blue", 1.0], ["$\\vec{B}$", *b, "blue", 1.0]]}
 
@@ -48,7 +50,7 @@ def spec() -> dict:
               ("add the x parts together, the y parts together, the z parts together.",
                "can an x part ever add to a y part? (No: they are at 90°.)", "like with like."),
               [T("For $\\vec{R} = \\vec{A} + \\vec{B}$:"), EQ("R_x = A_x + B_x, \\quad R_y = A_y + B_y"),
-               T("Same for z, and for any number of vectors: $R_x = \\sum F_{kx}$.", "c_add"),
+               T("Same for z, and for any number of vectors: $R_x = A_x + B_x + C_x + \\ldots$", "c_add"),
                T("Subtract by subtracting each component.", "c_add")], diagram="d_turn"),
         slide("k02", "concepts", "Scaling and negatives", 3,
               ("multiply every component by the number.", "what is $-\\vec{A}$ in components? (Every sign flipped.)",
@@ -81,10 +83,10 @@ def spec() -> dict:
                T(f"Direction: {c['deg']}° south of west, going slightly downhill.")]),
 
         slide("y01", "example", "Your turn: component algebra", 3,
-              ("all by components.", "which result is longest? (Try it.)", "like with like."),
+              ("all by components.", f"which result is longest? ({y['longest']}.)", "like with like."),
               [EQ(f"\\vec{{A}} = {y['A']}"), EQ(f"\\vec{{B}} = {y['B']}"),
                T("Find $\\vec{A} + \\vec{B}$, $\\vec{A} - \\vec{B}$ and $2\\vec{A} - \\vec{B}$."),
-               T("Find the magnitude and unit vector of $\\vec{A} + \\vec{B}$.")], diagram="d_turn"),
+               T("Find $|\\vec{A} + \\vec{B}|$ and its unit vector.")], diagram="d_turn"),
         slide("y02", "example", "Your turn: answers", 3,
               ("check the unit vector: its length should be 1.", "how can you check $\\hat{u}$? (Square, add: 1.)",
                "component by component."),

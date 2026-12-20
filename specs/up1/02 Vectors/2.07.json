@@ -97,7 +97,13 @@
    "notes": "• Discuss: the book's Example 2.7.1; we drew these in section 2.3.\n• Ask: guess the direction of the sum.\n• Simply: split, add, rebuild.",
    "body": [
     {
-     "text": "$\\vec{A}$: 10.0 cm at 35°; $\\vec{B}$: 7.0 cm at -110°; $\\vec{C}$: 8.0 cm at 30°."
+     "text": "$\\vec{A}$: 10.0 cm at 35°."
+    },
+    {
+     "text": "$\\vec{B}$: 7.0 cm at -110°."
+    },
+    {
+     "text": "$\\vec{C}$: 8.0 cm at 30°."
     },
     {
      "text": "Find $\\vec{R} = \\vec{A} + \\vec{B} + \\vec{C}$."
@@ -111,8 +117,11 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: each row is one vector split into x and y.\n• Ask: which vector pulls the sum down? ($\\vec{B}$.)\n• Simply: add the columns.",
+   "notes": "• Discuss: each row is one vector split into x and y.\n• Ask: which vector pulls the sum down? (B.)\n• Simply: add the columns.",
    "body": [
+    {
+     "text": "Components in cm:"
+    },
     {
      "eq": "\\vec{A} = 8.19\\hat{i} + 5.74\\hat{j}"
     },
@@ -120,7 +129,7 @@
      "eq": "\\vec{B} = -2.39\\hat{i} - 6.58\\hat{j}"
     },
     {
-     "eq": "\\vec{C} = 6.93\\hat{i} + 4.00\\hat{j}\\;(\\mathrm{cm})"
+     "eq": "\\vec{C} = 6.93\\hat{i} + 4.00\\hat{j}"
     },
     {
      "eq": "\\vec{R} = \\left(12.73\\hat{i} + 3.16\\hat{j}\\right)\\;\\mathrm{cm}",
@@ -166,10 +175,10 @@
      "eq": "\\vec{R}_{3} = \\left(150.3\\hat{i} + 49.2\\hat{j}\\right)\\;\\mathrm{N}"
     },
     {
-     "eq": "\\vec{D} = -\\vec{R}_{3} = \\left(-150.3\\hat{i} - 49.2\\hat{j}\\right)\\;\\mathrm{N}"
+     "eq": "\\vec{F}_4 = -\\vec{R}_{3} = \\left(-150.3\\hat{i} - 49.2\\hat{j}\\right)\\;\\mathrm{N}"
     },
     {
-     "eq": "D = 158\\;\\mathrm{N}, \\; 18.1^\\circ \\text{ south of west}",
+     "eq": "F_4 = 158\\;\\mathrm{N}, \\; 18.1^\\circ \\text{ south of west}",
      "answer": true
     }
    ]
@@ -232,7 +241,7 @@
    "title": "Your turn: answer",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: rearrange: $3\\vec{C} = 2\\hat{j} - 2\\vec{A} + 6\\vec{B}$, then divide by 3.\n• Ask: how do you check? (Put $\\vec{C}$ back in.)\n• Simply: solve like algebra.",
+   "notes": "• Discuss: rearrange: 3C = 2ĵ - 2A + 6B, then divide by 3.\n• Ask: how do you check? (Put C back in.)\n• Simply: solve like algebra.",
    "body": [
     {
      "eq": "\\vec{C} = -\\tfrac{2}{3}\\hat{i} - \\tfrac{4}{3}\\hat{j} + \\tfrac{7}{3}\\hat{k}",
@@ -318,7 +327,8 @@
     "resultant": [
      "$\\vec{R}$",
      "red",
-     -1.0
+     -1.0,
+     0.3
     ],
     "axes": [
      "$x$",

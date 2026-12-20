@@ -77,7 +77,7 @@
      "eq": "R_x = A_x + B_x, \\quad R_y = A_y + B_y"
     },
     {
-     "text": "Same for z, and for any number of vectors: $R_x = \\sum F_{kx}$.",
+     "text": "Same for z, and for any number of vectors: $R_x = A_x + B_x + C_x + \\ldots$",
      "claim": "c_add"
     },
     {
@@ -93,7 +93,7 @@
    "title": "Scaling and negatives",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: multiply every component by the number.\n• Ask: what is $-\\vec{A}$ in components? (Every sign flipped.)\n• Simply: every component, same factor.",
+   "notes": "• Discuss: multiply every component by the number.\n• Ask: what is -A in components? (Every sign flipped.)\n• Simply: every component, same factor.",
    "body": [
     {
      "eq": "\\alpha\\vec{A} = \\alpha A_x\\hat{i} + \\alpha A_y\\hat{j} + \\alpha A_z\\hat{k}"
@@ -136,7 +136,7 @@
    "title": "The unit vector of a direction",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: divide a vector by its own length: you keep the direction and get length 1.\n• Ask: what is the length of $\\hat{V}$? (1.)\n• Simply: vector ÷ its size.",
+   "notes": "• Discuss: divide a vector by its own length: you keep the direction and get length 1.\n• Ask: what is the length of V̂? (1.)\n• Simply: vector ÷ its size.",
    "body": [
     {
      "eq": "\\hat{V} = \\frac{\\vec{V}}{V}"
@@ -188,7 +188,7 @@
    "title": "Your turn: component algebra",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: all by components.\n• Ask: which result is longest? (Try it.)\n• Simply: like with like.",
+   "notes": "• Discuss: all by components.\n• Ask: which result is longest? (2A − B, 10.6 m.)\n• Simply: like with like.",
    "body": [
     {
      "eq": "\\vec{A} = \\left(3.0\\hat{i} - 2.0\\hat{j}\\right)\\;\\mathrm{m}"
@@ -200,7 +200,7 @@
      "text": "Find $\\vec{A} + \\vec{B}$, $\\vec{A} - \\vec{B}$ and $2\\vec{A} - \\vec{B}$."
     },
     {
-     "text": "Find the magnitude and unit vector of $\\vec{A} + \\vec{B}$."
+     "text": "Find $|\\vec{A} + \\vec{B}|$ and its unit vector."
     }
    ],
    "diagram": "d_turn"
@@ -211,7 +211,7 @@
    "title": "Your turn: answers",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: check the unit vector: its length should be 1.\n• Ask: how can you check $\\hat{u}$? (Square, add: 1.)\n• Simply: component by component.",
+   "notes": "• Discuss: check the unit vector: its length should be 1.\n• Ask: how can you check û? (Square, add: 1.)\n• Simply: component by component.",
    "body": [
     {
      "eq": "\\vec{A} + \\vec{B} = \\left(2.0\\hat{i} + 2.0\\hat{j}\\right)\\;\\mathrm{m}, \\quad \\vec{A} - \\vec{B} = \\left(4.0\\hat{i} - 6.0\\hat{j}\\right)\\;\\mathrm{m}"
@@ -232,7 +232,7 @@
    "title": "Summary",
    "minutes": 2,
    "layout": "summary",
-   "notes": "• Discuss: next, section 2.7: more worked examples.\n• Ask: what is $-\\vec{A}$ in components? (Signs flipped.)\n• Simply: like with like.",
+   "notes": "• Discuss: next, section 2.7: more worked examples.\n• Ask: what is -A in components? (Signs flipped.)\n• Simply: like with like.",
    "body": [
     {
      "text": "Add or subtract component by component."

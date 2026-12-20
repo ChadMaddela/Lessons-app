@@ -1,0 +1,482 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.5",
+ "title": "Motion with Constant Acceleration (Part 1)",
+ "minutes": 36,
+ "outcomes": [
+  "Identify which equations of motion are to be used to solve for unknowns.",
+  "Use appropriate equations of motion to solve a two-body pursuit problem."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 17
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Motion with Constant Acceleration (Part 1)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: when the acceleration stays the same, four short equations describe the whole motion.\n• Ask: name something that speeds up steadily. (A dropped ball, a car on a ramp.)\n• Simply: constant a, four equations."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the skill is choosing the right equation.\n• Ask: how many unknowns can one equation give? (One.)\n• Simply: list knowns, pick the equation.",
+   "body": [
+    {
+     "text": "Use the constant-acceleration equations."
+    },
+    {
+     "text": "Choose the equation that fits the knowns and the unknown."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Symbols",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: we start the clock at 0, so the time interval is just t.\n• Ask: what does the 0 in v₀ mean? (At the start.)\n• Simply: 0 = start; no 0 = end.",
+   "body": [
+    {
+     "text": "Start the clock at $t = 0$.",
+     "claim": "c_sym"
+    },
+    {
+     "text": "$x_0$, $v_0$: position and velocity at the start.",
+     "claim": "c_sym"
+    },
+    {
+     "text": "$x$, $v$: position and velocity at time $t$.",
+     "claim": "c_sym"
+    },
+    {
+     "text": "$a$ is the same at every instant.",
+     "claim": "c_sym"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Velocity and average velocity",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: constant a means v grows by the same amount each second; the average is halfway.\n• Ask: from 40 to 80 km/h steadily, what is the average? (60 km/h.)\n• Simply: straight line, midpoint.",
+   "body": [
+    {
+     "eq": "v = v_0 + at"
+    },
+    {
+     "eq": "\\bar{v} = \\frac{v_0 + v}{2}"
+    },
+    {
+     "text": "The halfway rule works only when $a$ is constant.",
+     "claim": "c_avg"
+    },
+    {
+     "eq": "x = x_0 + \\bar{v}\\,t"
+    }
+   ],
+   "diagram": "d_avg"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Position and the no-time equation",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: put the first two together to get the other two.\n• Ask: which equation has no t in it? (The v² one.)\n• Simply: two more tools.",
+   "body": [
+    {
+     "eq": "x = x_0 + v_0 t + \\frac{1}{2}at^2"
+    },
+    {
+     "eq": "v^2 = v_0^2 + 2a(x - x_0)"
+    },
+    {
+     "text": "Use the second when the time is not given or not asked.",
+     "claim": "c_eqs"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Which equation?",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each equation leaves out one quantity; pick the one that leaves out what you neither know nor want.\n• Ask: no time given or asked: which equation? (v².)\n• Simply: pick by the missing quantity.",
+   "body": [
+    {
+     "text": "List what you know and what you want.",
+     "claim": "c_choose"
+    },
+    {
+     "text": "$v = v_0 + at$ has no $x$.",
+     "claim": "c_choose",
+     "level": 1
+    },
+    {
+     "text": "$x = x_0 + v_0t + \\frac{1}{2}at^2$ has no $v$.",
+     "claim": "c_choose",
+     "level": 1
+    },
+    {
+     "text": "$v^2 = v_0^2 + 2a(x - x_0)$ has no $t$.",
+     "claim": "c_choose",
+     "level": 1
+    },
+    {
+     "text": "$x = x_0 + \\bar{v}t$ has no $a$.",
+     "claim": "c_choose",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a plane landing",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 3.7.\n• Ask: knowns: v₀, a, t; unknown: v. Which equation? (v = v₀ + at.)\n• Simply: list, then choose.",
+   "body": [
+    {
+     "text": "A plane lands at 70.0 m/s and slows at 1.50 m/s² for 40.0 s."
+    },
+    {
+     "text": "Find its final velocity."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a is negative because the plane slows while moving forward.\n• Ask: does the answer make sense? (Still moving, slower.)\n• Simply: v = v₀ + at.",
+   "body": [
+    {
+     "eq": "v = 70.0 + (-1.50)(40.0) = 10.0\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a dragster",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 3.8.\n• Ask: knowns: v₀ = 0, a, t; unknown: x. Which equation?\n• Simply: no v needed.",
+   "body": [
+    {
+     "text": "A dragster starts from rest and accelerates at 26.0 m/s² for 5.56 s."
+    },
+    {
+     "text": "How far does it go?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: v₀ = 0 removes the middle term.\n• Ask: about how long is a drag strip? (About 400 m.)\n• Simply: ½at².",
+   "body": [
+    {
+     "eq": "x = \\frac{1}{2}(26.0)(5.56)^2 = 402\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: the dragster's final speed",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 3.9: use the distance, not the time.\n• Ask: which equation has no t? (v².)\n• Simply: no time needed.",
+   "body": [
+    {
+     "text": "The same dragster covers 402 m from rest at 26.0 m/s²."
+    },
+    {
+     "text": "Find its final velocity without using the time."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: take the positive root: the dragster moves forward.\n• Ask: check with v = at. (Same, to 3 figures.)\n• Simply: v², then square root.",
+   "body": [
+    {
+     "eq": "v^2 = 0 + 2(26.0)(402) = 2.09 \\times 10^{4}\\;\\mathrm{m^2}/\\mathrm{s^2}"
+    },
+    {
+     "eq": "v = 145\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a cyclist speeds up",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: two unknowns, two equations.\n• Ask: which equation first? (v = v₀ + at.)\n• Simply: list, choose, solve.",
+   "body": [
+    {
+     "text": "A cyclist at 2.0 m/s speeds up at 0.50 m/s² for 6.0 s."
+    },
+    {
+     "text": "Find the final velocity and the distance covered."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: check the distance with the average velocity times the time.\n• Ask: do both methods agree? (Yes.)\n• Simply: two equations.",
+   "body": [
+    {
+     "eq": "v = 2.0 + (0.50)(6.0) = 5.0\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "x = (2.0)(6.0) + \\frac{1}{2}(0.50)(6.0)^2 = 21.0\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 3.6: harder problems and chases.\n• Ask: which equation has no t? (v².)\n• Simply: pick by the missing quantity.",
+   "body": [
+    {
+     "text": "$v = v_0 + at$"
+    },
+    {
+     "text": "$x = x_0 + v_0t + \\frac{1}{2}at^2$"
+    },
+    {
+     "text": "$v^2 = v_0^2 + 2a(x - x_0)$"
+    },
+    {
+     "text": "Average velocity is halfway only if $a$ is constant."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 3.7 to 3.9; the cyclist is our own.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_sym",
+   "text": "With t0 = 0, x0 and v0 are initial values and x and v are values at time t.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_avg",
+   "text": "For constant acceleration the average velocity is (v0 + v)/2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eqs",
+   "text": "v^2 = v0^2 + 2a(x - x0) relates velocity and position without time.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_choose",
+   "text": "Each kinematic equation omits one variable; choose by the knowns and the unknown.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_avg",
+   "kind": "concept:graph",
+   "caption": "Constant acceleration: v is a straight line and the average is halfway.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       1,
+       2
+      ],
+      [
+       40,
+       80
+      ],
+      "red"
+     ]
+    ],
+    "dashed": [
+     [
+      1,
+      60.0,
+      2,
+      60.0
+     ]
+    ],
+    "points": [
+     [
+      1,
+      40,
+      ""
+     ],
+     [
+      2,
+      80,
+      ""
+     ]
+    ],
+    "xlabel": "$t$ (h)",
+    "ylabel": "$v$ (km/h)",
+    "xticks": [
+     [
+      1,
+      "1"
+     ],
+     [
+      2,
+      "2"
+     ]
+    ],
+    "yticks": [
+     [
+      40,
+      "40"
+     ],
+     [
+      60.0,
+      "60"
+     ],
+     [
+      80,
+      "80"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 3.5, motion with constant acceleration (part 1)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/03%3A_Motion_Along_a_Straight_Line/3.05%3A_Motion_with_Constant_Acceleration_(Part_1)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
