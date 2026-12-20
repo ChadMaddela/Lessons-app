@@ -191,7 +191,7 @@
    "title": "Example 2: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: subtract component by component. The book prints 4.44 km; that is $D^2$ = 4.44 km² before the square root.\n• Ask: does the answer look reasonable? (A drone flying about 2 km.)\n• Simply: subtract, then Pythagoras.",
+   "notes": "• Discuss: subtract component by component. The book prints 4.44 km; that is D² = 4.44 km² before the square root.\n• Ask: does the answer look reasonable? (A drone flying about 2 km.)\n• Simply: subtract, then Pythagoras.",
    "body": [
     {
      "eq": "\\vec{D} = \\left(900\\hat{i} + 1900\\hat{j} + 150\\hat{k}\\right)\\;\\mathrm{m}"

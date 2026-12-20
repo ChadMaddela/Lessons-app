@@ -44,7 +44,7 @@
    "title": "Dimensional Analysis",
    "minutes": 2,
    "layout": "title",
-   "notes": "• Discuss: you forget a formula: was it $\\pi r^2$ or $2\\pi r$?\n• Ask: is there a way to check without a book? (Yes: dimensions.)\n• Simply: units can check your algebra."
+   "notes": "• Discuss: you forget a formula: was it π r² or 2π r?\n• Ask: is there a way to check without a book? (Yes: dimensions.)\n• Simply: units can check your algebra."
   },
   {
    "id": "s02",
@@ -132,7 +132,7 @@
    "title": "Derivatives and integrals",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: a derivative divides by the dimension of what you differentiate by; an integral multiplies.\n• Ask: what is $[dx/dt]$? (L over T: a speed.)\n• Simply: d/dt divides by T.",
+   "notes": "• Discuss: a derivative divides by the dimension of what you differentiate by; an integral multiplies.\n• Ask: what is [dx/dt]? (L over T: a speed.)\n• Simply: d/dt divides by T.",
    "body": [
     {
      "eq": "\\left[\\frac{dv}{dt}\\right] = \\frac{[v]}{[t]}"
@@ -162,7 +162,7 @@
    "title": "Example 1: solution",
    "minutes": 2,
    "layout": "content_diagram",
-   "notes": "• Discuss: $\\pi$ and 2 are pure numbers, so only the powers of $r$ matter.\n• Ask: what is $2\\pi r$ then? (The rim: a length.)\n• Simply: count the powers of length.",
+   "notes": "• Discuss: π and 2 are pure numbers, so only the powers of r matter.\n• Ask: what is 2π r then? (The rim: a length.)\n• Simply: count the powers of length.",
    "body": [
     {
      "eq": "[\\pi r^2] = \\mathrm{L}^{2}"
@@ -239,7 +239,7 @@
    "title": "Your turn: answers",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: (a) $4\\pi r^2$ is the sphere's surface area. (b) both sides are a speed.\n• Ask: does (b) passing prove it is right? (No, only possible.)\n• Simply: match the kinds.",
+   "notes": "• Discuss: (a) 4π r² is the sphere's surface area. (b) both sides are a speed.\n• Ask: does (b) passing prove it is right? (No, only possible.)\n• Simply: match the kinds.",
    "body": [
     {
      "text": "(a) $[4\\pi r^2] = \\mathrm{L}^{2}$, $[\\frac{4}{3}\\pi r^3] = \\mathrm{L}^{3}$: the volume is $\\frac{4}{3}\\pi r^3$."

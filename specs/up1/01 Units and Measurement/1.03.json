@@ -160,7 +160,7 @@
    "title": "Metric prefixes",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: prefixes are short names for powers of ten.\n• Ask: how many metres in a kilometre? ($10^{3}$.)\n• Simply: prefix = power of ten.",
+   "notes": "• Discuss: prefixes are short names for powers of ten.\n• Ask: how many metres in a kilometre? (10³.)\n• Simply: prefix = power of ten.",
    "body": [
     {
      "text": "Big: giga (G) $10^{9}$, mega (M) $10^{6}$, kilo (k) $10^{3}$.",
@@ -182,7 +182,7 @@
    "title": "One prefix only",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the kilogram already has a prefix, so convert to grams before picking a new one.\n• Ask: what is $10^{3}$ kg called? (1 Mg, a metric tonne.)\n• Simply: never stack prefixes.",
+   "notes": "• Discuss: the kilogram already has a prefix, so convert to grams before picking a new one.\n• Ask: what is 10³ kg called? (1 Mg, a metric tonne.)\n• Simply: never stack prefixes.",
    "body": [
     {
      "text": "Never use two prefixes together: no \"kkg\".",
@@ -217,7 +217,7 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: first change kilograms to grams: $1.93 \\times 10^{16}$ g. Then the nearest power of three below is $10^{15}$, the prefix peta.\n• Ask: why not kilo-kilo-...? (No stacked prefixes.)\n• Simply: grams first, then prefix.",
+   "notes": "• Discuss: first change kilograms to grams: 1.93 × 10¹⁶ g. Then the nearest power of three below is 10¹⁵, the prefix peta.\n• Ask: why not kilo-kilo-...? (No stacked prefixes.)\n• Simply: grams first, then prefix.",
    "body": [
     {
      "eq": "1.93 \\times 10^{13}\\;\\mathrm{kg} = 1.93 \\times 10^{16}\\;\\mathrm{g}"
@@ -250,7 +250,7 @@
    "title": "Your turn: answer",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: in grams it is $4.79 \\times 10^{8}$ g; the prefix mega is $10^{6}$.\n• Ask: what is another name for this? (Tonnes: one Mg is a tonne.)\n• Simply: grams, then prefix.",
+   "notes": "• Discuss: in grams it is 4.79 × 10⁸ g; the prefix mega is 10⁶.\n• Ask: what is another name for this? (Tonnes: one Mg is a tonne.)\n• Simply: grams, then prefix.",
    "body": [
     {
      "eq": "4.79 \\times 10^{5}\\;\\mathrm{kg} = 4.79 \\times 10^{8}\\;\\mathrm{g} = 479\\;\\mathrm{Mg}",

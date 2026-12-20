@@ -72,7 +72,7 @@
    "title": "Components",
    "minutes": 4,
    "layout": "content_diagram",
-   "notes": "• Discuss: any arrow in a plane equals an x-arrow plus a y-arrow.\n• Ask: what are $\\hat{i}$ and $\\hat{j}$? (Unit vectors along x and y.)\n• Simply: x part + y part.",
+   "notes": "• Discuss: any arrow in a plane equals an x-arrow plus a y-arrow.\n• Ask: what are î and ĵ? (Unit vectors along x and y.)\n• Simply: x part + y part.",
    "body": [
     {
      "eq": "\\vec{A} = A_x \\hat{i} + A_y \\hat{j}"

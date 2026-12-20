@@ -120,7 +120,7 @@
    "title": "Multiplying by a number",
    "minutes": 4,
    "layout": "content_diagram",
-   "notes": "• Discuss: multiplying stretches or shrinks the arrow; a minus sign flips it.\n• Ask: what does $-\\vec{A}$ look like? (Same length, reversed.)\n• Simply: number stretches, minus flips.",
+   "notes": "• Discuss: multiplying stretches or shrinks the arrow; a minus sign flips it.\n• Ask: what does -A look like? (Same length, reversed.)\n• Simply: number stretches, minus flips.",
    "body": [
     {
      "eq": "\\vec{B} = \\alpha \\vec{A}, \\qquad B = |\\alpha| A"
@@ -224,7 +224,7 @@
    "title": "Your turn: stretch and add",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: two short parts.\n• Ask: which way does $-2\\vec{A}$ point? (South.)\n• Simply: scale, then add on a line.",
+   "notes": "• Discuss: two short parts.\n• Ask: which way does -2A point? (South.)\n• Simply: scale, then add on a line.",
    "body": [
     {
      "text": "(a) $\\vec{A}$ = 4.0 m north. Describe $3\\vec{A}$ and $-2\\vec{A}$."

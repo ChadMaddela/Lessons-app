@@ -106,7 +106,7 @@
    "title": "Squares and cubes",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: for areas and volumes the factor must be squared or cubed too.\n• Ask: how many cm³ are in 1 m³? ($10^{6}$.)\n• Simply: cube the factor for volume.",
+   "notes": "• Discuss: for areas and volumes the factor must be squared or cubed too.\n• Ask: how many cm³ are in 1 m³? (10⁶.)\n• Simply: cube the factor for volume.",
    "body": [
     {
      "text": "For an area, square the length factor; for a volume, cube it.",
@@ -194,7 +194,7 @@
    "title": "Example 2: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the cm factor is cubed because the unit is cm³.\n• Ask: what did cubing do? (Gave $10^{6}$.)\n• Simply: cube the length factor.",
+   "notes": "• Discuss: the cm factor is cubed because the unit is cm³.\n• Ask: what did cubing do? (Gave 10⁶.)\n• Simply: cube the length factor.",
    "body": [
     {
      "eq": "\\rho = 7.86\\;\\frac{\\mathrm{g}}{\\mathrm{cm^3}} \\times \\frac{1\\;\\mathrm{kg}}{10^{3}\\;\\mathrm{g}} \\times \\left(\\frac{100\\;\\mathrm{cm}}{1\\;\\mathrm{m}}\\right)^3"
@@ -211,7 +211,7 @@
    "title": "Your turn: two conversions",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: part (a) is the book's Exercise 1.4.1; part (b) is everyday.\n• Ask: what does P stand for? (Peta, $10^{15}$.)\n• Simply: factor, cancel, compute.",
+   "notes": "• Discuss: part (a) is the book's Exercise 1.4.1; part (b) is everyday.\n• Ask: what does P stand for? (Peta, 10¹⁵.)\n• Simply: factor, cancel, compute.",
    "body": [
     {
      "text": "(a) Light travels about 9 Pm in a year, about $3 \\times 10^{7}$ s. Find its speed in m/s."

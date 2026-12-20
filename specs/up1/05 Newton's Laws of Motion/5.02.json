@@ -1,0 +1,512 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.2",
+ "title": "Forces",
+ "minutes": 31,
+ "outcomes": [
+  "Distinguish between kinematics and dynamics.",
+  "Understand the definition of force.",
+  "Identify simple free-body diagrams.",
+  "Define the SI unit for force, the newton.",
+  "Describe force as a vector."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Forces",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a force is a push or a pull; this chapter explains how forces change motion.\n• Ask: name a push and a pull you did today. (Door, bag.)\n• Simply: push or pull."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: forces are vectors, so chapter 2 tools apply.\n• Ask: what does a vector have? (Size and direction.)\n• Simply: add forces like arrows.",
+   "body": [
+    {
+     "text": "Tell kinematics from dynamics."
+    },
+    {
+     "text": "Treat force as a vector."
+    },
+    {
+     "text": "Find the net force on an object."
+    },
+    {
+     "text": "Draw a simple free-body diagram."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What a force is",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: kinematics says how things move; dynamics says why.\n• Ask: is gravity a contact force? (No, it acts at a distance.)\n• Simply: push or pull, with a direction.",
+   "body": [
+    {
+     "text": "Kinematics describes motion; dynamics explains its cause.",
+     "claim": "c_dyn"
+    },
+    {
+     "text": "A force is a push or a pull, with a size and a direction.",
+     "claim": "c_vec"
+    },
+    {
+     "text": "Contact forces need touching: a hand, a rope, a floor.",
+     "claim": "c_kind"
+    },
+    {
+     "text": "Field forces act at a distance: gravity, magnetism.",
+     "claim": "c_kind"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Net force",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: add all the forces on one object as vectors.\n• Ask: two equal pulls in opposite directions: net force? (Zero.)\n• Simply: add the arrows.",
+   "body": [
+    {
+     "eq": "\\vec{F}_{net} = \\sum\\vec{F} = \\vec{F}_1 + \\vec{F}_2 + \\cdots"
+    },
+    {
+     "eq": "F_{net} = \\sqrt{F_x^2 + F_y^2}, \\quad \\theta = \\tan^{-1}\\frac{F_y}{F_x}"
+    },
+    {
+     "text": "Use components: add the x parts, then the y parts.",
+     "claim": "c_net"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Free-body diagrams",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: draw only the object and the forces on it.\n• Ask: do we draw the force the box puts on the table? (No.)\n• Simply: object as a dot, forces as arrows.",
+   "body": [
+    {
+     "text": "Draw the object as a dot at the origin.",
+     "claim": "c_fbd"
+    },
+    {
+     "text": "Draw every outside force on it as an arrow from the dot.",
+     "claim": "c_fbd"
+    },
+    {
+     "text": "Leave out the net force and forces the object exerts.",
+     "claim": "c_fbd"
+    },
+    {
+     "text": "A box at rest on a table: weight down, normal force up.",
+     "claim": "c_fbd"
+    }
+   ],
+   "diagram": "d_box"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The newton",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a stretched spring gives a standard force; a spring scale uses this.\n• Ask: about how heavy is a small apple? (About 1 N.)\n• Simply: 1 N moves 1 kg at 1 m/s².",
+   "body": [
+    {
+     "eq": "1\\;\\mathrm{N} = 1\\;\\mathrm{kg\\cdot m/s^2}"
+    },
+    {
+     "text": "A spring stretched a set amount gives a standard force.",
+     "claim": "c_unit"
+    },
+    {
+     "text": "A small apple weighs about 1 N.",
+     "claim": "c_unit"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: two skaters push a third",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's skater example; the two pushes are at 90°.\n• Ask: will the net force be 70 N? (No: they are at right angles.)\n• Simply: add as vectors.",
+   "body": [
+    {
+     "text": "One skater pushes with 30 N along x."
+    },
+    {
+     "text": "The other pushes with 40 N along y."
+    },
+    {
+     "text": "Find the net force on the third skater."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: components first, then size and angle.\n• Ask: is it closer to x or to y? (y, the bigger push.)\n• Simply: Pythagoras.",
+   "body": [
+    {
+     "eq": "\\vec{F}_{net} = \\left(30.0\\hat{i} + 40.0\\hat{j}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "eq": "F_{net} = \\sqrt{30^2 + 40.0^2} = 50.0\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "\\theta = \\tan^{-1}\\frac{40.0}{30} = 53.1^\\circ",
+     "answer": true
+    },
+    {
+     "text": "The angle is measured from the +x axis."
+    }
+   ],
+   "diagram": "d_sk"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: two forces in components",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's second case.\n• Ask: which parts do we add? (x with x, y with y.)\n• Simply: add parts.",
+   "body": [
+    {
+     "eq": "\\vec{F}_1 = \\left(3.0\\hat{i} + 8.0\\hat{j}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\vec{F}_2 = \\left(5.0\\hat{i} + 4.0\\hat{j}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "text": "Find the net force, its size and its direction."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: same steps as before.\n• Ask: which quadrant? (First: both parts positive.)\n• Simply: add parts, then size.",
+   "body": [
+    {
+     "eq": "\\vec{F}_{net} = \\left(8.0\\hat{i} + 12.0\\hat{j}\\right)\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "F_{net} = \\sqrt{8.0^2 + 12.0^2} = 14.4\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "\\theta = 56.3^\\circ",
+     "answer": true
+    }
+   ],
+   "diagram": "d_two"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: net force",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own numbers.\n• Ask: what is the x part of the net force? (Add the x parts.)\n• Simply: add parts.",
+   "body": [
+    {
+     "eq": "\\vec{F}_1 = \\left(6.0\\hat{i} - 2.0\\hat{j}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\vec{F}_2 = \\left(-1.0\\hat{i} + 7.0\\hat{j}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "text": "Find the net force, its size and its direction."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: equal parts give 45°.\n• Ask: why 45.0°? (Equal x and y parts.)\n• Simply: add parts, then size.",
+   "body": [
+    {
+     "eq": "\\vec{F}_{net} = \\left(5.0\\hat{i} + 5.0\\hat{j}\\right)\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "F_{net} = 7.07\\;\\mathrm{N}, \\quad \\theta = 45.0^\\circ",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: Newton's first law.\n• Ask: what is the net force? (The vector sum of all forces.)\n• Simply: forces are arrows; add them.",
+   "body": [
+    {
+     "text": "A force is a push or a pull, and a vector."
+    },
+    {
+     "text": "Net force = vector sum of all outside forces."
+    },
+    {
+     "text": "A free-body diagram shows only the forces on the object."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the skaters and the two-force case are the book's; the last practice uses our own numbers.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_dyn",
+   "text": "Kinematics describes motion; dynamics studies how forces cause motion.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_vec",
+   "text": "A force is a push or a pull with magnitude and direction: a vector.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_kind",
+   "text": "Contact forces need contact; field forces such as gravity act at a distance.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_net",
+   "text": "The net force is the vector sum of all the external forces on an object.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_fbd",
+   "text": "A free-body diagram shows the object as a point with all external forces on it.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_unit",
+   "text": "One newton gives a 1 kg mass an acceleration of 1 m/s^2; a small apple weighs about 1 N.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_box",
+   "kind": "concept:fbd",
+   "caption": "Free-body diagram of a box at rest on a table.",
+   "params": {
+    "forces": [
+     [
+      "$\\vec{N}$",
+      90,
+      0.8,
+      "blue"
+     ],
+     [
+      "$\\vec{w}$",
+      -90,
+      0.8,
+      "red"
+     ]
+    ],
+    "body": "block"
+   }
+  },
+  {
+   "id": "d_sk",
+   "kind": "concept:vector_plot",
+   "caption": "The two pushes added tail to head give the net force.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{F}_1$",
+      30.0,
+      0.0,
+      "blue",
+      -1.0
+     ],
+     [
+      "$\\vec{F}_2$",
+      0.0,
+      40.0,
+      "blue",
+      -1.0
+     ]
+    ],
+    "mode": "chain",
+    "resultant": [
+     "$\\vec{F}_{net}$",
+     "red",
+     1.0
+    ],
+    "axes": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "id": "d_two",
+   "kind": "concept:vector_plot",
+   "caption": "The two forces added tail to head give the net force.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{F}_1$",
+      3.0,
+      8.0,
+      "blue",
+      -1.0
+     ],
+     [
+      "$\\vec{F}_2$",
+      5.0,
+      4.0,
+      "blue",
+      -1.0
+     ]
+    ],
+    "mode": "chain",
+    "resultant": [
+     "$\\vec{F}_{net}$",
+     "red",
+     -1.0,
+     0.4
+    ],
+    "axes": [
+     "x",
+     "y"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 5.2, forces",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/05%3A_Newton's_Laws_of_Motion/5.02%3A_Forces",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -39,6 +39,12 @@ def _box(cv: Canvas, centre, w: float, h: float, text: str = "", angle: float = 
         cv.label(centre, text, LABEL_PT)
 
 
+def _lab(cv: Canvas, xy, text: str, colour: str, size: float = LABEL_PT, ha: str = "center") -> None:
+    """A label on a white patch, so axis and guide lines do not run through it."""
+    cv.ax.text(xy[0], xy[1], text, fontsize=size, color=c(colour), ha=ha, va="center", zorder=7,
+               bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5})
+
+
 def _force_set(cv: Canvas, origin, forces: list, unit: float, start: float = 0.0) -> None:
     """forces = [[label, angle_deg, length, colour], ...]; arrows start `start` from the origin."""
     for label, ang, length, *rest in forces:
@@ -48,7 +54,7 @@ def _force_set(cv: Canvas, origin, forces: list, unit: float, start: float = 0.0
         b = (a[0] + length * unit * u[0], a[1] + length * unit * u[1])
         _arrow(cv, a, b, colour)
         if label:
-            cv.label((b[0] + 0.3 * u[0], b[1] + 0.3 * u[1]), label, LABEL_PT, colour)
+            _lab(cv, (b[0] + 0.3 * u[0], b[1] + 0.3 * u[1]), label, colour)
 
 
 def fbd(box: d.Box, stem: Path, forces: list | None = None, axes: list | None = None, axis_angle: float = 0.0,
@@ -108,7 +114,7 @@ def incline(box: d.Box, stem: Path, theta: float = 25.0, forces: list | None = N
     _box(cv, centre, bw, bh, label, angle=down)
     dirs = {"weight": -90.0, "normal": math.degrees(math.atan2(norm[1], norm[0])), "down": down,
             "up": down + 180}
-    unit = min(w, h) / 3
+    unit = min(min(w, h) / 3, centre[1] + 0.45 - 0.55)
     for lab, kind, length, *rest in forces:
         ang = dirs[kind] if isinstance(kind, str) else float(kind)
         _force_set(cv, centre, [[lab, ang, length, *rest]], unit)
@@ -126,17 +132,17 @@ def contact(box: d.Box, stem: Path, left: str = "$m_1$", right: str = "$m_2$", p
     gap = 0.9 if pairs else 0.0
     x1 = w / 2 - 0.5 - gap / 2
     cv.ax.add_patch(Rectangle((x1 - 0.8, 0), 0.8, 0.8, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=3))
-    cv.label((x1 - 0.4, 0.4), left, LABEL_PT)
+    cv.label((x1 - 0.4, 0.55 if pairs else 0.4), left, LABEL_PT)
     x2 = x1 + gap
     cv.ax.add_patch(Rectangle((x2, 0), 1.3, 1.3, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=3))
-    cv.label((x2 + 0.65, 0.65), right, LABEL_PT)
+    cv.label((x2 + 0.65, 0.85 if pairs else 0.65), right, LABEL_PT)
     _arrow(cv, (x1 - 1.9, 0.4), (x1 - 0.85, 0.4), d.CARDINAL)
     cv.label((x1 - 1.4, 0.7), push, LABEL_PT, d.CARDINAL)
     if pairs:
-        _arrow(cv, (x1 + 0.05, 0.4), (x1 - 0.5, 0.4), d.BLUE)
-        cv.label((x1 - 0.25, 1.0), "$\\vec{A}_{21}$", LABEL_PT, d.BLUE)
-        _arrow(cv, (x2 - 0.05, 0.4), (x2 + 0.5, 0.4), d.BLUE)
-        cv.label((x2 + 0.3, 1.6), "$\\vec{A}_{12}$", LABEL_PT, d.BLUE)
+        _arrow(cv, (x1, 0.2), (x1 - 0.6, 0.2), d.BLUE)
+        cv.label((x1 + 0.45, 0.2), "$\\vec{A}_{21}$", LABEL_PT, d.BLUE)
+        _arrow(cv, (x2, 0.2), (x2 + 0.6, 0.2), d.BLUE)
+        cv.label((x2 + 0.98, 0.25),"$\\vec{A}_{12}$", LABEL_PT, d.BLUE)
     return cv.save(stem)
 
 
@@ -186,9 +192,9 @@ def tightrope(box: d.Box, stem: Path, theta: float = 5.0, angle_text: str = "",
     for sx in (-1, 1):
         cv.line((sx * half, 0), (sx * half, -h * 0.5), d.GRAPHITE, 3.0)
         cv.line((sx * half, 0), (0, -sag), d.INK, 1.5, z=3)
-        cv.line((sx * half * 0.45, -sag), (sx * half, -sag), d.GRAPHITE, 0.8, dashed=True)
-    cv.angle((half, 0), 180, 180 + show, "")
-    cv.label((half * 0.55, -sag * 0.55 + 0.3), angle_text or f"${theta:g}^\\circ$", SMALL, d.GRAPHITE)
+    cv.line((0, -sag), (half * 0.9, -sag), d.GRAPHITE, 0.8, dashed=True)
+    cv.angle((0, -sag), 0, show, "")
+    cv.label((1.6, -sag + 0.12), angle_text or f"${theta:g}^\\circ$", SMALL, d.GRAPHITE, ha="left")
     L = 1.2
     for sx, name in ((-1, "$\\vec{T}_L$"), (1, "$\\vec{T}_R$")):
         u = (sx * math.cos(math.radians(show)), math.sin(math.radians(show)))
@@ -214,15 +220,15 @@ def spring_block(box: d.Box, stem: Path, stretch: float = 0.0) -> tuple[Path, Pa
     cv.ax.plot([p[0] for p in pts], [p[1] for p in pts], color=c(d.INK), lw=1.4, zorder=3)
     cv.ax.add_patch(Rectangle((end, 0), 0.8, 0.8, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=3))
     cv.line((relax, -0.15), (relax, 1.15), d.GRAPHITE, 0.8, dashed=True)
-    cv.label((relax, -0.4), "$x = 0$", SMALL, d.GRAPHITE)
+    cv.label((relax - 0.05, 1.35), "$x = 0$", SMALL, d.GRAPHITE, ha="right")
     if stretch:
         sgn = 1 if stretch > 0 else -1
-        y = 1.15
-        _arrow(cv, (relax, y), (end, y), d.GRAPHITE, lw=1.1, style=THIN)
-        cv.label(((relax + end) / 2, y + 0.25), "$x$", SMALL, d.GRAPHITE)
+        y = -0.15
+        _arrow(cv, (relax, y - 0.35), (end, y - 0.35), d.GRAPHITE, lw=1.1, style=THIN)
+        cv.label(((relax + end) / 2, y - 0.6), "$x$", SMALL, d.GRAPHITE)
         bc = end + 0.4
-        _arrow(cv, (bc, 0.4), (bc - sgn * 1.0, 0.4), d.CARDINAL)
-        cv.label((bc - sgn * 0.6, 0.65 if sgn > 0 else 0.15), "$F = -kx$", SMALL, d.CARDINAL)
+        _arrow(cv, (bc, 1.1), (bc - sgn * 1.0, 1.1), d.CARDINAL)
+        cv.label((bc - sgn * 0.5, 1.4), "$F = -kx$", SMALL, d.CARDINAL)
     return cv.save(stem)
 
 

@@ -130,7 +130,7 @@
    "title": "If stuck, bound it",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: pick a value you know is too low and one too high, then take the geometric mean.\n• Ask: a moose: more than $10^{2}$ kg, less than $10^{3}$ kg. Estimate? ($3 \\times 10^{2}$ kg.)\n• Simply: middle on a log scale.",
+   "notes": "• Discuss: pick a value you know is too low and one too high, then take the geometric mean.\n• Ask: a moose: more than 10² kg, less than 10³ kg. Estimate? (3 × 10² kg.)\n• Simply: middle on a log scale.",
    "body": [
     {
      "text": "Find a lower bound $L$ and an upper bound $U$.",
@@ -188,7 +188,7 @@
    "title": "Example 1: solution",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: surface area of a sphere is $\\pi d^2$ (the same as $4\\pi r^2$); depth is the geometric mean. Rounding each step to one figure, as the book does; without rounding you get $1 \\times 10^{21}$ kg. Same order.\n• Ask: why is one figure enough? (The inputs are rough.)\n• Simply: pieces, then multiply.",
+   "notes": "• Discuss: surface area of a sphere is π d² (the same as 4π r²); depth is the geometric mean. Rounding each step to one figure, as the book does; without rounding you get 1 × 10²¹ kg. Same order.\n• Ask: why is one figure enough? (The inputs are rough.)\n• Simply: pieces, then multiply.",
    "body": [
     {
      "eq": "A = \\pi d^2 \\approx 3 \\times 10^{14}\\;\\mathrm{m^2}, \\quad D \\approx 3 \\times 10^{3}\\;\\mathrm{m}"
