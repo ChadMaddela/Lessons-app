@@ -19,7 +19,7 @@ def skier() -> dict:
     a1 = s["g"] * math.sin(th)
     a2 = (s["m"] * s["g"] * math.sin(th) - s["f"]) / s["m"]
     return {"m": sf(s["m"], 3), "deg": g(s["deg"]), "f": sf(s["f"], 3), "g": sf(s["g"], 3), "a1": sf(a1, 3),
-            "wx": sf(s["m"] * s["g"] * math.sin(th), 3), "a2": sf(a2, 3)}
+            "wx": sf(s["m"] * s["g"] * math.sin(th), 4), "a2": sf(a2, 3)}
 
 
 def hanging() -> dict:
@@ -44,7 +44,7 @@ def safe() -> dict:
     s = data(5)["safe"]
     wx = s["m"] * s["g"] * math.sin(math.radians(s["deg"]))
     return {"F": f"{s['F']:,}", "Fp": g(s["F"]), "deg": g(s["deg"]), "m": g(s["m"]), "f": g(s["f"]),
-            "wx": sf(wx, 3), "a1": sf((s["F"] - wx) / s["m"], 3), "a2": sf((s["F"] - wx - s["f"]) / s["m"], 3)}
+            "wx": sf(wx, 4), "a1": sf((s["F"] - wx) / s["m"], 3), "a2": sf((s["F"] - wx - s["f"]) / s["m"], 3)}
 
 
 def spec() -> dict:
@@ -62,7 +62,7 @@ def spec() -> dict:
               ("a surface pushes back, at right angles to itself.", "on a slope, is N bigger or smaller than the "
                "weight? (Smaller.)", "the push of a surface."),
               [T("A surface pushes on a load at right angles to itself.", "c_normal"),
-               T("Flat ground: $N = mg$.", "c_normal"),
+               T("Flat ground, no other up-down forces: $N = mg$.", "c_normal"),
                T("On a slope: $N = mg\\cos\\theta$.", "c_normal"),
                T("Along the slope: $w_x = mg\\sin\\theta$.", "c_normal")], diagram="d_slope"),
         slide("k02", "concepts", "Tension", 3,
@@ -70,8 +70,9 @@ def spec() -> dict:
                f"({h['T']} N.)", "ropes pull along themselves."),
               [T("A rope, cable or chain pulls along its length; it cannot push.", "c_tension"),
                T("Over a smooth pulley the tension keeps its size; only its direction turns.", "c_tension"),
+               T(f"For a {h['m']} kg mass hanging still:"),
                EQ(f"T = mg = ({h['m']})({h['g']}) = {h['T']}\\;\\mathrm{{N}}"),
-               T(f"(For a {h['m']} kg mass hanging still.)")]),
+ ]),
         slide("k03", "concepts", "Springs: Hooke's law", 3,
               ("a spring pulls back toward its relaxed length.", "stretch a spring twice as far: the force? "
                "(Twice as big.)", "stretch more, pull more."),
@@ -154,7 +155,7 @@ def spec() -> dict:
                                      "position."),
                    claim("c_fict", "Real forces have a physical origin and a reaction; fictitious forces appear only in "
                                    "noninertial frames, such as the Coriolis effect.")],
-                  [drawing("d_slope", "incline", "A block on a slope: weight, normal force and the weight's parts.",
+                  [drawing("d_slope", "incline", "A block on a slope: weight and normal force.",
                            theta=30, angle_text="$\\theta$",
                            forces=[["$\\vec{w}$", "weight", 1.0, "red"], ["$\\vec{N}$", "normal", 0.85, "blue"]]),
                    drawing("d_spring", "spring_block", "A stretched spring pulls the block back toward x = 0.",

@@ -126,6 +126,10 @@
      "claim": "c_fall"
     },
     {
+     "text": "On Earth air resistance always acts, so real falls are never pure free fall.",
+     "claim": "c_fall"
+    },
+    {
      "text": "Weight changes with place because $g$ does.",
      "claim": "c_weight"
     }

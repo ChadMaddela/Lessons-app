@@ -46,7 +46,8 @@ def spec() -> dict:
         slide("k01", "concepts", "The third law", 3,
               ("if A pushes B, B pushes A back, equally and oppositely.", "a swimmer pushes the wall back: which way "
                "does she go? (Forward.)", "equal and opposite."),
-              [EQ("\\vec{F}_{AB} = -\\vec{F}_{BA}"),
+              [EQ("\\vec{A}_{21} = -\\vec{A}_{12}"),
+               T("$\\vec{A}_{21}$: the force by block 2 on block 1.", "c_law"),
                T("The two forces are equal in size and opposite in direction.", "c_law"),
                T("They act on different bodies, so they never cancel.", "c_pair")], diagram="d_pair"),
         slide("k02", "concepts", "Pairs all around us", 3,
@@ -56,8 +57,8 @@ def spec() -> dict:
                T("Car tyres push the road back; the road pushes the car forward.", "c_examples"),
                T("A rocket pushes gas back; the gas pushes the rocket forward.", "c_examples")]),
         slide("k03", "concepts", "Choose the system", 3,
-              ("draw a boundary; only forces across it count.", "is the professor's push on the cart an outside "
-               "force for system 1? (No, it is inside.)", "outside forces only."),
+              ("draw a boundary; only forces across it count.", "a push between two parts of one system: does it "
+               "change the system's motion? (No, it is inside.)", "outside forces only."),
               [T("Outside forces cross the boundary of the system.", "c_sys"),
                T("Inside forces come in pairs and cancel.", "c_sys"),
                T("Never put both forces of a pair on one free-body diagram.", "c_sys")]),
@@ -67,7 +68,7 @@ def spec() -> dict:
                "pick the whole group."),
               [T(f"A {p['mp']} kg professor pushes a {p['mc']} kg cart holding {p['me']} kg of equipment."),
                T(f"Her foot pushes back on the floor with {p['F']} N."),
-               T(f"Friction and air resistance total {p['f']} N."),
+               T(f"Friction and air drag on the cart total {p['f']} N."),
                T("Find the acceleration.")]),
         slide("e1b", "example", "Example 1: solution", 3,
               ("system 1 is professor, cart and equipment.", "why don't her hands appear? (Inside force.)",
@@ -104,7 +105,7 @@ def spec() -> dict:
 
         slide("z01", "close", "Summary", 2,
               ("next: common forces.", "do a pair ever cancel? (No, different bodies.)", "equal and opposite."),
-              [T("$\\vec{F}_{AB} = -\\vec{F}_{BA}$."), T("The pair acts on different bodies."),
+              [T("$\\vec{A}_{21} = -\\vec{A}_{12}$: by 2 on 1 equals minus by 1 on 2."), T("The pair acts on different bodies."),
                T("Choose a system; use only outside forces.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the professor is the book's "

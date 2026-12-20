@@ -40,7 +40,7 @@ def four() -> dict:
     L = lambda v: 0.3 + 0.7 * v / big  # noqa: E731  (arrow length grows with the force; schematic)
     return {"m": sf(f["m"], 2), "F1": sf(f["F1"], 3), "deg": g(f["F1_deg"]), "F2": sf(f["F2_down"], 3),
             "F3": sf(f["F3_left"], 2), "F4": sf(f["F4_up"], 2), "fx": sf(fx, 3), "fy": sf(fy, 3),
-            "ax": sf(ax, 3), "ay": sf(ay, 3), "mag": sf(math.hypot(ax, ay), 3), "ang": sf(ang, 3),
+            "ax": sf(ax, 3), "ay": sf(ay, 3), "mag": sf(math.hypot(ax, ay), 3), "ang": sf(ang, 3), "below": sf(360 - ang, 3),
             "book": sf(f["book_mag"], 2),
             "fbd": [["$\\vec{F}_1$", f["F1_deg"], L(f["F1"]), "blue"], ["$\\vec{F}_2$", -90, L(f["F2_down"]), "blue"],
                     ["$\\vec{F}_3$", 180, L(f["F3_left"]), "blue"], ["$\\vec{F}_4$", 90, L(f["F4_up"]), "blue"]]}
@@ -117,8 +117,9 @@ def spec() -> dict:
         slide("e3a", "example", "Example 3: four forces on a particle", 2,
               ("the book's Example 5.7.", "which forces have both x and y parts? (Only F₁.)", "split, then add."),
               [T(f"A {f['m']} kg particle feels four forces:"),
-               T(f"$F_1 = {f['F1']}$ N at {f['deg']}° above +x; $F_2 = {f['F2']}$ N down;"),
-               T(f"$F_3 = {f['F3']}$ N left; $F_4 = {f['F4']}$ N up."),
+               T(f"$F_1 = {f['F1']}$ N at {f['deg']}° above +x."),
+               T(f"$F_2 = {f['F2']}$ N down; $F_3 = {f['F3']}$ N left."),
+               T(f"$F_4 = {f['F4']}$ N up."),
                T("Find its acceleration.")], diagram="d_four"),
         slide("e3b", "example", "Example 3: solution", 4,
               (f"unrounded parts give {f['mag']} m/s²; the book rounds the parts first and prints {f['book']}.",
@@ -128,7 +129,7 @@ def spec() -> dict:
                EQ(f"a_y = \\frac{{{f['F1']}\\sin {f['deg']}^\\circ + {f['F4']} - {f['F2']}}}{{{f['m']}}} = {f['ay']}"
                   "\\;\\mathrm{m/s^2}"),
                EQ(f"a = {f['mag']}\\;\\mathrm{{m/s^2}}, \\quad {f['ang']}^\\circ", answer=True),
-               T("The angle is measured from +x.")], diagram="d_four"),
+               T(f"That is {f['below']}° below +x.")], diagram="d_four"),
 
         slide("y01", "example", "Your turn: kicking a ball", 2,
               ("the book's Example 5.5.", "which way does the force point? (Along a.)", "F = ma, per part."),

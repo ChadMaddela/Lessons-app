@@ -56,7 +56,7 @@ def spec() -> dict:
                T("A box at rest on a table: weight down, normal force up.", "c_fbd")], diagram="d_box"),
         slide("k04", "concepts", "The newton", 2,
               ("a stretched spring gives a standard force; a spring scale uses this.", "about how heavy is a small "
-               "apple? (About 1 N.)", "1 N moves 1 kg at 1 m/s²."),
+               "apple? (About 1 N.)", "1 N gives 1 kg an acceleration of 1 m/s²."),
               [EQ("1\\;\\mathrm{N} = 1\\;\\mathrm{kg}\\cdot\\mathrm{m/s^2}"),
                T("A spring stretched a set amount gives a standard force.", "c_unit"),
                T("A small apple weighs about 1 N.", "c_unit")]),

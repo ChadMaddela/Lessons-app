@@ -82,7 +82,7 @@
      "claim": "c_normal"
     },
     {
-     "text": "Flat ground: $N = mg$.",
+     "text": "Flat ground, no other up-down forces: $N = mg$.",
      "claim": "c_normal"
     },
     {
@@ -113,10 +113,10 @@
      "claim": "c_tension"
     },
     {
-     "eq": "T = mg = (5.00)(9.80) = 49.0\\;\\mathrm{N}"
+     "text": "For a 5.00 kg mass hanging still:"
     },
     {
-     "text": "(For a 5.00 kg mass hanging still.)"
+     "eq": "T = mg = (5.00)(9.80) = 49.0\\;\\mathrm{N}"
     }
    ]
   },
@@ -207,7 +207,7 @@
      "text": "(b) With friction:"
     },
     {
-     "eq": "a =\\frac{mg\\sin\\theta - f}{m} = \\frac{248 - 45.0}{60.0}"
+     "eq": "a =\\frac{mg\\sin\\theta - f}{m} = \\frac{248.5 - 45.0}{60.0}"
     },
     {
      "eq": "a = 3.39\\;\\mathrm{m/s^2}",
@@ -291,14 +291,14 @@
    "notes": "• Discuss: net force along the ramp, over the mass.\n• Ask: what if the push were less than mg sin θ? (It would slide back.)\n• Simply: along the ramp.",
    "body": [
     {
-     "eq": "mg\\sin\\theta = 716\\;\\mathrm{N}"
+     "eq": "mg\\sin\\theta = 716.3\\;\\mathrm{N}"
     },
     {
-     "eq": "(a)\\;\\; a = \\frac{1150 - 716}{250} = 1.73\\;\\mathrm{m/s^2}",
+     "eq": "(a)\\;\\; a = \\frac{1150 - 716.3}{250} = 1.73\\;\\mathrm{m/s^2}",
      "answer": true
     },
     {
-     "eq": "(b)\\;\\; a = \\frac{1150 - 716 - 120}{250} = 1.25\\;\\mathrm{m/s^2}",
+     "eq": "(b)\\;\\; a = \\frac{1150 - 716.3 - 120}{250} = 1.25\\;\\mathrm{m/s^2}",
      "answer": true
     }
    ]
@@ -372,7 +372,7 @@
   {
    "id": "d_slope",
    "kind": "concept:incline",
-   "caption": "A block on a slope: weight, normal force and the weight's parts.",
+   "caption": "A block on a slope: weight and normal force.",
    "params": {
     "theta": 30,
     "angle_text": "$\\theta$",

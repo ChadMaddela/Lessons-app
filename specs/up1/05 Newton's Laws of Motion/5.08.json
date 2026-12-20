@@ -82,6 +82,10 @@
      "claim": "c_steps"
     },
     {
+     "text": "Friction points against the motion, or the slide it would make.",
+     "claim": "c_out"
+    },
+    {
      "text": "3. If useful, replace forces by their x and y parts.",
      "claim": "c_steps"
     },
@@ -109,10 +113,6 @@
     },
     {
      "text": "Never both forces of a third-law pair.",
-     "claim": "c_out"
-    },
-    {
-     "text": "Friction opposes the motion, or the slide it would make.",
      "claim": "c_out"
     }
    ]
@@ -220,7 +220,7 @@
      "eq": "\\vec{A}_{21} = -\\vec{A}_{12}"
     }
    ],
-   "diagram": "d_pairs"
+   "diagram": "d_pairs_fbd"
   },
   {
    "id": "e3a",
@@ -257,7 +257,7 @@
      "text": "The same $T$ acts on both blocks."
     }
    ],
-   "diagram": "d_tp2"
+   "diagram": "d_tp_fbd"
   },
   {
    "id": "y01",
@@ -274,7 +274,7 @@
      "text": "A rope over a pulley at the top joins them."
     },
     {
-     "text": "Draw a free-body diagram for each cart, with axes along its ramp."
+     "text": "Ignore friction. Draw a free-body diagram for each cart, with axes along its ramp."
     }
    ]
   },
@@ -362,7 +362,7 @@
      [
       "$\\vec{P}$",
       30,
-      0.6,
+      0.4,
       "blue"
      ],
      [
@@ -405,11 +405,105 @@
    "params": {}
   },
   {
-   "id": "d_tp2",
-   "kind": "concept:table_pulley",
-   "caption": "The same tension acts on both blocks.",
+   "id": "d_tp_fbd",
+   "kind": "concept:fbd_pair",
+   "caption": "Free-body diagrams: block 1 (left) and block 2 (right).",
    "params": {
-    "forces": true
+    "left": [
+     [
+      "$\\vec{N}$",
+      90,
+      0.8,
+      "blue"
+     ],
+     [
+      "$m_1\\vec{g}$",
+      -90,
+      0.8,
+      "red"
+     ],
+     [
+      "$\\vec{T}$",
+      0,
+      0.6,
+      "blue"
+     ]
+    ],
+    "right": [
+     [
+      "$\\vec{T}$",
+      90,
+      0.6,
+      "blue"
+     ],
+     [
+      "$m_2\\vec{g}$",
+      -90,
+      0.9,
+      "red"
+     ]
+    ],
+    "names": [
+     "1",
+     "2"
+    ]
+   }
+  },
+  {
+   "id": "d_pairs_fbd",
+   "kind": "concept:fbd_pair",
+   "caption": "Free-body diagrams: block 1 (left) and block 2 (right).",
+   "params": {
+    "left": [
+     [
+      "$\\vec{F}$",
+      0,
+      0.9,
+      "red"
+     ],
+     [
+      "$\\vec{A}_{21}$",
+      180,
+      0.6,
+      "blue"
+     ],
+     [
+      "$\\vec{N}_1$",
+      90,
+      0.6,
+      "blue"
+     ],
+     [
+      "$\\vec{w}_1$",
+      -90,
+      0.6,
+      "red"
+     ]
+    ],
+    "right": [
+     [
+      "$\\vec{A}_{12}$",
+      0,
+      0.6,
+      "blue"
+     ],
+     [
+      "$\\vec{N}_2$",
+      90,
+      0.9,
+      "blue"
+     ],
+     [
+      "$\\vec{w}_2$",
+      -90,
+      0.9,
+      "red"
+     ]
+    ],
+    "names": [
+     "1",
+     "2"
+    ]
    }
   },
   {

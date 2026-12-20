@@ -150,7 +150,7 @@
    "title": "The newton",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: a stretched spring gives a standard force; a spring scale uses this.\n• Ask: about how heavy is a small apple? (About 1 N.)\n• Simply: 1 N moves 1 kg at 1 m/s².",
+   "notes": "• Discuss: a stretched spring gives a standard force; a spring scale uses this.\n• Ask: about how heavy is a small apple? (About 1 N.)\n• Simply: 1 N gives 1 kg an acceleration of 1 m/s².",
    "body": [
     {
      "eq": "1\\;\\mathrm{N} = 1\\;\\mathrm{kg}\\cdot\\mathrm{m/s^2}"

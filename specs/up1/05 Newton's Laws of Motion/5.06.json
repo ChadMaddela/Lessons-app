@@ -75,7 +75,11 @@
    "notes": "• Discuss: if A pushes B, B pushes A back, equally and oppositely.\n• Ask: a swimmer pushes the wall back: which way does she go? (Forward.)\n• Simply: equal and opposite.",
    "body": [
     {
-     "eq": "\\vec{F}_{AB} = -\\vec{F}_{BA}"
+     "eq": "\\vec{A}_{21} = -\\vec{A}_{12}"
+    },
+    {
+     "text": "$\\vec{A}_{21}$: the force by block 2 on block 1.",
+     "claim": "c_law"
     },
     {
      "text": "The two forces are equal in size and opposite in direction.",
@@ -116,7 +120,7 @@
    "title": "Choose the system",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: draw a boundary; only forces across it count.\n• Ask: is the professor's push on the cart an outside force for system 1? (No, it is inside.)\n• Simply: outside forces only.",
+   "notes": "• Discuss: draw a boundary; only forces across it count.\n• Ask: a push between two parts of one system: does it change the system's motion? (No, it is inside.)\n• Simply: outside forces only.",
    "body": [
     {
      "text": "Outside forces cross the boundary of the system.",
@@ -147,7 +151,7 @@
      "text": "Her foot pushes back on the floor with 150 N."
     },
     {
-     "text": "Friction and air resistance total 24.0 N."
+     "text": "Friction and air drag on the cart total 24.0 N."
     },
     {
      "text": "Find the acceleration."
@@ -263,7 +267,7 @@
    "notes": "• Discuss: next: common forces.\n• Ask: do a pair ever cancel? (No, different bodies.)\n• Simply: equal and opposite.",
    "body": [
     {
-     "text": "$\\vec{F}_{AB} = -\\vec{F}_{BA}$."
+     "text": "$\\vec{A}_{21} = -\\vec{A}_{12}$: by 2 on 1 equals minus by 1 on 2."
     },
     {
      "text": "The pair acts on different bodies."

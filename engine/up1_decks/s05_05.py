@@ -57,6 +57,7 @@ def spec() -> dict:
                "station? (Yes, almost as much as here.)", "falling, not weightless."),
               [T("Free fall: gravity is the only force acting.", "c_fall"),
                T("'Weightless' astronauts are in free fall, not free of gravity.", "c_fall"),
+               T("On Earth air resistance always acts, so real falls are never pure free fall.", "c_fall"),
                T("Weight changes with place because $g$ does.", "c_weight")]),
 
         slide("e1a", "example", "Example 1: Earth and Moon", 2,

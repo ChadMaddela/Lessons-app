@@ -132,17 +132,34 @@ def contact(box: d.Box, stem: Path, left: str = "$m_1$", right: str = "$m_2$", p
     gap = 0.9 if pairs else 0.0
     x1 = w / 2 - 0.5 - gap / 2
     cv.ax.add_patch(Rectangle((x1 - 0.8, 0), 0.8, 0.8, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=3))
-    cv.label((x1 - 0.4, 0.55 if pairs else 0.4), left, LABEL_PT)
+    cv.label((x1 - 0.4, 0.4), left, LABEL_PT)
     x2 = x1 + gap
     cv.ax.add_patch(Rectangle((x2, 0), 1.3, 1.3, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=3))
-    cv.label((x2 + 0.65, 0.85 if pairs else 0.65), right, LABEL_PT)
+    cv.label((x2 + 0.65, 0.65), right, LABEL_PT)
     _arrow(cv, (x1 - 1.9, 0.4), (x1 - 0.85, 0.4), d.CARDINAL)
     cv.label((x1 - 1.4, 0.7), push, LABEL_PT, d.CARDINAL)
-    if pairs:
-        _arrow(cv, (x1, 0.2), (x1 - 0.6, 0.2), d.BLUE)
-        cv.label((x1 + 0.45, 0.2), "$\\vec{A}_{21}$", LABEL_PT, d.BLUE)
-        _arrow(cv, (x2, 0.2), (x2 + 0.6, 0.2), d.BLUE)
-        cv.label((x2 + 0.98, 0.25),"$\\vec{A}_{12}$", LABEL_PT, d.BLUE)
+    if pairs:  # each contact force drawn just above the block it acts on, labelled above its own arrow
+        _arrow(cv, (x1, 1.0), (x1 - 0.7, 1.0), d.BLUE)
+        cv.label((x1 - 0.35, 1.3), "$\\vec{A}_{21}$", LABEL_PT, d.BLUE)
+        _arrow(cv, (x2, 1.5), (x2 + 0.7, 1.5), d.BLUE)
+        cv.label((x2 + 0.35, 1.8), "$\\vec{A}_{12}$", LABEL_PT, d.BLUE)
+    return cv.save(stem)
+
+
+def fbd_pair(box: d.Box, stem: Path, left: list | None = None, right: list | None = None,
+             names: list | None = None) -> tuple[Path, Path]:
+    """Two free-body diagrams side by side, one per object. left/right = [[label, angle_deg, length, colour], ...];
+    names = [left name, right name] written under each dot."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, h / 2))
+    unit = min(w / 4 - 0.45, h / 2 - 0.6)
+    for k, forces in enumerate((left or [], right or [])):
+        o = (w * (0.25 + 0.5 * k), 0.0)
+        _force_set(cv, o, forces, unit)
+        cv.ax.plot([o[0]], [o[1]], "o", color=c(d.INK), ms=7, zorder=6)
+        if names:
+            cv.label((o[0] - 0.35, o[1] - 0.3), names[k], LABEL_PT, d.INK, ha="right")
+    cv.line((w / 2, -h / 2 + 0.3), (w / 2, h / 2 - 0.3), d.GRAPHITE, 0.6, dashed=True)
     return cv.save(stem)
 
 
@@ -233,4 +250,4 @@ def spring_block(box: d.Box, stem: Path, stretch: float = 0.0) -> tuple[Path, Pa
 
 
 DRAWERS = {"fbd": fbd, "incline": incline, "contact": contact, "table_pulley": table_pulley,
-           "tightrope": tightrope, "spring_block": spring_block}
+           "tightrope": tightrope, "spring_block": spring_block, "fbd_pair": fbd_pair}

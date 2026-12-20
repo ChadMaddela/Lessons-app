@@ -235,10 +235,13 @@
      "text": "A 4.0 kg particle feels four forces:"
     },
     {
-     "text": "$F_1 = 10.0$ N at 30° above +x; $F_2 = 40.0$ N down;"
+     "text": "$F_1 = 10.0$ N at 30° above +x."
     },
     {
-     "text": "$F_3 = 5.0$ N left; $F_4 = 2.0$ N up."
+     "text": "$F_2 = 40.0$ N down; $F_3 = 5.0$ N left."
+    },
+    {
+     "text": "$F_4 = 2.0$ N up."
     },
     {
      "text": "Find its acceleration."
@@ -265,7 +268,7 @@
      "answer": true
     },
     {
-     "text": "The angle is measured from +x."
+     "text": "That is 83.7° below +x."
     }
    ],
    "diagram": "d_four"
