@@ -1,0 +1,417 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.7",
+ "title": "Significant Figures",
+ "minutes": 36,
+ "outcomes": [
+  "Determine the correct number of significant figures for the result of a computation.",
+  "Describe the relationship between accuracy, precision, uncertainty and discrepancy.",
+  "Calculate the percent uncertainty of a measurement.",
+  "Determine the uncertainty of the result of a computation."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 18
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Significant Figures",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a calculator shows 4.523893...; how many of those digits are real?\n• Ask: would you trust 8 digits from a ruler? (No.)\n• Simply: write only digits you can trust."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: every measurement has some doubt; we learn to show how much.\n• Ask: is any measurement exact? (No.)\n• Simply: show how sure you are.",
+   "body": [
+    {
+     "text": "Round a result to the right number of significant figures."
+    },
+    {
+     "text": "Tell apart accuracy, precision, uncertainty and discrepancy."
+    },
+    {
+     "text": "Find the percent uncertainty of a measurement and of a result."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Accuracy and precision",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: accuracy: close to the true value. Precision: repeated results agree with each other.\n• Ask: can you be precise but wrong? (Yes: right side picture.)\n• Simply: accurate = on target; precise = tight.",
+   "body": [
+    {
+     "text": "Accuracy: how close a measurement is to the accepted value.",
+     "claim": "c_acc"
+    },
+    {
+     "text": "Precision: how closely repeated measurements agree.",
+     "claim": "c_acc"
+    },
+    {
+     "text": "You can have one without the other.",
+     "claim": "c_acc"
+    }
+   ],
+   "diagram": "d_targets"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Uncertainty and discrepancy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: uncertainty describes precision; discrepancy describes accuracy.\n• Ask: what makes a measurement uncertain? (The tool, the person, the object.)\n• Simply: ± shows the doubt.",
+   "body": [
+    {
+     "text": "Write a measurement as $A \\pm \\delta A$; $\\delta A$ is the uncertainty.",
+     "claim": "c_unc"
+    },
+    {
+     "text": "Discrepancy: measured value minus accepted value.",
+     "claim": "c_unc"
+    },
+    {
+     "text": "Causes: limits of the tool, skill of the user, irregular objects.",
+     "claim": "c_unc"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Percent uncertainty",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: percent uncertainty compares the doubt with the size of the value.\n• Ask: is ±1 cm big? (On 2 cm, yes; on 100 m, no.)\n• Simply: doubt ÷ value × 100.",
+   "body": [
+    {
+     "eq": "\\text{percent uncertainty} = \\frac{\\delta A}{A} \\times 100\\%"
+    },
+    {
+     "text": "When you multiply or divide, add the percent uncertainties.",
+     "claim": "c_pct"
+    },
+    {
+     "text": "4.00 m (±2%) × 3.00 m (±1%) = 12.0 m² (±3%), that is ±0.4 m².",
+     "claim": "c_pct"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Counting significant figures",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the last digit written is the first one you are unsure of.\n• Ask: is 1300 two or four figures? (Unclear: write it in powers of ten.)\n• Simply: zeros at the front never count.",
+   "body": [
+    {
+     "text": "All non-zero digits count; zeros between them count.",
+     "claim": "c_count"
+    },
+    {
+     "text": "Leading zeros do not: 0.053 has 2; 10.053 has 5.",
+     "claim": "c_count"
+    },
+    {
+     "text": "Trailing zeros are unclear (1300): use $1.3 \\times 10^{3}$ or $1.300 \\times 10^{3}$.",
+     "claim": "c_count"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Rules for calculations",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: multiplying: area of a circle with r = 1.2 m gives 4.5239 m² on a calculator, but only 2 figures count.\n• Ask: which rule is for adding? (Fewest decimal places.)\n• Simply: × ÷ figures; + − decimal places.",
+   "body": [
+    {
+     "text": "Multiply or divide: keep the fewest significant figures.",
+     "claim": "c_rules"
+    },
+    {
+     "text": "$A = \\pi r^2$ with $r = 1.2$ m gives $A = 4.5$ m².",
+     "claim": "c_rules"
+    },
+    {
+     "text": "Add or subtract: keep the fewest decimal places.",
+     "claim": "c_rules"
+    },
+    {
+     "text": "Exact numbers (the 2 in $2\\pi r$) do not limit the answer.",
+     "claim": "c_rules"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a bag of apples",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 1.7.1.\n• Ask: what do we need first? (Average and spread.)\n• Simply: doubt ÷ value × 100.",
+   "body": [
+    {
+     "text": "A \"5 lb\" bag of apples weighs 4.8, 5.3, 4.9, 5.4 lb on four weeks."
+    },
+    {
+     "text": "The weight is $5.1 \\pm 0.3$ lb. Find the percent uncertainty."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the spread is half the range of the four weights: ±0.3 lb.\n• Ask: does the unit survive? (No: percent is unitless.)\n• Simply: small spread, small percent.",
+   "body": [
+    {
+     "eq": "\\frac{0.3\\;\\mathrm{lb}}{5.1\\;\\mathrm{lb}} \\times 100\\% = 5.9\\% \\approx 6\\%",
+     "answer": true
+    },
+    {
+     "text": "So the bag weighs 5.1 lb ± 6%."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: adding masses",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's grocery example.\n• Ask: which number has the fewest decimal places?\n• Simply: line up the decimal points.",
+   "body": [
+    {
+     "text": "You buy 7.56 kg of potatoes, give away 6.052 kg, then buy 13.7 kg more."
+    },
+    {
+     "text": "How much do you have, to the right precision?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: 13.7 kg is known only to 1 decimal place, so the answer can be no better.\n• Ask: why not keep all the digits? (They are not trustworthy.)\n• Simply: fewest decimal places wins.",
+   "body": [
+    {
+     "eq": "7.56 - 6.052 + 13.7 = 15.208\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "m = 15.2\\;\\mathrm{kg}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: area of a board",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: multiply, then two uncertainty questions.\n• Ask: which rule gives the figures? (Fewest figures.)\n• Simply: multiply, add percents.",
+   "body": [
+    {
+     "text": "A board is 12.5 cm ± 0.1 cm long and 4.0 cm ± 0.1 cm wide."
+    },
+    {
+     "text": "Find its area with the right figures, the percent uncertainty and the uncertainty in cm²."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: percents: 0.8% and 2.5%; 4.0 has 2 figures.\n• Ask: which measurement causes most of the doubt? (The width.)\n• Simply: percents add.",
+   "body": [
+    {
+     "eq": "A = 12.5 \\times 4.0 = 5.0 \\times 10^{1}\\;\\mathrm{cm^2}",
+     "answer": true
+    },
+    {
+     "eq": "0.8\\% + 2.5\\% = 3.3\\%, \\quad \\delta A \\approx 2\\;\\mathrm{cm^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 1.8: a method for solving problems.\n• Ask: accurate or precise: which is \"on target\"? (Accurate.)\n• Simply: write only digits you trust.",
+   "body": [
+    {
+     "text": "Accuracy: near the true value. Precision: repeatable."
+    },
+    {
+     "text": "Percent uncertainty $= \\delta A / A \\times 100\\%$; add percents when multiplying."
+    },
+    {
+     "text": "× and ÷: fewest significant figures."
+    },
+    {
+     "text": "+ and −: fewest decimal places."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawing are our own, from the LibreTexts copy (CC BY 4.0); Examples 1-2 are the book's Example 1.7.1 and its grocery example.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_acc",
+   "text": "Accuracy is closeness to the accepted value; precision is agreement among repeated measurements.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_unc",
+   "text": "Uncertainty quantifies precision; discrepancy (measured minus accepted value) quantifies accuracy.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_pct",
+   "text": "Percent uncertainty is dA/A x 100%; for products and quotients the percent uncertainties add.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_count",
+   "text": "Zeros are significant except when they serve only as placeholders.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rules",
+   "text": "Multiplication and division keep the fewest significant figures; addition and subtraction keep the fewest decimal places; exact numbers do not limit.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_targets",
+   "kind": "concept:targets",
+   "caption": "Accurate but not precise, and precise but not accurate.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 1.7, significant figures",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/07%3A_Significant_Figures",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

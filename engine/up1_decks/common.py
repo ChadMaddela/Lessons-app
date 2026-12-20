@@ -23,7 +23,7 @@ SECTION_REF = "up1_section"
 
 def data(chapter: int) -> dict:
     """Book values (moduli, strengths, conversions) for a chapter, stored with their source in assets/up1/data."""
-    return json.loads((DATA / f"ch{chapter}.json").read_text(encoding="utf-8"))
+    return json.loads((DATA / f"ch{chapter:02d}.json").read_text(encoding="utf-8"))
 
 
 def sf(v: float, digits: int = 3) -> str:
@@ -40,9 +40,14 @@ def sci(v: float, digits: int = 3) -> str:
     """LaTeX scientific notation with `digits` significant figures, e.g. 1.80 \\times 10^{8}."""
     exp = math.floor(math.log10(abs(v)))
     mant = sf(v / 10 ** exp, digits)
-    if mant.startswith("10"):  # rounding carried into the next power, e.g. 9.996 -> 10.0
-        exp, mant = exp + 1, sf(v / 10 ** (exp + 1), digits)
+    if mant.startswith("10"):  # rounding carried into the next power, e.g. 9.996 -> 1.00 x 10^(exp+1)
+        exp, mant = exp + 1, "1" + ("." + "0" * (digits - 1) if digits > 1 else "")
     return mant if exp == 0 else f"{mant} \\times 10^{{{exp}}}"
+
+
+def p10(v: float) -> str:
+    """The order of magnitude of v as LaTeX: the power of ten nearest on a log scale, 800 -> "10^{3}"."""
+    return f"10^{{{round(math.log10(abs(v)))}}}"
 
 
 def number(section_id: str) -> str:
@@ -56,7 +61,7 @@ def course() -> dict:
 
 
 PROPER_NOUNS = {"Newton", "Earth", "Kepler", "Einstein", "Moon", "Sun", "Hooke", "Pascal", "Archimedes",
-                "Bernoulli", "Poiseuille", "Coulomb", "Doppler", "Carnot"}
+                "Bernoulli", "Poiseuille", "Coulomb", "Doppler", "Carnot", "Fermi", "SI"}
 
 
 def sentence_case(title: str) -> str:

@@ -1,17 +1,23 @@
-"""University Physics Vol. 1 section decks: one module per section, named sCC_SS (e.g. s12_02 for 12.02)."""
+"""University Physics Vol. 1 section decks: one module per section, named sCC_SS (e.g. s12_02 for 12.02).
+Every module in this package with that name pattern is registered; each must define ID, TITLE and spec()."""
 
 from __future__ import annotations
 
-from engine.up1_decks import (s12_02, s12_03, s12_04, s12_05, s12_06, s13_02, s13_03, s13_04, s13_05, s13_06,
-                              s13_07, s13_08, s14_02, s14_03, s14_04, s14_05, s14_06, s14_07, s14_08, s14_09)
+import importlib
+import pkgutil
+import re
 
-SECTIONS = {m.ID: m for m in (s12_02, s12_03, s12_04, s12_05, s12_06, s13_02, s13_03, s13_04, s13_05, s13_06,
-                              s13_07, s13_08, s14_02, s14_03, s14_04, s14_05, s14_06, s14_07, s14_08, s14_09)}
+_NAME = re.compile(r"s\d\d_\d\d")
+SECTIONS = {}
+for _info in pkgutil.iter_modules(__path__):
+    if _NAME.fullmatch(_info.name):
+        _mod = importlib.import_module(f"{__name__}.{_info.name}")
+        SECTIONS[_mod.ID] = _mod
 
 
 def available() -> list[str]:
     """Section ids that have a deck module, in book order."""
-    return sorted(SECTIONS)
+    return sorted(SECTIONS, key=lambda i: tuple(int(n) for n in i.split(".")))
 
 
 def spec(section_id: str) -> dict:

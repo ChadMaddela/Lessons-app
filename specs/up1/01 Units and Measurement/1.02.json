@@ -1,0 +1,420 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.2",
+ "title": "The Scope and Scale of Physics",
+ "minutes": 36,
+ "outcomes": [
+  "Describe the scope of physics.",
+  "Calculate the order of magnitude of a quantity.",
+  "Compare measurable length, mass and timescales.",
+  "Describe the relationships among models, theories and laws."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 21
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "The Scope and Scale of Physics",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: physics explains everything from a phone's GPS to the stars.\n• Ask: what do you think physics studies? (Matter, energy, motion.)\n• Simply: physics = how nature works."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: this lesson is about size: how small and how big things get.\n• Ask: what is the biggest thing you know?\n• Simply: physics works at every size.",
+   "body": [
+    {
+     "text": "Describe what physics covers."
+    },
+    {
+     "text": "Find the order of magnitude of a number."
+    },
+    {
+     "text": "Compare lengths, masses and times across nature."
+    },
+    {
+     "text": "Tell apart a model, a theory and a law."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What physics studies",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: physics looks for the few rules behind everything: motion, heat, light, electricity, atoms.\n• Ask: where is physics in a phone? (Battery, screen, GPS, camera.)\n• Simply: a few rules explain a lot.",
+   "body": [
+    {
+     "text": "Physics studies matter, energy, and how they interact.",
+     "claim": "c_scope"
+    },
+    {
+     "text": "The same laws hold for atoms, people, planets and galaxies.",
+     "claim": "c_scope"
+    },
+    {
+     "text": "Example: energy is conserved in food, batteries and engines alike.",
+     "claim": "c_scope"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Order of magnitude",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: we often care only about the power of ten, not the exact number.\n• Ask: is a person closer to 1 m or 10 m tall? (1 m.)\n• Simply: order of magnitude = nearest power of ten.",
+   "body": [
+    {
+     "text": "The order of magnitude is the power of ten nearest to a number.",
+     "claim": "c_order"
+    },
+    {
+     "text": "Rule: take $\\log_{10}$ of the number and round to a whole number.",
+     "claim": "c_order"
+    },
+    {
+     "text": "Example: $\\log_{10} 800 = 2.90$, so the order is $10^{3}$.",
+     "claim": "c_order"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Practice the rule",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: round on the log, not on the number itself.\n• Ask: why is 800 of order $10^{3}$ and not $10^{2}$? (Its log, 2.90, is nearer 3.)\n• Simply: log, then round.",
+   "body": [
+    {
+     "text": "$0.0021$: $\\log_{10} = -2.68$, order $10^{-3}$."
+    },
+    {
+     "text": "$3600$: $\\log_{10} = 3.56$, order $10^{4}$."
+    },
+    {
+     "text": "Orders let us compare things quickly without exact values.",
+     "claim": "c_order"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "How big and how small?",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: lengths in nature span about 41 powers of ten.\n• Ask: where does a person sit on this ladder? (Near $10^{0}$ m.)\n• Simply: each step up is ten times bigger.",
+   "body": [
+    {
+     "text": "Proton: $10^{-15}$ m. Small child: $10^{0}$ m.",
+     "claim": "c_range"
+    },
+    {
+     "text": "Earth: $10^{7}$ m. Observable universe: $10^{26}$ m.",
+     "claim": "c_range"
+    },
+    {
+     "text": "That is about 41 powers of ten.",
+     "claim": "c_range"
+    }
+   ],
+   "diagram": "d_ladder"
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Masses and times",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the same huge spread shows up for mass and for time.\n• Ask: which is longer: a heartbeat or a nerve signal? (A heartbeat.)\n• Simply: nature works at every scale.",
+   "body": [
+    {
+     "text": "Mass: electron $10^{-30}$ kg, person $10^{2}$ kg, Sun $10^{30}$ kg.",
+     "claim": "c_range"
+    },
+    {
+     "text": "Time: heartbeat $10^{0}$ s, year $10^{7}$ s, age of universe $10^{18}$ s.",
+     "claim": "c_range"
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "section": "concepts",
+   "title": "Models, theories and laws",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: these words have exact meanings in science.\n• Ask: is a theory just a guess? (No: it is tested again and again.)\n• Simply: model = picture, law = pattern.",
+   "body": [
+    {
+     "text": "Model: a simple picture that helps us think, like the atom as a tiny solar system.",
+     "claim": "c_mtl"
+    },
+    {
+     "text": "Theory: a tested explanation backed by many experiments.",
+     "claim": "c_mtl"
+    },
+    {
+     "text": "Law: a short statement of a pattern, often one equation, like $F = ma$.",
+     "claim": "c_mtl"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: atoms across the Sun",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 1.2.1(a), done with orders of magnitude.\n• Ask: guess: thousands, millions, or more? (Far more.)\n• Simply: how many fit = big size ÷ small size.",
+   "body": [
+    {
+     "text": "The Sun is about $10^{9}$ m across; a hydrogen atom is about $10^{-10}$ m."
+    },
+    {
+     "text": "About how many hydrogen atoms fit across the Sun?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: dividing powers of ten: subtract the exponents.\n• Ask: what is 9 minus (−10)? (19.)\n• Simply: big ÷ small.",
+   "body": [
+    {
+     "eq": "N = \\frac{10^{9}\\;\\mathrm{m}}{10^{-10}\\;\\mathrm{m}} = 10^{19}",
+     "answer": true
+    },
+    {
+     "text": "The units cancel: a count has no unit."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: big counts",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same method twice: divide the big by the small.\n• Ask: which answer will be larger? (Try it.)\n• Simply: big ÷ small, subtract exponents.",
+   "body": [
+    {
+     "text": "A bacterium has mass $10^{-15}$ kg; a proton $10^{-27}$ kg. About how many protons?"
+    },
+    {
+     "text": "A day lasts $10^{5}$ s; one computer operation takes $10^{-17}$ s. About how many operations in a day?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: both are huge, but powers of ten keep them easy.\n• Ask: which is bigger? (The operations.)\n• Simply: count = ratio.",
+   "body": [
+    {
+     "eq": "N_p = \\frac{10^{-15}}{10^{-27}} = 10^{12}",
+     "answer": true
+    },
+    {
+     "eq": "N_{op} = \\frac{10^{5}}{10^{-17}} = 10^{22}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 1.3: units and standards.\n• Ask: what is the order of magnitude of 800? ($10^{3}$.)\n• Simply: physics at every size.",
+   "body": [
+    {
+     "text": "Physics finds the few laws behind all of nature."
+    },
+    {
+     "text": "Order of magnitude: round $\\log_{10}$ of the number."
+    },
+    {
+     "text": "Sizes in nature span dozens of powers of ten."
+    },
+    {
+     "text": "Model, theory and law mean different things."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Exercise 1.2.1.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_scope",
+   "text": "Physics studies matter, energy and their interactions at all scales.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_order",
+   "text": "The order of magnitude of a number is the power of ten closest to it on a logarithmic scale.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_range",
+   "text": "Lengths, masses and times in nature span many orders of magnitude.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mtl",
+   "text": "A model is a useful representation; a theory is a tested explanation; a law is a concise description of a pattern.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_ladder",
+   "kind": "concept:scale_ladder",
+   "caption": "Lengths in nature on a powers-of-ten ladder.",
+   "params": {
+    "items": [
+     [
+      "proton",
+      -15
+     ],
+     [
+      "hydrogen atom",
+      -10
+     ],
+     [
+      "child's height",
+      0
+     ],
+     [
+      "Earth's diameter",
+      7
+     ],
+     [
+      "light-year",
+      16
+     ],
+     [
+      "observable universe",
+      26
+     ]
+    ],
+    "unit": "metres"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 1.2, the scope and scale of physics",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/02%3A_The_Scope_and_Scale_of_Physics",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

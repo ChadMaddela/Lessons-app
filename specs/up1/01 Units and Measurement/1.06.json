@@ -1,0 +1,370 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.6",
+ "title": "Estimates and Fermi Calculations",
+ "minutes": 29,
+ "outcomes": [
+  "Estimate the values of physical quantities."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Estimates and Fermi Calculations",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: how many litres of water does your city use in a day? Nobody told you, but you can get close.\n• Ask: how would you start? (Break it into pieces.)\n• Simply: a good estimate beats a wild guess."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: estimating is a skill engineers use every day.\n• Ask: when is a rough answer enough? (Planning, checks.)\n• Simply: reason your way to a number.",
+   "body": [
+    {
+     "text": "Estimate the values of physical quantities."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What an estimate is",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: an estimate uses what you know plus reasoning; a guess uses nothing.\n• Ask: how tall is your classroom? (About 3 m: think of a door.)\n• Simply: reason, do not guess.",
+   "body": [
+    {
+     "text": "An estimate is a rough value built from experience and physics.",
+     "claim": "c_est"
+    },
+    {
+     "text": "One significant figure is enough.",
+     "claim": "c_est"
+    },
+    {
+     "text": "The goal is the right power of ten.",
+     "claim": "c_est"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Build big from small",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: break a hard quantity into easy pieces you can picture.\n• Ask: how long is a hallway? (Count steps of about 1 m.)\n• Simply: pieces you know.",
+   "body": [
+    {
+     "text": "Get big lengths from small ones you know.",
+     "claim": "c_tools"
+    },
+    {
+     "text": "Get areas and volumes from lengths with simple shapes: box, sphere.",
+     "claim": "c_tools"
+    },
+    {
+     "text": "Get masses from volume times density: $M = \\rho V$.",
+     "claim": "c_tools"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Densities worth remembering",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: three numbers cover most everyday materials.\n• Ask: is a rock denser than water? (Yes, a few times.)\n• Simply: remember three powers of ten.",
+   "body": [
+    {
+     "text": "Air: about 1 kg/m³.",
+     "claim": "c_rho"
+    },
+    {
+     "text": "Water: about $10^{3}$ kg/m³.",
+     "claim": "c_rho"
+    },
+    {
+     "text": "Densest everyday solids: about $10^{4}$ kg/m³.",
+     "claim": "c_rho"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "If stuck, bound it",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: pick a value you know is too low and one too high, then take the geometric mean.\n• Ask: a moose: more than $10^{2}$ kg, less than $10^{3}$ kg. Estimate? ($3 \\times 10^{2}$ kg.)\n• Simply: middle on a log scale.",
+   "body": [
+    {
+     "text": "Find a lower bound $L$ and an upper bound $U$.",
+     "claim": "c_bound"
+    },
+    {
+     "eq": "\\text{estimate} = \\sqrt{L\\,U}"
+    },
+    {
+     "text": "Moose: $\\sqrt{10^{2} \\times 10^{3}} \\approx 3 \\times 10^{2}$ kg.",
+     "claim": "c_bound"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Check it makes sense",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: compare your answer with something you know.\n• Ask: would a person of ten tonnes make sense? (No: check again.)\n• Simply: does it look right?",
+   "body": [
+    {
+     "text": "Compare with known values.",
+     "claim": "c_check"
+    },
+    {
+     "text": "Check units, arithmetic and logic.",
+     "claim": "c_check"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: mass of the oceans",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 1.6.1.\n• Ask: what pieces do we need? (Area, depth, density.)\n• Simply: mass = density × area × depth.",
+   "body": [
+    {
+     "text": "Earth is about $10^{7}$ m across; treat it as a sphere covered by ocean."
+    },
+    {
+     "text": "Ocean depth: more than $10^{3}$ m, less than $10^{4}$ m. Water: $10^{3}$ kg/m³."
+    },
+    {
+     "text": "Estimate the mass of Earth's oceans."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: surface area of a sphere is $\\pi d^2$; depth is the geometric mean. The book rounds every step and gets $9 \\times 10^{20}$ kg; both give $10^{21}$ kg. A measured value is $1.4 \\times 10^{21}$ kg.\n• Ask: why is one figure enough? (The inputs are rough.)\n• Simply: pieces, then multiply.",
+   "body": [
+    {
+     "eq": "A = \\pi d^2 \\approx 3 \\times 10^{14}\\;\\mathrm{m^2}, \\quad D \\approx 3 \\times 10^{3}\\;\\mathrm{m}"
+    },
+    {
+     "eq": "V = AD \\approx 1 \\times 10^{18}\\;\\mathrm{m^3}"
+    },
+    {
+     "eq": "M = \\rho V \\approx 1 \\times 10^{21}\\;\\mathrm{kg}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: height of the air",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 1.6.1.\n• Ask: is the air really the same density all the way up? (No.)\n• Simply: volume ÷ area = height.",
+   "body": [
+    {
+     "text": "The atmosphere has mass about $10^{19}$ kg. Take its density as 1 kg/m³."
+    },
+    {
+     "text": "Earth's surface area is about $3 \\times 10^{14}$ m². Estimate the height of the atmosphere."
+    },
+    {
+     "text": "Is your answer too low or too high?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: about 30 km. Real air thins out with height, so it reaches higher: an underestimate.\n• Ask: where is most of the air? (Near the ground.)\n• Simply: volume ÷ area.",
+   "body": [
+    {
+     "eq": "V = \\frac{M}{\\rho} = 10^{19}\\;\\mathrm{m^3}"
+    },
+    {
+     "eq": "h = \\frac{V}{A} \\approx 3 \\times 10^{4}\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "An underestimate: the air gets thinner with height, so it spreads higher."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 1.7: significant figures.\n• Ask: what is the geometric mean of 1 and 100? (10.)\n• Simply: reason to the right power of ten.",
+   "body": [
+    {
+     "text": "Estimates use knowledge and reasoning, not guessing."
+    },
+    {
+     "text": "Build big quantities from small known pieces; $M = \\rho V$."
+    },
+    {
+     "text": "Bound it: $\\sqrt{LU}$."
+    },
+    {
+     "text": "One significant figure; then sanity-check."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); Example 1 is the book's Example 1.6.1.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_est",
+   "text": "Estimation uses experience and sound physical reasoning to get a rough value; one significant figure is fine.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_tools",
+   "text": "Strategies: get big lengths from smaller ones, areas and volumes from lengths, and masses from volumes and densities.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rho",
+   "text": "Typical densities: air about 1 kg/m3, water about 10^3 kg/m3, dense solids about 10^4 kg/m3.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_bound",
+   "text": "When stuck, bound the value and use the geometric mean of the bounds.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_check",
+   "text": "Check an estimate against known quantities, and check units, arithmetic and logic.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 1.6, estimates and Fermi calculations",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/06%3A_Estimates_and_Fermi_Calculations",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

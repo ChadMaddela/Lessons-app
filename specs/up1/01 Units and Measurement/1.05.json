@@ -1,0 +1,377 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.5",
+ "title": "Dimensional Analysis",
+ "minutes": 31,
+ "outcomes": [
+  "Find the dimensions of a mathematical expression involving physical quantities.",
+  "Determine whether an equation involving physical quantities is dimensionally consistent."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 12
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Dimensional Analysis",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: you forget a formula: was it $\\pi r^2$ or $2\\pi r$?\n• Ask: is there a way to check without a book? (Yes: dimensions.)\n• Simply: units can check your algebra."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a quick check that catches many algebra mistakes.\n• Ask: what does \"dimension\" mean to you?\n• Simply: length, mass, time.",
+   "body": [
+    {
+     "text": "Find the dimensions of an expression."
+    },
+    {
+     "text": "Decide whether an equation is dimensionally consistent."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What a dimension is",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a dimension says what kind of quantity it is, not which unit.\n• Ask: metres, feet and miles: same dimension? (Yes, length.)\n• Simply: dimension = kind of quantity.",
+   "body": [
+    {
+     "text": "Length L, mass M, time T (plus current, temperature, amount and light).",
+     "claim": "c_dim"
+    },
+    {
+     "text": "We write the dimension of $x$ as $[x]$.",
+     "claim": "c_dim"
+    },
+    {
+     "text": "Metres, feet and miles all have dimension L.",
+     "claim": "c_dim"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Dimensions of common quantities",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: build the dimension from the definition: speed is length over time.\n• Ask: what is the dimension of acceleration? (Speed over time.)\n• Simply: follow the definition.",
+   "body": [
+    {
+     "text": "Area $\\mathrm{L}^{2}$; volume $\\mathrm{L}^{3}$; speed $\\mathrm{L}\\,\\mathrm{T}^{-1}$."
+    },
+    {
+     "text": "Acceleration $\\mathrm{L}\\,\\mathrm{T}^{-2}$; density $\\mathrm{L}^{-3}\\,\\mathrm{M}$; force $\\mathrm{L}\\,\\mathrm{M}\\,\\mathrm{T}^{-2}$."
+    },
+    {
+     "text": "A pure number like 2 or $\\pi$ has no dimension.",
+     "claim": "c_pure"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Two rules",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: you can only add or compare like with like: no adding metres to seconds.\n• Ask: can 3 m + 2 s make sense? (No.)\n• Simply: same kind on both sides.",
+   "body": [
+    {
+     "text": "Every term in an equation must have the same dimension.",
+     "claim": "c_rule1"
+    },
+    {
+     "text": "What goes inside sin, cos, log or exp must be dimensionless.",
+     "claim": "c_rule2"
+    },
+    {
+     "text": "Passing the check does not prove an equation right: numbers like ½ are invisible.",
+     "claim": "c_pure"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Derivatives and integrals",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a derivative divides by the dimension of what you differentiate by; an integral multiplies.\n• Ask: what is $[dx/dt]$? (L over T: a speed.)\n• Simply: d/dt divides by T.",
+   "body": [
+    {
+     "eq": "\\left[\\frac{dv}{dt}\\right] = \\frac{[v]}{[t]}"
+    },
+    {
+     "eq": "\\left[\\int v\\,dt\\right] = [v]\\,[t]"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: which is the area?",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 1.5.1.\n• Ask: guess first, then check with dimensions.\n• Simply: area must be L².",
+   "body": [
+    {
+     "text": "A circle has radius $r$. One of $\\pi r^2$ and $2\\pi r$ is its area. Which?"
+    }
+   ],
+   "diagram": "d_circle"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: $\\pi$ and 2 are pure numbers, so only the powers of $r$ matter.\n• Ask: what is $2\\pi r$ then? (The rim: a length.)\n• Simply: count the powers of length.",
+   "body": [
+    {
+     "eq": "[\\pi r^2] = \\mathrm{L}^{2}"
+    },
+    {
+     "eq": "[2\\pi r] = \\mathrm{L}"
+    },
+    {
+     "text": "Only $\\pi r^2$ has dimension L², so it is the area."
+    }
+   ],
+   "diagram": "d_circle"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: check three equations",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 1.5.2.\n• Ask: which ones look wrong to you?\n• Simply: check each term.",
+   "body": [
+    {
+     "text": "$[s] = \\mathrm{L}$, $[v] = \\mathrm{L}\\,\\mathrm{T}^{-1}$, $[a] = \\mathrm{L}\\,\\mathrm{T}^{-2}$, $[t] = \\mathrm{T}$."
+    },
+    {
+     "text": "(a) $s = vt + 0.5at^2$"
+    },
+    {
+     "text": "(b) $s = vt^2 + 0.5at$"
+    },
+    {
+     "text": "(c) $v = \\sin(at^2/s)$"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: (a) passes; (b) mixes three different kinds; (c) has a sine, which is a pure number, equal to a speed.\n• Ask: does (a) passing prove it right? (No, but it is right.)\n• Simply: every term the same kind.",
+   "body": [
+    {
+     "text": "(a) $\\mathrm{L}$, $\\mathrm{L}$, $\\mathrm{L}$: consistent."
+    },
+    {
+     "text": "(b) $\\mathrm{L}$, $\\mathrm{L}\\,\\mathrm{T}$, $\\mathrm{L}\\,\\mathrm{T}^{-1}$: not consistent."
+    },
+    {
+     "text": "(c) The sine's argument is dimensionless ($1$), but the right side is then a pure number while $[v] = \\mathrm{L}\\,\\mathrm{T}^{-1}$: not consistent."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: check these",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercises 1.5.1 and 1.5.2.\n• Ask: what dimension must a volume have? (L³.)\n• Simply: count dimensions.",
+   "body": [
+    {
+     "text": "(a) Which is the volume of a sphere: $4\\pi r^2$ or $\\frac{4}{3}\\pi r^3$?"
+    },
+    {
+     "text": "(b) Is $v = at$ dimensionally consistent?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: (a) $4\\pi r^2$ is the sphere's surface area. (b) both sides are a speed.\n• Ask: does (b) passing prove it is right? (No, only possible.)\n• Simply: match the kinds.",
+   "body": [
+    {
+     "text": "(a) $[4\\pi r^2] = \\mathrm{L}^{2}$, $[\\frac{4}{3}\\pi r^3] = \\mathrm{L}^{3}$: the volume is $\\frac{4}{3}\\pi r^3$."
+    },
+    {
+     "text": "(b) $[v] = \\mathrm{L}\\,\\mathrm{T}^{-1}$ and $[at] = \\mathrm{L}\\,\\mathrm{T}^{-1}$: consistent."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 1.6: estimates.\n• Ask: what must be true of every term in an equation? (Same dimension.)\n• Simply: same kind on both sides.",
+   "body": [
+    {
+     "text": "A dimension is the kind of quantity: L, M, T."
+    },
+    {
+     "text": "Every term in an equation has the same dimension."
+    },
+    {
+     "text": "Arguments of sin, log and exp are dimensionless."
+    },
+    {
+     "text": "The check catches errors but cannot prove an equation right."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawing are our own, from the LibreTexts copy (CC BY 4.0); Examples 1-2 are the book's Examples 1.5.1-1.5.2.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_dim",
+   "text": "The dimension of a quantity is expressed through base quantities L, M, T, I, Θ, N, J; [x] denotes the dimension of x.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rule1",
+   "text": "Every term in a physical equation must have the same dimensions.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rule2",
+   "text": "Arguments of trigonometric, logarithmic and exponential functions must be dimensionless.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_pure",
+   "text": "Pure numbers are dimensionless, so dimensional analysis cannot check them.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_circle",
+   "kind": "concept:circle_r",
+   "caption": "A circle of radius r: the inside is an area, the rim a length.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 1.5, dimensional analysis",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/05%3A_Dimensional_Analysis",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

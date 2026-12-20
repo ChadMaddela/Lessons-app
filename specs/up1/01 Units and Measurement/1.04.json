@@ -1,0 +1,352 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.4",
+ "title": "Unit Conversion",
+ "minutes": 32,
+ "outcomes": [
+  "Use conversion factors to express the value of a quantity in different units."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Unit Conversion",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a road sign says 60 mi/h; your speedometer reads km/h.\n• Ask: how do you compare them? (Convert.)\n• Simply: same amount, different units."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one skill today, used in every chapter after.\n• Ask: have you ever converted money? (Same idea.)\n• Simply: multiply by 1 in a clever form.",
+   "body": [
+    {
+     "text": "Use conversion factors to write a quantity in different units."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "A conversion factor equals 1",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: 1 km and 1000 m are the same length, so their ratio is exactly 1.\n• Ask: does multiplying by 1 change a length? (No, only how it is written.)\n• Simply: ratio of equal amounts.",
+   "body": [
+    {
+     "text": "A conversion factor is a ratio of two equal amounts.",
+     "claim": "c_factor"
+    },
+    {
+     "eq": "\\frac{1\\;\\mathrm{km}}{1000\\;\\mathrm{m}} = 1"
+    },
+    {
+     "text": "Multiplying by it changes the units, not the amount.",
+     "claim": "c_factor"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Let the units cancel",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: write the unit you want to get rid of on the bottom.\n• Ask: 80 m: which way up do we write the factor to get km? (km on top.)\n• Simply: units cancel like numbers.",
+   "body": [
+    {
+     "eq": "80\\;\\mathrm{m} \\times \\frac{1\\;\\mathrm{km}}{1000\\;\\mathrm{m}} = 0.080\\;\\mathrm{km}"
+    },
+    {
+     "text": "Units cancel just like numbers in a fraction.",
+     "claim": "c_factor"
+    },
+    {
+     "text": "Chain several factors when you need more than one step.",
+     "claim": "c_factor"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Squares and cubes",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: for areas and volumes the factor must be squared or cubed too.\n• Ask: how many cm³ are in 1 m³? ($10^{6}$.)\n• Simply: cube the factor for volume.",
+   "body": [
+    {
+     "text": "For an area, square the length factor; for a volume, cube it.",
+     "claim": "c_power"
+    },
+    {
+     "eq": "1\\;\\mathrm{m^3} = (100\\;\\mathrm{cm})^3 = 10^{6}\\;\\mathrm{cm^3}"
+    },
+    {
+     "text": "Forgetting this is the most common mistake.",
+     "claim": "c_power"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Why it matters",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: in 1999 a Mars probe was lost: one team used pound units, the other newton units.\n• Ask: one pound of force is 4.45 N: is that a small error? (No: a factor of over 4.)\n• Simply: always carry units.",
+   "body": [
+    {
+     "text": "A spacecraft was lost because one team used pounds and another newtons.",
+     "claim": "c_mars"
+    },
+    {
+     "text": "1 lb of force = 4.45 N, so every number was off by that factor.",
+     "claim": "c_mars"
+    },
+    {
+     "text": "Write the units at every step."
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: average speed",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 1.4.1.\n• Ask: guess: walking, cycling or driving speed? (Driving.)\n• Simply: speed = distance ÷ time, then convert.",
+   "body": [
+    {
+     "text": "A drive of 10 mi takes 20 min. Find the average speed in m/s."
+    },
+    {
+     "text": "Use 1 mi = 1609 m and 1 min = 60 s."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: first speed in mi/min: 0.50 mi/min. Then two factors change mi to m and min to s. Unrounded: 13.4 m/s.\n• Ask: why only two significant figures? (10 mi and 20 min.)\n• Simply: one factor per unit.",
+   "body": [
+    {
+     "eq": "v = \\frac{10\\;\\mathrm{mi}}{20\\;\\mathrm{min}} \\times \\frac{1609\\;\\mathrm{m}}{1\\;\\mathrm{mi}} \\times \\frac{1\\;\\mathrm{min}}{60\\;\\mathrm{s}}"
+    },
+    {
+     "eq": "v = 13\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: density of iron",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 1.4.2.\n• Ask: bigger or smaller number in kg/m³? (Bigger.)\n• Simply: two units to change: g and cm³.",
+   "body": [
+    {
+     "text": "Iron has density 7.86 g/cm³. Write it in kg/m³."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the cm factor is cubed because the unit is cm³.\n• Ask: what did cubing do? (Gave $10^{6}$.)\n• Simply: cube the length factor.",
+   "body": [
+    {
+     "eq": "\\rho = 7.86\\;\\frac{\\mathrm{g}}{\\mathrm{cm^3}} \\times \\frac{1\\;\\mathrm{kg}}{10^{3}\\;\\mathrm{g}} \\times \\left(\\frac{100\\;\\mathrm{cm}}{1\\;\\mathrm{m}}\\right)^3"
+    },
+    {
+     "eq": "\\rho = 7.86 \\times 10^{3}\\;\\mathrm{kg/m^3}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: two conversions",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: part (a) is the book's Exercise 1.4.1; part (b) is everyday.\n• Ask: what does P stand for? (Peta, $10^{15}$.)\n• Simply: factor, cancel, compute.",
+   "body": [
+    {
+     "text": "(a) Light travels about 9 Pm in a year, about $3 \\times 10^{7}$ s. Find its speed in m/s."
+    },
+    {
+     "text": "(b) Write 90.0 km/h in m/s."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: (a) is the speed of light, to one figure.\n• Ask: handy rule for (b)? (Divide km/h by 3.6.)\n• Simply: units first, numbers after.",
+   "body": [
+    {
+     "eq": "c = \\frac{9 \\times 10^{15}\\;\\mathrm{m}}{3 \\times 10^{7}\\;\\mathrm{s}} = 3 \\times 10^{8}\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "v = \\frac{90.0 \\times 1000\\;\\mathrm{m}}{3600\\;\\mathrm{s}} = 25.0\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 1.5: checking equations with dimensions.\n• Ask: what does a conversion factor equal? (1.)\n• Simply: multiply by 1, cancel units.",
+   "body": [
+    {
+     "text": "A conversion factor is a ratio equal to 1."
+    },
+    {
+     "text": "Put the unwanted unit on the bottom so it cancels."
+    },
+    {
+     "text": "Square or cube the factor for areas and volumes."
+    },
+    {
+     "text": "Carry units at every step."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); Examples 1-2 are the book's Examples 1.4.1 and 1.4.2.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_factor",
+   "text": "A conversion factor is a ratio expressing how many of one unit equal another; multiplying by it changes units, not the quantity.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_power",
+   "text": "Area and volume conversions use the square or cube of the length factor.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mars",
+   "text": "The Mars Climate Orbiter was lost because pound-seconds were used where newton-seconds were expected.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 1.4, unit conversion",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/04%3A_Unit_Conversion",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

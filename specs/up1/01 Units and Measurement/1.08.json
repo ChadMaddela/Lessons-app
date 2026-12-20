@@ -1,0 +1,335 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.8",
+ "title": "Solving Problems in Physics",
+ "minutes": 29,
+ "outcomes": [
+  "Describe the process for developing a problem-solving strategy.",
+  "Explain how to find the numerical solution to a problem.",
+  "Summarize the process for assessing the significance of the numerical solution."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Solving Problems in Physics",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: students often stare at a problem and hunt for a formula.\n• Ask: what do you do first when stuck? (Most say: find a formula.)\n• Simply: plan first, then calculate."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: three stages used for every problem in this course.\n• Ask: why plan before calculating? (Fewer errors.)\n• Simply: strategy, solution, significance.",
+   "body": [
+    {
+     "text": "Plan a strategy for a physics problem."
+    },
+    {
+     "text": "Find the numerical solution, with units."
+    },
+    {
+     "text": "Judge whether the answer makes sense."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Three stages",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: every worked example in the book follows these three steps.\n• Ask: which stage do students skip most? (Significance: checking.)\n• Simply: plan, solve, check.",
+   "body": [
+    {
+     "text": "Strategy: understand the problem and choose a plan.",
+     "claim": "c_stages"
+    },
+    {
+     "text": "Solution: do the algebra and arithmetic, with units.",
+     "claim": "c_stages"
+    },
+    {
+     "text": "Significance: check the answer and see what it tells you.",
+     "claim": "c_stages"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Strategy",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: most of the thinking happens here, before any numbers.\n• Ask: a car \"comes to a stop\": what do you know? (Final speed is zero.)\n• Simply: picture, list, choose.",
+   "body": [
+    {
+     "text": "Name the physics involved; draw a simple sketch with a positive direction.",
+     "claim": "c_strat"
+    },
+    {
+     "text": "List the knowns, including hidden ones (\"starts from rest\" means $v_0 = 0$).",
+     "claim": "c_strat"
+    },
+    {
+     "text": "List the unknowns; choose an equation with only one unknown.",
+     "claim": "c_strat"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: solve with letters first when you can, then put numbers in.\n• Ask: why keep units in every line? (They catch mistakes.)\n• Simply: units in every line.",
+   "body": [
+    {
+     "text": "Rearrange the equation for the unknown.",
+     "claim": "c_sol"
+    },
+    {
+     "text": "Substitute the knowns with their units.",
+     "claim": "c_sol"
+    },
+    {
+     "text": "Carry the units through and round at the end.",
+     "claim": "c_sol"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Significance",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: an answer is not finished until it is checked.\n• Ask: a person walking at 343 m/s? (No: that is the speed of sound.)\n• Simply: does it make sense?",
+   "body": [
+    {
+     "text": "Units: are they right for the quantity?",
+     "claim": "c_sig"
+    },
+    {
+     "text": "Size and sign: compare with things you know.",
+     "claim": "c_sig"
+    },
+    {
+     "text": "Known speeds: walk 1.7 m/s, cyclist 4.4 m/s, sprinter 12.2 m/s.",
+     "claim": "c_sig"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a bus trip",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example to show the three stages.\n• Ask: what are the knowns? (Distance and time.)\n• Simply: speed = distance ÷ time.",
+   "body": [
+    {
+     "text": "A bus travels 150 km in 2.00 h. Find its average speed in m/s."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: strategy: average speed is distance over time; convert to m and s first. Significance: below the rural speed limit of 24.6 m/s, so reasonable for a bus with stops.\n• Ask: is the unit right? (m/s: a speed.)\n• Simply: plan, solve, check.",
+   "body": [
+    {
+     "text": "Strategy: $v = d/t$; change km to m and h to s."
+    },
+    {
+     "eq": "v = \\frac{150\\,000\\;\\mathrm{m}}{7200\\;\\mathrm{s}} = 20.8\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "Significance: less than a rural speed limit (24.6 m/s): sensible."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a walk",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: use all three stages and say them out loud.\n• Ask: what would be a silly answer? (Faster than a car.)\n• Simply: plan, solve, check.",
+   "body": [
+    {
+     "text": "You walk 3.00 km in 30.0 min. Find your average speed in m/s and check it."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book lists a brisk walk at 1.7 m/s, so the answer is sensible.\n• Ask: which stage caught errors for you?\n• Simply: plan, solve, check.",
+   "body": [
+    {
+     "eq": "v = \\frac{3.00 \\times 1000\\;\\mathrm{m}}{30.0 \\times 60\\;\\mathrm{s}} = 1.67\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "Check: a brisk walk is about 1.7 m/s."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, chapter 2: vectors.\n• Ask: name the three stages. (Strategy, solution, significance.)\n• Simply: plan first.",
+   "body": [
+    {
+     "text": "Strategy: sketch, knowns, unknowns, equation."
+    },
+    {
+     "text": "Solution: algebra first, units always."
+    },
+    {
+     "text": "Significance: units, size and sign make sense?"
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); both problems are our own; reference speeds are from the book's Table 3.1.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_stages",
+   "text": "Problem solving has three stages: strategy, solution and significance.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_strat",
+   "text": "Strategy: identify the principles, sketch, list knowns (including implied ones) and unknowns, and choose equations.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sol",
+   "text": "Solution: substitute knowns with units into the equations and carry the units through.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sig",
+   "text": "Significance: check units, and whether the size and sign are reasonable.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 1.8, solving problems in physics",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/01%3A_Units_and_Measurement/08%3A_Solving_Problems_in_Physics",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
