@@ -1,0 +1,359 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.4",
+ "title": "Coordinate Systems and Components of a Vector (Part 1)",
+ "minutes": 33,
+ "outcomes": [
+  "Describe vectors in two dimensions in terms of their components.",
+  "Find the magnitude and direction angle of a vector from its components.",
+  "Find the components of a vector from its magnitude and direction."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 15
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Coordinate Systems and Components of a Vector (Part 1)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: drawing vectors is slow and rough; components turn them into numbers.\n• Ask: how does a map give a location? (Two numbers: across and up.)\n• Simply: break a vector into x and y."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: components are the main tool for the rest of the course.\n• Ask: what is a grid on a map for? (Locating points.)\n• Simply: x part and y part.",
+   "body": [
+    {
+     "text": "Write a vector in components along $\\hat{i}$ and $\\hat{j}$."
+    },
+    {
+     "text": "Find a vector's magnitude and direction from its components."
+    },
+    {
+     "text": "Find the components from the magnitude and direction."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Components",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: any arrow in a plane equals an x-arrow plus a y-arrow.\n• Ask: what are $\\hat{i}$ and $\\hat{j}$? (Unit vectors along x and y.)\n• Simply: x part + y part.",
+   "body": [
+    {
+     "eq": "\\vec{A} = A_x \\hat{i} + A_y \\hat{j}"
+    },
+    {
+     "text": "$A_x$ and $A_y$ are the scalar components; they can be negative.",
+     "claim": "c_comp"
+    },
+    {
+     "text": "From the start point b to the end point e: $A_x = x_e - x_b$, $A_y = y_e - y_b$.",
+     "claim": "c_comp"
+    }
+   ],
+   "diagram": "d_comp"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Magnitude and direction",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: Pythagoras gives the size; the tangent gives the angle.\n• Ask: can the magnitude be negative? (No.)\n• Simply: size from Pythagoras.",
+   "body": [
+    {
+     "eq": "A = \\sqrt{A_x^2 + A_y^2}, \\qquad \\tan\\theta_A = \\frac{A_y}{A_x}"
+    },
+    {
+     "text": "$\\theta_A$ is measured counterclockwise from +x.",
+     "claim": "c_mag"
+    },
+    {
+     "text": "In the second or third quadrant, add 180° to the calculator's angle.",
+     "claim": "c_mag"
+    }
+   ],
+   "diagram": "d_comp"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "From size and angle to components",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the reverse trip: cosine for x, sine for y.\n• Ask: which component uses sine? (y, when θ is from +x.)\n• Simply: cos for x, sin for y.",
+   "body": [
+    {
+     "eq": "A_x = A\\cos\\theta_A, \\qquad A_y = A\\sin\\theta_A"
+    },
+    {
+     "text": "Use the angle from +x, counterclockwise, and the signs come out right.",
+     "claim": "c_polar"
+    },
+    {
+     "text": "Compass directions must first be turned into that angle.",
+     "claim": "c_polar"
+    }
+   ],
+   "diagram": "d_comp"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a mouse pointer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Examples 2.4.1 and 2.4.2.\n• Ask: which way does the pointer move? (Left and up.)\n• Simply: end minus start.",
+   "body": [
+    {
+     "text": "A pointer moves from b(6.0, 1.6) cm to e(2.0, 4.5) cm."
+    },
+    {
+     "text": "Find its displacement in components, then its magnitude and direction."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: tan θ = -0.725; the calculator gives -35.9°, but the vector is in the second quadrant, so add 180°.\n• Ask: why add 180°? (x is negative, y positive.)\n• Simply: end − start, then Pythagoras.",
+   "body": [
+    {
+     "eq": "\\vec{D} = \\left(-4.0\\hat{i} + 2.9\\hat{j}\\right)\\;\\mathrm{cm}"
+    },
+    {
+     "eq": "D = 4.9\\;\\mathrm{cm}, \\quad \\theta_D = 144.1^\\circ",
+     "answer": true
+    },
+    {
+     "text": "The angle is in the second quadrant."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a search dog",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 2.4.3.\n• Ask: what angle is \"south\"? (270°.)\n• Simply: compass to angle, then cos and sin.",
+   "body": [
+    {
+     "text": "A dog runs five legs; +x is east and +y is north:"
+    },
+    {
+     "text": "200.0 m southeast; 300.0 m north; 50.0 m 30° west of north;"
+    },
+    {
+     "text": "80.0 m south; 150.0 m 23° west of south. Find each leg's components."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: turn each compass direction into an angle from +x first.\n• Ask: which legs have a negative x? (Those heading west.)\n• Simply: cos for x, sin for y.",
+   "body": [
+    {
+     "text": "Angles from +x: -45°, 90°, 120°, 270°, 247°."
+    },
+    {
+     "text": "(141.4, -141.4); (0.0, 300.0); (-25.0, 43.3) m;"
+    },
+    {
+     "text": "(0.0, -80.0); (-58.6, -138.1) m."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a fly",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercises 2.4 and 2.5.\n• Ask: which quadrant? (Both components negative.)\n• Simply: end − start.",
+   "body": [
+    {
+     "text": "A fly walks on graph paper from (10.0, 8.0) cm to (5.0, 5.0) cm."
+    },
+    {
+     "text": "Find its displacement in components, its magnitude and its direction."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the vector is in the third quadrant, so add 180° to the calculator's angle.\n• Ask: does the answer point down-left? (Yes.)\n• Simply: check the quadrant.",
+   "body": [
+    {
+     "eq": "\\vec{D} = \\left(-5.0\\hat{i} - 3.0\\hat{j}\\right)\\;\\mathrm{cm}"
+    },
+    {
+     "eq": "D = 5.8\\;\\mathrm{cm}, \\quad \\theta = 211^\\circ",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 2.5: polar coordinates and three dimensions.\n• Ask: what do you add for the second quadrant? (180°.)\n• Simply: x part and y part.",
+   "body": [
+    {
+     "text": "$\\vec{A} = A_x\\hat{i} + A_y\\hat{j}$."
+    },
+    {
+     "text": "Magnitude by Pythagoras; $\\tan\\theta = A_y/A_x$."
+    },
+    {
+     "text": "$A_x = A\\cos\\theta$, $A_y = A\\sin\\theta$, θ from +x."
+    },
+    {
+     "text": "Always check the quadrant."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 2.4.1-2.4.3.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_comp",
+   "text": "A vector in a plane is the sum of its x and y vector components, A = Ax i + Ay j; components from endpoints are differences of coordinates.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mag",
+   "text": "A = sqrt(Ax^2 + Ay^2); tan(theta) = Ay/Ax with theta counterclockwise from +x, adding 180 degrees in quadrants II and III.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_polar",
+   "text": "Ax = A cos(theta) and Ay = A sin(theta) for theta measured counterclockwise from +x.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_comp",
+   "kind": "concept:components2",
+   "caption": "A vector A and its components Ax and Ay.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 2.4, coordinate systems and components of a vector (part 1)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.04%3A__Coordinate_Systems_and_Components_of_a_Vector_(Part_1)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,361 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.5",
+ "title": "Coordinate Systems and Components of a Vector (Part 2)",
+ "minutes": 28,
+ "outcomes": [
+  "Explain the relation between polar and Cartesian coordinates in a plane.",
+  "Describe vectors in three dimensions in terms of their components.",
+  "Find the magnitude of a vector in three dimensions."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Coordinate Systems and Components of a Vector (Part 2)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a radar screen gives distance and angle, not x and y; a drone also has height.\n• Ask: how many numbers fix a point in a room? (Three.)\n• Simply: two ways to locate a point."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: polar coordinates and the third dimension.\n• Ask: where have you seen distance-and-angle? (Radar, compass bearings.)\n• Simply: r and φ, or x, y, z.",
+   "body": [
+    {
+     "text": "Change between polar and Cartesian coordinates."
+    },
+    {
+     "text": "Write a vector in three dimensions."
+    },
+    {
+     "text": "Find the magnitude of a 3D vector."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Polar coordinates",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a point can be given by its distance r from the origin and its angle φ from +x.\n• Ask: what is φ for a point straight up the y axis? (90°, or π/2.)\n• Simply: distance and angle.",
+   "body": [
+    {
+     "text": "A point is $(r, \\varphi)$: distance from the origin and angle from +x.",
+     "claim": "c_polar"
+    },
+    {
+     "eq": "x = r\\cos\\varphi, \\qquad y = r\\sin\\varphi"
+    },
+    {
+     "text": "φ is often given in radians: 180° = π rad.",
+     "claim": "c_polar"
+    }
+   ],
+   "diagram": "d_polar"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Three dimensions",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: add a third axis, z, at right angles to x and y.\n• Ask: point x at you and y to your right: where is z? (Up.)\n• Simply: x, y, z all at 90°.",
+   "body": [
+    {
+     "text": "Right-handed axes: curl your fingers from x to y; your thumb points along z.",
+     "claim": "c_3d"
+    },
+    {
+     "eq": "\\vec{A} = A_x\\hat{i} + A_y\\hat{j} + A_z\\hat{k}"
+    },
+    {
+     "text": "Components from end points: $A_z = z_e - z_b$, like x and y.",
+     "claim": "c_3d"
+    }
+   ],
+   "diagram": "d_axes"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Magnitude in 3D",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: Pythagoras again, with one more term.\n• Ask: can a 3D vector be shorter than one component? (No.)\n• Simply: square, add, square root.",
+   "body": [
+    {
+     "eq": "A = \\sqrt{A_x^2 + A_y^2 + A_z^2}"
+    },
+    {
+     "text": "Each component is a projection, so none is longer than $A$.",
+     "claim": "c_mag3"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: buried coins",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 2.5.1.\n• Ask: which coin has a negative x? (The gold one, to the west.)\n• Simply: angle from +x first.",
+   "body": [
+    {
+     "text": "From a well (the origin, east = +x): a silver coin 20.0 m away at 20° north of east."
+    },
+    {
+     "text": "A gold coin 10.0 m away at 20° north of west."
+    },
+    {
+     "text": "Give each in polar and Cartesian coordinates."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: north of west means φ = 180° − 20° = 160°. The book prints 18.9 m for the silver coin's x; 20.0 cos 20° = 18.8 m.\n• Ask: why is the gold coin's y positive? (It is north.)\n• Simply: cos for x, sin for y.",
+   "body": [
+    {
+     "text": "Silver: $(20.0\\;\\mathrm{m}, 20^\\circ)$ → $(18.8, 6.8)$ m."
+    },
+    {
+     "text": "Gold: $(10.0\\;\\mathrm{m}, 160^\\circ)$ → $(-9.4, 3.4)$ m."
+    },
+    {
+     "text": "In radians, 20° = π/9 and 160° = 8π/9."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a drone takes off",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 2.5.2.\n• Ask: what are the three axes? (East, north, up.)\n• Simply: end minus start.",
+   "body": [
+    {
+     "text": "Axes from the control tower: x east, y north, z up."
+    },
+    {
+     "text": "The drone moves from (300, 200, 100) m to (1200, 2100, 250) m."
+    },
+    {
+     "text": "Find its displacement vector and its magnitude."
+    }
+   ],
+   "diagram": "d_axes"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: subtract component by component. The book prints 4.44 km; that is $D^2$ = 4.44 km² before the square root.\n• Ask: does the answer look reasonable? (A drone flying about 2 km.)\n• Simply: subtract, then Pythagoras.",
+   "body": [
+    {
+     "eq": "\\vec{D} = \\left(900\\hat{i} + 1900\\hat{j} + 150\\hat{k}\\right)\\;\\mathrm{m}"
+    },
+    {
+     "eq": "D = 2.11\\;\\mathrm{km}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: speed of the drone",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 2.7.\n• Ask: which component matters most? (The largest, y.)\n• Simply: square, add, root.",
+   "body": [
+    {
+     "text": "The drone's average velocity is"
+    },
+    {
+     "eq": "\\vec{u} = \\left(15.0\\hat{i} + 31.7\\hat{j} + 2.5\\hat{k}\\right)\\;\\mathrm{m/s}"
+    },
+    {
+     "text": "Find its speed (the magnitude)."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: speed is the magnitude of velocity.\n• Ask: is it bigger than every component? (Yes.)\n• Simply: Pythagoras in 3D.",
+   "body": [
+    {
+     "eq": "u = 35.2\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 2.6: adding vectors with components.\n• Ask: how many components in 3D? (Three.)\n• Simply: r and φ; or x, y, z.",
+   "body": [
+    {
+     "text": "Polar: $x = r\\cos\\varphi$, $y = r\\sin\\varphi$."
+    },
+    {
+     "text": "Right-handed axes: x, y, z."
+    },
+    {
+     "text": "$\\vec{A} = A_x\\hat{i} + A_y\\hat{j} + A_z\\hat{k}$."
+    },
+    {
+     "text": "Magnitude: Pythagoras with three terms."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 2.5.1-2.5.2 and Exercise 2.7.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_polar",
+   "text": "Polar coordinates (r, phi) relate to Cartesian by x = r cos(phi), y = r sin(phi), phi counterclockwise from +x.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_3d",
+   "text": "In a right-handed system A = Ax i + Ay j + Az k; Az = ze - zb.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mag3",
+   "text": "A = sqrt(Ax^2 + Ay^2 + Az^2).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_polar",
+   "kind": "concept:polar",
+   "caption": "A point at distance r and angle phi from +x.",
+   "params": {}
+  },
+  {
+   "id": "d_axes",
+   "kind": "concept:axes3d",
+   "caption": "Right-handed axes with unit vectors i, j, k.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 2.5, coordinate systems and components of a vector (part 2)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.05%3A__Coordinate_Systems_and_Components_of_a_Vector_(Part_2)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

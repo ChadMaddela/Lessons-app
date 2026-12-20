@@ -163,7 +163,10 @@
    "notes": "• Discuss: our own example to show the three stages.\n• Ask: what are the knowns? (Distance and time.)\n• Simply: speed = distance ÷ time.",
    "body": [
     {
-     "text": "A bus travels 150 km in 2.00 h. Find its average speed in m/s."
+     "text": "A bus travels $1.50 \\times 10^{2}$ km in 2.00 h. Find its average speed in m/s."
+    },
+    {
+     "text": "Use 1 km = 1000 m and 1 h = 3600 s."
     }
    ]
   },
@@ -179,7 +182,10 @@
      "text": "Strategy: $v = d/t$; change km to m and h to s."
     },
     {
-     "eq": "v = \\frac{150\\,000\\;\\mathrm{m}}{7200\\;\\mathrm{s}} = 20.8\\;\\mathrm{m/s}",
+     "text": "Solution:"
+    },
+    {
+     "eq": "v = \\frac{1.50 \\times 10^{2} \\times 1000\\;\\mathrm{m}}{2.00 \\times 3600\\;\\mathrm{s}} = 20.8\\;\\mathrm{m/s}",
      "answer": true
     },
     {

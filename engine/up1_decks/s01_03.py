@@ -41,8 +41,7 @@ def spec() -> dict:
     e, y = mass_example(dt["prefix_mass_kg"]), mass_example(dt["prefix_mass_turn_kg"])
     show = ["giga", "mega", "kilo", "centi", "milli", "micro", "nano"]
     big = ", ".join(f"{n} ({pre[n][0]}) $10^{{{pre[n][1]}}}$" for n in show[:3])
-    small = ", ".join(f"{n} (${pre[n][0]}$) $10^{{{pre[n][1]}}}$" if n == "micro"
-                      else f"{n} ({pre[n][0]}) $10^{{{pre[n][1]}}}$" for n in show[3:])
+    small = ", ".join(f"{n} ({pre[n][0]}) $10^{{{pre[n][1]}}}$" for n in show[3:])
     slides = [
         slide("s01", "intro", TITLE, 2, ("someone tells you a town is \"3\" away. Three what?",
               "why is a number alone useless? (No unit.)", "a measurement = number + unit."), layout="title"),
@@ -98,7 +97,7 @@ def spec() -> dict:
                f"$10^{{{e['p']}}}$, the prefix {e['name']}.", "why not kilo-kilo-...? (No stacked prefixes.)",
                "grams first, then prefix."),
               [EQ(f"{e['kg']}\\;\\mathrm{{kg}} = {e['g']}\\;\\mathrm{{g}}"),
-               EQ(f"= {e['v']}\\;\\mathrm{{{e['sym']}g}}", answer=True),
+               EQ(f"= {e['v']} \\times 10^{{{e['p']}}}\\;\\mathrm{{g}} = {e['v']}\\;\\mathrm{{{e['sym']}g}}", answer=True),
                T(f"{e['sym']} = {e['name']} = $10^{{{e['p']}}}$.")]),
 
         slide("y01", "example", "Your turn: a metric prefix", 2,

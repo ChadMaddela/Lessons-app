@@ -107,8 +107,8 @@ def spec() -> dict:
         slide("k04", "concepts", "Counting significant figures", 4,
               ("the last digit written is the first one you are unsure of.",
                "is 1300 two or four figures? (Unclear: write it in powers of ten.)", "zeros at the front never count."),
-              [T("All non-zero digits count; zeros between them count.", "c_count"),
-               T(f"Leading zeros do not: {zs[0][0]} has {zs[0][1]}; {zs[1][0]} has {zs[1][1]}.", "c_count"),
+              [T(f"All non-zero digits count; zeros between them count: {zs[1][0]} has {zs[1][1]}.", "c_count"),
+               T(f"Leading zeros do not: {zs[0][0]} has {zs[0][1]}.", "c_count"),
                T("Trailing zeros are unclear (1300): use $1.3 \\times 10^{3}$ or $1.300 \\times 10^{3}$.", "c_count")]),
         slide("k05", "concepts", "Rules for calculations", 4,
               (f"multiplying: area of a circle with r = {ci['r']} m gives {ci['raw']} m² on a calculator, but only "
@@ -122,7 +122,7 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: a bag of apples", 1,
               ("the book's Example 1.7.1.", "what do we need first? (Average and spread.)",
                "doubt ÷ value × 100."),
-              [T(f"A \"5 lb\" bag of apples weighs {ap['w']} lb on four weeks."),
+              [T(f"A \"5 lb\" bag of apples weighs {ap['w']} lb in four different weeks (the book's example uses pounds)."),
                T(f"The weight is ${ap['mean']} \\pm {ap['d']}$ lb. Find the percent uncertainty.")]),
         slide("e1b", "example", "Example 1: solution", 2,
               (f"the spread is half the range of the four weights: ±{ap['d']} lb.",
@@ -150,13 +150,14 @@ def spec() -> dict:
               (f"percents: {bd['pa']}% and {bd['pb']}%; {bd['b']} has {bd['n']} figures.",
                "which measurement causes most of the doubt? (The width.)", "percents add."),
               [EQ(f"A = {bd['a']} \\times {bd['b']} = {bd['A']}\\;\\mathrm{{cm^2}}", answer=True),
+               T(f"{bd['d']}/{bd['a']} = {bd['pa']}%; {bd['d']}/{bd['b']} = {bd['pb']}%."),
                EQ(f"{bd['pa']}\\% + {bd['pb']}\\% = {bd['p']}\\%, \\quad \\delta A \\approx {bd['dA']}\\;"
                   "\\mathrm{cm^2}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next, section 1.8: a method for solving problems.", "accurate or precise: which is \"on target\"? "
                "(Accurate.)", "write only digits you trust."),
-              [T("Accuracy: near the true value. Precision: repeatable."),
+              [T("Accuracy: near the accepted value. Precision: repeatable."),
                T("Percent uncertainty $= \\delta A / A \\times 100\\%$; add percents when multiplying."),
                T("× and ÷: fewest significant figures."), T("+ and −: fewest decimal places.")],
               layout="summary"),

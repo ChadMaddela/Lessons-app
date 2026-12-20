@@ -26,8 +26,8 @@ def inv(dm: Dim) -> Dim:
 
 
 def show(dm: Dim) -> str:
-    """LaTeX for a dimension, e.g. (1, 0, -1) -> L\\,T^{-1}; (0, 0, 0) -> 1 (dimensionless)."""
-    parts = [f"\\mathrm{{{s}}}" + ("" if e == 1 else f"^{{{e}}}") for s, e in zip("LMT", dm) if e]
+    """LaTeX for a dimension in the usual M L T order, e.g. (1, 0, -1) -> L\\,T^{-1}; (0, 0, 0) -> 1."""
+    parts = [f"\\mathrm{{{s}}}" + ("" if e == 1 else f"^{{{e}}}") for s, e in zip("MLT", (dm[1], dm[0], dm[2])) if e]
     return "\\,".join(parts) if parts else "1"
 
 
@@ -100,7 +100,7 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: which is the area?", 1,
               ("the book's Example 1.5.1.", "guess first, then check with dimensions.", "area must be L²."),
               [T("A circle has radius $r$. One of $\\pi r^2$ and $2\\pi r$ is its area. Which?")],
-              diagram="d_circle"),
+              diagram="d_circle_q"),
         slide("e1b", "example", "Example 1: solution", 2,
               ("$\\pi$ and 2 are pure numbers, so only the powers of $r$ matter.",
                "what is $2\\pi r$ then? (The rim: a length.)", "count the powers of length."),
@@ -113,10 +113,10 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: solution", 4,
               ("(a) passes; (b) mixes three different kinds; (c) has a sine, which is a pure number, equal to a speed.",
                "does (a) passing prove it right? (No, but it is right.)", "every term the same kind."),
-              [T(f"(a) ${k['eq1'][0]}$, ${k['eq1'][1]}$, ${k['eq1'][2]}$: consistent."),
-               T(f"(b) ${k['eq2'][0]}$, ${k['eq2'][1]}$, ${k['eq2'][2]}$: not consistent."),
-               T(f"(c) The sine's argument is dimensionless (${k['arg']}$), but the right side is then a pure "
-                 f"number while $[v] = {k['v']}$: not consistent.")]),
+              [T(f"(a) $[s] = {k['eq1'][0]}$, $[vt] = {k['eq1'][1]}$, $[at^2] = {k['eq1'][2]}$: consistent."),
+               T(f"(b) $[s] = {k['eq2'][0]}$, $[vt^2] = {k['eq2'][1]}$, $[at] = {k['eq2'][2]}$: not consistent."),
+               T(f"(c) $at^2/s$ has no dimension, so the sine is a pure number; but $[v] = {k['v']}$: "
+                 "not consistent.")]),
 
         slide("y01", "example", "Your turn: check these", 2,
               ("the book's Exercises 1.5.1 and 1.5.2.", "what dimension must a volume have? (L³.)",
@@ -153,4 +153,5 @@ def spec() -> dict:
                    claim("c_rule2", "Arguments of trigonometric, logarithmic and exponential functions must be "
                                     "dimensionless."),
                    claim("c_pure", "Pure numbers are dimensionless, so dimensional analysis cannot check them.")],
-                  [drawing("d_circle", "circle_r", "A circle of radius r: the inside is an area, the rim a length.")])
+                  [drawing("d_circle_q", "circle_r", "A circle of radius r.", labels=False),
+                   drawing("d_circle", "circle_r", "A circle of radius r: the inside is an area, the rim a length.")])

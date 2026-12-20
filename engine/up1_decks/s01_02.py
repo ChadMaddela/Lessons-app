@@ -75,7 +75,7 @@ def spec() -> dict:
         slide("k03", "concepts", "Practice the rule", 3,
               ("round on the log, not on the number itself.",
                f"why is {r[0][0]} of order ${r[0][2]}$ and not $10^{{2}}$? (Its log, {r[0][1]}, is nearer 3.)",
-               "log, then round."),
+               f"log, then round: the cut-off between powers is about {math.sqrt(10):.2f}."),
               [T(f"${r[1][0]}$: $\\log_{{10}} = {r[1][1]}$, order ${r[1][2]}$."),
                T(f"${r[2][0]}$: $\\log_{{10}} = {r[2][1]}$, order ${r[2][2]}$."),
                T("Orders let us compare things quickly without exact values.", "c_order")]),
@@ -120,8 +120,9 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answers", 2,
               ("both are huge, but powers of ten keep them easy.", "which is bigger? (The operations.)",
                "count = ratio."),
-              [EQ(f"N_p = \\frac{{{y['bac']}}}{{{y['p']}}} = {y['n']}", answer=True),
-               EQ(f"N_{{op}} = \\frac{{{y['day']}}}{{{y['op']}}} = {y['ops']}", answer=True)]),
+              [EQ(f"N_p = \\frac{{{y['bac']}\\;\\mathrm{{kg}}}}{{{y['p']}\\;\\mathrm{{kg}}}} = {y['n']}", answer=True),
+               EQ(f"N_{{op}} = \\frac{{{y['day']}\\;\\mathrm{{s}}}}{{{y['op']}\\;\\mathrm{{s}}}} = {y['ops']}",
+                  answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next, section 1.3: units and standards.", "what is the order of magnitude of 800? "

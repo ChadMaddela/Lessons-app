@@ -1,0 +1,397 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.8",
+ "title": "Products of Vectors (Part 1)",
+ "minutes": 32,
+ "outcomes": [
+  "Explain the difference between the scalar product and the vector product.",
+  "Determine the scalar product of two vectors.",
+  "Find the angle between two vectors.",
+  "Describe how the scalar product is used in physics (work)."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Products of Vectors (Part 1)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: pushing a cart straight ahead does more good than pushing it from the side.\n• Ask: how much of your push helps? (Only the part along the motion.)\n• Simply: how much two vectors line up."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one product gives a number; the other (next section) gives a vector.\n• Ask: where might \"how much they line up\" matter? (Work done by a force.)\n• Simply: dot product = a number.",
+   "body": [
+    {
+     "text": "Tell the scalar product from the vector product."
+    },
+    {
+     "text": "Calculate a scalar product."
+    },
+    {
+     "text": "Find the angle between two vectors."
+    },
+    {
+     "text": "Use the scalar product for work."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The scalar (dot) product",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: multiply the sizes, then by the cosine of the angle between them.\n• Ask: what if they are at 90°? (Zero.)\n• Simply: sizes × cos(angle).",
+   "body": [
+    {
+     "eq": "\\vec{A} \\cdot \\vec{B} = AB\\cos\\varphi"
+    },
+    {
+     "text": "The result is a scalar: a number, not a vector.",
+     "claim": "c_dot"
+    },
+    {
+     "text": "Positive below 90°, zero at 90°, negative above 90°.",
+     "claim": "c_dot"
+    }
+   ],
+   "diagram": "d_proj"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "What it means",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: A cos φ is the shadow of $\\vec{A}$ on the line of $\\vec{B}$.\n• Ask: what is $\\vec{A} \\cdot \\vec{A}$? ($A^2$.)\n• Simply: shadow × length.",
+   "body": [
+    {
+     "text": "$\\vec{A} \\cdot \\vec{B}$ = (length of $\\vec{B}$) × (shadow of $\\vec{A}$ on $\\vec{B}$).",
+     "claim": "c_proj"
+    },
+    {
+     "text": "$\\vec{A} \\cdot \\vec{A} = A^2$.",
+     "claim": "c_proj"
+    },
+    {
+     "text": "Order does not matter: $\\vec{A} \\cdot \\vec{B} = \\vec{B} \\cdot \\vec{A}$.",
+     "claim": "c_proj"
+    }
+   ],
+   "diagram": "d_proj"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "With components",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: unit vectors at 90° give zero; the same unit vector gives 1.\n• Ask: what is $\\hat{i} \\cdot \\hat{j}$? (0.)\n• Simply: multiply matching parts, add.",
+   "body": [
+    {
+     "text": "$\\hat{i}\\cdot\\hat{i} = \\hat{j}\\cdot\\hat{j} = \\hat{k}\\cdot\\hat{k} = 1$; $\\hat{i}\\cdot\\hat{j} = \\hat{j}\\cdot\\hat{k} = \\hat{k}\\cdot\\hat{i} = 0$.",
+     "claim": "c_comp"
+    },
+    {
+     "eq": "\\vec{A} \\cdot \\vec{B} = A_xB_x + A_yB_y + A_zB_z"
+    },
+    {
+     "eq": "\\cos\\varphi = \\frac{\\vec{A} \\cdot \\vec{B}}{AB}"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Work: a use of the dot product",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: work is force dotted with displacement.\n• Ask: pushing sideways on a rolling cart: any work? (No: 90°.)\n• Simply: only the part along the motion works.",
+   "body": [
+    {
+     "eq": "W = \\vec{F} \\cdot \\vec{D}"
+    },
+    {
+     "text": "Only the part of the force along the motion does work.",
+     "claim": "c_work"
+    },
+    {
+     "text": "1 N·m = 1 J (joule).",
+     "claim": "c_work"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a dot product",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 2.8.1.\n• Ask: what is the angle between them? (The difference of their angles.)\n• Simply: sizes × cos(angle).",
+   "body": [
+    {
+     "text": "$\\vec{A}$: 10.0 units at 35°; $\\vec{F}$: 20.0 units at 110° (both from +x)."
+    },
+    {
+     "text": "Find $\\vec{A} \\cdot \\vec{F}$."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the angle between is the difference of their directions.\n• Ask: is the answer positive? (Yes: angle below 90°.)\n• Simply: subtract angles, then cos.",
+   "body": [
+    {
+     "eq": "\\varphi = 110^\\circ - 35^\\circ = 75^\\circ"
+    },
+    {
+     "eq": "\\vec{A} \\cdot \\vec{F} = (10.0)(20.0)\\cos 75^\\circ = 51.76",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: three dogs",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Examples 2.8.2-2.8.3.\n• Ask: which method gives the angle? (The cos formula.)\n• Simply: components, then cos φ.",
+   "body": [
+    {
+     "eq": "\\vec{F}_1 = \\left(10.0\\hat{i} - 20.4\\hat{j} + 2.0\\hat{k}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\vec{F}_2 = \\left(-15.0\\hat{i} - 6.2\\hat{k}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\vec{F}_3 = \\left(5.0\\hat{i} + 12.5\\hat{j}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "text": "Find the angle between $\\vec{F}_1$ and $\\vec{F}_2$, and the work by $\\vec{F}_3$ over"
+    },
+    {
+     "eq": "\\vec{D} = \\left(-7.9\\hat{j} - 4.2\\hat{k}\\right)\\;\\mathrm{cm}"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: magnitudes: 22.8 N and 16.2 N. Work: N·cm ÷ 100 gives J.\n• Ask: why is the work negative? (The force points mostly against the motion.)\n• Simply: dot, then divide.",
+   "body": [
+    {
+     "eq": "\\vec{F}_1 \\cdot \\vec{F}_2 = -162.4\\;\\mathrm{N^2}, \\quad \\varphi = 116.0^\\circ",
+     "answer": true
+    },
+    {
+     "eq": "W_3 = \\vec{F}_3 \\cdot \\vec{D} = -98.75\\;\\mathrm{N}\\cdot\\mathrm{cm} \\approx -0.99\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: more dot products",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercises 2.13 and 2.14, same dogs.\n• Ask: sign of the work by dog 1? (Try it.)\n• Simply: multiply matching parts, add.",
+   "body": [
+    {
+     "text": "Using the same forces and displacement:"
+    },
+    {
+     "text": "(a) Find the angle between $\\vec{F}_1$ and $\\vec{F}_3$."
+    },
+    {
+     "text": "(b) Find the work done by $\\vec{F}_1$."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: $F_3$ = 13.5 N.\n• Ask: is (b) positive? (Yes: $\\vec{F}_1$ points partly along the motion.)\n• Simply: components do the work.",
+   "body": [
+    {
+     "eq": "\\vec{F}_1 \\cdot \\vec{F}_3 = -205.0\\;\\mathrm{N^2}, \\quad \\varphi = 131.9^\\circ",
+     "answer": true
+    },
+    {
+     "eq": "W_1 = 152.76\\;\\mathrm{N}\\cdot\\mathrm{cm} = 1.53\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 2.9: the vector product.\n• Ask: dot product of perpendicular vectors? (Zero.)\n• Simply: how much they line up.",
+   "body": [
+    {
+     "text": "$\\vec{A} \\cdot \\vec{B} = AB\\cos\\varphi$: a scalar."
+    },
+    {
+     "text": "$\\vec{A} \\cdot \\vec{B} = A_xB_x + A_yB_y + A_zB_z$."
+    },
+    {
+     "text": "$\\cos\\varphi = \\vec{A} \\cdot \\vec{B}/(AB)$."
+    },
+    {
+     "text": "Work: $W = \\vec{F} \\cdot \\vec{D}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 2.8.1-2.8.3 and Exercises 2.13-2.14.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_dot",
+   "text": "The scalar product A . B = AB cos(phi) is a scalar; positive below 90 degrees, zero at 90, negative above.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_proj",
+   "text": "A . B equals B times the projection of A on B; A . A = A^2; the product is commutative.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_comp",
+   "text": "A . B = AxBx + AyBy + AzBz, from i.i = 1 and i.j = 0; cos(phi) = A . B/(AB).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_work",
+   "text": "The work of a force is the scalar product of force and displacement.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_proj",
+   "kind": "concept:projection",
+   "caption": "The shadow of A on the line of B is A cos(phi).",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 2.8, products of vectors (part 1)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.08%3A_Products_of_Vectors_(Part_1)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

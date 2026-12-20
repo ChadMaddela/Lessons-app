@@ -78,7 +78,7 @@ def spec() -> dict:
                f"one pound of force is {lb} N: is that a small error? (No: a factor of over 4.)",
                "always carry units."),
               [T("A spacecraft was lost because one team used pounds and another newtons.", "c_mars"),
-               T(f"1 lb of force = {lb} N, so every number was off by that factor.", "c_mars"),
+               T(f"1 lb of force = {lb} N, so the thruster data were off by that factor.", "c_mars"),
                T("Write the units at every step.")]),
 
         slide("e1a", "example", "Example 1: average speed", 1,
@@ -114,7 +114,8 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answers", 2,
               ("(a) is the speed of light, to one figure.", "handy rule for (b)? (Divide km/h by 3.6.)",
                "units first, numbers after."),
-              [EQ(f"c = \\frac{{{li['d']}\\;\\mathrm{{m}}}}{{{li['t']}\\;\\mathrm{{s}}}} = {li['c']}\\;\\mathrm{{m/s}}",
+              [T(f"(a) {li['pm']} Pm $= {li['d']}$ m."),
+               EQ(f"c = \\frac{{{li['d']}\\;\\mathrm{{m}}}}{{{li['t']}\\;\\mathrm{{s}}}} = {li['c']}\\;\\mathrm{{m/s}}",
                   answer=True),
                EQ(f"v = \\frac{{{km['v']} \\times 1000\\;\\mathrm{{m}}}}{{3600\\;\\mathrm{{s}}}} = "
                   f"{km['out']}\\;\\mathrm{{m/s}}", answer=True)]),

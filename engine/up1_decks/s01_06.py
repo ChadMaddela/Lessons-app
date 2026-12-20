@@ -24,13 +24,13 @@ def oceans() -> dict:
     d, rho = o["earth_diameter_m"], o["water_density"]
     area = math.pi * d ** 2
     depth = math.sqrt(o["depth_low_m"] * o["depth_high_m"])
-    vol = area * depth
+    vol = one(area) * one(depth)  # round each step, as the book does, so the slide multiplies out
     mass = rho * vol
-    book = one(area) * one(depth) * rho
-    assert p10(mass) == p10(book) == p10(o["measured_kg"])
+    exact = rho * area * depth
+    assert p10(mass) == p10(exact) == p10(o["measured_kg"])
     return {"d": p10(d), "lo": p10(o["depth_low_m"]), "hi": p10(o["depth_high_m"]), "rho": p10(rho),
             "A": sci(area, 1), "D": sci(depth, 1), "V": sci(vol, 1), "M": sci(mass, 1), "order": p10(mass),
-            "book": sci(book, 1), "real": sci(o["measured_kg"], 2)}
+            "exact": sci(exact, 1), "real": sci(o["measured_kg"], 2)}
 
 
 def moose() -> dict:
@@ -98,12 +98,13 @@ def spec() -> dict:
                T(f"Ocean depth: more than ${o['lo']}$ m, less than ${o['hi']}$ m. Water: ${o['rho']}$ kg/m³."),
                T("Estimate the mass of Earth's oceans.")]),
         slide("e1b", "example", "Example 1: solution", 4,
-              (f"surface area of a sphere is $\\pi d^2$; depth is the geometric mean. The book rounds every step and "
-               f"gets ${o['book']}$ kg; both give ${o['order']}$ kg. A measured value is ${o['real']}$ kg.",
+              (f"surface area of a sphere is $\\pi d^2$ (the same as $4\\pi r^2$); depth is the geometric mean. Rounding "
+               f"each step to one figure, as the book does; without rounding you get ${o['exact']}$ kg. Same order.",
                "why is one figure enough? (The inputs are rough.)", "pieces, then multiply."),
               [EQ(f"A = \\pi d^2 \\approx {o['A']}\\;\\mathrm{{m^2}}, \\quad D \\approx {o['D']}\\;\\mathrm{{m}}"),
                EQ(f"V = AD \\approx {o['V']}\\;\\mathrm{{m^3}}"),
-               EQ(f"M = \\rho V \\approx {o['M']}\\;\\mathrm{{kg}}", answer=True)]),
+               EQ(f"M = \\rho V \\approx {o['M']}\\;\\mathrm{{kg}} \\;\\sim\\; {o['order']}\\;\\mathrm{{kg}}", answer=True),
+               T(f"A measured value is ${o['real']}$ kg: same order of magnitude.")]),
 
         slide("y01", "example", "Your turn: height of the air", 3,
               ("the book's Exercise 1.6.1.", "is the air really the same density all the way up? (No.)",
@@ -122,7 +123,7 @@ def spec() -> dict:
               ("next, section 1.7: significant figures.", "what is the geometric mean of 1 and 100? (10.)",
                "reason to the right power of ten."),
               [T("Estimates use knowledge and reasoning, not guessing."),
-               T("Build big quantities from small known pieces; $M = \\rho V$."),
+               T("Build big from small; $M = \\rho V$."),
                T("Bound it: $\\sqrt{LU}$."), T("One significant figure; then sanity-check.")],
               layout="summary"),
         slide("z02", "close", "References", 1,

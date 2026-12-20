@@ -58,8 +58,9 @@ def targets(box: d.Box, stem: Path) -> tuple[Path, Path]:
     return cv.save(stem)
 
 
-def circle_r(box: d.Box, stem: Path) -> tuple[Path, Path]:
-    """A circle of radius r: the shaded inside is an area (L^2); the rim is a length (L)."""
+def circle_r(box: d.Box, stem: Path, labels: bool = True) -> tuple[Path, Path]:
+    """A circle of radius r: the shaded inside is an area (L^2); the rim is a length (L). labels=False hides the
+    two words (for the question slide)."""
     cv = Canvas(box.width, box.height, origin=(box.width / 2, box.height / 2 + 0.2))
     r = 1.55
     cv.ax.add_patch(Circle((0, 0), r, facecolor=c(d.WATER), edgecolor="none", zorder=1))
@@ -68,8 +69,9 @@ def circle_r(box: d.Box, stem: Path) -> tuple[Path, Path]:
     t = math.radians(30)
     cv.line((0, 0), (r * math.cos(t), r * math.sin(t)), d.INK, 1.5, z=4)
     cv.label((0.55 * r * math.cos(t) - 0.1, 0.55 * r * math.sin(t) + 0.22), "$r$", LABEL_PT)
-    cv.label((0, -0.55), "inside: area", SMALL, d.BLUE)
-    cv.label((0, -r - 0.4), "rim: length", SMALL, d.CARDINAL)
+    if labels:
+        cv.label((0, -0.55), "inside: area", SMALL, d.BLUE)
+        cv.label((0, -r - 0.4), "rim: length", SMALL, d.CARDINAL)
     return cv.save(stem)
 
 

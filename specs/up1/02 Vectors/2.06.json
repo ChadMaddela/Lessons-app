@@ -1,0 +1,381 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.6",
+ "title": "Algebra of Vectors",
+ "minutes": 29,
+ "outcomes": [
+  "Apply analytical methods of vector algebra to find resultant vectors and to solve vector equations for unknown vectors.",
+  "Interpret physical situations in terms of vector expressions."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Algebra of Vectors",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: drawing works for two vectors; for ten, we need numbers.\n• Ask: how would you add 10 forces? (Add their components.)\n• Simply: add x's to x's, y's to y's."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: component arithmetic is fast and exact.\n• Ask: is it more accurate than drawing? (Yes.)\n• Simply: vectors as lists of numbers.",
+   "body": [
+    {
+     "text": "Add, subtract and scale vectors with components."
+    },
+    {
+     "text": "Solve simple vector equations; find a unit vector."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Adding with components",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: add the x parts together, the y parts together, the z parts together.\n• Ask: can an x part ever add to a y part? (No: they are at 90°.)\n• Simply: like with like.",
+   "body": [
+    {
+     "text": "For $\\vec{R} = \\vec{A} + \\vec{B}$:"
+    },
+    {
+     "eq": "R_x = A_x + B_x, \\quad R_y = A_y + B_y"
+    },
+    {
+     "text": "Same for z, and for any number of vectors: $R_x = \\sum F_{kx}$.",
+     "claim": "c_add"
+    },
+    {
+     "text": "Subtract by subtracting each component.",
+     "claim": "c_add"
+    }
+   ],
+   "diagram": "d_turn"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Scaling and negatives",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: multiply every component by the number.\n• Ask: what is $-\\vec{A}$ in components? (Every sign flipped.)\n• Simply: every component, same factor.",
+   "body": [
+    {
+     "eq": "\\alpha\\vec{A} = \\alpha A_x\\hat{i} + \\alpha A_y\\hat{j} + \\alpha A_z\\hat{k}"
+    },
+    {
+     "text": "$-\\vec{A}$ flips the sign of every component.",
+     "claim": "c_scale"
+    },
+    {
+     "text": "The zero vector has all components zero.",
+     "claim": "c_scale"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Equal vectors",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: two vectors are equal only if every component matches.\n• Ask: one vector equation in 3D gives how many number equations? (Three.)\n• Simply: match each component.",
+   "body": [
+    {
+     "text": "$\\vec{A} = \\vec{B}$ means $A_x = B_x$, $A_y = B_y$ and $A_z = B_z$.",
+     "claim": "c_equal"
+    },
+    {
+     "text": "So one vector equation is really two (2D) or three (3D) equations.",
+     "claim": "c_equal"
+    },
+    {
+     "text": "Use this to solve for an unknown vector.",
+     "claim": "c_equal"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The unit vector of a direction",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: divide a vector by its own length: you keep the direction and get length 1.\n• Ask: what is the length of $\\hat{V}$? (1.)\n• Simply: vector ÷ its size.",
+   "body": [
+    {
+     "eq": "\\hat{V} = \\frac{\\vec{V}}{V}"
+    },
+    {
+     "text": "$\\hat{V}$ has no unit and points the same way as $\\vec{V}$.",
+     "claim": "c_unitv"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a convoy retreats",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 2.6.1.\n• Ask: what does retreat mean for the vector? (Opposite direction.)\n• Simply: antiparallel = negative.",
+   "body": [
+    {
+     "text": "$\\hat{i}$ east, $\\hat{j}$ north, $\\hat{k}$ up. A convoy moves with"
+    },
+    {
+     "eq": "\\vec{v} = \\left(4.0\\hat{i} + 3.0\\hat{j} + 0.1\\hat{k}\\right)\\;\\mathrm{km/h}"
+    },
+    {
+     "text": "In which direction does it move if it retreats?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: on the ground the convoy goes west and south; tan φ = 3.0/4.0 gives 37°.\n• Ask: is it going up or down? (Down: the k part is negative.)\n• Simply: flip every sign.",
+   "body": [
+    {
+     "eq": "\\vec{u} = \\alpha\\left(-4.0\\hat{i} - 3.0\\hat{j} - 0.1\\hat{k}\\right), \\quad \\alpha > 0"
+    },
+    {
+     "text": "Direction: 37° south of west, going slightly downhill."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: component algebra",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: all by components.\n• Ask: which result is longest? (Try it.)\n• Simply: like with like.",
+   "body": [
+    {
+     "eq": "\\vec{A} = \\left(3.0\\hat{i} - 2.0\\hat{j}\\right)\\;\\mathrm{m}"
+    },
+    {
+     "eq": "\\vec{B} = \\left(-1.0\\hat{i} + 4.0\\hat{j}\\right)\\;\\mathrm{m}"
+    },
+    {
+     "text": "Find $\\vec{A} + \\vec{B}$, $\\vec{A} - \\vec{B}$ and $2\\vec{A} - \\vec{B}$."
+    },
+    {
+     "text": "Find the magnitude and unit vector of $\\vec{A} + \\vec{B}$."
+    }
+   ],
+   "diagram": "d_turn"
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: check the unit vector: its length should be 1.\n• Ask: how can you check $\\hat{u}$? (Square, add: 1.)\n• Simply: component by component.",
+   "body": [
+    {
+     "eq": "\\vec{A} + \\vec{B} = \\left(2.0\\hat{i} + 2.0\\hat{j}\\right)\\;\\mathrm{m}, \\quad \\vec{A} - \\vec{B} = \\left(4.0\\hat{i} - 6.0\\hat{j}\\right)\\;\\mathrm{m}"
+    },
+    {
+     "eq": "2\\vec{A} - \\vec{B} = \\left(7.0\\hat{i} - 8.0\\hat{j}\\right)\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "|\\vec{A} + \\vec{B}| = 2.83\\;\\mathrm{m}, \\quad \\hat{u} = 0.707\\hat{i} + 0.707\\hat{j}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 2.7: more worked examples.\n• Ask: what is $-\\vec{A}$ in components? (Signs flipped.)\n• Simply: like with like.",
+   "body": [
+    {
+     "text": "Add or subtract component by component."
+    },
+    {
+     "text": "$\\alpha\\vec{A}$: scale every component."
+    },
+    {
+     "text": "Equal vectors: every component equal."
+    },
+    {
+     "text": "$\\hat{V} = \\vec{V}/V$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Example 1 is the book's Example 2.6.1.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_add",
+   "text": "Resultant components are sums of the corresponding components.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_scale",
+   "text": "alpha A multiplies every component by alpha; -A reverses every component.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_equal",
+   "text": "Two vectors are equal only when all their corresponding components are equal.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_unitv",
+   "text": "The unit vector of the direction of V is V/V, which is dimensionless.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_turn",
+   "kind": "concept:vector_plot",
+   "caption": "A and B tail to head; their sum from the first tail.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{A}$",
+      3.0,
+      -2.0,
+      "blue",
+      1.0
+     ],
+     [
+      "$\\vec{B}$",
+      -1.0,
+      4.0,
+      "blue",
+      1.0
+     ]
+    ],
+    "mode": "chain",
+    "resultant": [
+     "$\\vec{A}+\\vec{B}$",
+     "red",
+     -1.0
+    ],
+    "axes": [
+     "$x$",
+     "$y$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 2.6, algebra of vectors",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.06%3A_Algebra_of_Vectors",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

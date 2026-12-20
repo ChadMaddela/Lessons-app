@@ -134,7 +134,7 @@
      "claim": "c_mars"
     },
     {
-     "text": "1 lb of force = 4.45 N, so every number was off by that factor.",
+     "text": "1 lb of force = 4.45 N, so the thruster data were off by that factor.",
      "claim": "c_mars"
     },
     {
@@ -229,6 +229,9 @@
    "layout": "content",
    "notes": "• Discuss: (a) is the speed of light, to one figure.\n• Ask: handy rule for (b)? (Divide km/h by 3.6.)\n• Simply: units first, numbers after.",
    "body": [
+    {
+     "text": "(a) 9 Pm $= 9 \\times 10^{15}$ m."
+    },
     {
      "eq": "c = \\frac{9 \\times 10^{15}\\;\\mathrm{m}}{3 \\times 10^{7}\\;\\mathrm{s}} = 3 \\times 10^{8}\\;\\mathrm{m/s}",
      "answer": true

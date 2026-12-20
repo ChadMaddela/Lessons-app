@@ -1,0 +1,421 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.3",
+ "title": "Scalars and Vectors (Part 2)",
+ "minutes": 28,
+ "outcomes": [
+  "Construct sums and differences of vectors in a plane by drawing.",
+  "Use the tail-to-head and parallelogram rules."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 12
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Scalars and Vectors (Part 2)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: walk 3 blocks east, then 4 blocks north: how far are you from the start?\n• Ask: is it 7 blocks? (No: 5 in a straight line.)\n• Simply: directions change how vectors add."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: drawing methods first; the number method comes in section 2.4.\n• Ask: why draw before calculating? (To see the answer.)\n• Simply: draw, then add.",
+   "body": [
+    {
+     "text": "Add and subtract vectors in a plane by drawing them."
+    },
+    {
+     "text": "Use the tail-to-head and parallelogram rules."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Tail to head",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: put the tail of the second arrow on the head of the first.\n• Ask: where does the sum start and end? (First tail to last head.)\n• Simply: chain the arrows.",
+   "body": [
+    {
+     "text": "Place each vector's tail on the previous vector's head.",
+     "claim": "c_tth"
+    },
+    {
+     "text": "The resultant runs from the first tail to the last head.",
+     "claim": "c_tth"
+    },
+    {
+     "text": "Its length is not simply $A + B$ unless they point the same way.",
+     "claim": "c_tth"
+    }
+   ],
+   "diagram": "d_abr"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The parallelogram rule",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: same answer, drawn from a common starting point.\n• Ask: what is the other diagonal? ($\\vec{A} - \\vec{B}$.)\n• Simply: two diagonals: sum and difference.",
+   "body": [
+    {
+     "text": "Draw $\\vec{A}$ and $\\vec{B}$ from the same point; complete the parallelogram.",
+     "claim": "c_para"
+    },
+    {
+     "text": "The diagonal from that point is the sum.",
+     "claim": "c_para"
+    },
+    {
+     "text": "The other diagonal is $\\vec{A} - \\vec{B}$.",
+     "claim": "c_para"
+    }
+   ],
+   "diagram": "d_para"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Rules of vector addition",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the order you add in never changes the result.\n• Ask: why does that help? (Add in any order.)\n• Simply: order does not matter.",
+   "body": [
+    {
+     "eq": "\\vec{A} + \\vec{B} = \\vec{B} + \\vec{A}"
+    },
+    {
+     "eq": "(\\vec{A} + \\vec{B}) + \\vec{C} = \\vec{A} + (\\vec{B} + \\vec{C})"
+    },
+    {
+     "text": "Subtracting means adding the negative: $\\vec{A} - \\vec{B} = \\vec{A} + (-\\vec{B})$.",
+     "claim": "c_rules"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Drawing to scale",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: with a ruler and protractor you can measure the resultant.\n• Ask: what limits a drawing? (How carefully you draw and read it.)\n• Simply: good for a rough answer.",
+   "body": [
+    {
+     "text": "Choose a scale, e.g. 1 cm on paper = 1 km.",
+     "claim": "c_scale"
+    },
+    {
+     "text": "Measure the resultant's length and angle.",
+     "claim": "c_scale"
+    },
+    {
+     "text": "Drawings are quick but only roughly accurate.",
+     "claim": "c_scale"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a ladybug",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 2.3.1.\n• Ask: which moves are negative? (Toward the top.)\n• Simply: add signed numbers.",
+   "body": [
+    {
+     "text": "A ladybug starts at the 100 cm mark of a stick leaning on a wall."
+    },
+    {
+     "text": "$\\hat{u}$ points down the stick, toward the floor."
+    },
+    {
+     "text": "Its moves, in cm along $\\hat{u}$: +15, -56, +3, +25, -19. Find its displacement and final mark."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one line, so the vectors add like signed numbers.\n• Ask: what does the minus sign mean? (Net move up the stick.)\n• Simply: add the signs.",
+   "body": [
+    {
+     "eq": "\\vec{D} = (15 - 56 + 3 + 25 - 19)\\;\\mathrm{cm}\\;\\hat{u} = -32\\;\\mathrm{cm}\\;\\hat{u}",
+     "answer": true
+    },
+    {
+     "text": "It ends at the 100 + (-32) = 68 cm mark."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: drawing a sum",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 2.3.2, part (a).\n• Ask: guess the direction of the sum before drawing.\n• Simply: tail to head.",
+   "body": [
+    {
+     "text": "$\\vec{A}$ = 10.0 cm at 35°; $\\vec{B}$ = 7.0 cm at -110°."
+    },
+    {
+     "text": "Angles are measured counterclockwise from the +x axis."
+    },
+    {
+     "text": "Find $\\vec{R} = \\vec{A} + \\vec{B}$ by drawing."
+    }
+   ],
+   "diagram": "d_abr"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book reads about 5.8 cm, close to 0°, from its scale drawing. Computing gives the exact value; drawings are only approximate.\n• Ask: how close was the drawing?\n• Simply: draw for a rough answer.",
+   "body": [
+    {
+     "text": "Chain $\\vec{B}$ onto the head of $\\vec{A}$; draw from the first tail to the last head."
+    },
+    {
+     "eq": "R \\approx 5.9\\;\\mathrm{cm}, \\quad \\theta_R \\approx -8^\\circ",
+     "answer": true
+    },
+    {
+     "text": "(Computed; a careful drawing gives about the same.)"
+    }
+   ],
+   "diagram": "d_abr"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a cave diver",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 2.2.\n• Ask: positive direction? (Out of the tunnel.)\n• Simply: distance vs displacement.",
+   "body": [
+    {
+     "text": "A diver swims 20 m into a tunnel, 6 m farther in, then 10 m back out."
+    },
+    {
+     "text": "Find the distance swum and the displacement (+ = out of the tunnel)."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: distance adds sizes; displacement adds signed values.\n• Ask: which is bigger? (Distance.)\n• Simply: distance ≥ |displacement|.",
+   "body": [
+    {
+     "text": "Distance: 20 + 6 + 10 = 36 m."
+    },
+    {
+     "eq": "\\vec{D} = -16\\;\\mathrm{m} \\;(\\text{16 m inside the tunnel})",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 2.4: components, the number method.\n• Ask: what does the parallelogram's other diagonal give? ($\\vec{A} - \\vec{B}$.)\n• Simply: draw tail to head.",
+   "body": [
+    {
+     "text": "Tail to head: resultant from the first tail to the last head."
+    },
+    {
+     "text": "Parallelogram: diagonals give the sum and the difference."
+    },
+    {
+     "text": "Order of adding does not matter."
+    },
+    {
+     "text": "Drawings give rough answers."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Examples 1-2 are the book's Examples 2.3.1-2.3.2.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_tth",
+   "text": "In the tail-to-head method the resultant goes from the tail of the first vector to the head of the last.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_para",
+   "text": "In the parallelogram rule one diagonal is A + B and the other is A - B.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rules",
+   "text": "Vector addition is commutative and associative; subtraction adds the negative.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_scale",
+   "text": "Graphical solutions use a ruler and protractor and are approximate.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_abr",
+   "kind": "concept:vector_plot",
+   "caption": "A and B tail to head; R from the first tail to the last head.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{A}$",
+      8.191520442889917,
+      5.7357643635104605,
+      "blue",
+      1.0
+     ],
+     [
+      "$\\vec{B}$",
+      -2.394141003279681,
+      -6.5778483455013586,
+      "blue",
+      -1.0
+     ]
+    ],
+    "mode": "chain",
+    "resultant": [
+     "$\\vec{R}$",
+     "red",
+     -1.0
+    ],
+    "axes": [
+     "$x$",
+     "$y$"
+    ]
+   }
+  },
+  {
+   "id": "d_para",
+   "kind": "concept:parallelogram",
+   "caption": "The parallelogram rule: the diagonals are A + B and A - B.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 2.3, scalars and vectors (part 2)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.03%3A_Scalars_and_Vectors_(Part_2)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

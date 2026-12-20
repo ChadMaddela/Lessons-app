@@ -120,7 +120,7 @@
    "title": "Practice the rule",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: round on the log, not on the number itself.\n• Ask: why is 800 of order $10^{3}$ and not $10^{2}$? (Its log, 2.90, is nearer 3.)\n• Simply: log, then round.",
+   "notes": "• Discuss: round on the log, not on the number itself.\n• Ask: why is 800 of order $10^{3}$ and not $10^{2}$? (Its log, 2.90, is nearer 3.)\n• Simply: log, then round: the cut-off between powers is about 3.16.",
    "body": [
     {
      "text": "$0.0021$: $\\log_{10} = -2.68$, order $10^{-3}$."
@@ -255,11 +255,11 @@
    "notes": "• Discuss: both are huge, but powers of ten keep them easy.\n• Ask: which is bigger? (The operations.)\n• Simply: count = ratio.",
    "body": [
     {
-     "eq": "N_p = \\frac{10^{-15}}{10^{-27}} = 10^{12}",
+     "eq": "N_p = \\frac{10^{-15}\\;\\mathrm{kg}}{10^{-27}\\;\\mathrm{kg}} = 10^{12}",
      "answer": true
     },
     {
-     "eq": "N_{op} = \\frac{10^{5}}{10^{-17}} = 10^{22}",
+     "eq": "N_{op} = \\frac{10^{5}\\;\\mathrm{s}}{10^{-17}\\;\\mathrm{s}} = 10^{22}",
      "answer": true
     }
    ]

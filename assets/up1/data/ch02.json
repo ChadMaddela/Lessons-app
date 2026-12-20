@@ -1,0 +1,20 @@
+{
+  "source": "University Physics Vol. 1, chapter 2 (LibreTexts copy, CC BY 4.0): worked examples and exercises of 2.2-2.9. Angles are measured counterclockwise from +x (east) unless a compass direction is given. Known misprints: 2.5 Example 2 prints D = 4.44 km (that is D squared in km^2; D = 2.11 km); 2.5 Example 1 prints x = 18.9 m for 20.0 cos 20 deg (18.8 m).",
+  "fishing": {"D_km": 6.0, "rest_fraction": 0.75, "back_km": 1.2},
+  "ladybug": {"start_cm": 100, "moves_cm": [15, -56, 3, 25, -19]},
+  "diver_m": [20, 6, -10],
+  "abc": {"A": [10.0, 35], "B": [7.0, -110], "C": [8.0, 30], "F": [20.0, 110]},
+  "pointer_cm": {"b": [6.0, 1.6], "e": [2.0, 4.5]},
+  "trooper": [["southeast", 200.0, -45], ["north", 300.0, 90], ["30° west of north", 50.0, 120], ["south", 80.0, 270], ["23° west of south", 150.0, 247]],
+  "fly_cm": {"b": [10.0, 8.0], "e": [5.0, 5.0]},
+  "coins": {"silver": [20.0, 20], "gold": [10.0, 160]},
+  "drone_m": {"b": [300.0, 200.0, 100.0], "e": [1200.0, 2100.0, 250.0]},
+  "drone_u_m_s": [15.0, 31.7, 2.5],
+  "convoy_km_h": [4.0, 3.0, 0.1],
+  "tug_N": {"Astro": [160.0, -55, "55° south of east"], "Balto": [200.0, 30, "60° east of north"], "Clifford": [140.0, 145, "55° west of north"]},
+  "skier_km": [[5.0, 90], [3.0, 180], [4.0, 225]],
+  "dogs_N": {"F1": [10.0, -20.4, 2.0], "F2": [-15.0, 0.0, -6.2], "F3": [5.0, 12.5, 0.0]},
+  "dogs_D_cm": [0.0, -7.9, -4.2],
+  "wrench": {"F_N": 20.00, "R_m": 0.25, "phi_a_deg": 40, "phi_b_deg": 45},
+  "particle": {"u": [-5.0, -2.0, 3.5], "B_a": [7.2, -1.0, -2.4], "B_b": [0.0, 0.0, 4.5]}
+}

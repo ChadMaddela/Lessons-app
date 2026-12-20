@@ -1,0 +1,382 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.7",
+ "title": "Algebra of Vectors Examples",
+ "minutes": 26,
+ "outcomes": [
+  "Find resultants of several vectors from their components.",
+  "Find a vector that balances a set of vectors.",
+  "Solve vector equations for unknown vectors."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 4
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 16
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Algebra of Vectors Examples",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: four dogs pull on one toy and it does not move: what does that say about their forces?\n• Ask: what must the forces add up to? (Zero.)\n• Simply: components make it routine."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three worked problems and one to try.\n• Ask: what is the first step every time? (Components.)\n• Simply: components, add, recombine.",
+   "body": [
+    {
+     "text": "Find a resultant from components."
+    },
+    {
+     "text": "Find the force that balances others."
+    },
+    {
+     "text": "Solve a vector equation for an unknown vector."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The method",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the same three steps in every problem.\n• Ask: which step needs care with angles? (Step 1.)\n• Simply: split, add, rebuild.",
+   "body": [
+    {
+     "text": "1. Split each vector: $A_x = A\\cos\\theta$, $A_y = A\\sin\\theta$ (θ from +x).",
+     "claim": "c_method"
+    },
+    {
+     "text": "2. Add all x parts and all y parts.",
+     "claim": "c_method"
+    },
+    {
+     "text": "3. Rebuild: Pythagoras for $R$, $\\tan\\theta_R = R_y/R_x$, check the quadrant.",
+     "claim": "c_method"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: three vectors",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 2.7.1; we drew these in section 2.3.\n• Ask: guess the direction of the sum.\n• Simply: split, add, rebuild.",
+   "body": [
+    {
+     "text": "$\\vec{A}$: 10.0 cm at 35°; $\\vec{B}$: 7.0 cm at -110°; $\\vec{C}$: 8.0 cm at 30°."
+    },
+    {
+     "text": "Find $\\vec{R} = \\vec{A} + \\vec{B} + \\vec{C}$."
+    }
+   ],
+   "diagram": "d_abc"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: each row is one vector split into x and y.\n• Ask: which vector pulls the sum down? ($\\vec{B}$.)\n• Simply: add the columns.",
+   "body": [
+    {
+     "eq": "\\vec{A} = 8.19\\hat{i} + 5.74\\hat{j}"
+    },
+    {
+     "eq": "\\vec{B} = -2.39\\hat{i} - 6.58\\hat{j}"
+    },
+    {
+     "eq": "\\vec{C} = 6.93\\hat{i} + 4.00\\hat{j}\\;(\\mathrm{cm})"
+    },
+    {
+     "eq": "\\vec{R} = \\left(12.73\\hat{i} + 3.16\\hat{j}\\right)\\;\\mathrm{cm}",
+     "answer": true
+    },
+    {
+     "text": "$R = 13.1$ cm at $\\theta_R = 13.9°$."
+    }
+   ],
+   "diagram": "d_abc"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: tug of war",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 2.7.2. Turn each compass direction into an angle from +x (east).\n• Ask: what is 60° east of north from +x? (30°.)\n• Simply: balance = cancel the resultant.",
+   "body": [
+    {
+     "text": "Astro: 160.0 N, 55° south of east (-55°)."
+    },
+    {
+     "text": "Balto: 200.0 N, 60° east of north (30°)."
+    },
+    {
+     "text": "Clifford: 140.0 N, 55° west of north (145°)."
+    },
+    {
+     "text": "What force must a fourth dog pull with so the toy stays still?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the fourth force must be the negative of the other three's resultant.\n• Ask: why the negative? (Total must be zero.)\n• Simply: equal and opposite to the sum.",
+   "body": [
+    {
+     "eq": "\\vec{R}_{3} = \\left(150.3\\hat{i} + 49.2\\hat{j}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\vec{D} = -\\vec{R}_{3} = \\left(-150.3\\hat{i} - 49.2\\hat{j}\\right)\\;\\mathrm{N}"
+    },
+    {
+     "eq": "D = 158\\;\\mathrm{N}, \\; 18.1^\\circ \\text{ south of west}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a skier",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 2.7.4.\n• Ask: what angle is southwest? (225°.)\n• Simply: add the legs.",
+   "body": [
+    {
+     "text": "A skier goes 5.0 km north, 3.0 km west, then 4.0 km southwest."
+    },
+    {
+     "text": "Find the displacement, and the straight way back to the start."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the way back is the negative of the displacement.\n• Ask: which quadrant is the way back? (South-east.)\n• Simply: back = minus there.",
+   "body": [
+    {
+     "eq": "\\vec{D} = \\left(-5.8\\hat{i} + 2.2\\hat{j}\\right)\\;\\mathrm{km}"
+    },
+    {
+     "eq": "\\text{back: } 6.2\\;\\mathrm{km}, \\; 20^\\circ \\text{ south of east}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: solve for a vector",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 2.7.3.\n• Ask: how many equations? (Three: x, y, z.)\n• Simply: match components.",
+   "body": [
+    {
+     "eq": "2\\vec{A} - 6\\vec{B} + 3\\vec{C} = 2\\hat{j}"
+    },
+    {
+     "text": "with $\\vec{A} = \\hat{i} - 2\\hat{k}$ and $\\vec{B} = -\\hat{j} + \\tfrac{1}{2}\\hat{k}$."
+    },
+    {
+     "text": "Find $\\vec{C}$ and its magnitude."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: rearrange: $3\\vec{C} = 2\\hat{j} - 2\\vec{A} + 6\\vec{B}$, then divide by 3.\n• Ask: how do you check? (Put $\\vec{C}$ back in.)\n• Simply: solve like algebra.",
+   "body": [
+    {
+     "eq": "\\vec{C} = -\\tfrac{2}{3}\\hat{i} - \\tfrac{4}{3}\\hat{j} + \\tfrac{7}{3}\\hat{k}",
+     "answer": true
+    },
+    {
+     "eq": "C = \\sqrt{23/3} = 2.77",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 2.8: multiplying two vectors.\n• Ask: what is the balancing force? (Minus the resultant.)\n• Simply: split, add, rebuild.",
+   "body": [
+    {
+     "text": "Split each vector into components; θ from +x."
+    },
+    {
+     "text": "Add the components; rebuild R and θ."
+    },
+    {
+     "text": "A balancing force is the negative of the resultant."
+    },
+    {
+     "text": "A vector equation is one equation per component."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 2.7.1-2.7.4.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_method",
+   "text": "The analytical method resolves vectors into components, adds them, and finds the resultant's magnitude and direction.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_abc",
+   "kind": "concept:vector_plot",
+   "caption": "A, B and C tail to head; R from the first tail to the last head.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{A}$",
+      8.191520442889917,
+      5.7357643635104605,
+      "blue",
+      1.0
+     ],
+     [
+      "$\\vec{B}$",
+      -2.394141003279681,
+      -6.5778483455013586,
+      "blue",
+      -1.0
+     ],
+     [
+      "$\\vec{C}$",
+      6.92820323027551,
+      3.9999999999999996,
+      "blue",
+      -1.0
+     ]
+    ],
+    "mode": "chain",
+    "resultant": [
+     "$\\vec{R}$",
+     "red",
+     -1.0
+    ],
+    "axes": [
+     "$x$",
+     "$y$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 2.7, algebra of vectors examples",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.07%3A_Algebra_of_Vectors_Examples",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

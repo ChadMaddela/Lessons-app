@@ -12,11 +12,11 @@ TITLE = "Solving Problems in Physics"
 
 def car() -> dict:
     """Own: a bus covers 150 km in 2.00 h. Average speed in m/s, compared with the book's rural speed limit."""
-    d_km, t_h = 150, 2.00
+    d_km, t_h = 150.0, 2.00
     v = d_km * 1000 / (t_h * 3600)
     limit = data(1)["speeds_m_s"]["rural speed limit"]
     assert v < limit
-    return {"d": d_km, "t": f"{t_h:.2f}", "dm": f"{d_km * 1000:,}".replace(",", "\\,"), "ts": f"{t_h * 3600:.0f}",
+    return {"d": d_km, "t": f"{t_h:.2f}", "dkm": f"1.50 \\times 10^{{2}}", "ts": f"{t_h * 3600:.0f}",
             "v": sf(v, 3), "lim": limit}
 
 
@@ -72,14 +72,16 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: a bus trip", 1,
               ("our own example to show the three stages.", "what are the knowns? (Distance and time.)",
                "speed = distance ÷ time."),
-              [T(f"A bus travels {c['d']} km in {c['t']} h. Find its average speed in m/s.")]),
+              [T(f"A bus travels ${c['dkm']}$ km in {c['t']} h. Find its average speed in m/s."),
+               T("Use 1 km = 1000 m and 1 h = 3600 s.")]),
         slide("e1b", "example", "Example 1: solution", 4,
               (f"strategy: average speed is distance over time; convert to m and s first. Significance: below the "
                f"rural speed limit of {c['lim']} m/s, so reasonable for a bus with stops.",
                "is the unit right? (m/s: a speed.)", "plan, solve, check."),
               [T("Strategy: $v = d/t$; change km to m and h to s."),
-               EQ(f"v = \\frac{{{c['dm']}\\;\\mathrm{{m}}}}{{{c['ts']}\\;\\mathrm{{s}}}} = {c['v']}\\;\\mathrm{{m/s}}",
-                  answer=True),
+               T("Solution:"),
+               EQ(f"v = \\frac{{{c['dkm']} \\times 1000\\;\\mathrm{{m}}}}{{{c['t']} \\times 3600\\;\\mathrm{{s}}}} = "
+                  f"{c['v']}\\;\\mathrm{{m/s}}", answer=True),
                T(f"Significance: less than a rural speed limit ({c['lim']} m/s): sensible.")]),
 
         slide("y01", "example", "Your turn: a walk", 2,

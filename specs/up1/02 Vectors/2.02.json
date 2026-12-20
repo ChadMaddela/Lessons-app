@@ -1,0 +1,394 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.2",
+ "title": "Scalars and Vectors (Part 1)",
+ "minutes": 34,
+ "outcomes": [
+  "Describe the difference between vector and scalar quantities.",
+  "Identify the magnitude and direction of a vector.",
+  "Explain the effect of multiplying a vector by a scalar.",
+  "Describe how one-dimensional vector quantities are added or subtracted."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 4
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 18
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Scalars and Vectors (Part 1)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: \"the school is 2 km away\": can you find it? Not without a direction.\n• Ask: what extra information do you need? (Which way.)\n• Simply: some quantities need a direction."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: vectors are the language of mechanics.\n• Ask: name a quantity that has a direction. (Force, velocity.)\n• Simply: size plus direction.",
+   "body": [
+    {
+     "text": "Tell a vector from a scalar."
+    },
+    {
+     "text": "Give a vector's magnitude and direction."
+    },
+    {
+     "text": "Multiply a vector by a number."
+    },
+    {
+     "text": "Add and subtract vectors along a line."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Scalars and vectors",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: a scalar is just a number with a unit; a vector also points somewhere.\n• Ask: is temperature a vector? (No: it has no direction.)\n• Simply: scalar = size; vector = size + direction.",
+   "body": [
+    {
+     "text": "Scalar: a number and a unit. Mass, time, distance, energy.",
+     "claim": "c_sv"
+    },
+    {
+     "text": "Vector: a size and a direction. Displacement, velocity, force.",
+     "claim": "c_sv"
+    },
+    {
+     "text": "We draw a vector as an arrow: its length is the size.",
+     "claim": "c_sv"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Writing vectors",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: bold or an arrow on top means vector; plain means its size.\n• Ask: can a magnitude be negative? (No.)\n• Simply: arrow on top = vector.",
+   "body": [
+    {
+     "text": "$\\vec{A}$ is a vector; $A = |\\vec{A}|$ is its magnitude, never negative.",
+     "claim": "c_mag"
+    },
+    {
+     "text": "Equal vectors: same size and same direction.",
+     "claim": "c_rel"
+    },
+    {
+     "text": "Antiparallel: opposite directions. Orthogonal: at 90°.",
+     "claim": "c_rel"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Multiplying by a number",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: multiplying stretches or shrinks the arrow; a minus sign flips it.\n• Ask: what does $-\\vec{A}$ look like? (Same length, reversed.)\n• Simply: number stretches, minus flips.",
+   "body": [
+    {
+     "eq": "\\vec{B} = \\alpha \\vec{A}, \\qquad B = |\\alpha| A"
+    },
+    {
+     "text": "$\\alpha > 0$: same direction. $\\alpha < 0$: opposite direction.",
+     "claim": "c_scale"
+    },
+    {
+     "text": "The first is a vector equation; the second is a scalar equation.",
+     "claim": "c_scale"
+    }
+   ],
+   "diagram": "d_scale"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Adding along a line",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: on one line, vectors add like signed numbers.\n• Ask: walk 3 m forward and 1 m back: where are you? (2 m forward.)\n• Simply: same way: add; opposite: subtract.",
+   "body": [
+    {
+     "text": "Same direction: $R = A + B$.",
+     "claim": "c_1d"
+    },
+    {
+     "text": "Opposite directions: the size is $|A - B|$, in the direction of the larger.",
+     "claim": "c_1d"
+    },
+    {
+     "text": "Order does not matter: $\\vec{A} + \\vec{B} = \\vec{B} + \\vec{A}$.",
+     "claim": "c_1d"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Unit vectors",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a unit vector is an arrow of length 1 that only shows direction.\n• Ask: does a unit vector have units? (No.)\n• Simply: unit vector = direction only.",
+   "body": [
+    {
+     "text": "A unit vector $\\hat{u}$ has magnitude 1 and no unit.",
+     "claim": "c_unit"
+    },
+    {
+     "text": "Any vector = its size × a unit vector along it.",
+     "claim": "c_unit"
+    },
+    {
+     "eq": "\\vec{D} = (6.0\\;\\mathrm{km})\\,\\hat{u}"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a fishing trip",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's fishing-trip example.\n• Ask: what is the positive direction? (Northeast.)\n• Simply: write each leg as a multiple of the whole trip.",
+   "body": [
+    {
+     "text": "From camp A to lake B is $\\vec{D}_{AB}$ = 6.0 km northeast."
+    },
+    {
+     "text": "You rest at C, 0.75 of the way; then walk 1.2 km back to D."
+    },
+    {
+     "text": "Write each part as a multiple of $\\vec{D}_{AB}$; how far is D from the lake?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: walking back 1.2 km is a negative multiple of the 6.0 km trip.\n• Ask: why negative? (It points the other way.)\n• Simply: fractions of one vector.",
+   "body": [
+    {
+     "eq": "\\vec{D}_{AC} = 0.75\\,\\vec{D}_{AB}, \\quad \\vec{D}_{CD} = -0.2\\,\\vec{D}_{AB}"
+    },
+    {
+     "eq": "\\vec{D}_{AD} = 0.55\\,\\vec{D}_{AB}, \\quad \\vec{D}_{DB} = 0.45\\,\\vec{D}_{AB}"
+    },
+    {
+     "eq": "D_{DB} = 0.45 \\times 6.0\\;\\mathrm{km} = 2.7\\;\\mathrm{km}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: stretch and add",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: two short parts.\n• Ask: which way does $-2\\vec{A}$ point? (South.)\n• Simply: scale, then add on a line.",
+   "body": [
+    {
+     "text": "(a) $\\vec{A}$ = 4.0 m north. Describe $3\\vec{A}$ and $-2\\vec{A}$."
+    },
+    {
+     "text": "(b) Walk 5.0 km north, then 2.0 km south. Find the displacement."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: size from the number, direction from its sign.\n• Ask: is distance walked the same as displacement? (No.)\n• Simply: size and direction.",
+   "body": [
+    {
+     "text": "(a) $3\\vec{A}$: 12 m north. $-2\\vec{A}$: 8.0 m south."
+    },
+    {
+     "text": "(b) 3.0 km north."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 2.3: adding vectors that point in different directions.\n• Ask: scalar or vector: speed? (Scalar.)\n• Simply: size plus direction.",
+   "body": [
+    {
+     "text": "Scalars have size; vectors have size and direction."
+    },
+    {
+     "text": "$\\alpha\\vec{A}$ stretches by $|\\alpha|$; a minus flips it."
+    },
+    {
+     "text": "On a line, vectors add like signed numbers."
+    },
+    {
+     "text": "A unit vector shows direction only."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); Example 1 is the book's fishing-trip example.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_sv",
+   "text": "A scalar is specified by a number and unit; a vector needs a magnitude and a direction.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mag",
+   "text": "The magnitude of a vector is a non-negative scalar.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rel",
+   "text": "Equal vectors are parallel with equal magnitudes; antiparallel vectors point in opposite directions; orthogonal vectors are at 90 degrees.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_scale",
+   "text": "B = alpha A gives a vector of magnitude |alpha| A, reversed when alpha < 0.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_1d",
+   "text": "Parallel vectors add their magnitudes; antiparallel ones give the difference; vector addition is commutative.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_unit",
+   "text": "A unit vector has magnitude 1 and no physical unit; it specifies direction.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_scale",
+   "kind": "concept:scale",
+   "caption": "A vector, twice the vector, and its negative.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 2.2, scalars and vectors (part 1)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.02%3A_Scalars_and_Vectors_(Part_1)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

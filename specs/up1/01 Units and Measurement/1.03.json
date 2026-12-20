@@ -167,7 +167,7 @@
      "claim": "c_prefix"
     },
     {
-     "text": "Small: centi (c) $10^{-2}$, milli (m) $10^{-3}$, micro ($\\mu$) $10^{-6}$, nano (n) $10^{-9}$.",
+     "text": "Small: centi (c) $10^{-2}$, milli (m) $10^{-3}$, micro (µ) $10^{-6}$, nano (n) $10^{-9}$.",
      "claim": "c_prefix"
     },
     {
@@ -223,7 +223,7 @@
      "eq": "1.93 \\times 10^{13}\\;\\mathrm{kg} = 1.93 \\times 10^{16}\\;\\mathrm{g}"
     },
     {
-     "eq": "= 19.3\\;\\mathrm{Pg}",
+     "eq": "= 19.3 \\times 10^{15}\\;\\mathrm{g} = 19.3\\;\\mathrm{Pg}",
      "answer": true
     },
     {

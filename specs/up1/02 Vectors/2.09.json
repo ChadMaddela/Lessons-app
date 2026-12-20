@@ -1,0 +1,389 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.9",
+ "title": "Products of Vectors (Part 2)",
+ "minutes": 33,
+ "outcomes": [
+  "Determine the vector product of two vectors.",
+  "Describe how the vector product is used in physics."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 14
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Products of Vectors (Part 2)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: turning a nut with a wrench: the push is sideways, but the nut turns about an axis.\n• Ask: which way does that axis point? (Along the bolt.)\n• Simply: a product that gives a new direction."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the vector product is used for torque and magnetic force.\n• Ask: where have you used a wrench? \n• Simply: cross product = a vector.",
+   "body": [
+    {
+     "text": "Calculate the vector (cross) product of two vectors."
+    },
+    {
+     "text": "Find its direction with the right-hand rule."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The vector (cross) product",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the result is a vector at right angles to both.\n• Ask: what if the two vectors are parallel? (Zero.)\n• Simply: sizes × sin(angle), perpendicular.",
+   "body": [
+    {
+     "eq": "|\\vec{A} \\times \\vec{B}| = AB\\sin\\varphi"
+    },
+    {
+     "text": "The result is perpendicular to both vectors.",
+     "claim": "c_cross"
+    },
+    {
+     "text": "It is largest at 90° and zero for parallel vectors.",
+     "claim": "c_cross"
+    }
+   ],
+   "diagram": "d_cross"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The right-hand rule",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: point your fingers along A, curl them toward B: your thumb gives A × B.\n• Ask: what happens if you swap the order? (The thumb flips.)\n• Simply: order matters.",
+   "body": [
+    {
+     "text": "Right-hand fingers along the first vector.",
+     "claim": "c_rhr"
+    },
+    {
+     "text": "Curl them toward the second vector.",
+     "claim": "c_rhr"
+    },
+    {
+     "text": "Thumb gives the direction.",
+     "claim": "c_rhr"
+    },
+    {
+     "eq": "\\vec{A} \\times \\vec{B} = -\\vec{B} \\times \\vec{A}"
+    }
+   ],
+   "diagram": "d_cross"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Unit vectors",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: go round the circle i → j → k → i: forward gives +, backward gives −.\n• Ask: what is $\\hat{j} \\times \\hat{i}$? ($-\\hat{k}$.)\n• Simply: i, j, k in a circle.",
+   "body": [
+    {
+     "text": "$\\hat{i}\\times\\hat{i} = \\hat{j}\\times\\hat{j} = \\hat{k}\\times\\hat{k} = 0$.",
+     "claim": "c_units"
+    },
+    {
+     "text": "$\\hat{i}\\times\\hat{j} = \\hat{k}$, $\\hat{j}\\times\\hat{k} = \\hat{i}$, $\\hat{k}\\times\\hat{i} = \\hat{j}$.",
+     "claim": "c_units"
+    },
+    {
+     "text": "Reverse the order and the sign flips.",
+     "claim": "c_units"
+    }
+   ],
+   "diagram": "d_axes"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "With components",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each component uses the other two axes.\n• Ask: which components give $C_z$? (x and y only.)\n• Simply: pattern: y z, z x, x y.",
+   "body": [
+    {
+     "eq": "C_x = A_yB_z - A_zB_y"
+    },
+    {
+     "eq": "C_y = A_zB_x - A_xB_z"
+    },
+    {
+     "eq": "C_z = A_xB_y - A_yB_x"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: torque on a nut",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 2.9.1. Torque is $\\vec{\\tau} = \\vec{R} \\times \\vec{F}$.\n• Ask: which angle gives the most torque? (90°.)\n• Simply: R F sin φ.",
+   "body": [
+    {
+     "text": "A force of 20.00 N acts on a wrench at 0.25 m from the nut."
+    },
+    {
+     "text": "(a) At 40° counterclockwise from $\\vec{R}$. (b) At 45° clockwise from $\\vec{R}$."
+    },
+    {
+     "text": "Find the torque in each case, and the largest possible torque."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: out of the page means the nut turns counterclockwise. The book prints 3.53 N·m for (b), rounding differently.\n• Ask: what does the direction of the torque mean? (Which way it turns.)\n• Simply: R F sin φ, then right-hand rule.",
+   "body": [
+    {
+     "eq": "(a)\\;\\tau = (0.25)(20.00)\\sin 40^\\circ = 3.21\\;\\mathrm{N}\\cdot\\mathrm{m}, \\text{ out of the page}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\tau = 3.54\\;\\mathrm{N}\\cdot\\mathrm{m}, \\text{ into the page}",
+     "answer": true
+    },
+    {
+     "text": "Largest at 90°: 5.00 N·m."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: magnetic force",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 2.9.2: $\\vec{F} = \\zeta\\,\\vec{u} \\times \\vec{B}$, ζ a positive constant.\n• Ask: which way must F point compared with B? (At 90°.)\n• Simply: use the component formulas.",
+   "body": [
+    {
+     "eq": "\\vec{u} = -5.0\\hat{i} - 2.0\\hat{j} + 3.5\\hat{k}"
+    },
+    {
+     "text": "(a) $\\vec{B} = 7.2\\hat{i} - 1.0\\hat{j} - 2.4\\hat{k}$. (b) $\\vec{B} = 4.5\\hat{k}$."
+    },
+    {
+     "text": "Find $\\vec{F}/\\zeta$ in each case."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: check: $\\vec{F} \\cdot \\vec{B} = 0$ in both cases, so F is at 90° to B.\n• Ask: how could you check your answer? (Dot it with B.)\n• Simply: component pattern.",
+   "body": [
+    {
+     "eq": "(a)\\;\\vec{F} = \\zeta\\left(8.3\\hat{i} + 13.2\\hat{j} + 19.4\\hat{k}\\right), \\; F = 24.9\\zeta",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\vec{F} = \\zeta\\left(-9.0\\hat{i} + 22.5\\hat{j}\\right), \\; F = 24.2\\zeta",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a cross product",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 2.16.\n• Ask: which component will be non-zero? (Only z.)\n• Simply: pattern, then sin.",
+   "body": [
+    {
+     "eq": "\\vec{A} = -\\hat{i} + \\hat{j}, \\quad \\vec{B} = 3\\hat{i} - \\hat{j}"
+    },
+    {
+     "text": "Find $\\vec{A} \\times \\vec{B}$, its magnitude, and the angle between $\\vec{A}$ and $\\vec{B}$."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: both vectors lie in the xy plane, so the product points along z.\n• Ask: check: does $AB\\sin\\varphi$ give the same size? (Yes.)\n• Simply: in the plane → along z.",
+   "body": [
+    {
+     "eq": "\\vec{A} \\times \\vec{B} = -2\\hat{k}, \\quad |\\vec{A} \\times \\vec{B}| = 2",
+     "answer": true
+    },
+    {
+     "eq": "\\varphi = 153.4^\\circ",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, chapter 3: motion along a straight line.\n• Ask: dot or cross gives a vector? (Cross.)\n• Simply: perpendicular product.",
+   "body": [
+    {
+     "text": "$|\\vec{A} \\times \\vec{B}| = AB\\sin\\varphi$, perpendicular to both."
+    },
+    {
+     "text": "Right-hand rule; $\\vec{A} \\times \\vec{B} = -\\vec{B} \\times \\vec{A}$."
+    },
+    {
+     "text": "$\\hat{i}\\times\\hat{j} = \\hat{k}$ and round the circle."
+    },
+    {
+     "text": "Torque: $\\vec{\\tau} = \\vec{R} \\times \\vec{F}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 2.9.1-2.9.2 and Exercise 2.16.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_cross",
+   "text": "|A x B| = AB sin(phi); A x B is perpendicular to the plane of A and B and vanishes for parallel vectors.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rhr",
+   "text": "The direction follows the right-hand (corkscrew) rule; A x B = -B x A.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_units",
+   "text": "i x j = k, j x k = i, k x i = j; reversing the order changes the sign; i x i = 0.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_cross",
+   "kind": "concept:cross",
+   "caption": "A and B in a plane; A x B is perpendicular to both.",
+   "params": {}
+  },
+  {
+   "id": "d_axes",
+   "kind": "concept:axes3d",
+   "caption": "Right-handed axes with unit vectors i, j, k.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 2.9, products of vectors (part 2)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/02%3A_Vectors/2.09%3A_Products_of_Vectors_(Part_2)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

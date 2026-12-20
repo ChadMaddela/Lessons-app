@@ -188,17 +188,20 @@
    "title": "Example 1: solution",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: surface area of a sphere is $\\pi d^2$; depth is the geometric mean. The book rounds every step and gets $9 \\times 10^{20}$ kg; both give $10^{21}$ kg. A measured value is $1.4 \\times 10^{21}$ kg.\n• Ask: why is one figure enough? (The inputs are rough.)\n• Simply: pieces, then multiply.",
+   "notes": "• Discuss: surface area of a sphere is $\\pi d^2$ (the same as $4\\pi r^2$); depth is the geometric mean. Rounding each step to one figure, as the book does; without rounding you get $1 \\times 10^{21}$ kg. Same order.\n• Ask: why is one figure enough? (The inputs are rough.)\n• Simply: pieces, then multiply.",
    "body": [
     {
      "eq": "A = \\pi d^2 \\approx 3 \\times 10^{14}\\;\\mathrm{m^2}, \\quad D \\approx 3 \\times 10^{3}\\;\\mathrm{m}"
     },
     {
-     "eq": "V = AD \\approx 1 \\times 10^{18}\\;\\mathrm{m^3}"
+     "eq": "V = AD \\approx 9 \\times 10^{17}\\;\\mathrm{m^3}"
     },
     {
-     "eq": "M = \\rho V \\approx 1 \\times 10^{21}\\;\\mathrm{kg}",
+     "eq": "M = \\rho V \\approx 9 \\times 10^{20}\\;\\mathrm{kg} \\;\\sim\\; 10^{21}\\;\\mathrm{kg}",
      "answer": true
+    },
+    {
+     "text": "A measured value is $1.4 \\times 10^{21}$ kg: same order of magnitude."
     }
    ]
   },
@@ -253,7 +256,7 @@
      "text": "Estimates use knowledge and reasoning, not guessing."
     },
     {
-     "text": "Build big quantities from small known pieces; $M = \\rho V$."
+     "text": "Build big from small; $M = \\rho V$."
     },
     {
      "text": "Bound it: $\\sqrt{LU}$."

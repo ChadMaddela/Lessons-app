@@ -142,11 +142,11 @@
    "notes": "• Discuss: the last digit written is the first one you are unsure of.\n• Ask: is 1300 two or four figures? (Unclear: write it in powers of ten.)\n• Simply: zeros at the front never count.",
    "body": [
     {
-     "text": "All non-zero digits count; zeros between them count.",
+     "text": "All non-zero digits count; zeros between them count: 10.053 has 5.",
      "claim": "c_count"
     },
     {
-     "text": "Leading zeros do not: 0.053 has 2; 10.053 has 5.",
+     "text": "Leading zeros do not: 0.053 has 2.",
      "claim": "c_count"
     },
     {
@@ -190,7 +190,7 @@
    "notes": "• Discuss: the book's Example 1.7.1.\n• Ask: what do we need first? (Average and spread.)\n• Simply: doubt ÷ value × 100.",
    "body": [
     {
-     "text": "A \"5 lb\" bag of apples weighs 4.8, 5.3, 4.9, 5.4 lb on four weeks."
+     "text": "A \"5 lb\" bag of apples weighs 4.8, 5.3, 4.9, 5.4 lb in four different weeks (the book's example uses pounds)."
     },
     {
      "text": "The weight is $5.1 \\pm 0.3$ lb. Find the percent uncertainty."
@@ -276,6 +276,9 @@
      "answer": true
     },
     {
+     "text": "0.1/12.5 = 0.8%; 0.1/4.0 = 2.5%."
+    },
+    {
      "eq": "0.8\\% + 2.5\\% = 3.3\\%, \\quad \\delta A \\approx 2\\;\\mathrm{cm^2}",
      "answer": true
     }
@@ -290,7 +293,7 @@
    "notes": "• Discuss: next, section 1.8: a method for solving problems.\n• Ask: accurate or precise: which is \"on target\"? (Accurate.)\n• Simply: write only digits you trust.",
    "body": [
     {
-     "text": "Accuracy: near the true value. Precision: repeatable."
+     "text": "Accuracy: near the accepted value. Precision: repeatable."
     },
     {
      "text": "Percent uncertainty $= \\delta A / A \\times 100\\%$; add percents when multiplying."

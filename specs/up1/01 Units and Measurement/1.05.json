@@ -96,7 +96,7 @@
      "text": "Area $\\mathrm{L}^{2}$; volume $\\mathrm{L}^{3}$; speed $\\mathrm{L}\\,\\mathrm{T}^{-1}$."
     },
     {
-     "text": "Acceleration $\\mathrm{L}\\,\\mathrm{T}^{-2}$; density $\\mathrm{L}^{-3}\\,\\mathrm{M}$; force $\\mathrm{L}\\,\\mathrm{M}\\,\\mathrm{T}^{-2}$."
+     "text": "Acceleration $\\mathrm{L}\\,\\mathrm{T}^{-2}$; density $\\mathrm{M}\\,\\mathrm{L}^{-3}$; force $\\mathrm{M}\\,\\mathrm{L}\\,\\mathrm{T}^{-2}$."
     },
     {
      "text": "A pure number like 2 or $\\pi$ has no dimension.",
@@ -154,7 +154,7 @@
      "text": "A circle has radius $r$. One of $\\pi r^2$ and $2\\pi r$ is its area. Which?"
     }
    ],
-   "diagram": "d_circle"
+   "diagram": "d_circle_q"
   },
   {
    "id": "e1b",
@@ -207,13 +207,13 @@
    "notes": "• Discuss: (a) passes; (b) mixes three different kinds; (c) has a sine, which is a pure number, equal to a speed.\n• Ask: does (a) passing prove it right? (No, but it is right.)\n• Simply: every term the same kind.",
    "body": [
     {
-     "text": "(a) $\\mathrm{L}$, $\\mathrm{L}$, $\\mathrm{L}$: consistent."
+     "text": "(a) $[s] = \\mathrm{L}$, $[vt] = \\mathrm{L}$, $[at^2] = \\mathrm{L}$: consistent."
     },
     {
-     "text": "(b) $\\mathrm{L}$, $\\mathrm{L}\\,\\mathrm{T}$, $\\mathrm{L}\\,\\mathrm{T}^{-1}$: not consistent."
+     "text": "(b) $[s] = \\mathrm{L}$, $[vt^2] = \\mathrm{L}\\,\\mathrm{T}$, $[at] = \\mathrm{L}\\,\\mathrm{T}^{-1}$: not consistent."
     },
     {
-     "text": "(c) The sine's argument is dimensionless ($1$), but the right side is then a pure number while $[v] = \\mathrm{L}\\,\\mathrm{T}^{-1}$: not consistent."
+     "text": "(c) $at^2/s$ has no dimension, so the sine is a pure number; but $[v] = \\mathrm{L}\\,\\mathrm{T}^{-1}$: not consistent."
     }
    ]
   },
@@ -315,6 +315,14 @@
   }
  ],
  "diagrams": [
+  {
+   "id": "d_circle_q",
+   "kind": "concept:circle_r",
+   "caption": "A circle of radius r.",
+   "params": {
+    "labels": false
+   }
+  },
   {
    "id": "d_circle",
    "kind": "concept:circle_r",
