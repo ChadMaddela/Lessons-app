@@ -22,7 +22,8 @@ def jill() -> dict:
     v_m_s = total * 1000 / ((t[-1] - t[0]) * 60)
     legs = [[a, b, u(f"{g(d)} km"), "blue"] for a, b, d in zip(x, x[1:], dx)]
     return {"dx": dx, "dx_txt": ", ".join(u(g(v)) for v in dx), "dx_sum": " + ".join(f"({g(v)})" for v in dx),
-            "total": g(total), "mag": g(abs(total)), "dist": g(dist), "T": g(t[-1] - t[0]),
+            "total": g(total), "mag": g(abs(total)), "dist": g(dist),
+            "dt": ", ".join(g(b - a) for a, b in zip(t[:-2], t[1:-1])) + f" and {g(t[-1] - t[-2])}", "T": g(t[-1] - t[0]),
             "v": sf(v_km_min, 2), "v_ms": sf(v_m_s, 2), "times": t, "x": x, "legs": legs,
             "ticks": [[v, u(g(v))] for v in sorted(set(x))],
             "curve": [["", t, x, "red"]], "pts": [[a, b, ""] for a, b in zip(t, x)],
@@ -68,7 +69,7 @@ def spec() -> dict:
               ("distance adds up the length of every leg, ignoring direction.",
                "can distance be smaller than the displacement's size? (No.)", "odometer reading."),
               [T("Distance traveled: add the sizes of every leg.", "c_dist"),
-               EQ("x_{\\mathrm{total}} = \\sum |\\Delta x_i|"),
+               EQ("d = \\sum |\\Delta x_i|"),
                T("Distance is a scalar and never negative.", "c_dist"),
                T("It is at least as large as the size of the displacement.", "c_dist")]),
         slide("k04", "concepts", "Average velocity", 3,
@@ -83,7 +84,7 @@ def spec() -> dict:
                "what is her last position? (Read it from the arrows.)", "follow the arrows."),
               [T("Jill walks from home, east positive. Her four legs:"),
                T(f"Displacements (km): {j['dx_txt']}.", level=1),
-               T(f"The trip takes {j['T']} min.", level=1),
+               T(f"The legs take {j['dt']} min ({j['T']} min in all).", level=1),
                T("Find her total displacement, its size, her average velocity and her distance traveled.")],
               diagram="d_jill"),
         slide("e1b", "example", "Example 1: solution", 4,
@@ -93,6 +94,7 @@ def spec() -> dict:
                T(f"Size of displacement: {j['mag']} km (west of home)."),
                EQ(f"\\bar{{v}} = \\frac{{{j['total']}\\;\\mathrm{{km}}}}{{{j['T']}\\;\\mathrm{{min}}}} = {j['v']}"
                   "\\;\\mathrm{km/min}", answer=True),
+               T(f"That is about {u(j['v_ms'])} m/s."),
                T(f"Distance traveled: {j['dist']} km.")]),
         slide("e1c", "example", "Example 1: the position graph", 2,
               ("each straight piece is one leg; up means moving east.",

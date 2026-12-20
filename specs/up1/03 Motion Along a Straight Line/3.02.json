@@ -130,7 +130,7 @@
      "claim": "c_dist"
     },
     {
-     "eq": "x_{\\mathrm{total}} = \\sum |\\Delta x_i|"
+     "eq": "d = \\sum |\\Delta x_i|"
     },
     {
      "text": "Distance is a scalar and never negative.",
@@ -179,7 +179,7 @@
      "level": 1
     },
     {
-     "text": "The trip takes 58 min.",
+     "text": "The legs take 9, 9, 15 and 25 min (58 min in all).",
      "level": 1
     },
     {
@@ -206,6 +206,9 @@
     {
      "eq": "\\bar{v} = \\frac{-0.75\\;\\mathrm{km}}{58\\;\\mathrm{min}} = -0.013\\;\\mathrm{km/min}",
      "answer": true
+    },
+    {
+     "text": "That is about −0.22 m/s."
     },
     {
      "text": "Distance traveled: 3.75 km."

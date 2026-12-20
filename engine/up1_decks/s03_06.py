@@ -78,22 +78,22 @@ def spec() -> dict:
                "(The positive one, usually.)", "solve for the unknown, then plug in."),
               [EQ("a = \\frac{v - v_0}{t}, \\qquad a = \\frac{v^2 - v_0^2}{2(x - x_0)}"),
                T("Solving $x = x_0 + v_0t + \\frac{1}{2}at^2$ for $t$ gives a quadratic.", "c_quad"),
-               EQ("t = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"),
+               EQ("At^2 + Bt + C = 0 \\;\\Rightarrow\\; t = \\frac{-B \\pm \\sqrt{B^2 - 4AC}}{2A}"),
                T("Keep the root that makes sense; a negative time is before the start.", "c_quad")]),
         slide("k02", "concepts", "Chases: two objects", 3,
               ("write x(t) for each object, then set them equal.", "what is the same for both at the catch? "
                "(Position and time.)", "same place, same time."),
               [T("Write the position of each object as a function of time.", "c_chase"),
                T("At the catch, both are at the same place at the same time.", "c_chase"),
-               T("Set the two positions equal and solve for $t$.", "c_chase")], diagram="d_chase"),
+               T("Set the two positions equal and solve for $t$.", "c_chase")], diagram="d_chase_q"),
 
         slide("e1a", "example", "Example 1: how far does a car go?", 2,
               ("the book's Example 3.10.", "what does the car do during the reaction time? (Keeps its speed.)",
                "two stages."),
-              [T(f"A car at {c['v0']} m/s brakes to a stop."),
+              [T(f"A car at {c['v0']} m/s brakes to a stop (direction of motion positive)."),
                T(f"Braking: {c['add']} m/s² on dry concrete, {c['aww']} m/s² on wet."),
                T(f"The driver reacts after {c['tr']} s."),
-               T("Find the braking distances, then the total distances from the red light.")]),
+               T("Find the braking distances, then the totals from when the driver sees the red light.")]),
         slide("e1b", "example", "Example 1: solution", 4,
               ("braking: v² equation with v = 0; reaction: constant speed.",
                "how much farther on a wet road? (Compare.)", "stage by stage."),
@@ -109,9 +109,10 @@ def spec() -> dict:
               [T(f"A car enters a ramp at {r['v0']} m/s and accelerates at {r['a']} m/s²."),
                T(f"How long does it take to cover {r['x']} m?")]),
         slide("e2b", "example", "Example 2: solution", 3,
-              ("write it as at² + bt + c = 0, then use the formula.", "why throw away the negative root? "
+              ("write it as At² + Bt + C = 0, then use the formula.", "why throw away the negative root? "
                "(It is before the start.)", "quadratic, keep the positive root."),
-              [EQ(f"{r['A']}t^2 + {r['B']}t {r['C']} = 0"),
+              [EQ(f"{r['x']} = {r['v0']}t + \\frac{{1}}{{2}}({r['a']})t^2"),
+               EQ(f"{r['A']}t^2 + {r['B']}t {r['C']} = 0"),
                EQ(f"t = {r['t']}\\;\\mathrm{{s}}", answer=True),
                T(f"The other root, {u(r['bad'])} s, is before the start, so it is rejected.")]),
 
@@ -119,12 +120,13 @@ def spec() -> dict:
               ("the book's Example 3.13.", "who is ahead at first? (The gazelle.)", "two x(t) equations."),
               [T(f"A gazelle runs past at a steady {k['v']} m/s."),
                T(f"At that instant a cheetah starts from rest at {k['a']} m/s²."),
-               T("When does the cheetah catch it, and how far have they run?")], diagram="d_chase"),
+               T("When does the cheetah catch it, and how far have they run?")], diagram="d_chase_q"),
         slide("e3b", "example", "Example 3: solution", 3,
               ("set the positions equal; t = 0 is the start, the other root is the catch.",
                "check: are both at the same x? (Yes.)", "equal positions."),
-              [EQ(f"{k['v']}t = {k['half']}t^2"),
-               EQ(f"t = {k['t']}\\;\\mathrm{{s}}, \\quad x = {k['x']}\\;\\mathrm{{m}}", answer=True)],
+              [EQ(f"x_{{\\mathrm{{gazelle}}}} = {k['v']}t, \\quad x_{{\\mathrm{{cheetah}}}} = \\frac{{1}}{{2}}({k['a']})t^2"),
+               EQ(f"{k['v']}t = {k['half']}t^2 \\;\\Rightarrow\\; t = 0 \\;\\mathrm{{or}}\\; t = {k['t']}\\;\\mathrm{{s}}"),
+               EQ(f"x = {k['x']}\\;\\mathrm{{m}}", answer=True)],
               diagram="d_chase"),
 
         slide("y01", "example", "Your turn: two short ones", 3,
@@ -137,7 +139,8 @@ def spec() -> dict:
               ("in (b) both cover the same distance in the same time.", "is the runner faster at the catch? (Yes.)",
                "same place, same time."),
               [EQ(f"(a)\\;t = \\frac{{{y['rv']}}}{{{y['ra']}}} = {y['rt']}\\;\\mathrm{{s}}", answer=True),
-               EQ(f"(b)\\;{y['bx']} = \\frac{{1}}{{2}}a({y['bt']})^2 \\;\\Rightarrow\\; a = {y['ba']}"
+               EQ(f"(b)\\;x_{{\\mathrm{{bike}}}} = ({y['bv']})({y['bt']}) = {y['bx']}\\;\\mathrm{{m}}"),
+               EQ(f"{y['bx']} = \\frac{{1}}{{2}}a({y['bt']})^2 \\;\\Rightarrow\\; a = {y['ba']}"
                   "\\;\\mathrm{m/s^2}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
@@ -160,6 +163,8 @@ def spec() -> dict:
                                    "discarded."),
                    claim("c_chase", "In a two-body pursuit problem the objects are at the same position at the same "
                                     "time when one catches the other.")],
-                  [drawing("d_chase", "graph", "Position against time: the gazelle's straight line and the cheetah's "
+                  [drawing("d_chase_q", "graph", "Position against time: a straight line and a curve.",
+                           curves=k["curves"], xlabel="$t$ (s)", ylabel="$x$ (m)"),
+                   drawing("d_chase", "graph", "Position against time: the gazelle's straight line and the cheetah's "
                            "curve meet.", curves=k["curves"], points=k["pts"], dashed=k["dashed"],
                            xlabel="$t$ (s)", ylabel="$x$ (m)", xticks=k["xt"], yticks=k["yt"])])

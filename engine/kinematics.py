@@ -45,7 +45,8 @@ def graph(box: d.Box, stem: Path, curves: list | None = None, points: list | Non
     cv.label((x0 * kx + 0.12, y1 * ky + 0.35), ylabel, LABEL_PT, ha="left")
     for v, text in xticks or []:
         cv.line(p(v, 0), (v * kx, -0.07), d.INK, 1.0)
-        cv.label((v * kx, -0.25), text, SMALL, d.GRAPHITE)
+        cv.ax.text(v * kx, -0.25, text, fontsize=SMALL, color=c(d.GRAPHITE), ha="center", va="center", zorder=7,
+                   bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
     for v, text in yticks or []:
         cv.line((x0 * kx, v * ky), (x0 * kx - 0.07, v * ky), d.INK, 1.0)
         cv.label((x0 * kx - 0.12, v * ky), text, SMALL, d.GRAPHITE, ha="right")
@@ -101,4 +102,40 @@ def number_line(box: d.Box, stem: Path, ticks: list | None = None, legs: list | 
     return cv.save(stem)
 
 
-DRAWERS = {"graph": graph, "number_line": number_line}
+def circular(box: d.Box, stem: Path, tangential: bool = False) -> tuple[Path, Path]:
+    """A particle on a circle (shape only): velocity along the tangent, centripetal acceleration toward the centre.
+    With `tangential`, a tangential acceleration and the total acceleration as well."""
+    import math
+    r = min(box.width, box.height) / 2 - 0.85
+    cv = Canvas(box.width, box.height, origin=(box.width / 2, box.height / 2))
+    ts = [i * 2 * math.pi / 200 for i in range(201)]
+    cv.ax.plot([r * math.cos(t) for t in ts], [r * math.sin(t) for t in ts], color=c(d.GRAPHITE), lw=1.2)
+    cv.ax.plot([0], [0], "o", color=c(d.INK), ms=4)
+    th = math.radians(40)
+    p = (r * math.cos(th), r * math.sin(th))
+    tang = (-math.sin(th), math.cos(th))
+    cv.line((0, 0), p, d.GRAPHITE, 0.8, dashed=True)
+    cv.label((p[0] / 2 + 0.15, p[1] / 2 - 0.2), "$r$", SMALL, d.GRAPHITE)
+    arrow = "-|>,head_length=9,head_width=3.5"
+
+    def arr(a, b, colour):
+        cv.ax.add_patch(FancyArrowPatch(a, b, arrowstyle=arrow, mutation_scale=1, color=c(colour), lw=2.5,
+                                        shrinkA=0, shrinkB=0, zorder=4))
+    v_end = (p[0] + 1.1 * tang[0], p[1] + 1.1 * tang[1])
+    arr(p, v_end, d.BLUE)
+    cv.label((v_end[0] - 0.15, v_end[1] + 0.2), "$\\vec{v}$", LABEL_PT, d.BLUE)
+    ac = (p[0] - 0.85 * math.cos(th), p[1] - 0.85 * math.sin(th))
+    arr(p, ac, d.CARDINAL)
+    cv.label((ac[0] - 0.05, ac[1] - 0.25), "$\\vec{a}_c$", LABEL_PT, d.CARDINAL)
+    if tangential:
+        at = (p[0] + 0.55 * tang[0], p[1] + 0.55 * tang[1])
+        arr(p, at, d.GRAPHITE)
+        cv.label((at[0] + 0.25, at[1] + 0.05), "$\\vec{a}_T$", SMALL, d.GRAPHITE)
+        tot = (ac[0] + 0.55 * tang[0], ac[1] + 0.55 * tang[1])
+        arr(p, tot, d.INK)
+        cv.label((tot[0] - 0.2, tot[1] + 0.1), "$\\vec{a}$", LABEL_PT, d.INK)
+    cv.ax.plot([p[0]], [p[1]], "o", color=c(d.INK), ms=7, zorder=6)
+    return cv.save(stem)
+
+
+DRAWERS = {"graph": graph, "number_line": number_line, "circular": circular}

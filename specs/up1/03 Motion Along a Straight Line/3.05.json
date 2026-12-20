@@ -12,8 +12,7 @@
  "title": "Motion with Constant Acceleration (Part 1)",
  "minutes": 36,
  "outcomes": [
-  "Identify which equations of motion are to be used to solve for unknowns.",
-  "Use appropriate equations of motion to solve a two-body pursuit problem."
+  "Identify which equations of motion are to be used to solve for unknowns."
  ],
  "sections": [
   {
@@ -311,7 +310,7 @@
      "text": "$v^2 = v_0^2 + 2a(x - x_0)$"
     },
     {
-     "text": "Average velocity is halfway only if $a$ is constant."
+     "text": "$x = x_0 + \\bar{v}t$, with $\\bar{v}$ halfway only if $a$ is constant."
     }
    ]
   },

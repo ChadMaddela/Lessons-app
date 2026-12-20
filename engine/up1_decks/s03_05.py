@@ -136,7 +136,7 @@ def spec() -> dict:
               ("next, section 3.6: harder problems and chases.", "which equation has no t? (v².)",
                "pick by the missing quantity."),
               [T("$v = v_0 + at$"), T("$x = x_0 + v_0t + \\frac{1}{2}at^2$"),
-               T("$v^2 = v_0^2 + 2a(x - x_0)$"), T("Average velocity is halfway only if $a$ is constant.")],
+               T("$v^2 = v_0^2 + 2a(x - x_0)$"), T("$x = x_0 + \\bar{v}t$, with $\\bar{v}$ halfway only if $a$ is constant.")],
               layout="summary"),
         slide("z02", "close", "References", 1,
               ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's "
@@ -144,8 +144,7 @@ def spec() -> dict:
                "anyone may reuse this book if they credit it."), layout="references"),
     ]
     return lesson(ID, TITLE,
-                  ["Identify which equations of motion are to be used to solve for unknowns.",
-                   "Use appropriate equations of motion to solve a two-body pursuit problem."],
+                  ["Identify which equations of motion are to be used to solve for unknowns."],
                   slides,
                   [claim("c_sym", "With t0 = 0, x0 and v0 are initial values and x and v are values at time t."),
                    claim("c_avg", "For constant acceleration the average velocity is (v0 + v)/2."),

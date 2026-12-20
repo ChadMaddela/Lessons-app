@@ -90,7 +90,7 @@
      "claim": "c_inst"
     },
     {
-     "text": "Where $v = 0$, the graph has a peak or a dip.",
+     "text": "Where $v = 0$, the graph usually has a peak or a dip.",
      "claim": "c_inst"
     }
    ],
@@ -102,8 +102,12 @@
    "title": "Finding the slope from a formula",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: one rule is enough for now: bring the power down, lower it by one.\n• Ask: what is the slope of $t^2$? ($2t$.)\n• Simply: power down, power minus one.",
+   "notes": "• Discuss: one rule is enough for now: bring the power down, lower it by one.\n• Ask: what is the slope of t²? (2t.)\n• Simply: power down, power minus one.",
    "body": [
+    {
+     "text": "$d/dt$ means: the slope of, as time changes.",
+     "claim": "c_power"
+    },
     {
      "eq": "\\frac{d}{dt}\\left(At^n\\right) = Ant^{n-1}"
     },

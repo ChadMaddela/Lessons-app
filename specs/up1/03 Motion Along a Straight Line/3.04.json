@@ -241,7 +241,7 @@
      "text": "$t = 1$ s: $v = 15$, $a = 10$: speeding up."
     },
     {
-     "text": "$t = 2$ s: $v = 20$, $a = 0$: at its top speed."
+     "text": "$t = 2$ s: $v = 20$, $a = 0$: largest positive velocity; neither speeding up nor slowing down."
     },
     {
      "text": "$t = 3$ s: $v = 15$, $a = -10$: slowing down."

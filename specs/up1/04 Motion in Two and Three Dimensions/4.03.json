@@ -1,0 +1,703 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 4,
+ "tag": "Section 4.3",
+ "title": "Acceleration Vector",
+ "minutes": 35,
+ "outcomes": [
+  "Calculate the acceleration vector given the velocity function in unit vector notation.",
+  "Describe the motion of a particle with a constant acceleration in three dimensions.",
+  "Use the one-dimensional motion equations along perpendicular axes to solve a problem in two or three dimensions with a constant acceleration.",
+  "Express the acceleration in unit vector notation."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 7
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 22
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Acceleration Vector",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: acceleration is now a vector: it can change speed, direction, or both.\n• Ask: a car turning at steady speed: is it accelerating? (Yes, its direction changes.)\n• Simply: change of velocity, as a vector."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one slope per component, again.\n• Ask: what does constant acceleration mean in 2D? (Each component constant.)\n• Simply: chapter 3 on each axis.",
+   "body": [
+    {
+     "text": "Find the acceleration vector from the velocity."
+    },
+    {
+     "text": "Use the constant-acceleration equations along each axis."
+    },
+    {
+     "text": "Write the acceleration with unit vectors."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The acceleration vector",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: take the slope of each velocity component.\n• Ask: can a be sideways to v? (Yes: then only the direction changes.)\n• Simply: slope of each v part.",
+   "body": [
+    {
+     "eq": "\\vec{a} = \\frac{d\\vec{v}}{dt} = \\frac{dv_x}{dt}\\hat{i} + \\frac{dv_y}{dt}\\hat{j} + \\frac{dv_z}{dt}\\hat{k}"
+    },
+    {
+     "text": "It need not point along the velocity.",
+     "claim": "c_acc"
+    },
+    {
+     "text": "A change in direction alone is an acceleration.",
+     "claim": "c_acc"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Constant acceleration, one axis at a time",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: each axis has its own set of chapter 3 equations; t is shared.\n• Ask: which quantity links the x and y equations? (t.)\n• Simply: two sets, one clock.",
+   "body": [
+    {
+     "eq": "v_x = v_{0x} + a_xt, \\quad x = x_0 + v_{0x}t + \\frac{1}{2}a_xt^2"
+    },
+    {
+     "eq": "v_y = v_{0y} + a_yt, \\quad y = y_0 + v_{0y}t + \\frac{1}{2}a_yt^2"
+    },
+    {
+     "text": "Solve each axis on its own; time is common to both.",
+     "claim": "c_axes"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: acceleration from v(t)",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 4.4.\n• Ask: which rule? (Power rule on each part.)\n• Simply: slope of each part.",
+   "body": [
+    {
+     "eq": "\\vec{v}(t) = 5.0t\\,\\hat{i} + t^2\\,\\hat{j} - 2.0t^3\\,\\hat{k}\\;\\mathrm{m/s}"
+    },
+    {
+     "text": "Find $\\vec{a}(t)$, then $\\vec{a}$ and its size at $t = 2.0$ s."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: differentiate each part, then put in t.\n• Ask: which part dominates? (The k part.)\n• Simply: each component.",
+   "body": [
+    {
+     "eq": "\\vec{a}(t) = 5.0\\,\\hat{i} + 2.0t\\,\\hat{j} - 6.0t^2\\,\\hat{k}\\;\\mathrm{m/s^2}"
+    },
+    {
+     "eq": "\\vec{a}(2.0) = \\left(5.0\\hat{i} + 4.0\\hat{j} - 24.0\\hat{k}\\right)\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "eq": "|\\vec{a}| = 24.8\\;\\mathrm{m/s^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a particle turns back",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 4.5.\n• Ask: which component has an acceleration? (Only x.)\n• Simply: differentiate twice.",
+   "body": [
+    {
+     "eq": "\\vec{r}(t) = (10t - t^2)\\,\\hat{i} + 5t\\,\\hat{j} + 5t\\,\\hat{k}\\;\\mathrm{m}"
+    },
+    {
+     "text": "Find $\\vec{v}(t)$ and $\\vec{a}(t)$, and describe the motion."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: x rises, stops, and comes back; y and z grow steadily.\n• Ask: where is the particle when v_x = 0? (x = 25 m.)\n• Simply: only x accelerates.",
+   "body": [
+    {
+     "eq": "\\vec{v}(t) = (10 - 2t)\\,\\hat{i} + 5\\,\\hat{j} + 5\\,\\hat{k}\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "\\vec{a} = -2\\,\\hat{i}\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "$x$ is largest, 25 m, at $t = 5$ s; it is back at $x = 0$ at 10 s."
+    }
+   ],
+   "diagram": "d_x"
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a skier",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 4.6; origin at the lodge, y up.\n• Ask: which way does a point? (Down the slope.)\n• Simply: split a, then one axis at a time.",
+   "body": [
+    {
+     "text": "A skier accelerates at 2.1 m/s² down a 15° slope."
+    },
+    {
+     "eq": "\\vec{r}_0 = \\left(75.0\\hat{i} - 50.0\\hat{j}\\right)\\;\\mathrm{m}"
+    },
+    {
+     "eq": "\\vec{v}_0 = \\left(4.1\\hat{i} - 1.1\\hat{j}\\right)\\;\\mathrm{m/s}"
+    },
+    {
+     "text": "Find the position and velocity at $t = 10.0$ s."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: like the book, round the components of a to two figures first.\n• Ask: about how fast is that? (25 m/s, roughly highway speed.)\n• Simply: two sets of equations.",
+   "body": [
+    {
+     "eq": "a_x = 2.0, \\quad a_y = -0.54\\;\\mathrm{m/s^2}"
+    },
+    {
+     "eq": "x = 75.0 + 4.1t + 1.0t^2 \\;\\Rightarrow\\; x = 216.0\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "y = -50.0 -1.1t -0.27t^2 \\;\\Rightarrow\\; y = -88.0\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "\\vec{v} = (24.1\\,\\hat{i} -6.5\\,\\hat{j})\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3c",
+   "section": "example",
+   "title": "Example 3: the path",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the path is a straight line: the start velocity and the acceleration both point down the slope.\n• Ask: would it curve if the start velocity pointed another way? (Yes.)\n• Simply: picture of the answer.",
+   "body": [
+    {
+     "text": "The skier's path from $t = 0$ to the end."
+    },
+    {
+     "text": "Both coordinates follow their own equation; the clock is shared."
+    }
+   ],
+   "diagram": "d_ski"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: constant acceleration",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one axis at a time.\n• Ask: which equation? (v = v₀ + at, per axis.)\n• Simply: per component.",
+   "body": [
+    {
+     "eq": "\\vec{a} = \\left(2.0\\hat{i} - 1.0\\hat{j}\\right)\\;\\mathrm{m/s^2}"
+    },
+    {
+     "eq": "\\vec{v}_0 = \\left(3.0\\hat{i} + 4.0\\hat{j}\\right)\\;\\mathrm{m/s}"
+    },
+    {
+     "text": "Find $\\vec{v}$ at $t = 2.0$ s and its size."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: each component changes by its own a times t.\n• Ask: did the speed go up? (Yes.)\n• Simply: per component.",
+   "body": [
+    {
+     "eq": "\\vec{v} = \\left(7.0\\hat{i} + 2.0\\hat{j}\\right)\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "v = 7.3\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 4.4: projectile motion.\n• Ask: what links the axes? (Time.)\n• Simply: slope of each part.",
+   "body": [
+    {
+     "text": "$\\vec{a} = d\\vec{v}/dt$, one component at a time."
+    },
+    {
+     "text": "Constant $\\vec{a}$: chapter 3 equations on each axis."
+    },
+    {
+     "text": "The axes share only the time."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 4.4 to 4.6; the your-turn problem is our own.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_acc",
+   "text": "The acceleration vector is dv/dt; it need not be parallel to the velocity.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_axes",
+   "text": "With constant acceleration, the one-dimensional equations apply along each perpendicular axis, sharing the time.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_x",
+   "kind": "concept:graph",
+   "caption": "x against t: it rises, turns back, and returns to zero.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       0.16666666666666666,
+       0.3333333333333333,
+       0.5,
+       0.6666666666666666,
+       0.8333333333333334,
+       1.0,
+       1.1666666666666667,
+       1.3333333333333333,
+       1.5,
+       1.6666666666666667,
+       1.8333333333333333,
+       2.0,
+       2.1666666666666665,
+       2.3333333333333335,
+       2.5,
+       2.6666666666666665,
+       2.8333333333333335,
+       3.0,
+       3.1666666666666665,
+       3.3333333333333335,
+       3.5,
+       3.6666666666666665,
+       3.8333333333333335,
+       4.0,
+       4.166666666666667,
+       4.333333333333333,
+       4.5,
+       4.666666666666667,
+       4.833333333333333,
+       5.0,
+       5.166666666666667,
+       5.333333333333333,
+       5.5,
+       5.666666666666667,
+       5.833333333333333,
+       6.0,
+       6.166666666666667,
+       6.333333333333333,
+       6.5,
+       6.666666666666667,
+       6.833333333333333,
+       7.0,
+       7.166666666666667,
+       7.333333333333333,
+       7.5,
+       7.666666666666667,
+       7.833333333333333,
+       8.0,
+       8.166666666666666,
+       8.333333333333334,
+       8.5,
+       8.666666666666666,
+       8.833333333333334,
+       9.0,
+       9.166666666666666,
+       9.333333333333334,
+       9.5,
+       9.666666666666666,
+       9.833333333333334,
+       10.0
+      ],
+      [
+       0.0,
+       1.6388888888888888,
+       3.222222222222222,
+       4.75,
+       6.222222222222221,
+       7.638888888888889,
+       9.0,
+       10.305555555555557,
+       11.555555555555554,
+       12.75,
+       13.88888888888889,
+       14.972222222222221,
+       16.0,
+       16.97222222222222,
+       17.88888888888889,
+       18.75,
+       19.555555555555554,
+       20.305555555555557,
+       21.0,
+       21.638888888888886,
+       22.22222222222222,
+       22.75,
+       23.22222222222222,
+       23.63888888888889,
+       24.0,
+       24.305555555555557,
+       24.555555555555554,
+       24.75,
+       24.88888888888889,
+       24.97222222222222,
+       25.0,
+       24.972222222222225,
+       24.888888888888886,
+       24.75,
+       24.555555555555557,
+       24.305555555555557,
+       24.0,
+       23.638888888888893,
+       23.22222222222222,
+       22.75,
+       22.22222222222222,
+       21.638888888888886,
+       21.0,
+       20.305555555555557,
+       19.555555555555557,
+       18.75,
+       17.888888888888886,
+       16.97222222222222,
+       16.0,
+       14.972222222222229,
+       13.888888888888886,
+       12.75,
+       11.555555555555557,
+       10.305555555555557,
+       9.0,
+       7.638888888888886,
+       6.222222222222214,
+       4.75,
+       3.2222222222222285,
+       1.6388888888888857,
+       0.0
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      5.0,
+      25.0,
+      "turns back",
+      "ink",
+      "center"
+     ],
+     [
+      10.0,
+      0,
+      "",
+      "ink"
+     ]
+    ],
+    "dashed": [
+     [
+      5.0,
+      0,
+      5.0,
+      25.0
+     ]
+    ],
+    "xlabel": "$t$ (s)",
+    "ylabel": "$x$ (m)",
+    "xticks": [
+     [
+      5.0,
+      "5"
+     ],
+     [
+      10.0,
+      "10"
+     ]
+    ],
+    "yticks": [
+     [
+      25.0,
+      "25"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_ski",
+   "kind": "concept:graph",
+   "caption": "The skier's path in the xy plane over the 10 s.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       75.0,
+       76.0875,
+       77.3,
+       78.6375,
+       80.1,
+       81.6875,
+       83.4,
+       85.2375,
+       87.2,
+       89.2875,
+       91.5,
+       93.8375,
+       96.3,
+       98.8875,
+       101.6,
+       104.4375,
+       107.4,
+       110.4875,
+       113.7,
+       117.0375,
+       120.5,
+       124.0875,
+       127.8,
+       131.6375,
+       135.6,
+       139.6875,
+       143.9,
+       148.2375,
+       152.7,
+       157.2875,
+       162.0,
+       166.8375,
+       171.8,
+       176.8875,
+       182.1,
+       187.4375,
+       192.9,
+       198.4875,
+       204.2,
+       210.0375,
+       216.0
+      ],
+      [
+       -50.0,
+       -50.291875,
+       -50.6175,
+       -50.976875,
+       -51.370000000000005,
+       -51.796875,
+       -52.2575,
+       -52.751875,
+       -53.28,
+       -53.841875,
+       -54.4375,
+       -55.066874999999996,
+       -55.73,
+       -56.426875,
+       -57.1575,
+       -57.921875,
+       -58.72,
+       -59.551874999999995,
+       -60.417500000000004,
+       -61.316875,
+       -62.25,
+       -63.216875,
+       -64.2175,
+       -65.251875,
+       -66.32000000000001,
+       -67.421875,
+       -68.5575,
+       -69.72687499999999,
+       -70.93,
+       -72.166875,
+       -73.4375,
+       -74.741875,
+       -76.08,
+       -77.451875,
+       -78.8575,
+       -80.296875,
+       -81.77,
+       -83.27687499999999,
+       -84.81750000000001,
+       -86.391875,
+       -88.0
+      ],
+      "blue"
+     ]
+    ],
+    "points": [
+     [
+      75.0,
+      -50.0,
+      "$t = 0$",
+      "ink",
+      "left"
+     ],
+     [
+      216.0,
+      -88.0,
+      "$t = 10.0$ s",
+      "ink",
+      "left"
+     ]
+    ],
+    "xlabel": "$x$ (m)",
+    "ylabel": "$y$ (m)",
+    "xticks": [
+     [
+      75.0,
+      "75"
+     ],
+     [
+      216.0,
+      "216.0"
+     ]
+    ],
+    "yticks": [
+     [
+      -50.0,
+      "−50"
+     ],
+     [
+      -88.0,
+      "−88.0"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 4.3, acceleration vector",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/04%3A_Motion_in_Two_and_Three_Dimensions/4.03%3A_Acceleration_Vector",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

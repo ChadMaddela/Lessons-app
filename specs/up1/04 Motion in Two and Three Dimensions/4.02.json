@@ -1,0 +1,489 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 4,
+ "tag": "Section 4.2",
+ "title": "Displacement and Velocity Vectors",
+ "minutes": 40,
+ "outcomes": [
+  "Calculate position vectors in a multidimensional displacement problem.",
+  "Solve for the displacement in two or three dimensions.",
+  "Calculate the velocity vector given the position vector as a function of time.",
+  "Calculate the average velocity in multiple dimensions."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 21
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Displacement and Velocity Vectors",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: in chapter 3 motion was along a line; now it can go anywhere in a plane or in space.\n• Ask: how would you describe where a drone is? (Three numbers: x, y, z.)\n• Simply: same ideas, now as vectors."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: each chapter 3 idea becomes a vector.\n• Ask: what is new? (Directions in 2D and 3D.)\n• Simply: one equation per axis.",
+   "body": [
+    {
+     "text": "Write position vectors."
+    },
+    {
+     "text": "Find displacement in two or three dimensions."
+    },
+    {
+     "text": "Find the velocity vector from the position vector."
+    },
+    {
+     "text": "Find the average velocity."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The position vector",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: an arrow from the origin to the object; its components are the coordinates.\n• Ask: if the object moves, what changes? (The components, with time.)\n• Simply: coordinates as one arrow.",
+   "body": [
+    {
+     "eq": "\\vec{r}(t) = x(t)\\,\\hat{i} + y(t)\\,\\hat{j} + z(t)\\,\\hat{k}"
+    },
+    {
+     "text": "It points from the origin to the object.",
+     "claim": "c_pos"
+    },
+    {
+     "text": "Each coordinate can change with time.",
+     "claim": "c_pos"
+    }
+   ],
+   "diagram": "d_axes"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Displacement",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: subtract the old position vector from the new one.\n• Ask: does the path matter? (No, only start and end.)\n• Simply: end minus start, as vectors.",
+   "body": [
+    {
+     "eq": "\\Delta\\vec{r} = \\vec{r}(t_2) - \\vec{r}(t_1)"
+    },
+    {
+     "text": "Subtract component by component.",
+     "claim": "c_disp"
+    },
+    {
+     "text": "Only the start and end points matter.",
+     "claim": "c_disp"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Velocity in 2D and 3D",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: take the slope of each coordinate separately.\n• Ask: which way does the velocity point? (Along the path, tangent to it.)\n• Simply: slope of each component.",
+   "body": [
+    {
+     "eq": "\\vec{v} = \\frac{d\\vec{r}}{dt} = v_x\\hat{i} + v_y\\hat{j} + v_z\\hat{k}"
+    },
+    {
+     "eq": "v_x = \\frac{dx}{dt}, \\quad v_y = \\frac{dy}{dt}, \\quad v_z = \\frac{dz}{dt}"
+    },
+    {
+     "text": "It is tangent to the path.",
+     "claim": "c_vel"
+    },
+    {
+     "eq": "\\vec{v}_{\\mathrm{avg}} = \\frac{\\vec{r}(t_2) - \\vec{r}(t_1)}{t_2 - t_1}"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Each direction on its own",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: drop one ball and throw another sideways at the same moment: they land together.\n• Ask: what does the sideways speed change about the fall? (Nothing.)\n• Simply: x and y do not talk.",
+   "body": [
+    {
+     "text": "Motions along perpendicular axes are independent.",
+     "claim": "c_indep"
+    },
+    {
+     "text": "Solve the x motion and the y motion separately.",
+     "claim": "c_indep"
+    },
+    {
+     "text": "Time is the one thing they share.",
+     "claim": "c_indep"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a satellite moves",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 4.1; origin at Earth's centre.\n• Ask: how long is each position vector? (Radius + height = 6770 km.)\n• Simply: two arrows from the centre.",
+   "body": [
+    {
+     "text": "A satellite orbits 400 km above Earth (radius 6370 km)."
+    },
+    {
+     "text": "It moves from over the North Pole to latitude 45° south."
+    },
+    {
+     "text": "Find its displacement: size and direction."
+    }
+   ],
+   "diagram": "d_sat"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: +y north and +x east; the angle is measured from +x.\n• Ask: why is the displacement longer than the radius? (It cuts across the circle.)\n• Simply: new minus old.",
+   "body": [
+    {
+     "eq": "\\vec{r}_1 = \\left(6770\\hat{j}\\right)\\;\\mathrm{km}"
+    },
+    {
+     "eq": "\\vec{r}_2 = \\left(4787\\hat{i} - 4787\\hat{j}\\right)\\;\\mathrm{km}"
+    },
+    {
+     "eq": "\\Delta\\vec{r} = \\left(4787\\hat{i} - 11557\\hat{j}\\right)\\;\\mathrm{km}"
+    },
+    {
+     "eq": "|\\Delta\\vec{r}| = 12,509\\;\\mathrm{km}, \\quad \\theta = -67.5^\\circ",
+     "answer": true
+    }
+   ],
+   "diagram": "d_sat"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a particle jiggles",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 4.2: Brownian motion, in micrometres.\n• Ask: how do you add four displacements? (Component by component.)\n• Simply: add each column.",
+   "body": [
+    {
+     "text": "Four displacements (µm):"
+    },
+    {
+     "eq": "\\Delta\\vec{r}_1 = 2.0\\hat{i} + 1.0\\hat{j} + 3.0\\hat{k}"
+    },
+    {
+     "eq": "\\Delta\\vec{r}_2 = -1.0\\hat{i} + 3.0\\hat{k}"
+    },
+    {
+     "eq": "\\Delta\\vec{r}_3 = 4.0\\hat{i} - 2.0\\hat{j} + 1.0\\hat{k}"
+    },
+    {
+     "eq": "\\Delta\\vec{r}_4 = -3.0\\hat{i} + 1.0\\hat{j} + 3.0\\hat{k}"
+    },
+    {
+     "text": "Find the total displacement and its size."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the y parts cancel, so the result lies in the xz plane. The book prints 9.0 for the z part, but its four listed displacements add to 10.0.\n• Ask: where does the particle end up? (Mostly along z.)\n• Simply: sum, then size.",
+   "body": [
+    {
+     "eq": "\\Delta\\vec{r}_{\\mathrm{total}} = \\left(2.0\\hat{i} + 10.0\\hat{k}\\right)\\;\\mu\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "|\\Delta\\vec{r}_{\\mathrm{total}}| = 10.2\\;\\mu\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "It makes 79° with the x axis, in the xz plane."
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: velocity from r(t)",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 4.3.\n• Ask: which components change with time? (x, y and z.)\n• Simply: slope of each part.",
+   "body": [
+    {
+     "eq": "\\vec{r}(t) = 2.0t^2\\,\\hat{i} + (2.0 + 3.0t)\\,\\hat{j} + 5.0t\\,\\hat{k}\\;\\mathrm{m}"
+    },
+    {
+     "text": "(a) Find the velocity and speed at $t = 2.0$ s."
+    },
+    {
+     "text": "(b) Find the average velocity from 1.0 s to 3.0 s."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: (a) take each slope; (b) two positions, divide by the time.\n• Ask: why are (a) and (b) the same here? (x grows as t², and the interval is centred on 2 s.)\n• Simply: slope vs chord.",
+   "body": [
+    {
+     "eq": "(a)\\;\\vec{v}(2.0) = \\left(8.0\\hat{i} + 3.0\\hat{j} + 5.0\\hat{k}\\right)\\;\\mathrm{m/s}, \\quad v = 9.9\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "\\vec{r}(1.0) = \\left(2\\hat{i} + 5\\hat{j} + 5\\hat{k}\\right)\\;\\mathrm{m}, \\quad \\vec{r}(3.0) = \\left(18\\hat{i} + 11\\hat{j} + 15\\hat{k}\\right)\\;\\mathrm{m}"
+    },
+    {
+     "eq": "(b)\\;\\vec{v}_{\\mathrm{avg}} = \\left(8.0\\hat{i} + 3.0\\hat{j} + 5.0\\hat{k}\\right)\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: instant vs average",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 4.1.\n• Ask: will they be equal? (Check.)\n• Simply: slope vs chord.",
+   "body": [
+    {
+     "eq": "\\vec{r}(t) = 3.0t^3\\,\\hat{i} + 4.0\\,\\hat{j}\\;\\mathrm{m}"
+    },
+    {
+     "text": "(a) Find the velocity at $t = 3$ s."
+    },
+    {
+     "text": "(b) Is the average velocity from 2 s to 4 s the same?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: for t³ the average over a centred interval is bigger than the slope at the middle.\n• Ask: why? (The curve bends up.)\n• Simply: they differ.",
+   "body": [
+    {
+     "eq": "(a)\\;\\vec{v} = 9.0t^2\\,\\hat{i} \\;\\Rightarrow\\; \\vec{v}(3) = 81\\,\\hat{i}\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\vec{v}_{\\mathrm{avg}} = 84\\,\\hat{i}\\;\\mathrm{m/s}: \\text{not the same}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 4.3: the acceleration vector.\n• Ask: what do x and y share? (Time.)\n• Simply: chapter 3, one axis at a time.",
+   "body": [
+    {
+     "text": "Position vector: $\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}$."
+    },
+    {
+     "text": "Displacement: $\\Delta\\vec{r} = \\vec{r}_2 - \\vec{r}_1$."
+    },
+    {
+     "text": "Velocity: slope of each component; tangent to the path."
+    },
+    {
+     "text": "Perpendicular motions are independent."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 4.1 to 4.3 and the exercise is its Exercise 4.1.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_pos",
+   "text": "The position vector runs from the origin to the particle; its components are the coordinates.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_disp",
+   "text": "Displacement is the difference of the final and initial position vectors.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_vel",
+   "text": "The velocity vector is dr/dt and is tangent to the path.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_indep",
+   "text": "Motions along perpendicular axes are independent of each other.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_axes",
+   "kind": "concept:axes3d",
+   "caption": "Right-handed axes; the position vector runs from the origin.",
+   "params": {}
+  },
+  {
+   "id": "d_sat",
+   "kind": "concept:vector_plot",
+   "caption": "r1 from Earth's centre, the displacement, and r2.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{r}_1$",
+      0.0,
+      6770.0,
+      "blue",
+      1.0
+     ],
+     [
+      "$\\Delta\\vec{r}$",
+      4787.112908632927,
+      -11557.112908632927,
+      "red",
+      -1.0
+     ]
+    ],
+    "mode": "chain",
+    "resultant": [
+     "$\\vec{r}_2$",
+     "blue",
+     -1.0
+    ],
+    "axes": [
+     "$x$ (east)",
+     "$y$ (north)"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 4.2, displacement and velocity vectors",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/04%3A_Motion_in_Two_and_Three_Dimensions/4.02%3A_Displacement_and_Velocity_Vectors",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

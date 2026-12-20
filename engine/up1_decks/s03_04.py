@@ -30,7 +30,7 @@ def poly() -> dict:
         if vi * ai > 0:
             what = "speeding up"
         elif ai == 0:
-            what = "at its top speed"
+            what = "largest positive velocity; neither speeding up nor slowing down"
         else:
             what = "slowing down"
         rows.append((g(t), g(vi), g(ai), what))

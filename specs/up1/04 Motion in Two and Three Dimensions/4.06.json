@@ -1,0 +1,439 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 4,
+ "tag": "Section 4.6",
+ "title": "Relative Motion in One and Two Dimensions",
+ "minutes": 30,
+ "outcomes": [
+  "Explain the concept of reference frames.",
+  "Write the position and velocity vector equations for relative motion.",
+  "Draw the position and velocity vectors for relative motion.",
+  "Analyze one-dimensional and two-dimensional relative motion problems using the position and velocity vector equations."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 15
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Relative Motion in One and Two Dimensions",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: how fast you are moving depends on who is watching.\n• Ask: sitting on a moving bus, are you moving? (To the bus, no; to the road, yes.)\n• Simply: velocity depends on the frame."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one rule with subscripts handles every case.\n• Ask: what is a reference frame? (The thing you measure from.)\n• Simply: add velocities as vectors.",
+   "body": [
+    {
+     "text": "Explain reference frames."
+    },
+    {
+     "text": "Write the relative-velocity equation."
+    },
+    {
+     "text": "Draw the velocity vectors."
+    },
+    {
+     "text": "Solve relative-motion problems in 1D and 2D."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Reference frames",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the walker's velocity is -2 m/s to the train but 8 m/s to the ground.\n• Ask: which answer is right? (Both, each in its own frame.)\n• Simply: say: relative to what?",
+   "body": [
+    {
+     "text": "A velocity is always measured relative to a frame.",
+     "claim": "c_frame"
+    },
+    {
+     "text": "A train moves at 10 m/s east; a passenger walks 2 m/s toward the back.",
+     "claim": "c_frame"
+    },
+    {
+     "eq": "v_{PE} = v_{PT} + v_{TE} = -2 + 10 = 8\\;\\mathrm{m/s}"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The subscript rule",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: inner subscripts match and cancel: P S′ + S′ S gives P S.\n• Ask: what is v_BA if you know v_AB? (Its negative.)\n• Simply: chain the letters.",
+   "body": [
+    {
+     "eq": "\\vec{v}_{PS} = \\vec{v}_{PS'} + \\vec{v}_{S'S}"
+    },
+    {
+     "text": "The inner letters match, like links in a chain.",
+     "claim": "c_chain"
+    },
+    {
+     "eq": "\\vec{v}_{AB} = -\\vec{v}_{BA}"
+    },
+    {
+     "text": "Add them as vectors, using components.",
+     "claim": "c_chain"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Acceleration in moving frames",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: if one frame moves at constant velocity relative to the other, both see the same acceleration.\n• Ask: a ball dropped in a smooth train: same fall as on the ground? (Yes.)\n• Simply: same a.",
+   "body": [
+    {
+     "eq": "\\vec{a}_{PS} = \\vec{a}_{PS'} + \\vec{a}_{S'S}"
+    },
+    {
+     "text": "If $S'$ moves at constant velocity, $\\vec{a}_{PS} = \\vec{a}_{PS'}$.",
+     "claim": "c_acc"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a car seen from a truck",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 4.13; x east, y north.\n• Ask: what does the truck driver see? (Write v_CT.)\n• Simply: car relative to truck.",
+   "body": [
+    {
+     "text": "A truck drives south at 70 km/h toward a crossing."
+    },
+    {
+     "text": "A car drives east at 80 km/h toward the same crossing."
+    },
+    {
+     "text": "Find the velocity of the car relative to the truck."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: v_ET is the truck's velocity reversed, so it points north.\n• Ask: why does the car seem to move north-east? (The truck moves south.)\n• Simply: chain, then Pythagoras.",
+   "body": [
+    {
+     "eq": "\\vec{v}_{CT} = \\vec{v}_{CE} + \\vec{v}_{ET}, \\quad \\vec{v}_{ET} = -\\vec{v}_{TE}"
+    },
+    {
+     "eq": "\\vec{v}_{CT} = \\left(80\\hat{i} + 70\\hat{j}\\right)\\;\\mathrm{km/h}"
+    },
+    {
+     "eq": "v_{CT} = 106\\;\\mathrm{km/h}",
+     "answer": true
+    },
+    {
+     "text": "Direction: 41.2° north of east."
+    }
+   ],
+   "diagram": "d_ct"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: flying in a wind",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 4.14; the wind comes from the northeast, so it blows toward the southwest.\n• Ask: which way must the plane point? (A little east of north.)\n• Simply: plane = air + wind.",
+   "body": [
+    {
+     "text": "A plane flies at 300 km/h relative to the air."
+    },
+    {
+     "text": "A 90 km/h wind blows from the northeast."
+    },
+    {
+     "text": "The plane must travel due north. Find its heading and its ground speed."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book uses tan for the heading and also gets about 12°.\n• Ask: why is the ground speed less than 300? (A head wind part.)\n• Simply: cancel the east part.",
+   "body": [
+    {
+     "eq": "\\vec{v}_{PG} = \\vec{v}_{PA} + \\vec{v}_{AG}"
+    },
+    {
+     "text": "East parts cancel:"
+    },
+    {
+     "eq": "300\\sin\\theta = 63.64"
+    },
+    {
+     "eq": "\\theta = 12.2^\\circ",
+     "answer": true
+    },
+    {
+     "text": "That is east of north. North parts:"
+    },
+    {
+     "eq": "v_{PG} = 293.2 - 63.64 = 230\\;\\mathrm{km/h}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_wind"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: crossing a river",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 4.6.\n• Ask: does the boat go straight across? (No, it drifts east.)\n• Simply: boat + river.",
+   "body": [
+    {
+     "text": "A boat heads north at 4.5 m/s relative to the water."
+    },
+    {
+     "text": "The river flows east at 3.0 m/s."
+    },
+    {
+     "text": "Find the boat's velocity relative to the Earth."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the two velocities are at 90°.\n• Ask: which way does it drift? (East.)\n• Simply: Pythagoras.",
+   "body": [
+    {
+     "eq": "v = \\sqrt{4.5^2 + 3.0^2} = 5.41\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "Direction: 33.7° east of north."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, chapter 5: Newton's laws.\n• Ask: what is v_BA? (−v_AB.)\n• Simply: chain the subscripts.",
+   "body": [
+    {
+     "text": "A velocity is relative to a frame."
+    },
+    {
+     "text": "$\\vec{v}_{PS} = \\vec{v}_{PS'} + \\vec{v}_{S'S}$."
+    },
+    {
+     "text": "Frames at constant relative velocity measure the same acceleration."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the train is the book's, the examples are its Examples 4.13 and 4.14, and the boat is its Exercise 4.6.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_frame",
+   "text": "A velocity is stated relative to a reference frame.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_chain",
+   "text": "The velocity of a particle relative to S equals its velocity relative to S' plus the velocity of S' relative to S.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_acc",
+   "text": "Frames moving at constant velocity relative to each other measure the same acceleration.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_ct",
+   "kind": "concept:vector_plot",
+   "caption": "The car's ground velocity plus the reversed truck velocity.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{v}_{CE}$",
+      80.0,
+      0.0,
+      "blue",
+      -1.0
+     ],
+     [
+      "$\\vec{v}_{ET}$",
+      -0.0,
+      70.0,
+      "blue",
+      -1.0
+     ]
+    ],
+    "mode": "chain",
+    "resultant": [
+     "$\\vec{v}_{CT}$",
+     "red",
+     1.0
+    ],
+    "axes": [
+     "E",
+     "N"
+    ]
+   }
+  },
+  {
+   "id": "d_wind",
+   "kind": "concept:vector_plot",
+   "caption": "Air velocity plus wind gives a ground velocity due north.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{v}_{PA}$",
+      63.639610306789294,
+      293.17230428538096,
+      "blue",
+      1.0
+     ],
+     [
+      "$\\vec{v}_{AG}$",
+      -63.639610306789294,
+      -63.63961030678927,
+      "blue",
+      -1.0
+     ]
+    ],
+    "mode": "chain",
+    "resultant": [
+     "$\\vec{v}_{PG}$",
+     "red",
+     -1.0,
+     0.4
+    ],
+    "axes": [
+     "E",
+     "N"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 4.6, relative motion in one and two dimensions",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/04%3A_Motion_in_Two_and_Three_Dimensions/4.06%3A_Relative_Motion_in_One_and_Two_Dimensions",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

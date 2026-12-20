@@ -1,0 +1,415 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 4,
+ "tag": "Section 4.5",
+ "title": "Uniform Circular Motion",
+ "minutes": 37,
+ "outcomes": [
+  "Solve for the centripetal acceleration of an object moving on a circular path.",
+  "Use the equations of circular motion to find the position, velocity, and acceleration of a particle executing circular motion.",
+  "Explain the differences between centripetal acceleration and tangential acceleration resulting from nonuniform circular motion.",
+  "Evaluate centripetal and tangential acceleration in nonuniform circular motion, and find the total acceleration vector."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 20
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Uniform Circular Motion",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: going round a circle at steady speed is still accelerated motion, because the direction keeps changing.\n• Ask: a car on a roundabout at constant speed: accelerating? (Yes.)\n• Simply: steady speed, changing direction."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the acceleration points to the centre.\n• Ask: which way does the acceleration point? (Inward.)\n• Simply: inward acceleration.",
+   "body": [
+    {
+     "text": "Find the centripetal acceleration on a circular path."
+    },
+    {
+     "text": "Write position, velocity and acceleration for circular motion."
+    },
+    {
+     "text": "Tell centripetal from tangential acceleration."
+    },
+    {
+     "text": "Combine them into the total acceleration."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Centripetal acceleration",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the velocity turns toward the centre all the time, so the acceleration points inward.\n• Ask: double the speed: what happens to a_c? (Four times bigger.)\n• Simply: v² over r, inward.",
+   "body": [
+    {
+     "eq": "a_c = \\frac{v^2}{r}"
+    },
+    {
+     "text": "It points toward the centre of the circle.",
+     "claim": "c_ac"
+    },
+    {
+     "text": "The velocity is tangent to the circle, at 90° to $\\vec{a}_c$.",
+     "claim": "c_ac"
+    },
+    {
+     "text": "Faster or tighter turns need more acceleration.",
+     "claim": "c_ac"
+    }
+   ],
+   "diagram": "d_circ"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Circular motion with ω",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: ω is the angle swept per second, in rad/s; one turn is 2π rad.\n• Ask: how are v and ω related? (v = rω.)\n• Simply: angle grows steadily.",
+   "body": [
+    {
+     "eq": "\\vec{r}(t) = r\\cos\\omega t\\,\\hat{i} + r\\sin\\omega t\\,\\hat{j}"
+    },
+    {
+     "eq": "\\omega = \\frac{2\\pi}{T}, \\quad v = r\\omega"
+    },
+    {
+     "eq": "\\vec{a}(t) = -\\omega^2\\,\\vec{r}(t), \\quad a_c = r\\omega^2"
+    },
+    {
+     "text": "$T$ is the period: the time for one turn.",
+     "claim": "c_omega"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "When the speed changes",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: now there are two parts: one changes direction, one changes speed.\n• Ask: at 90° to each other? (Yes.)\n• Simply: inward part plus along-the-path part.",
+   "body": [
+    {
+     "text": "Tangential acceleration changes the speed:",
+     "claim": "c_at"
+    },
+    {
+     "eq": "a_T = \\frac{d|\\vec{v}|}{dt}"
+    },
+    {
+     "text": "Total: $\\vec{a} = \\vec{a}_c + \\vec{a}_T$, with the two at 90°.",
+     "claim": "c_at"
+    }
+   ],
+   "diagram": "d_circ_t"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a 1 g turn",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 4.10.\n• Ask: rearrange a_c = v²/r for r.\n• Simply: r = v²/a.",
+   "body": [
+    {
+     "text": "A jet flies at 134.1 m/s and turns in a level circle."
+    },
+    {
+     "text": "What radius gives a centripetal acceleration of 1 g (9.8 m/s²)?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the circle is almost 4 km across.\n• Ask: what if the pilot wanted 2 g? (Half the radius.)\n• Simply: v² ÷ a.",
+   "body": [
+    {
+     "eq": "r = \\frac{v^2}{a_c} = \\frac{134.1^2}{9.8} = 1,835\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "That is about 1.83 km."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a proton on a circle",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 4.11; counterclockwise, starting on the +x axis.\n• Ask: what do we need first? (ω, from v and r.)\n• Simply: find the angle, then x and y.",
+   "body": [
+    {
+     "text": "A proton moves at $5 \\times 10^{6}$ m/s on a circle of radius 0.175 m."
+    },
+    {
+     "text": "At $t = 0$ it is at (0.175 m, 0), moving counterclockwise."
+    },
+    {
+     "text": "Where is it at $t = 2.0 \\times 10^{-7}$ s?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the angle is just under 2π, so it is nearly back at the start, below the x axis.\n• Ask: how many turns is that? (Just under one.)\n• Simply: ω, angle, then cos and sin.",
+   "body": [
+    {
+     "eq": "T = \\frac{2\\pi r}{v} = 2.20 \\times 10^{-7}\\;\\mathrm{s}, \\quad \\omega = 2.857 \\times 10^{7}\\;\\mathrm{rad/s}"
+    },
+    {
+     "eq": "\\omega t = 5.714\\;\\mathrm{rad}"
+    },
+    {
+     "eq": "\\vec{r} = (0.147\\,\\hat{i} -0.094\\,\\hat{j})\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: speeding up on a circle",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 4.12.\n• Ask: how many acceleration parts now? (Two.)\n• Simply: a_c and a_T.",
+   "body": [
+    {
+     "text": "A particle moves on a circle of radius 2.0 m."
+    },
+    {
+     "eq": "v(t) = 4.0 - \\frac{6.0}{t^2}\\;\\mathrm{m/s}"
+    },
+    {
+     "text": "Find its total acceleration at $t = 2.0$ s."
+    }
+   ],
+   "diagram": "d_circ_t"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book rounds a_c to two figures first and gets 3.44 m/s².\n• Ask: which part is bigger here? (The centripetal part.)\n• Simply: two parts at 90°, Pythagoras.",
+   "body": [
+    {
+     "eq": "v = 2.5\\;\\mathrm{m/s}, \\quad a_c = \\frac{v^2}{r} = 3.13\\;\\mathrm{m/s^2}"
+    },
+    {
+     "eq": "a_T = \\frac{2(6.0)}{t^3} = 1.5\\;\\mathrm{m/s^2}"
+    },
+    {
+     "eq": "a = \\sqrt{a_c^2 + a_T^2} = 3.47\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "It points 64° from the tangent, toward the inside."
+    }
+   ],
+   "diagram": "d_circ_t"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a flywheel",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 4.5.\n• Ask: rearrange a_c = v²/r for v.\n• Simply: v = √(a r).",
+   "body": [
+    {
+     "text": "A point on the rim of a flywheel of radius 20.0 cm has a centripetal acceleration of 900.0 cm/s²."
+    },
+    {
+     "text": "Find its speed."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: keep the units together: cm and cm/s².\n• Ask: in m/s? (Divide by 100.)\n• Simply: √(a r).",
+   "body": [
+    {
+     "eq": "v = \\sqrt{a_c r} = \\sqrt{(900.0)(20.0)} = 134\\;\\mathrm{cm/s}",
+     "answer": true
+    },
+    {
+     "text": "That is 1.34 m/s."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next, section 4.6: relative motion.\n• Ask: which way does a_c point? (To the centre.)\n• Simply: v² over r, inward.",
+   "body": [
+    {
+     "text": "$a_c = v^2/r$, toward the centre."
+    },
+    {
+     "text": "$\\omega = 2\\pi/T$, $v = r\\omega$."
+    },
+    {
+     "text": "Changing speed adds $a_T$ along the path; add the two at 90°."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 4.10 to 4.12 and the flywheel is its Exercise 4.5.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_ac",
+   "text": "In uniform circular motion the acceleration has magnitude v^2/r and points to the centre, perpendicular to the velocity.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_omega",
+   "text": "omega = 2 pi / T; the acceleration is -omega^2 r.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_at",
+   "text": "Tangential acceleration is the rate of change of speed; the total acceleration is the vector sum of perpendicular centripetal and tangential parts.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_circ",
+   "kind": "concept:circular",
+   "caption": "Velocity along the tangent; acceleration toward the centre.",
+   "params": {}
+  },
+  {
+   "id": "d_circ_t",
+   "kind": "concept:circular",
+   "caption": "Centripetal and tangential parts add to the total acceleration.",
+   "params": {
+    "tangential": true
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 4.5, uniform circular motion",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/04%3A_Motion_in_Two_and_Three_Dimensions/4.05%3A_Uniform_Circular_Motion",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

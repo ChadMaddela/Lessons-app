@@ -36,7 +36,7 @@ def baseball() -> dict:
     ts = [i * T_ / 100 for i in range(101)]
     return {"T": sf(T_, 2), "v0": sf(v0, 3), "tt": sf(top_t, 2), "top": sf(top, 3), "g": g(G), "vc": sf(-v0, 3),
             "curve": [["", ts, [v0 * t - G * t * t / 2 for t in ts], "red"]],
-            "pts": [[top_t, top, "top: $v = 0$", "blue", "center"], [T_, 0, "caught", "ink", "right"]],
+            "pts": [[top_t, top, "top: $v = 0$", "blue", "center"], [T_, 0, ""]],
             "xt": [[top_t, sf(top_t, 2)], [T_, sf(T_, 2)]], "yt": [[top, sf(top, 3)]],
             "dashed": [[top_t, 0, top_t, top]]}
 
@@ -75,7 +75,7 @@ def spec() -> dict:
               ("only gravity acts; we ignore air.", "is a ball at the top of its path accelerating? (Yes, 9.8 down.)",
                "gravity only."),
               [T("Free fall: moving up or down under gravity alone, with no air resistance.", "c_ff"),
-               T(f"The acceleration is $g = {g(G)}$ m/s², straight down, for every object.", "c_g"),
+               T(f"Near Earth's surface the acceleration is $g = {g(G)}$ m/s², straight down, for every object.", "c_g"),
                T("It is the same going up, at the top and coming down.", "c_g")]),
         slide("k02", "concepts", "The free-fall equations", 3,
               ("take up as positive, so a = −g; then use the same equations with y.",
@@ -110,7 +110,7 @@ def spec() -> dict:
                "up and down mirror each other."),
               [T(f"A ball is hit straight up and caught {s['T']} s later at the same height."),
                T("Find its starting velocity, its highest point, its acceleration at the top and its velocity when "
-                 "caught.")], diagram="d_up"),
+                 "caught.")], diagram="d_up_q"),
         slide("e2b", "example", "Example 2: solution", 4,
               ("at the top v = 0 but a is still g down.", "speed when caught? (Same as at the start.)",
                "symmetry."),
@@ -123,7 +123,7 @@ def spec() -> dict:
         slide("e3a", "example", "Example 3: a rocket booster", 2,
               ("the book's Example 3.16; origin at the release point.",
                "after release, what acts on the booster? (Only gravity.)", "free fall from a moving start."),
-              [T(f"A rocket at {r['alt']} km altitude, moving up at {r['v0']} m/s, drops its booster."),
+              [T(f"At {r['alt']} km altitude a rocket releases its booster, which is moving up at {r['v0']} m/s."),
                T("Find the booster's highest point."),
                T(f"Find its velocity when it is at {r['alt2']} km altitude.")]),
         slide("e3b", "example", "Example 3: solution", 4,
@@ -137,7 +137,7 @@ def spec() -> dict:
         slide("y01", "example", "Your turn: falling ice", 2,
               ("the book's Exercise 3.7, plus the impact speed.", "which equation for t? (The y one, v₀ = 0.)",
                "dropped from rest."),
-              [T(f"A chunk of ice falls {y['h']} m from rest into the water."),
+              [T(f"A chunk of ice falls {y['h']} m from rest into the water. Take down as positive."),
                T("How long does it fall, and how fast is it going at the water?")]),
         slide("y02", "example", "Your turn: answers", 2,
               ("down positive here makes the numbers positive.", "does it matter which way is positive? "
@@ -168,6 +168,8 @@ def spec() -> dict:
                                 "at every point of the motion."),
                    claim("c_eq", "With up positive, a = -g in the kinematic equations."),
                    claim("c_strat", "Choose the sign of g, sketch, list knowns and unknowns, then pick an equation.")],
-                  [drawing("d_up", "graph", "Height against time for a ball thrown straight up: a symmetric arch.",
+                  [drawing("d_up_q", "graph", "Height against time for a ball thrown straight up.",
+                           curves=s["curve"], xlabel="$t$ (s)", ylabel="$y$ (m)", xticks=[[float(s["T"]), s["T"]]]),
+                   drawing("d_up", "graph", "Height against time for a ball thrown straight up: a symmetric arch.",
                            curves=s["curve"], points=s["pts"], dashed=s["dashed"], xlabel="$t$ (s)",
                            ylabel="$y$ (m)", xticks=s["xt"], yticks=s["yt"])])
