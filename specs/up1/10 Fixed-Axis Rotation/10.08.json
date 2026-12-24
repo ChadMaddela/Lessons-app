@@ -1,0 +1,389 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.8",
+ "title": "Newton's Second Law for Rotation",
+ "minutes": 29,
+ "outcomes": [
+  "Calculate the torques on rotating systems about a fixed axis to find the angular acceleration.",
+  "Explain how changes in the moment of inertia of a rotating system affect angular acceleration with a fixed applied torque."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Newton's Second Law for Rotation",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: torque is to rotation what force is to straight-line motion.\n• Ask: push a heavy and a light door equally: which turns up faster? (The light one.)\n• Simply: τ = Iα, like F = ma."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: from the torques to the angular acceleration.\n• Ask: what plays the part of mass? (I.)\n• Simply: τ = Iα.",
+   "body": [
+    {
+     "text": "Find α from the torques on a body turning about a fixed axis."
+    },
+    {
+     "text": "Explain how a larger I changes α for the same torque."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "One particle",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a small mass on a light rod, pushed along its path.\n• Ask: multiply both sides by r: what appears? (Torque on the left, mr² on the right.)\n• Simply: τ = (mr²)α.",
+   "body": [
+    {
+     "eq": "F = ma_t = mr\\alpha"
+    },
+    {
+     "eq": "rF = mr^2\\alpha \\;\\Rightarrow\\; \\tau = I\\alpha, \\quad I = mr^2"
+    },
+    {
+     "text": "The push must be along the path (at right angles to $r$).",
+     "claim": "c_one"
+    }
+   ],
+   "diagram": "d_one"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "A rigid body",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: add the same idea over every bit of the body.\n• Ask: two torques in opposite directions: which sets α? (Their sum.)\n• Simply: net torque = Iα.",
+   "body": [
+    {
+     "eq": "\\sum_i \\tau_i = I\\alpha"
+    },
+    {
+     "text": "Torques and $I$ about the same axis.",
+     "claim": "c_law"
+    },
+    {
+     "text": "Counterclockwise +: $\\alpha$ has the sign of the net torque.",
+     "claim": "c_law"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Steps",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the same habits as with F = ma.\n• Ask: where do you put the pivot? (On the axis.)\n• Simply: sketch, torques, τ = Iα.",
+   "body": [
+    {
+     "text": "1) Sketch; mark the axis. 2) Choose the system.",
+     "claim": "c_law"
+    },
+    {
+     "text": "3) Draw the forces. 4) Find each torque about the axis.",
+     "claim": "c_law"
+    },
+    {
+     "text": "5) $\\sum\\tau = I\\alpha$. 6) Is the answer sensible?",
+     "claim": "c_law"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "More I, less α",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: same torque, more rotational inertia: slower spin-up.\n• Ask: a child climbs on: easier or harder to spin up? (Harder.)\n• Simply: α = τ / I.",
+   "body": [
+    {
+     "eq": "\\alpha = \\frac{\\sum\\tau}{I}"
+    },
+    {
+     "text": "Mass far from the axis raises $I$ the most.",
+     "claim": "c_more"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: pushing a merry-go-round",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example; its statement says 200.0 kg but its solution uses 50.0 kg, which we use.\n• Ask: where should the father push? (At the edge, straight along it.)\n• Simply: τ = RF; I = ½MR².",
+   "body": [
+    {
+     "text": "A father pushes with 250 N at the edge of a merry-go-round, at right angles to the radius."
+    },
+    {
+     "text": "It is a uniform disk: 50.0 kg, radius 1.50 m."
+    },
+    {
+     "text": "Find α (a) when empty, (b) with an 18.0 kg child 1.25 m from the centre."
+    }
+   ],
+   "diagram": "d_push"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: empty",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: after 2.00 s it would turn at 13.3 rad/s.\n• Ask: why sin θ = 1? (He pushes at right angles.)\n• Simply: α = τ/I.",
+   "body": [
+    {
+     "eq": "I = \\tfrac{1}{2}MR^2 = \\tfrac{1}{2}(50.0)(1.50)^2 = 56.25\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
+    },
+    {
+     "eq": "\\tau = RF = (1.50)(250) = 375\\;\\mathrm{N}\\cdot\\mathrm{m}"
+    },
+    {
+     "eq": "\\alpha = \\frac{375}{56.25} = 6.67\\;\\mathrm{rad/s}^2",
+     "answer": true
+    }
+   ],
+   "diagram": "d_push"
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: with the child",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: α drops by about 33%; after 2.00 s, ω = 8.89 rad/s.\n• Ask: same push: why less α? (Bigger I.)\n• Simply: add the child's mr².",
+   "body": [
+    {
+     "eq": "I_c = mr^2 = (18.0)(1.25)^2 = 28.13\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
+    },
+    {
+     "eq": "I = 56.25 + 28.13 = 84.38\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
+    },
+    {
+     "eq": "\\alpha = \\frac{375}{84.38} = 4.44\\;\\mathrm{rad/s}^2",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a jet engine fan",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise; it prints no answer.\n• Ask: which torque is bigger, speeding up or slowing down? (Speeding up: same Δω in less time.)\n• Simply: α first, then τ = Iα.",
+   "body": [
+    {
+     "text": "Fan blades have $I = 30.0\\;\\mathrm{kg}\\cdot\\mathrm{m}^2$."
+    },
+    {
+     "text": "(a) What torque takes them from rest to 20 rev/s in 10 s?"
+    },
+    {
+     "text": "(b) What torque stops them from 20 rev/s in 20 s?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the sign says the direction: + speeds up (counterclockwise), − slows it.\n• Ask: how many rad/s is 20 rev/s? (125.7.)\n• Simply: τ = Iα.",
+   "body": [
+    {
+     "eq": "\\omega = (20)(2\\pi) = 125.7\\;\\mathrm{rad/s}"
+    },
+    {
+     "eq": "(a)\\;\\; \\tau = I\\frac{\\Delta\\omega}{\\Delta t} = (30.0)(12.57) = 377\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; \\tau = (30.0)(-6.283) = -188\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: work and power in rotation.\n• Ask: what is the rotation version of F = ma? (Στ = Iα.)\n• Simply: τ = Iα.",
+   "body": [
+    {
+     "text": "$\\sum\\tau = I\\alpha$ about a fixed axis."
+    },
+    {
+     "text": "Same torque, larger $I$: smaller α."
+    },
+    {
+     "text": "Torques and $I$ about the same axis."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's merry-go-round; the exercise is the book's jet fan.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_one",
+   "text": "For a particle pushed along its circular path, rF = m r^2 alpha, so tau = I alpha with I = m r^2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_law",
+   "text": "Newton's second law for rotation about a fixed axis: the sum of the torques equals I alpha, torques and I taken about the same axis.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_more",
+   "text": "For a fixed torque, a larger moment of inertia gives a smaller angular acceleration.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_one",
+   "kind": "concept:spinner",
+   "caption": "A small mass on a light rod, pushed along its path.",
+   "params": {
+    "disk": false,
+    "points": [
+     [
+      1.0,
+      0,
+      "$m$"
+     ]
+    ],
+    "force": [
+     0,
+     "$\\vec{F}$"
+    ],
+    "radius": "$r$",
+    "radius_deg": 0
+   }
+  },
+  {
+   "id": "d_push",
+   "kind": "concept:spinner",
+   "caption": "The push is at the edge, at right angles to the radius.",
+   "params": {
+    "force": [
+     0,
+     "$\\vec{F}$"
+    ],
+    "radius": "$R$",
+    "radius_deg": 0
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 10.8, Newton's second law for rotation",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.08%3A_Newtons_Second_Law_for_Rotation",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

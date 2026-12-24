@@ -1,0 +1,509 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.7",
+ "title": "Torque",
+ "minutes": 34,
+ "outcomes": [
+  "Describe how the magnitude of a torque depends on the magnitude of the lever arm and the angle the force vector makes with the lever arm.",
+  "Determine the sign (positive or negative) of a torque using the right-hand rule.",
+  "Calculate individual torques about a common axis and sum them to find the net torque."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 17
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Torque",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: torque is the turning effect of a force.\n• Ask: where do you push a door to open it easily? (Far from the hinges, straight on.)\n• Simply: force × lever arm."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: size, sign, then the sum.\n• Ask: push at the hinge: does the door turn? (No.)\n• Simply: τ = rF sin θ.",
+   "body": [
+    {
+     "text": "Find the size of a torque from the lever arm and the angle."
+    },
+    {
+     "text": "Give a torque its sign."
+    },
+    {
+     "text": "Add torques about one axis."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Torque",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: three things matter: how hard, how far from the axis, at what angle.\n• Ask: push straight at the hinge line: torque? (Zero: θ = 0.)\n• Simply: τ = rF sin θ.",
+   "body": [
+    {
+     "eq": "\\tau = rF\\sin\\theta \\quad (\\mathrm{N}\\cdot\\mathrm{m})"
+    },
+    {
+     "text": "$r$: from the axis to where $F$ acts.",
+     "claim": "c_tau"
+    },
+    {
+     "text": "θ: angle between $\\vec{r}$ and $\\vec{F}$; largest at 90°.",
+     "claim": "c_tau"
+    }
+   ],
+   "diagram": "d_lever"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The lever arm",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the lever arm is the shortest distance from the axis to the force's line.\n• Ask: long wrench or short wrench for a stuck bolt? (Long: bigger lever arm.)\n• Simply: τ = r⊥F.",
+   "body": [
+    {
+     "eq": "r_\\perp = r\\sin\\theta, \\quad \\tau = r_\\perp F"
+    },
+    {
+     "text": "Extend the line of the force; drop a perpendicular from the axis.",
+     "claim": "c_tau"
+    }
+   ],
+   "diagram": "d_perp"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Sign and direction",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: torque is a vector along the axis, found with the right-hand rule.\n• Ask: curl the fingers counterclockwise: thumb points? (Out of the page.)\n• Simply: counterclockwise +, clockwise −.",
+   "body": [
+    {
+     "eq": "\\vec{\\tau} = \\vec{r}\\times\\vec{F}"
+    },
+    {
+     "text": "Counterclockwise: +. Clockwise: −.",
+     "claim": "c_sign"
+    },
+    {
+     "text": "In the plane: $\\tau = xF_y - yF_x$.",
+     "claim": "c_sign"
+    }
+   ],
+   "diagram": "d_signs"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Net torque",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: add the signed torques about one axis.\n• Ask: can two torques cancel? (Yes: equal size, opposite sign.)\n• Simply: sum with signs.",
+   "body": [
+    {
+     "eq": "\\tau_{\\mathrm{net}} = \\sum_i \\tau_i"
+    },
+    {
+     "text": "1) Put the origin on the axis. 2) Find θ for each force.",
+     "claim": "c_net"
+    },
+    {
+     "text": "3) $\\tau = rF\\sin\\theta$ with its sign. 4) Add.",
+     "claim": "c_net"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: four forces",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's four-force example; the body turns about the origin.\n• Ask: which force turns it clockwise? (F₂.)\n• Simply: τ for each, then add.",
+   "body": [
+    {
+     "text": "Forces act on a body pinned at $O$: 40 N at (4, 0) m, 20 N at (0, -3) m,"
+    },
+    {
+     "text": "30 N at (-5, 0) m and 20 N at (0, 1) m, as drawn."
+    },
+    {
+     "text": "Find each torque about $O$ and the net torque."
+    }
+   ],
+   "diagram": "d_four"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: forces 1 and 2",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: θ is measured from r to F; going clockwise makes it negative.\n• Ask: why is τ₂ negative? (It turns the body clockwise.)\n• Simply: rF sin θ with sign.",
+   "body": [
+    {
+     "eq": "\\tau_1 = (4)(40)\\sin(90^\\circ) = 160\\;\\mathrm{N}\\cdot\\mathrm{m}"
+    },
+    {
+     "eq": "\\tau_2 = (3)(20)\\sin(-90^\\circ) = -60\\;\\mathrm{N}\\cdot\\mathrm{m}"
+    }
+   ],
+   "diagram": "d_four"
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: forces 3 and 4, and the net",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: torques rounded to the nearest N·m, as the book does.\n• Ask: which force does least? (F₄: short r, small angle.)\n• Simply: add with signs.",
+   "body": [
+    {
+     "eq": "\\tau_3 = (5)(30)\\sin(53^\\circ) = 120\\;\\mathrm{N}\\cdot\\mathrm{m}"
+    },
+    {
+     "eq": "\\tau_4 = (1)(20)\\sin(30^\\circ) = 10\\;\\mathrm{N}\\cdot\\mathrm{m}"
+    },
+    {
+     "eq": "\\tau_{\\mathrm{net}} = (160) + (-60) + (120) + (10) = 230\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "Counterclockwise."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a flywheel",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's flywheel; all three forces act at the rim.\n• Ask: which force gives no torque? (F₃: along the radius.)\n• Simply: τ for each, then add.",
+   "body": [
+    {
+     "text": "A flywheel of radius 0.5 m turns on a fixed axle."
+    },
+    {
+     "text": "$F_1$ = 20 N at 150° from $\\vec{r}$; $F_2$ = 30 N, at right angles, clockwise;"
+    },
+    {
+     "text": "$F_3$ = 30 N along a radius. Find the net torque."
+    }
+   ],
+   "diagram": "d_fly"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: negative net: it turns clockwise.\n• Ask: what if F₂ were removed? (+5 N·m, counterclockwise.)\n• Simply: add with signs.",
+   "body": [
+    {
+     "eq": "\\tau_1 = (0.5)(20)\\sin 150^\\circ = 5.0\\;\\mathrm{N}\\cdot\\mathrm{m}"
+    },
+    {
+     "eq": "\\tau_2 = -(0.5)(30) = -15.0\\;\\mathrm{N}\\cdot\\mathrm{m}"
+    },
+    {
+     "eq": "\\tau_3 = 0\\;\\;(\\theta = 0)"
+    },
+    {
+     "eq": "\\tau_{\\mathrm{net}} = 5.0 + (-15.0) + 0 = -10\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "Clockwise."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a wrench",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own exercise; the numbers are assumed.\n• Ask: would pulling at 90° help? (Yes: sin 90° = 1.)\n• Simply: rF sin θ, then r sin θ.",
+   "body": [
+    {
+     "text": "You pull with 80 N on a 0.25 m wrench, at 60° to the handle."
+    },
+    {
+     "text": "Find the torque and the lever arm."
+    }
+   ],
+   "diagram": "d_lever"
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the lever arm is shorter than the handle.\n• Ask: what pull at 90° gives the same torque? (Smaller.)\n• Simply: τ = rF sin θ.",
+   "body": [
+    {
+     "eq": "\\tau = (0.25)(80)(0.866) = 17.3\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "r_\\perp = (0.25)(0.866) = 0.217\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: torque makes angular acceleration.\n• Ask: what is the lever arm? (r sin θ.)\n• Simply: rF sin θ, signed.",
+   "body": [
+    {
+     "text": "$\\tau = rF\\sin\\theta = r_\\perp F$ (N·m)."
+    },
+    {
+     "text": "Counterclockwise +, clockwise −."
+    },
+    {
+     "text": "Net torque: add the signed torques."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's four forces and flywheel; the wrench exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_tau",
+   "text": "Torque about an axis: tau = r F sin(theta) = r_perp F, with r from the axis to the point of application and theta between r and F; unit N m.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sign",
+   "text": "Torque is the vector r x F; counterclockwise torques are positive and clockwise torques negative; in the plane tau = x F_y - y F_x.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_net",
+   "text": "The net torque about an axis is the sum of the signed individual torques.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_lever",
+   "kind": "concept:lever_arm",
+   "caption": "A force F at angle θ to the wrench r.",
+   "params": {}
+  },
+  {
+   "id": "d_perp",
+   "kind": "concept:lever_arm",
+   "caption": "The lever arm: the perpendicular from O to the line of F.",
+   "params": {
+    "perp": true
+   }
+  },
+  {
+   "id": "d_signs",
+   "kind": "concept:torque_signs",
+   "caption": "Counterclockwise torque is positive, clockwise negative.",
+   "params": {}
+  },
+  {
+   "id": "d_four",
+   "kind": "concept:forces_xy",
+   "caption": "Four forces on a body pinned at O (positions in metres).",
+   "params": {
+    "forces": [
+     [
+      4,
+      0,
+      90,
+      "40 N",
+      1
+     ],
+     [
+      0,
+      -3,
+      180,
+      "20 N",
+      -1
+     ],
+     [
+      -5,
+      0,
+      233,
+      "30 N",
+      1
+     ],
+     [
+      0,
+      1,
+      120,
+      "20 N",
+      1
+     ]
+    ],
+    "xticks": [
+     [
+      -5,
+      "-5"
+     ],
+     [
+      4,
+      "4"
+     ]
+    ],
+    "yticks": [
+     [
+      -3,
+      "-3"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_fly",
+   "kind": "concept:forces_xy",
+   "caption": "The flywheel and the three forces at its rim.",
+   "params": {
+    "circle": 0.5,
+    "forces": [
+     [
+      0.5,
+      0,
+      150,
+      "$F_1$",
+      -1
+     ],
+     [
+      -0.5,
+      0,
+      90,
+      "$F_2$",
+      1
+     ],
+     [
+      0,
+      0.5,
+      90,
+      "$F_3$",
+      -1
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 10.7, torque",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.07%3A_Torque",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

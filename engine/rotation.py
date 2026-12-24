@@ -127,7 +127,8 @@ def rod_axis(box: d.Box, stem: Path, length: float = 1.0, axis: float = 0.0, mas
     cv.label((axis * k, top), axis_label, SMALL, d.BLUE)
     for x, text in ticks or []:
         cv.line((x * k, -0.35), (x * k, -0.5), d.GRAPHITE, 1.0)
-        cv.label((x * k, -0.75), text, SMALL, d.GRAPHITE)
+        cv.ax.text(x * k, -0.75, text, fontsize=SMALL, color=c(d.GRAPHITE), ha="center", va="center", zorder=7,
+                   bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
     return cv.save(stem)
 
 
@@ -158,7 +159,7 @@ def forces_xy(box: d.Box, stem: Path, forces: list | None = None, circle: float 
         cv.label((v * k, -0.28), text, SMALL, d.GRAPHITE)
     for v, text in yticks or []:
         cv.line((0.07, v * k), (-0.07, v * k), d.GRAPHITE, 1.0)
-        cv.label((-0.15, v * k), text, SMALL, d.GRAPHITE, ha="right")
+        cv.label((0.15, v * k), text, SMALL, d.GRAPHITE, ha="left")
     cv.ax.plot([0], [0], "o", color=c(d.INK), ms=5, zorder=6)
     cv.label((0.18, 0.22), "$O$", SMALL, d.INK, ha="left")
     for x, y, deg, label, *rest in forces:
@@ -177,7 +178,7 @@ def pulley_pull(box: d.Box, stem: Path, force: str = "$\\vec{F}$", radius: str =
     """A pulley on a fixed axle with a string wound on it, pulled straight down at the right side; the pulley turns
     clockwise."""
     w, h = box.width, box.height
-    R = min(w, h) * 0.28
+    R = max(0.4, min(min(w, h) * 0.28, (h - 2.4) / 3))  # room for the support above and the pull below
     cv = Canvas(w, h, origin=(w / 2 - 0.3, h - R - 0.7))
     hatch(cv, (-0.6, R + 0.45), (0.6, R + 0.45), (0, 1))
     cv.line((0, R + 0.45), (0, 0), d.INK, 1.5, z=1)
@@ -185,9 +186,9 @@ def pulley_pull(box: d.Box, stem: Path, force: str = "$\\vec{F}$", radius: str =
     cv.ax.plot([0], [0], "o", color=c(d.INK), ms=5, zorder=6)
     cv.line((0, 0), (-R * 0.8, -R * 0.6), d.INK, 1.1, z=3)
     cv.label((-R * 0.4 - 0.15, -R * 0.3 + 0.2), radius, LABEL_PT)
-    cv.line((R, 0), (R, -R - 0.6), d.INK, 1.6, z=3)
-    _arrow(cv, (R, -R - 0.6), (R, -R - 1.8), d.INK)
-    cv.label((R + 0.35, -R - 1.3), force, LABEL_PT, ha="left")
+    cv.line((R, 0), (R, -R - 0.4), d.INK, 1.6, z=3)
+    _arrow(cv, (R, -R - 0.4), (R, -R - 1.4), d.INK)
+    cv.label((R + 0.35, -R - 1.0), force, LABEL_PT, ha="left")
     _turn(cv, R + 0.3, 20, 70, -1, d.BLUE, "$\\omega$")
     return cv.save(stem)
 
@@ -206,7 +207,9 @@ def swing_rod(box: d.Box, stem: Path, theta: float = 30.0, angle_text: str = "",
     cv.ax.plot([0], [0], "o", color=c(d.INK), ms=6, zorder=6)
     for p in ((end[0] / 2, end[1] / 2), (0, -L / 2)):
         cv.ax.add_patch(Circle(p, 0.09, facecolor=c(d.CARDINAL), edgecolor=c(d.CARDINAL), zorder=6))
-    cv.angle((0, 0), -90 - theta, -90, angle_text or f"${theta:g}^\\circ$")
+    cv.angle((0, 0), -90 - theta, -90, "")
+    mid = _u(-90 - theta / 2)
+    cv.label((1.15 * mid[0], 1.15 * mid[1]), angle_text or f"${theta:g}^\\circ$", SMALL, d.GRAPHITE)
     cv.label((end[0] / 2 - 0.35, end[1] / 2 - 0.1), length, LABEL_PT, ha="right")
     cv.label((0.2, -L / 2 - 0.05), "CM", SMALL, d.CARDINAL, ha="left")
     return cv.save(stem)

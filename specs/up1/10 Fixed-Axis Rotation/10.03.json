@@ -1,0 +1,493 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.3",
+ "title": "Rotation with Constant Angular Acceleration",
+ "minutes": 36,
+ "outcomes": [
+  "Derive the kinematic equations for rotational motion with constant angular acceleration.",
+  "Select from the kinematic equations for rotational motion with constant angular acceleration the appropriate equations to solve for unknowns in the analysis of systems undergoing fixed-axis rotation.",
+  "Use solutions found with the kinematic equations to verify the graphical analysis of fixed-axis rotation with constant angular acceleration."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 19
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Rotation with Constant Angular Acceleration",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: same equations as straight-line motion, with new letters.\n• Ask: a fan switched on speeds up steadily: how could we find how many turns it makes? (Like distance with constant acceleration.)\n• Simply: x → θ, v → ω, a → α."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: four equations, pick the one with your unknown.\n• Ask: what stays constant in this section? (α.)\n• Simply: constant α only.",
+   "body": [
+    {
+     "text": "Write the rotation equations for constant α."
+    },
+    {
+     "text": "Pick the right equation for the unknown."
+    },
+    {
+     "text": "Read α and Δθ from an ω–t graph."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Average angular velocity",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: with constant α, the average is halfway between start and end.\n• Ask: start at 0, end at 10 rad/s: average? (5 rad/s.)\n• Simply: average × time = angle.",
+   "body": [
+    {
+     "eq": "\\bar{\\omega} = \\frac{\\omega_0 + \\omega_f}{2}"
+    },
+    {
+     "eq": "\\theta_f = \\theta_0 + \\bar{\\omega}\\,t"
+    },
+    {
+     "text": "Only when α is constant.",
+     "claim": "c_avg"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Velocity and angle with time",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the same as v = v₀ + at and x = x₀ + v₀t + ½at².\n• Ask: which one gives the angle? (The second.)\n• Simply: copy the straight-line equations.",
+   "body": [
+    {
+     "eq": "\\omega_f = \\omega_0 + \\alpha t"
+    },
+    {
+     "eq": "\\theta_f = \\theta_0 + \\omega_0 t + \\tfrac{1}{2}\\alpha t^2"
+    },
+    {
+     "text": "Units: rad, rad/s, rad/s², s.",
+     "claim": "c_eqs"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Without the time",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: use it when t is not given and not asked.\n• Ask: which equation has no t? (This one.)\n• Simply: pick the equation without the quantity you lack.",
+   "body": [
+    {
+     "eq": "\\omega_f^2 = \\omega_0^2 + 2\\alpha\\,\\Delta\\theta"
+    },
+    {
+     "text": "Same α and ω signs: speeding up. Opposite: slowing.",
+     "claim": "c_eqs"
+    },
+    {
+     "text": "List knowns and unknowns, then choose.",
+     "claim": "c_eqs"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Reading an ω–t graph",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: slope and area, as with v–t graphs.\n• Ask: a flat line: what is α? (Zero.)\n• Simply: slope = α; area = Δθ.",
+   "body": [
+    {
+     "text": "Slope of ω against $t$: α.",
+     "claim": "c_graph"
+    },
+    {
+     "text": "Area under ω against $t$: Δθ.",
+     "claim": "c_graph"
+    }
+   ],
+   "diagram": "d_area"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a fishing reel",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's reel; a fish pulls the line and spins it up from rest.\n• Ask: which two equations? (ω = αt and θ = ½αt².)\n• Simply: start from rest.",
+   "body": [
+    {
+     "text": "A reel starts at rest and speeds up at $110\\;\\mathrm{rad/s}^2$ for 2.00 s."
+    },
+    {
+     "text": "(a) Find its final angular velocity."
+    },
+    {
+     "text": "(b) How many turns does it make?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: 220 rad/s is about 2100 rpm.\n• Ask: why divide by 2π? (Radians to turns.)\n• Simply: ω = αt, θ = ½αt².",
+   "body": [
+    {
+     "eq": "\\omega_f = \\alpha t = (110)(2.00) = 220\\;\\mathrm{rad/s}",
+     "answer": true
+    },
+    {
+     "eq": "\\theta = \\tfrac{1}{2}\\alpha t^2 = \\tfrac{1}{2}(110)(2.00)^2 = 220\\;\\mathrm{rad}"
+    },
+    {
+     "eq": "\\frac{220}{2\\pi} = 35.0\\;\\mathrm{turns}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: the reel stops",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's follow-up: the reel is braked.\n• Ask: is α positive or negative now? (Negative.)\n• Simply: ω_f = ω₀ + αt.",
+   "body": [
+    {
+     "text": "The reel of Example 1, spinning at 220 rad/s, slows at $-300\\;\\mathrm{rad/s}^2$."
+    },
+    {
+     "text": "How long does it take to stop?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: solve ω_f = ω₀ + αt for t with ω_f = 0.\n• Ask: a gentler brake would take longer or shorter? (Longer.)\n• Simply: t = (0 − ω₀)/α.",
+   "body": [
+    {
+     "eq": "t = \\frac{\\omega_f - \\omega_0}{\\alpha} = \\frac{0 - 220}{-300} = 0.733\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a propeller slowing",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's propeller graph: a straight line down to zero.\n• Ask: is α constant? (Yes: straight line.)\n• Simply: slope, then area.",
+   "body": [
+    {
+     "text": "A propeller's ω falls steadily from 30.0 rad/s to 0 in 5.0 s."
+    },
+    {
+     "text": "(a) Find α. (b) Find the angle it turns."
+    },
+    {
+     "text": "Check both with the equations."
+    }
+   ],
+   "diagram": "d_prop"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the graph and the equation must agree.\n• Ask: what shape is the area? (A triangle.)\n• Simply: slope = α, area = Δθ.",
+   "body": [
+    {
+     "eq": "\\alpha = \\frac{0 - 30.0}{5.0} = -6.0\\;\\mathrm{rad/s}^2",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta\\theta = \\tfrac{1}{2}(30.0)(5.0) = 75\\;\\mathrm{rad}",
+     "answer": true
+    },
+    {
+     "text": "Check:"
+    },
+    {
+     "eq": "\\omega_0 t + \\tfrac{1}{2}\\alpha t^2 = 150 + (-75.0) = 75\\;\\mathrm{rad}"
+    }
+   ],
+   "diagram": "d_prop"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a lab centrifuge",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise; it gives no answer, so we work it out.\n• Ask: which equation for the angle without α? (Average ω × t.)\n• Simply: rpm to rad/s first.",
+   "body": [
+    {
+     "text": "A centrifuge spinning at 7000 rpm comes to rest in 10 s."
+    },
+    {
+     "text": "(a) Find its angular acceleration."
+    },
+    {
+     "text": "(b) Find the angle it turns while stopping."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: that is about 583 turns.\n• Ask: why negative? (It slows down.)\n• Simply: average ω × t.",
+   "body": [
+    {
+     "eq": "\\omega_0 = (7000)\\frac{2\\pi}{60} = 733\\;\\mathrm{rad/s}"
+    },
+    {
+     "eq": "\\alpha = \\frac{0 - 733}{10} = -73.3\\;\\mathrm{rad/s}^2",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta\\theta = \\frac{733 + 0}{2}(10) = 3670\\;\\mathrm{rad}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: linking rotation to the motion of each point.\n• Ask: which equation has no time? (ω² = ω₀² + 2αΔθ.)\n• Simply: straight-line equations, new letters.",
+   "body": [
+    {
+     "text": "$\\omega_f = \\omega_0 + \\alpha t$; $\\theta_f = \\theta_0 + \\omega_0 t + \\tfrac{1}{2}\\alpha t^2$."
+    },
+    {
+     "text": "$\\omega_f^2 = \\omega_0^2 + 2\\alpha\\Delta\\theta$; $\\bar{\\omega} = (\\omega_0 + \\omega_f)/2$."
+    },
+    {
+     "text": "ω–t graph: slope α, area Δθ."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's fishing reel and propeller; the exercise is the book's centrifuge.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_avg",
+   "text": "With constant angular acceleration the average angular velocity is (omega0 + omega_f)/2 and theta_f = theta_0 + omega_bar t.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eqs",
+   "text": "Constant alpha: omega_f = omega_0 + alpha t; theta_f = theta_0 + omega_0 t + alpha t^2/2; omega_f^2 = omega_0^2 + 2 alpha Delta theta.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_graph",
+   "text": "On an omega-t graph the slope is alpha and the area under the curve is the angular displacement.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_area",
+   "kind": "concept:graph",
+   "caption": "Constant α: ω grows in a straight line; the area under it is Δθ.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      "red"
+     ]
+    ],
+    "dashed": [
+     [
+      4,
+      0,
+      4,
+      3
+     ]
+    ],
+    "xticks": [
+     [
+      4,
+      "$t$"
+     ]
+    ],
+    "yticks": [
+     [
+      1,
+      "$\\omega_0$"
+     ],
+     [
+      3,
+      "$\\omega_f$"
+     ]
+    ],
+    "ylabel": "$\\omega$"
+   }
+  },
+  {
+   "id": "d_prop",
+   "kind": "concept:graph",
+   "caption": "The propeller's ω falls steadily to zero.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0,
+       5.0
+      ],
+      [
+       30.0,
+       0
+      ],
+      "red"
+     ]
+    ],
+    "xticks": [
+     [
+      5.0,
+      "5.0"
+     ]
+    ],
+    "yticks": [
+     [
+      30.0,
+      "30.0"
+     ]
+    ],
+    "xlabel": "$t$ (s)",
+    "ylabel": "$\\omega$ (rad/s)"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 10.3, rotation with constant angular acceleration",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.03%3A_Rotation_with_Constant_Angular_Acceleration",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

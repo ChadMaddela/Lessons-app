@@ -1,0 +1,412 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.9",
+ "title": "Work and Power for Rotational Motion",
+ "minutes": 34,
+ "outcomes": [
+  "Use the work-energy theorem to analyze rotation to find the work done on a system when it is rotated about a fixed axis for a finite angular displacement.",
+  "Solve for the angular velocity of a rotating rigid body using the work-energy theorem.",
+  "Find the power delivered to a rotating rigid body given the applied torque and angular velocity.",
+  "Summarize the rotational variables and equations and relate them to their translational counterparts."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 17
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Work and Power for Rotational Motion",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a torque that turns a body through an angle does work on it.\n• Ask: winding up a toy car: where does your work go? (Into its spin.)\n• Simply: W = τΔθ."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: work, energy and power, now for turning.\n• Ask: what is the rotation version of F·d? (τ·Δθ.)\n• Simply: same ideas, rotation letters.",
+   "body": [
+    {
+     "text": "Find the work done by a torque."
+    },
+    {
+     "text": "Use work and energy to find ω."
+    },
+    {
+     "text": "Find the power from torque and ω."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Work done by a torque",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a force at the rim moves along an arc r dθ, so its work is F r dθ = τ dθ.\n• Ask: a torque but no turning: any work? (No.)\n• Simply: W = τΔθ (radians).",
+   "body": [
+    {
+     "eq": "dW = \\Big(\\sum_i \\tau_i\\Big)\\,d\\theta"
+    },
+    {
+     "eq": "W = \\int_{\\theta_A}^{\\theta_B} \\sum\\tau\\,d\\theta"
+    },
+    {
+     "text": "Constant torque: $W = \\tau\\,\\Delta\\theta$, θ in radians.",
+     "claim": "c_work"
+    }
+   ],
+   "diagram": "d_push"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Work and kinetic energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the net work changes the rotational kinetic energy.\n• Ask: negative work: speeds up or slows down? (Slows down.)\n• Simply: W = ΔK.",
+   "body": [
+    {
+     "eq": "W_{AB} = \\tfrac{1}{2}I\\omega_B^2 - \\tfrac{1}{2}I\\omega_A^2"
+    },
+    {
+     "text": "Steps: find each torque; find its work; set the total equal to ΔK.",
+     "claim": "c_wke"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Power",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: power is how fast work is done.\n• Ask: same torque, twice the ω: power? (Twice.)\n• Simply: P = τω.",
+   "body": [
+    {
+     "eq": "P = \\frac{dW}{dt} = \\tau\\,\\omega \\quad (\\mathrm{W})"
+    },
+    {
+     "text": "Straight-line partner: $P = \\vec{F}\\cdot\\vec{v}$.",
+     "claim": "c_power"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Rotation and straight-line partners",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the whole chapter in one table.\n• Ask: what is the partner of ΣF = ma? (Στ = Iα.)\n• Simply: swap the letters.",
+   "body": [
+    {
+     "eq": "I \\leftrightarrow m, \\quad K = \\tfrac{1}{2}I\\omega^2 \\leftrightarrow \\tfrac{1}{2}mv^2"
+    },
+    {
+     "eq": "\\sum\\tau = I\\alpha \\leftrightarrow \\sum F = ma"
+    },
+    {
+     "eq": "W = \\int\\tau\\,d\\theta \\leftrightarrow \\int F\\,dx, \\quad P = \\tau\\omega \\leftrightarrow Fv"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: eight turns",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example; it starts from rest.\n• Ask: how many radians in 8 turns? (16π.)\n• Simply: W = τΔθ, then W = ΔK.",
+   "body": [
+    {
+     "text": "A steady torque of 12.0 N·m turns a body with $I = 30.0\\;\\mathrm{kg}\\cdot\\mathrm{m}^2$."
+    },
+    {
+     "text": "It starts at rest. Find ω after 8 turns."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: all the work becomes rotational kinetic energy.\n• Ask: double the torque: ω? (√2 times.)\n• Simply: W = ½Iω².",
+   "body": [
+    {
+     "eq": "\\Delta\\theta = 16\\pi = 50.3\\;\\mathrm{rad}"
+    },
+    {
+     "eq": "W = \\tau\\Delta\\theta = (12.0)(50.3) = 603\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\omega = \\sqrt{\\frac{2W}{I}} = \\sqrt{\\frac{2(603)}{30.0}} = 6.34\\;\\mathrm{rad/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a pulley",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's pulley; the string does not slip.\n• Ask: how far does the rim turn when 1.0 m of string comes off? (1.0 m of arc.)\n• Simply: θ = D/R.",
+   "body": [
+    {
+     "text": "A string wound on a pulley (radius 0.10 m, $I = 2.5 \\times 10^{-3}\\;\\mathrm{kg}\\cdot\\mathrm{m}^2$) is pulled down with 50.0 N."
+    },
+    {
+     "text": "It starts at rest. Find ω when 1.0 m of string has unwound."
+    }
+   ],
+   "diagram": "d_pulley"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the axle force does no work: it does not move.\n• Ask: is W = FD a coincidence? (No: Rθ = D.)\n• Simply: W = FRθ = FD.",
+   "body": [
+    {
+     "eq": "\\theta = \\frac{D}{R} = \\frac{1.0}{0.10} = 10\\;\\mathrm{rad}"
+    },
+    {
+     "eq": "W = (FR)\\theta = FD = (50.0)(1.0) = 50\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\omega = \\sqrt{\\frac{2(50)}{2.5 \\times 10^{-3}}} = 200\\;\\mathrm{rad/s}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_pulley"
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a boat propeller",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's boat engine.\n• Ask: faster spin for the same power: more or less torque? (Less.)\n• Simply: τ = P/ω.",
+   "body": [
+    {
+     "text": "A boat engine delivers $9.0 \\times 10^{4}$ W to the propeller at 300 rev/min."
+    },
+    {
+     "text": "Find the torque on the propeller shaft."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book prints 2864.8 N·m; two-figure data give two figures.\n• Ask: what unit is W/(rad/s)? (N·m.)\n• Simply: τ = P/ω.",
+   "body": [
+    {
+     "eq": "\\omega = (300)\\frac{2\\pi}{60} = 31.4\\;\\mathrm{rad/s}"
+    },
+    {
+     "eq": "\\tau = \\frac{P}{\\omega} = \\frac{9.0 \\times 10^{4}}{31.4} = 2.9 \\times 10^{3}\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a wind turbine",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise; it prints no answer.\n• Ask: change kN·m to N·m first? (Yes: × 1000.)\n• Simply: P = τω.",
+   "body": [
+    {
+     "text": "A steady torque of 500 kN·m keeps a wind turbine turning at 6 rad/s."
+    },
+    {
+     "text": "What power does it take?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: that is 3.0 MW.\n• Ask: where does that power go? (Into the generator.)\n• Simply: P = τω.",
+   "body": [
+    {
+     "eq": "P = \\tau\\omega = (5.00 \\times 10^{5})(6) = 3.0 \\times 10^{6}\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of the chapter.\n• Ask: what is the rotation version of P = Fv? (P = τω.)\n• Simply: τΔθ, ΔK, τω.",
+   "body": [
+    {
+     "text": "$W = \\tau\\,\\Delta\\theta$ (constant torque)."
+    },
+    {
+     "text": "$W = \\Delta K = \\Delta(\\tfrac{1}{2}I\\omega^2)$."
+    },
+    {
+     "text": "$P = \\tau\\omega$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's eight turns, pulley and boat propeller; the exercise is the book's wind turbine.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_work",
+   "text": "The work done by torques is W = integral of the net torque d theta; for a constant torque W = tau Delta theta.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_wke",
+   "text": "Work-energy theorem for rotation: the net work equals the change in rotational kinetic energy, (1/2) I omega_B^2 - (1/2) I omega_A^2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_power",
+   "text": "The power delivered by a torque is P = tau omega, the partner of P = F v.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_push",
+   "kind": "concept:spinner",
+   "caption": "A push at the rim turns the body through dθ.",
+   "params": {
+    "force": [
+     0,
+     "$\\vec{F}$"
+    ],
+    "radius": "$r$",
+    "radius_deg": 0,
+    "omega": [
+     "$d\\theta$",
+     1
+    ]
+   }
+  },
+  {
+   "id": "d_pulley",
+   "kind": "concept:pulley_pull",
+   "caption": "The string is pulled down; the pulley turns.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 10.9, work and power for rotational motion",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.09%3A_Work_and_Power_for_Rotational_Motion",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

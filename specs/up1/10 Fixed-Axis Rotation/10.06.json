@@ -1,0 +1,537 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.6",
+ "title": "Calculating Moments of Inertia",
+ "minutes": 40,
+ "outcomes": [
+  "Calculate the moment of inertia for uniformly shaped, rigid bodies.",
+  "Apply the parallel axis theorem to find the moment of inertia about any axis parallel to one already known.",
+  "Calculate the moment of inertia for compound objects."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 12
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 22
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Calculating Moments of Inertia",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: for a solid body we add up tiny pieces with an integral.\n• Ask: how could we add up the mass of a rod, bit by bit? (Cut it into tiny pieces.)\n• Simply: sum becomes integral."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three skills: integrate, shift the axis, add parts.\n• Ask: which is easier to spin: a rod about its middle or its end? (The middle.)\n• Simply: integrate, shift, add.",
+   "body": [
+    {
+     "text": "Find I of simple uniform bodies."
+    },
+    {
+     "text": "Use the parallel-axis theorem."
+    },
+    {
+     "text": "Find I of a body made of parts."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "From a sum to an integral",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: cut the body into tiny pieces dm and add r² dm.\n• Ask: what is λ for a 2 kg, 1 m rod? (2 kg/m.)\n• Simply: I = ∫r² dm.",
+   "body": [
+    {
+     "eq": "I = \\int r^2\\,dm"
+    },
+    {
+     "text": "Rod: $dm = \\lambda\\,dx$, $\\lambda = M/L$.",
+     "claim": "c_int"
+    },
+    {
+     "text": "Flat plate: $dm = \\sigma\\,dA$, $\\sigma = M/A$.",
+     "claim": "c_int"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "A thin rod",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the axis decides the limits.\n• Ask: why is the end value bigger? (More mass far away.)\n• Simply: same rod, two axes.",
+   "body": [
+    {
+     "eq": "I_{\\mathrm{centre}} = \\int_{-L/2}^{L/2} x^2\\,\\frac{M}{L}\\,dx = \\frac{L^{2} M}{12}"
+    },
+    {
+     "eq": "I_{\\mathrm{end}} = \\int_0^L x^2\\,\\frac{M}{L}\\,dx = \\frac{L^{2} M}{3}"
+    }
+   ],
+   "diagram": "d_rod"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "A thin disk",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: cut the disk into thin rings of radius r and width dr.\n• Ask: ring area? (Circumference × width.)\n• Simply: rings: dA = 2πr dr.",
+   "body": [
+    {
+     "eq": "dm = \\sigma\\,dA = \\frac{M}{\\pi R^2}\\,2\\pi r\\,dr"
+    },
+    {
+     "eq": "I = \\int_0^R r^2\\,\\frac{M}{\\pi R^2}\\,2\\pi r\\,dr = \\frac{M R^{2}}{2}"
+    }
+   ],
+   "diagram": "d_disk"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Shifting the axis; adding parts",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: know I about the centre of mass? Shift it to any parallel axis.\n• Ask: check: rod centre to rod end? (d = L/2 gives ⅓ML².)\n• Simply: I = I_cm + Md²; add the parts.",
+   "body": [
+    {
+     "eq": "I = I_{\\mathrm{cm}} + Md^2"
+    },
+    {
+     "eq": "\\frac{L^{2} M}{12} + M\\left(\\frac{L}{2}\\right)^2 = \\frac{L^{2} M}{3}"
+    },
+    {
+     "text": "Parts about one axis: $I = \\sum_i I_i$.",
+     "claim": "c_pa"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a child on a merry-go-round",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's playground example; the child is a point mass.\n• Ask: who adds more to I, the child or the ride? (The ride.)\n• Simply: add the two parts.",
+   "body": [
+    {
+     "text": "A 25 kg child sits 1.0 m from the centre of a merry-go-round."
+    },
+    {
+     "text": "The ride is a uniform disk: 500 kg, radius 2.0 m."
+    },
+    {
+     "text": "Find the moment of inertia of the two together."
+    }
+   ],
+   "diagram": "d_child"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: point mass mr², disk ½MR², then add.\n• Ask: where would the child add most? (At the rim.)\n• Simply: parts add.",
+   "body": [
+    {
+     "eq": "I_c = m_c r_c^2 = (25)(1.0)^2 = 25\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
+    },
+    {
+     "eq": "I_m = \\tfrac{1}{2}m_m r_m^2 = \\tfrac{1}{2}(500)(2.0)^2 = 1000\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
+    },
+    {
+     "eq": "I = 25 + 1000 = 1025\\;\\mathrm{kg}\\cdot\\mathrm{m}^2",
+     "answer": true
+    }
+   ],
+   "diagram": "d_child"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a rod and a sphere",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's rod-and-sphere; two different axes.\n• Ask: which axis gives the larger I? (The free end: the sphere is far away.)\n• Simply: rod + sphere, each about the axis.",
+   "body": [
+    {
+     "text": "A 0.5 m, 2.0 kg rod has a 1.0 kg solid sphere, radius 20.0 cm, at one end."
+    },
+    {
+     "text": "Find $I$ about an axis through (a) the free end of the rod, (b) the joint."
+    }
+   ],
+   "diagram": "d_rs_a"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: axis at the free end",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the sphere: its own ⅖mr² plus md², with d from the axis to its centre.\n• Ask: what is d here? (Rod length plus sphere radius.)\n• Simply: parallel axis for the sphere.",
+   "body": [
+    {
+     "eq": "I_{\\mathrm{rod}} = \\tfrac{1}{3}(2.0)(0.5)^2 = 0.167"
+    },
+    {
+     "eq": "I_{\\mathrm{sph}} = \\tfrac{2}{5}(1.0)(0.20)^2 + (1.0)(0.70)^2 = 0.016 + 0.490"
+    },
+    {
+     "eq": "I = 0.167 + 0.016 + 0.490 = 0.673\\;\\mathrm{kg}\\cdot\\mathrm{m}^2",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2c",
+   "section": "example",
+   "title": "Example 2: the second axis",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: same body, axis moved to the joint.\n• Ask: which part is now closer to the axis? (The sphere.)\n• Simply: new axis, new distances.",
+   "body": [
+    {
+     "text": "(b) Axis through the joint of rod and sphere."
+    }
+   ],
+   "diagram": "d_rs_b"
+  },
+  {
+   "id": "e2d",
+   "section": "example",
+   "title": "Example 2: axis at the joint",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: now the sphere's centre is only r from the axis.\n• Ask: why is this much smaller? (The sphere is close to the axis.)\n• Simply: same parts, new d.",
+   "body": [
+    {
+     "eq": "I_{\\mathrm{sph}} = 0.016 + (1.0)(0.20)^2 = 0.016 + 0.040"
+    },
+    {
+     "eq": "I = 0.167 + 0.016 + 0.040 = 0.223\\;\\mathrm{kg}\\cdot\\mathrm{m}^2",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a swinging rod",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's rod pendulum; it turns about its top end.\n• Ask: does the mass matter? (No: it cancels.)\n• Simply: energy: U lost = K gained.",
+   "body": [
+    {
+     "text": "A uniform rod, 30 cm long and 300 g, hangs from one end."
+    },
+    {
+     "text": "It is released from rest at 30° from the vertical."
+    },
+    {
+     "text": "Find its angular velocity at the lowest point."
+    }
+   ],
+   "diagram": "d_swing"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the centre of mass falls (L/2)(1 − cos θ); the rod turns about its end.\n• Ask: why ⅓mL²? (Rod about its end.)\n• Simply: U lost = ½Iω².",
+   "body": [
+    {
+     "eq": "mg\\frac{L}{2}(1 - \\cos\\theta) = \\tfrac{1}{2}\\left(\\tfrac{1}{3}mL^2\\right)\\omega^2"
+    },
+    {
+     "eq": "\\omega = \\sqrt{\\frac{3g(1 - \\cos\\theta)}{L}}"
+    },
+    {
+     "eq": "\\omega = \\sqrt{\\frac{3(9.8)(0.134)}{0.30}} = 3.6\\;\\mathrm{rad/s}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_swing"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a cylinder about its side",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise uses a thin-walled cylinder; we also do a solid one.\n• Ask: how far is the centre from the new axis? (R.)\n• Simply: parallel axis, d = R.",
+   "body": [
+    {
+     "text": "A cylinder (mass $M$, radius $R$) turns about a line along its surface, parallel to its axis."
+    },
+    {
+     "text": "Find $I$ if it is (a) thin-walled, (b) solid."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: I_cm is MR² for a thin wall, ½MR² for a solid.\n• Ask: which is larger? (Thin-walled.)\n• Simply: I_cm + MR².",
+   "body": [
+    {
+     "eq": "(a)\\;\\; I = M R^{2} + MR^2 = 2 M R^{2}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; I = \\frac{M R^{2}}{2} + MR^2 = \\frac{3 M R^{2}}{2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: torque, what makes things start turning.\n• Ask: how do you move I to a new axis? (Add Md².)\n• Simply: integrate, shift, add.",
+   "body": [
+    {
+     "text": "$I = \\int r^2\\,dm$: rod $\\tfrac{1}{12}ML^2$, disk $\\tfrac{1}{2}MR^2$."
+    },
+    {
+     "text": "Parallel axis: $I = I_{\\mathrm{cm}} + Md^2$."
+    },
+    {
+     "text": "Parts: add their $I$ about one axis."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's merry-go-round, rod and sphere, and rod pendulum; the exercise is the book's, with a solid case added.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_int",
+   "text": "For a continuous body I = integral of r^2 dm, with dm = lambda dx for a thin rod and dm = sigma dA for a thin plate.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_pa",
+   "text": "Parallel-axis theorem: I = I_cm + M d^2; for a compound object the moments of inertia of its parts about the same axis add.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_rod",
+   "kind": "concept:rod_axis",
+   "caption": "A thin rod turning about its centre; a small piece dm at x.",
+   "params": {
+    "length": 1.0,
+    "axis": 0.5,
+    "dm": [
+     0.8,
+     "$dm$"
+    ],
+    "ticks": [
+     [
+      0,
+      "$-L/2$"
+     ],
+     [
+      0.5,
+      "$0$"
+     ],
+     [
+      0.8,
+      "$x$"
+     ],
+     [
+      1,
+      "$L/2$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_disk",
+   "kind": "concept:spinner",
+   "caption": "A thin uniform disk of radius R, turning about its centre.",
+   "params": {
+    "points": [],
+    "radius": "$R$"
+   }
+  },
+  {
+   "id": "d_child",
+   "kind": "concept:spinner",
+   "caption": "The child sits halfway out on the disk.",
+   "params": {
+    "points": [
+     [
+      0.5,
+      40,
+      "child"
+     ]
+    ],
+    "radius": "$r_m$"
+   }
+  },
+  {
+   "id": "d_rs_a",
+   "kind": "concept:rod_axis",
+   "caption": "Axis through the free end of the rod.",
+   "params": {
+    "length": 0.5,
+    "axis": 0.0,
+    "ball": [
+     0.2,
+     "sphere"
+    ],
+    "ticks": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0.5,
+      "0.5 m"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_rs_b",
+   "kind": "concept:rod_axis",
+   "caption": "Axis through the joint of rod and sphere.",
+   "params": {
+    "length": 0.5,
+    "axis": 0.5,
+    "ball": [
+     0.2,
+     "sphere"
+    ],
+    "ticks": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0.5,
+      "0.5 m"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_swing",
+   "kind": "concept:swing_rod",
+   "caption": "The rod released at θ; its centre of mass is at L/2.",
+   "params": {
+    "theta": 30.0
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 10.6, calculating moments of inertia",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.06%3A_Calculating_Moments_of_Inertia",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

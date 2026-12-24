@@ -1,0 +1,451 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.4",
+ "title": "Relating Angular and Translational Quantities",
+ "minutes": 34,
+ "outcomes": [
+  "Given the linear kinematic equation, write the corresponding rotational kinematic equation.",
+  "Calculate the linear distances, velocities, and accelerations of points on a rotating system given the angular velocities and accelerations."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 17
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Relating Angular and Translational Quantities",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: each point of a turning body moves on a circle; its speed depends on its radius.\n• Ask: on a spinning record, does the edge or the centre move faster? (The edge.)\n• Simply: multiply by r."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: link ω and α to the speed and acceleration of a point.\n• Ask: what do you multiply by? (The radius.)\n• Simply: angle to distance: × r.",
+   "body": [
+    {
+     "text": "Match each straight-line equation with its rotation partner."
+    },
+    {
+     "text": "Find the distance, speed and acceleration of a point on a turning body."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Partners",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: every straight-line quantity has a rotation partner.\n• Ask: what is the partner of a? (α.)\n• Simply: x→θ, v→ω, a→α.",
+   "body": [
+    {
+     "text": "$x \\leftrightarrow \\theta$, $v \\leftrightarrow \\omega$, $a \\leftrightarrow \\alpha$.",
+     "claim": "c_pair"
+    },
+    {
+     "eq": "v_f = v_0 + at \\;\\leftrightarrow\\; \\omega_f = \\omega_0 + \\alpha t"
+    },
+    {
+     "eq": "x_f = x_0 + v_0 t + \\tfrac{1}{2}at^2 \\;\\leftrightarrow\\; \\theta_f = \\theta_0 + \\omega_0 t + \\tfrac{1}{2}\\alpha t^2"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "From angle to distance",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: multiply by the radius; angles must be in radians.\n• Ask: a point twice as far out: speed? (Twice.)\n• Simply: × r.",
+   "body": [
+    {
+     "eq": "s = r\\theta, \\quad v_t = r\\omega, \\quad a_t = r\\alpha"
+    },
+    {
+     "text": "$a_t$ changes the speed; it points along the circle.",
+     "claim": "c_link"
+    },
+    {
+     "text": "Use radians.",
+     "claim": "c_link"
+    }
+   ],
+   "diagram": "d_two"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Centripetal and total acceleration",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: turning the velocity needs a_c toward the centre, even at steady speed.\n• Ask: steady spin: is there any acceleration? (Yes: a_c.)\n• Simply: a_c turns v; a_t changes its size.",
+   "body": [
+    {
+     "eq": "a_c = \\frac{v_t^2}{r} = r\\omega^2"
+    },
+    {
+     "eq": "\\vec{a} = \\vec{a}_c + \\vec{a}_t, \\quad a = \\sqrt{a_c^2 + a_t^2}"
+    },
+    {
+     "text": "$a_c$ and $a_t$ are at right angles.",
+     "claim": "c_total"
+    }
+   ],
+   "diagram": "d_circ"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Two cases",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: steady spin or changing spin.\n• Ask: a wheel slowing down: which way is a_t? (Backward, against v.)\n• Simply: α = 0: only a_c.",
+   "body": [
+    {
+     "text": "Steady spin, $\\alpha = 0$: $a = a_c$, toward the centre.",
+     "claim": "c_total"
+    },
+    {
+     "text": "Changing spin: $a_t$ too; $\\vec{a}$ tilts off the centre line.",
+     "claim": "c_total"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a centrifuge slowing down",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's centrifuge; it is switched off and slows steadily.\n• Ask: near the end, is a_c large or small? (Still large: ω is not zero yet.)\n• Simply: α, then ω, then a_c and a_t.",
+   "body": [
+    {
+     "text": "A centrifuge of radius 20 cm spins at $1.0 \\times 10^{4}$ rpm."
+    },
+    {
+     "text": "It slows steadily and stops in 30.0 s."
+    },
+    {
+     "text": "Find the total acceleration of its tip at $t$ = 29.0 s, and its direction."
+    }
+   ],
+   "diagram": "d_cent"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: α and ω",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: rpm to rad/s, then constant-α equations.\n• Ask: why is a_t negative? (It slows down.)\n• Simply: α = Δω/Δt; ω = ω₀ + αt.",
+   "body": [
+    {
+     "eq": "\\omega_0 = (1.0 \\times 10^{4})\\frac{2\\pi}{60} = 1047\\;\\mathrm{rad/s}"
+    },
+    {
+     "eq": "\\alpha = \\frac{0 - 1047}{30.0} = -34.9\\;\\mathrm{rad/s}^2"
+    },
+    {
+     "eq": "a_t = r\\alpha = (0.20)(-34.9) = -6.98\\;\\mathrm{m/s}^2"
+    },
+    {
+     "eq": "\\omega = 1047 + (-34.9)(29.0) = 34.9\\;\\mathrm{rad/s}"
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: total acceleration",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book's ω here is slightly too high, so it prints a_c = 245.0 m/s².\n• Ask: is the tilt large? (No: a_c is far bigger.)\n• Simply: Pythagoras, then the angle.",
+   "body": [
+    {
+     "eq": "v_t = r\\omega = (0.20)(34.9) = 6.98\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "a_c = \\frac{v_t^2}{r} = \\frac{(6.98)^2}{0.20} = 244\\;\\mathrm{m/s}^2"
+    },
+    {
+     "eq": "a = \\sqrt{(244)^2 + (-6.98)^2} = 244\\;\\mathrm{m/s}^2",
+     "answer": true
+    },
+    {
+     "text": "It points 1.6° from the centre line, toward the back (clockwise side)."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: the fishing line",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own follow-up to the reel of 10.3, which turns at 110 rad/s² for 2.00 s.\n• Ask: will the line move faster than the reel's ω? (Different units: m/s against rad/s.)\n• Simply: × r.",
+   "body": [
+    {
+     "text": "The reel of 10.3 Example 1 has radius 4.50 cm; after 2.00 s, ω = 220 rad/s."
+    },
+    {
+     "text": "Find the line's speed and its rate of speeding up then."
+    },
+    {
+     "text": "How much line has gone out (θ = 220 rad)?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the line moves with the rim of the reel.\n• Ask: double the radius: line speed? (Double.)\n• Simply: × r.",
+   "body": [
+    {
+     "eq": "v = r\\omega = (0.0450)(220) = 9.90\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "a_t = r\\alpha = (0.0450)(110) = 4.95\\;\\mathrm{m/s}^2",
+     "answer": true
+    },
+    {
+     "eq": "s = r\\theta = (0.0450)(220) = 9.90\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a merry-go-round",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise; it prints no answer.\n• Ask: first find what? (The angle.)\n• Simply: θ, then s = rθ.",
+   "body": [
+    {
+     "text": "A boy is at the edge of a merry-go-round of radius 5 m, at rest."
+    },
+    {
+     "text": "It speeds up steadily to 5 rad/s in 20 s."
+    },
+    {
+     "text": "How far does the boy travel?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: average ω times time gives the angle.\n• Ask: how many radians? (The middle line.)\n• Simply: s = rθ.",
+   "body": [
+    {
+     "eq": "\\theta = \\bar{\\omega}\\,t = \\frac{0 + 5}{2}(20) = 50\\;\\mathrm{rad}"
+    },
+    {
+     "eq": "s = r\\theta = (5)(50) = 250\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: kinetic energy of rotation.\n• Ask: what is the acceleration of steady spin? (a_c.)\n• Simply: × r.",
+   "body": [
+    {
+     "text": "$s = r\\theta$, $v_t = r\\omega$, $a_t = r\\alpha$ (radians)."
+    },
+    {
+     "text": "$a_c = v_t^2/r$ toward the centre."
+    },
+    {
+     "text": "$a = \\sqrt{a_c^2 + a_t^2}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's centrifuge; the fishing-line follow-up is ours; the exercise is the book's merry-go-round.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_pair",
+   "text": "Each translational quantity has a rotational partner: x-theta, v-omega, a-alpha, and the kinematic equations correspond.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_link",
+   "text": "For a point at radius r: s = r theta, v_t = r omega, a_t = r alpha, angles in radians.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_total",
+   "text": "Centripetal acceleration a_c = v_t^2 / r points to the centre; with angular acceleration the total acceleration is a_c + a_t, magnitude sqrt(a_c^2 + a_t^2).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_two",
+   "kind": "concept:spinner",
+   "caption": "Points farther out move faster.",
+   "params": {
+    "points": [
+     [
+      0.45,
+      40,
+      "$r_1$"
+     ],
+     [
+      0.9,
+      40,
+      "$r_2$"
+     ]
+    ],
+    "omega": [
+     "$\\omega$",
+     1
+    ],
+    "radius": ""
+   }
+  },
+  {
+   "id": "d_circ",
+   "kind": "concept:circular",
+   "caption": "A point speeding up on a circle: a_c inward, a_T along the path.",
+   "params": {
+    "tangential": true
+   }
+  },
+  {
+   "id": "d_cent",
+   "kind": "concept:spinner",
+   "caption": "The centrifuge turns counterclockwise and is slowing down.",
+   "params": {
+    "points": [
+     [
+      1.0,
+      60,
+      "tip"
+     ]
+    ],
+    "omega": [
+     "$\\omega$",
+     1
+    ],
+    "alpha": [
+     "$\\alpha$",
+     -1
+    ],
+    "radius": "$r$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 10.4, relating angular and translational quantities",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.04%3A_Relating_Angular_and_Translational_Quantities",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
