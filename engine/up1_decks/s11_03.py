@@ -17,7 +17,7 @@ IU = "\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
 
 def _vec(v: float, unit: str) -> str:
     """A z-component as a signed multiple of k-hat, e.g. -7.5 x 10^8 k."""
-    return f"{sci(v, 2)}{unit}\\;\\hat{{k}}"
+    return f"({sci(v, 2)}\\,\\hat{{k}}){unit}"
 
 
 def meteor() -> dict:
@@ -84,7 +84,8 @@ def spec() -> dict:
               ("measured about a chosen point O; change O and l changes.", "a particle moves straight at O: what is "
                "l? (Zero: sin φ = 0.)", "l = r × p, right-hand rule."),
               [EQ("\\vec{l} = \\vec{r} \\times \\vec{p}, \\quad l = rp\\sin\\varphi"),
-               T("$\\vec{r}$ runs from the origin to the particle.", "c_def"),
+               T("$\\vec{r}$: origin to particle; φ: angle from $\\vec{r}$ to $\\vec{p}$.", "c_def"),
+               T("$x$ right, $y$ up, $+z$ ($\\hat{k}$) out of the page (right-hand rule).", "c_def"),
                T("Unit: $\\mathrm{kg}\\cdot\\mathrm{m}^2\\mathrm{/s}$.", "c_def")], diagram="d_one"),
         slide("k02", "concepts", "Torque changes l", 2,
               ("just as force changes momentum.", "no torque: what happens to l? (It stays the same.)",
@@ -95,7 +96,8 @@ def spec() -> dict:
               ("add the l of each particle as vectors.", "do internal torques change L? (No: they cancel in pairs.)",
                "total L, total torque."),
               [EQ("\\vec{L} = \\sum_i \\vec{l}_i, \\quad \\frac{d\\vec{L}}{dt} = \\sum\\vec{\\tau}_{\\mathrm{ext}}"),
-               T("In a plane: $l_z = xp_y - yp_x$, $\\tau_z = xF_y - yF_x$.", "c_sum")]),
+               T("In a plane: $l_z = xp_y - yp_x$, $\\tau_z = xF_y - yF_x$.", "c_sum"),
+               T("$+z$ ($\\hat{k}$) out of the page: + counterclockwise, − clockwise.", "c_sum")]),
         slide("k04", "concepts", "A rigid body on a fixed axis", 2,
               ("every bit turns with the same ω.", "what is the turning partner of p = mv? (L = Iω.)", "L = Iω."),
               [EQ("L = I\\omega, \\quad \\frac{dL}{dt} = I\\alpha = \\sum\\tau"),
@@ -111,8 +113,10 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 3,
               ("p has only a y part, so y does not enter.", "τ points the same way as l: does l grow or shrink? "
                "(It grows: the meteor speeds up.)", "l_z = x p_y; τ_z = x F_y."),
-              [EQ(f"p_y = ({mt['m']})(-{mt['v']}\\times 10^3) = {mt['py']}\\;\\mathrm{{kg}}\\cdot\\mathrm{{m/s}}"),
+              [EQ(f"x = {mt['x']}\\;\\mathrm{{km}} = {mt['xm']}\\;\\mathrm{{m}}"),
+               EQ(f"p_y = ({mt['m']})(-{mt['v']}\\times 10^3) = {mt['py']}\\;\\mathrm{{kg}}\\cdot\\mathrm{{m/s}}"),
                EQ(f"\\vec{{l}} = x p_y\\,\\hat{{k}} = ({mt['xm']})({mt['py']})\\,\\hat{{k}} = {mt['l']}", answer=True),
+               EQ(f"F_y = ma_y = ({mt['m']})(-{mt['a']}) = {mt['Fy']}\\;\\mathrm{{N}}"),
                EQ(f"\\vec{{\\tau}} = x F_y\\,\\hat{{k}} = ({mt['xm']})({mt['Fy']})\\,\\hat{{k}} = {mt['tau']}",
                   answer=True)]),
         slide("e2a", "example", "Example 2: three particles", 2,
@@ -130,8 +134,8 @@ def spec() -> dict:
                EQ(f"l_3 = ({r3['x']})({r3['py']}) - ({r3['y']})({r3['px']}) = {r3['l']}"),
                EQ(f"\\vec{{L}} = {th['L']}{LU}\\;\\hat{{k}}", answer=True)]),
         slide("e2c", "example", "Example 2: torque", 3,
-              ("the same pattern with F in place of p.", "positive total torque: what happens to L? (It grows "
-               "toward +z.)", "τ_z = xF_y − yF_x."),
+              ("the same pattern with F in place of p.", f"positive total torque, L_z = {th['L']}: what happens? (L_z rises toward 0: "
+               "L gets smaller at first.)", "τ_z = xF_y − yF_x."),
               [EQ(f"\\tau_1 = ({r1['x']})({r1['Fy']}) - ({r1['y']})({r1['Fx']}) = {r1['t']}"),
                EQ(f"\\tau_2 = ({r2['x']})({r2['Fy']}) - ({r2['y']})({r2['Fx']}) = {r2['t']}"),
                EQ(f"\\tau_3 = ({r3['x']})({r3['Fy']}) - ({r3['y']})({r3['Fx']}) = {r3['t']}"),
@@ -148,10 +152,11 @@ def spec() -> dict:
               (f"in numbers: {ar['L1']} and {ar['L2']} kg·m²/s; {ar['t1']} N·m.", "why is L bigger with the rock? "
                "(Bigger I, same ω.)", "L = Iω; τ = ΔL/Δt."),
               [EQ(f"I = \\tfrac{{1}}{{3}}({ar['ma']})({ar['L']})^2 + ({ar['mt']})({ar['L']})^2 = {ar['I1']}{IU}"),
-               EQ(f"(a)\\;\\; L = ({ar['I1']})({ar['k']}\\pi) = {ar['L1k']}\\pi{LU}", answer=True),
-               EQ(f"(b)\\;\\; I = {ar['I1']} + {ar['mr']} = {ar['I2']}, \\quad L = {ar['L2k']}\\pi{LU}", answer=True),
+               EQ(f"(a)\\;\\; L = ({ar['I1']})({ar['k']}\\pi) = {ar['L1k']}\\pi = {ar['L1']}{LU}", answer=True),
+               EQ(f"(b)\\;\\; I = {ar['I1']} + ({ar['mr']})({ar['L']})^2 = {ar['I2']}, \\quad L = {ar['L2k']}\\pi = "
+                  f"{ar['L2']}{LU}", answer=True),
                EQ(f"(c)\\;\\; \\tau = \\frac{{\\Delta L}}{{\\Delta t}} = \\frac{{{ar['L1k']}\\pi}}{{{ar['t']}}} = "
-                  f"{ar['t1k']}\\pi{TU}", answer=True)]),
+                  f"{ar['t1k']}\\pi = {ar['t1']}{TU}", answer=True)]),
 
         slide("y01", "example", "Your turn: the arm with the rock", 2,
               ("our follow-up to the book's example.", "more or less torque than when empty? (More: bigger I.)",
@@ -189,7 +194,8 @@ def spec() -> dict:
                    claim("c_rigid", "For a rigid body about a fixed axis, L = I omega along the axis and "
                                     "dL/dt = I alpha = net torque.")],
                   [drawing("d_one", "forces_xy", "Angular momentum of a particle about the origin O.",
-                           forces=[[2.0, 1.2, 100, "$\\vec{p}$", 1]], rays="$\\vec{r}$"),
+                           forces=[[2.0, 1.2, 100, "$\\vec{p}$", 1, [math.degrees(math.atan2(1.2, 2.0)), "$\\varphi$"]]],
+                           rays="$\\vec{r}$"),
                    drawing("d_meteor", "forces_xy", "The meteor falls straight down.",
                            forces=[[25, 25, -90, "$\\vec{p}$", -1]], rays="$\\vec{r}$",
                            xticks=[[25, "25 km"]], yticks=[[25, "25 km"]]),

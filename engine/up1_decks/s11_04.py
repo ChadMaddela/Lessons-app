@@ -37,7 +37,7 @@ def gymnast() -> dict:
     t = math.sqrt(2 * dh / G)
     return {"m": sf(gy["m"], 3), "L0": sf(gy["L0"], 2), "Lf": sf(gy["Lf"], 1), "w0": sf(gy["rev_s"], 2),
             "h0": sf(gy["h0"], 2), "hf": sf(gy["hf"], 2), "dh": sf(dh, 2), "g": g(G), "I0": sf(I0, 3),
-            "If": sf(If, 2), "wf": sf(wf, 2), "t": sf(t, 3), "turns": sf(wf * t, 3), "whole": g(round(wf * t)), "book_t": g(gy["book_t"])}
+            "If": sf(If, 2), "wf": sf(wf, 2), "t": sf(t, 3), "turns": sf(wf * t, 3), "whole": g(round(wf * t)), "near": "Almost" if wf * t < round(wf * t) else "About", "book_t": g(gy["book_t"])}
 
 
 def bullet() -> dict:
@@ -97,19 +97,22 @@ def spec() -> dict:
               ("the book's coupled flywheels; the coupling force is inside the system.", "will the pair turn faster "
                "or slower than 600 rpm? (Slower.)", "L before = L after."),
               [T(f"A flywheel turns at {fl['rpm']} rpm. A second flywheel, at rest, has {fl['k']} times its $I$."),
-               T("They are coupled and turn together. Find ω, and the share of $K$ lost.")]),
+               T("They are coupled and turn together on a frictionless shaft (no outside torque)."),
+               T("Find ω, and the share of $K$ lost.")]),
         slide("e1b", "example", "Example 1: solution", 3,
               (f"in rad/s: {fl['wr']}.", "why is energy lost? (The two wheels rub until they turn together.)",
                "L kept; K is not."),
               [EQ(f"I\\omega_0 = ({fl['n']}I)\\,\\omega \\;\\Rightarrow\\; \\omega = \\frac{{{fl['rpm']}}}{{{fl['n']}}} = "
                   f"{fl['w']}\\;\\mathrm{{rpm}}", answer=True),
-               EQ(f"\\frac{{K_f}}{{K_i}} = \\frac{{({fl['n']}I)\\,\\omega^2}}{{I\\omega_0^2}} = {fl['keep']}"),
+               EQ(f"\\frac{{K_f}}{{K_i}} = \\frac{{({fl['n']}I)\\,\\omega^2}}{{I\\omega_0^2}} = {fl['n']}\\left(\\frac{{\\omega}}{{\\omega_0}}\\right)^2 = "
+                  f"{fl['n']}\\left(\\frac{{1}}{{{fl['n']}}}\\right)^2 = {fl['keep']}"),
                T(f"So {fl['lost']}% of the kinetic energy is lost.")]),
 
         slide("e2a", "example", "Example 2: a gymnast's dismount", 2,
               ("the book's gymnast, treated as a thin rod turning about its centre.", "what is I for a rod about "
                "its centre? (mL²/12.)", "I_i ω_i = I_f ω_f, then time of fall."),
-              [T(f"A {gy['m']} kg gymnast, a {gy['L0']} m rod, turns at {gy['w0']} rev/s."),
+              [T(f"An {gy['m']} kg gymnast, modelled as a {gy['L0']} m rod turning about its centre, spins at "
+                 f"{gy['w0']} rev/s."),
                T(f"She tucks into a {gy['Lf']} m rod. (a) Find her new ω."),
                T(f"(b) Her centre of mass falls from {gy['h0']} m to {gy['hf']} m. How many turns can she make?")]),
         slide("e2b", "example", "Example 2: tucking in", 3,
@@ -126,7 +129,8 @@ def spec() -> dict:
                EQ(f"t = \\sqrt{{\\frac{{2\\Delta h}}{{g}}}} = \\sqrt{{\\frac{{2({gy['dh']})}}{{{gy['g']}}}}} = "
                   f"{gy['t']}\\;\\mathrm{{s}}"),
                EQ(f"(b)\\;\\; ({gy['wf']})({gy['t']}) = {gy['turns']}\\;\\mathrm{{turns}}", answer=True),
-               T(f"About {gy['whole']} full turns before she lands.")]),
+               T(f"{gy['near']} {gy['whole']} full turns before she lands (she starts the drop with no "
+                 "vertical speed).")]),
 
         slide("e3a", "example", "Example 3: a bullet hits a disk", 2,
               ("the book's example; the axle force gives no torque about the axle.", "is momentum p kept? (No: the "
@@ -138,19 +142,19 @@ def spec() -> dict:
               (f"the book prints {bu['book']} rad/s; K drops from {bu['K0']} J to {bu['K1']} J.", "where is the "
                "bullet at the end? (At the rim, at distance R.)", "mvR = Iω."),
               [EQ(f"L_i = mvR = ({bu['m']})({bu['v']})({bu['R']}) = {bu['Li']}{LU}"),
-               EQ(f"I_f = \\left(m + \\tfrac{{1}}{{2}}M\\right)R^2 = ({bu['mM']})({bu['R']})^2 = {bu['If']}{IU}"),
+               EQ(f"I_f = \\left(m + \\tfrac{{1}}{{2}}M\\right)R^2 = ({bu['m']} + {bu['half']})({bu['R']})^2 = ({bu['mM']})({bu['R']})^2 = {bu['If']}{IU}"),
                EQ(f"\\omega = \\frac{{L_i}}{{I_f}} = \\frac{{{bu['Li']}}}{{{bu['If']}}} = {bu['w']}\\;\\mathrm{{rad/s}}",
-                  answer=True)], diagram="d_bullet"),
+                  answer=True)]),
 
         slide("y01", "example", "Your turn: a merry-go-round", 2,
               ("the book's exercise; it prints no answer.", "more I: faster or slower? (Slower.)",
                "I_i ω_i = I_f ω_f."),
-              [T(f"A merry-go-round turns freely at {mg['w0']} rev/min."),
+              [T(f"A merry-go-round turns freely at {mg['w0']} rpm."),
                T(f"Children climb on and its $I$ grows by {mg['pct']}%. Find the new rate.")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("no outside torque: L is kept.", f"what is I_f/I_i? ({mg['k']}.)", "ω_f = ω_i I_i/I_f."),
               [EQ(f"I_f = {mg['k']}\\,I_i"),
-               EQ(f"\\omega_f = \\frac{{{mg['w0']}}}{{{mg['k']}}} = {mg['w']}\\;\\mathrm{{rev/min}}", answer=True)]),
+               EQ(f"\\omega_f = \\frac{{{mg['w0']}}}{{{mg['k']}}} = {mg['w']}\\;\\mathrm{{rpm}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: spinning tops and gyroscopes.", "when is L kept? (No outside torque.)", "I_i ω_i = I_f ω_f."),

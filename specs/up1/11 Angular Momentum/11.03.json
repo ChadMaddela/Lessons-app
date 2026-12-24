@@ -79,7 +79,11 @@
      "eq": "\\vec{l} = \\vec{r} \\times \\vec{p}, \\quad l = rp\\sin\\varphi"
     },
     {
-     "text": "$\\vec{r}$ runs from the origin to the particle.",
+     "text": "$\\vec{r}$: origin to particle; φ: angle from $\\vec{r}$ to $\\vec{p}$.",
+     "claim": "c_def"
+    },
+    {
+     "text": "$x$ right, $y$ up, $+z$ ($\\hat{k}$) out of the page (right-hand rule).",
      "claim": "c_def"
     },
     {
@@ -119,6 +123,10 @@
     },
     {
      "text": "In a plane: $l_z = xp_y - yp_x$, $\\tau_z = xF_y - yF_x$.",
+     "claim": "c_sum"
+    },
+    {
+     "text": "$+z$ ($\\hat{k}$) out of the page: + counterclockwise, − clockwise.",
      "claim": "c_sum"
     }
    ]
@@ -166,14 +174,20 @@
    "notes": "• Discuss: p has only a y part, so y does not enter.\n• Ask: τ points the same way as l: does l grow or shrink? (It grows: the meteor speeds up.)\n• Simply: l_z = x p_y; τ_z = x F_y.",
    "body": [
     {
+     "eq": "x = 25\\;\\mathrm{km} = 2.5 \\times 10^{4}\\;\\mathrm{m}"
+    },
+    {
      "eq": "p_y = (15.0)(-2.0\\times 10^3) = -3.0 \\times 10^{4}\\;\\mathrm{kg}\\cdot\\mathrm{m/s}"
     },
     {
-     "eq": "\\vec{l} = x p_y\\,\\hat{k} = (2.5 \\times 10^{4})(-3.0 \\times 10^{4})\\,\\hat{k} = -7.5 \\times 10^{8}\\;\\mathrm{kg}\\cdot\\mathrm{m}^2\\mathrm{/s}\\;\\hat{k}",
+     "eq": "\\vec{l} = x p_y\\,\\hat{k} = (2.5 \\times 10^{4})(-3.0 \\times 10^{4})\\,\\hat{k} = (-7.5 \\times 10^{8}\\,\\hat{k})\\;\\mathrm{kg}\\cdot\\mathrm{m}^2\\mathrm{/s}",
      "answer": true
     },
     {
-     "eq": "\\vec{\\tau} = x F_y\\,\\hat{k} = (2.5 \\times 10^{4})(-30)\\,\\hat{k} = -7.5 \\times 10^{5}\\;\\mathrm{N}\\cdot\\mathrm{m}\\;\\hat{k}",
+     "eq": "F_y = ma_y = (15.0)(-2.0) = -30\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\vec{\\tau} = x F_y\\,\\hat{k} = (2.5 \\times 10^{4})(-30)\\,\\hat{k} = (-7.5 \\times 10^{5}\\,\\hat{k})\\;\\mathrm{N}\\cdot\\mathrm{m}",
      "answer": true
     }
    ]
@@ -230,7 +244,7 @@
    "title": "Example 2: torque",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the same pattern with F in place of p.\n• Ask: positive total torque: what happens to L? (It grows toward +z.)\n• Simply: τ_z = xF_y − yF_x.",
+   "notes": "• Discuss: the same pattern with F in place of p.\n• Ask: positive total torque, L_z = -30: what happens? (L_z rises toward 0: L gets smaller at first.)\n• Simply: τ_z = xF_y − yF_x.",
    "body": [
     {
      "eq": "\\tau_1 = (-2)(0) - (1)(-6) = 6"
@@ -279,15 +293,15 @@
      "eq": "I = \\tfrac{1}{3}(2.0)(1.0)^2 + (1.0)(1.0)^2 = 1.667\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
     },
     {
-     "eq": "(a)\\;\\; L = (1.667)(0.1\\pi) = 0.1667\\pi\\;\\mathrm{kg}\\cdot\\mathrm{m}^2\\mathrm{/s}",
+     "eq": "(a)\\;\\; L = (1.667)(0.1\\pi) = 0.1667\\pi = 0.524\\;\\mathrm{kg}\\cdot\\mathrm{m}^2\\mathrm{/s}",
      "answer": true
     },
     {
-     "eq": "(b)\\;\\; I = 1.667 + 1.5 = 3.167, \\quad L = 0.3167\\pi\\;\\mathrm{kg}\\cdot\\mathrm{m}^2\\mathrm{/s}",
+     "eq": "(b)\\;\\; I = 1.667 + (1.5)(1.0)^2 = 3.167, \\quad L = 0.3167\\pi = 0.995\\;\\mathrm{kg}\\cdot\\mathrm{m}^2\\mathrm{/s}",
      "answer": true
     },
     {
-     "eq": "(c)\\;\\; \\tau = \\frac{\\Delta L}{\\Delta t} = \\frac{0.1667\\pi}{0.1} = 1.667\\pi\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "eq": "(c)\\;\\; \\tau = \\frac{\\Delta L}{\\Delta t} = \\frac{0.1667\\pi}{0.1} = 1.667\\pi = 5.24\\;\\mathrm{N}\\cdot\\mathrm{m}",
      "answer": true
     }
    ]
@@ -396,7 +410,11 @@
       1.2,
       100,
       "$\\vec{p}$",
-      1
+      1,
+      [
+       30.96375653207352,
+       "$\\varphi$"
+      ]
      ]
     ],
     "rays": "$\\vec{r}$"

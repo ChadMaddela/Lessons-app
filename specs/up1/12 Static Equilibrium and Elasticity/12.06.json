@@ -196,7 +196,7 @@
      "claim": "c_al"
     }
    ],
-   "notes": "• Discuss: strong steels reach about 2.0 \\times 10^{9} Pa, roughly 9 times aluminum.\n• Ask: is breaking stress the same as the elastic limit? (No, it is higher.)\n• Simply: once past the top of the curve, it fails."
+   "notes": "• Discuss: strong steels reach about 2.0 ×10⁹ Pa, roughly 9 times aluminum.\n• Ask: is breaking stress the same as the elastic limit? (No, it is higher.)\n• Simply: once past the top of the curve, it fails."
   },
   {
    "id": "k07",
@@ -270,7 +270,7 @@
      "text": "Far below 1%, so it is on the straight, elastic part."
     }
    ],
-   "notes": "• Discuss: aluminum’s Y is 7.0 \\times 10^{10} Pa, from section 12.4.\n• Ask: would the rod spring back when unloaded? (Yes.)\n• Simply: low stress, straight line, no damage."
+   "notes": "• Discuss: aluminum’s Y is 7.0 ×10¹⁰ Pa, from section 12.4.\n• Ask: would the rod spring back when unloaded? (Yes.)\n• Simply: low stress, straight line, no damage."
   },
   {
    "id": "y01",

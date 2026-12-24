@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import math
 
-from engine.up1_decks.common import EQ, T, claim, data, drawing, lesson, sf, sci, slide
+from engine.up1_decks.common import EQ, T, claim, data, drawing, lesson, sci, sf, slide
 from engine.up1_decks.common import gnum as g
 
 ID = "11.05"
@@ -31,15 +31,12 @@ def gyro() -> dict:
 
 def moon() -> dict:
     """The book's exercise: a gyroscope precesses at 5.0 rad/s on Earth; the same gyroscope (same spin) on the
-    Moon. omega_P = r M g / (I omega) is proportional to g; g_Moon = G M / R^2 from the chapter 13 Moon data
+    Moon. omega_P = r M g / (I omega) is proportional to g; the Moon's g is the book's 1.67 m/s^2 from 5.5
     (the book prints no answer)."""
     w = data(11)["gyro_moon"]["w_earth"]
     G = data(11)["g"]
-    c13 = data(13)
-    mo = c13["moon"]
-    gm = c13["G"] * mo["mass_kg"] / mo["radius_m"] ** 2
-    return {"we": sf(w, 2), "g": g(G), "GG": sci(c13["G"], 3), "M": sci(mo["mass_kg"], 3),
-            "Rm": sci(mo["radius_m"], 2), "gm": sf(gm, 2), "wm": sf(w * gm / G, 2)}
+    gm = data(5)["moon_g"]
+    return {"we": sf(w, 2), "g": g(G), "gm": sf(gm, 3), "wm": sf(w * gm / G, 2)}
 
 
 def spec() -> dict:
@@ -61,7 +58,7 @@ def spec() -> dict:
                EQ("\\vec{\\tau} = \\vec{r}\\times M\\vec{g}, \\quad \\tau = rMg"),
                T("$\\vec{\\tau}$ is horizontal, at right angles to $\\vec{L}$.", "c_torque")], diagram="d_side"),
         slide("k02", "concepts", "L changes direction", 3,
-              ("dL is at right angles to L, so L swings around; its size stays the same.", "does the gyroscope fall? "
+              ("seen from above, τ (and dL) point up the page here; dL is at right angles to L, so L swings around.", "does the gyroscope fall? "
                "(No: its axis swings round the pivot.)", "dL ⟂ L: turning, not growing."),
               [EQ("d\\vec{L} = \\vec{\\tau}\\,dt"),
                T("$d\\vec{L}$ is at right angles to $\\vec{L}$: only its direction changes.", "c_prec"),
@@ -73,12 +70,12 @@ def spec() -> dict:
                EQ("\\omega_P = \\frac{d\\phi}{dt} = \\frac{\\tau}{L} = \\frac{rMg}{I\\omega}"),
                T("Holds when the spin is fast ($\\omega_P \\ll \\omega$).", "c_rate")]),
 
-        slide("e1a", "example", "Example: a gyroscope", 2,
+        slide("e1a", "example", "Example 1: a gyroscope", 2,
               ("the book's example; the disk is solid.", "what is I for a solid disk? (½MR².)", "I, ω, then ω_P."),
-              [T(f"A {gy['m']} kg disk, radius {gy['Rcm']} cm, spins at {gy['rev']} rev/s."),
-               T(f"Its centre of mass is {gy['rcm']} cm from the pivot."),
+              [T(f"A {gy['m']} kg disk of radius $R$ = {gy['Rcm']} cm spins at {gy['rev']} rev/s."),
+               T(f"Its centre of mass is $r$ = {gy['rcm']} cm from the pivot."),
                T("Find the precession rate and the time for one circle.")], diagram="d_side"),
-        slide("e1b", "example", "Example: solution", 4,
+        slide("e1b", "example", "Example 1: solution", 4,
               (f"the book rounds the period to {gy['book']} s.", "is ω_P much smaller than ω? (Yes, so the formula "
                "holds.)", "ω_P = rMg / (Iω)."),
               [EQ(f"I = \\tfrac{{1}}{{2}}MR^2 = \\tfrac{{1}}{{2}}({gy['m']})({gy['R']})^2 = {gy['I']}{IU}"),
@@ -86,7 +83,8 @@ def spec() -> dict:
                EQ(f"\\omega_P = \\frac{{({gy['r']})({gy['m']})({gy['g']})}}{{({gy['I']})({gy['w']})}} = "
                   f"{gy['wp']}\\;\\mathrm{{rad/s}}", answer=True),
                EQ(f"T_P = \\frac{{2\\pi}}{{\\omega_P}} = \\frac{{2\\pi}}{{{gy['wp']}}} = {gy['T']}\\;\\mathrm{{s}}",
-                  answer=True)]),
+                  answer=True),
+               T(f"Check: $\\omega_P$ = {gy['wp']} rad/s is much less than ω = {gy['w']} rad/s.")]),
 
         slide("e2", "example", "Example 2: spin it faster", 3,
               ("our follow-up: double the spin, double L, half the precession rate.", "what happens as the spin "
@@ -97,16 +95,15 @@ def spec() -> dict:
                EQ(f"T_P = \\frac{{2\\pi}}{{{gy['wp2']}}} = {gy['T2']}\\;\\mathrm{{s}}", answer=True)]),
 
         slide("y01", "example", "Your turn: on the Moon", 2,
-              ("the book's exercise; it prints no answer. The Moon's data are from chapter 13.", "weaker gravity: "
+              ("the book's exercise; it prints no answer. The Moon's g is the book's value from 5.5.", "weaker gravity: "
                "faster or slower precession? (Slower.)", "ω_P ∝ g."),
               [T(f"A gyroscope precesses at {mo['we']} rad/s on Earth."),
                T("The same gyroscope, spinning as fast, is taken to the Moon. Find its precession rate there."),
-               T(f"Moon: $M = {mo['M']}$ kg, $R = {mo['Rm']}$ m.")]),
+               T(f"On the Moon, $g = {mo['gm']}\\;\\mathrm{{m/s}}^2$; on Earth, ${mo['g']}\\;\\mathrm{{m/s}}^2$.")]),
         slide("y02", "example", "Your turn: answer", 3,
-              ("only g changes; r, M, I and ω stay.", f"what is g on the Moon? ({mo['gm']} m/s².)",
+              ("only g changes; r, M, I and ω stay.", "about what fraction of Earth's g is the Moon's? (One sixth.)",
                "scale ω_P by g."),
-              [EQ(f"g_M = \\frac{{GM}}{{R^2}} = \\frac{{({mo['GG']})({mo['M']})}}{{({mo['Rm']})^2}} = "
-                  f"{mo['gm']}\\;\\mathrm{{m/s}}^2"),
+              [EQ("\\omega_P = \\frac{rMg}{I\\omega} \\;\\Rightarrow\\; \\omega_P \\propto g"),
                EQ(f"\\omega_P = ({mo['we']})\\frac{{{mo['gm']}}}{{{mo['g']}}} = {mo['wm']}\\;\\mathrm{{rad/s}}",
                   answer=True)]),
 

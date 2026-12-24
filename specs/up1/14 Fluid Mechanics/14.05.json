@@ -192,7 +192,7 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the radii are 0.250 cm and 1.25 cm; the pressure in the fluid is 2.55 \\times 10^{7} Pa.\n• Ask: why does every wheel get the full 1.25 \\times 10^{4} N? (Each feels the same pressure.)\n• Simply: force grows with area.",
+   "notes": "• Discuss: the radii are 0.250 cm and 1.25 cm; the pressure in the fluid is 2.55 ×10⁷ Pa.\n• Ask: why does every wheel get the full 1.25 ×10⁴ N? (Each feels the same pressure.)\n• Simply: force grows with area.",
    "body": [
     {
      "eq": "F_2 = \\left(\\frac{r_2}{r_1}\\right)^2 F_1 = 1.25 \\times 10^{4}\\;\\mathrm{N}",

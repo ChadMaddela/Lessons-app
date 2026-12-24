@@ -90,7 +90,7 @@
    "title": "L changes direction",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: dL is at right angles to L, so L swings around; its size stays the same.\n• Ask: does the gyroscope fall? (No: its axis swings round the pivot.)\n• Simply: dL ⟂ L: turning, not growing.",
+   "notes": "• Discuss: seen from above, τ (and dL) point up the page here; dL is at right angles to L, so L swings around.\n• Ask: does the gyroscope fall? (No: its axis swings round the pivot.)\n• Simply: dL ⟂ L: turning, not growing.",
    "body": [
     {
      "eq": "d\\vec{L} = \\vec{\\tau}\\,dt"
@@ -129,16 +129,16 @@
   {
    "id": "e1a",
    "section": "example",
-   "title": "Example: a gyroscope",
+   "title": "Example 1: a gyroscope",
    "minutes": 2,
    "layout": "content_diagram",
    "notes": "• Discuss: the book's example; the disk is solid.\n• Ask: what is I for a solid disk? (½MR².)\n• Simply: I, ω, then ω_P.",
    "body": [
     {
-     "text": "A 0.3 kg disk, radius 5.0 cm, spins at 20 rev/s."
+     "text": "A 0.3 kg disk of radius $R$ = 5.0 cm spins at 20 rev/s."
     },
     {
-     "text": "Its centre of mass is 5.0 cm from the pivot."
+     "text": "Its centre of mass is $r$ = 5.0 cm from the pivot."
     },
     {
      "text": "Find the precession rate and the time for one circle."
@@ -149,7 +149,7 @@
   {
    "id": "e1b",
    "section": "example",
-   "title": "Example: solution",
+   "title": "Example 1: solution",
    "minutes": 4,
    "layout": "content",
    "notes": "• Discuss: the book rounds the period to 2.0 s.\n• Ask: is ω_P much smaller than ω? (Yes, so the formula holds.)\n• Simply: ω_P = rMg / (Iω).",
@@ -167,6 +167,9 @@
     {
      "eq": "T_P = \\frac{2\\pi}{\\omega_P} = \\frac{2\\pi}{3.12} = 2.01\\;\\mathrm{s}",
      "answer": true
+    },
+    {
+     "text": "Check: $\\omega_P$ = 3.12 rad/s is much less than ω = 125.7 rad/s."
     }
    ]
   },
@@ -197,7 +200,7 @@
    "title": "Your turn: on the Moon",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the book's exercise; it prints no answer. The Moon's data are from chapter 13.\n• Ask: weaker gravity: faster or slower precession? (Slower.)\n• Simply: ω_P ∝ g.",
+   "notes": "• Discuss: the book's exercise; it prints no answer. The Moon's g is the book's value from 5.5.\n• Ask: weaker gravity: faster or slower precession? (Slower.)\n• Simply: ω_P ∝ g.",
    "body": [
     {
      "text": "A gyroscope precesses at 5.0 rad/s on Earth."
@@ -206,7 +209,7 @@
      "text": "The same gyroscope, spinning as fast, is taken to the Moon. Find its precession rate there."
     },
     {
-     "text": "Moon: $M = 7.35 \\times 10^{22}$ kg, $R = 1.7 \\times 10^{6}$ m."
+     "text": "On the Moon, $g = 1.67\\;\\mathrm{m/s}^2$; on Earth, $9.8\\;\\mathrm{m/s}^2$."
     }
    ]
   },
@@ -216,13 +219,13 @@
    "title": "Your turn: answer",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: only g changes; r, M, I and ω stay.\n• Ask: what is g on the Moon? (1.7 m/s².)\n• Simply: scale ω_P by g.",
+   "notes": "• Discuss: only g changes; r, M, I and ω stay.\n• Ask: about what fraction of Earth's g is the Moon's? (One sixth.)\n• Simply: scale ω_P by g.",
    "body": [
     {
-     "eq": "g_M = \\frac{GM}{R^2} = \\frac{(6.67 \\times 10^{-11})(7.35 \\times 10^{22})}{(1.7 \\times 10^{6})^2} = 1.7\\;\\mathrm{m/s}^2"
+     "eq": "\\omega_P = \\frac{rMg}{I\\omega} \\;\\Rightarrow\\; \\omega_P \\propto g"
     },
     {
-     "eq": "\\omega_P = (5.0)\\frac{1.7}{9.8} = 0.87\\;\\mathrm{rad/s}",
+     "eq": "\\omega_P = (5.0)\\frac{1.67}{9.8} = 0.85\\;\\mathrm{rad/s}",
      "answer": true
     }
    ]

@@ -100,8 +100,8 @@ def spec() -> dict:
                EQ(f"I = \\int_0^R r^2\\,\\frac{{M}}{{\\pi R^2}}\\,2\\pi r\\,dr = {f['disk']}")], diagram="d_disk"),
         slide("k04", "concepts", "Shifting the axis; adding parts", 3,
               ("know I about the centre of mass? Shift it to any parallel axis.", "check: rod centre to rod end? "
-               "(d = L/2 gives ⅓ML².)", "I = I_cm + Md²; add the parts."),
-              [EQ("I = I_{\\mathrm{cm}} + Md^2"),
+               "(d = L/2 gives ⅓ML².)", "I = I_CM + Md²; add the parts."),
+              [EQ("I = I_{\\mathrm{CM}} + Md^2"),
                EQ(f"{f['centre']} + M\\left(\\frac{{L}}{{2}}\\right)^2 = {f['pa']}"),
                T("Parts about one axis: $I = \\sum_i I_i$.", "c_pa")]),
 
@@ -164,7 +164,7 @@ def spec() -> dict:
               [T("A cylinder (mass $M$, radius $R$) turns about a line along its surface, parallel to its axis."),
                T("Find $I$ if it is (a) thin-walled, (b) solid.")]),
         slide("y02", "example", "Your turn: answer", 2,
-              ("I_cm is MR² for a thin wall, ½MR² for a solid.", "which is larger? (Thin-walled.)", "I_cm + MR²."),
+              ("I_CM is MR² for a thin wall, ½MR² for a solid.", "which is larger? (Thin-walled.)", "I_CM + MR²."),
               [EQ(f"(a)\\;\\; I = {f['hoop']} + MR^2 = {f['hoop_s']}", answer=True),
                EQ(f"(b)\\;\\; I = {f['solid']} + MR^2 = {f['solid_s']}", answer=True)]),
 
@@ -172,7 +172,7 @@ def spec() -> dict:
               ("next: torque, what makes things start turning.", "how do you move I to a new axis? (Add Md².)",
                "integrate, shift, add."),
               [T("$I = \\int r^2\\,dm$: rod $\\tfrac{1}{12}ML^2$, disk $\\tfrac{1}{2}MR^2$."),
-               T("Parallel axis: $I = I_{\\mathrm{cm}} + Md^2$."), T("Parts: add their $I$ about one axis.")],
+               T("Parallel axis: $I = I_{\\mathrm{CM}} + Md^2$."), T("Parts: add their $I$ about one axis.")],
               layout="summary"),
         slide("z02", "close", "References", 1,
               ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's "
@@ -188,7 +188,7 @@ def spec() -> dict:
                   slides,
                   [claim("c_int", "For a continuous body I = integral of r^2 dm, with dm = lambda dx for a thin rod "
                                   "and dm = sigma dA for a thin plate."),
-                   claim("c_pa", "Parallel-axis theorem: I = I_cm + M d^2; for a compound object the moments of "
+                   claim("c_pa", "Parallel-axis theorem: I = I_CM + M d^2; for a compound object the moments of "
                                  "inertia of its parts about the same axis add.")],
                   [drawing("d_rod", "rod_axis", "A thin rod turning about its centre; a small piece dm at x.",
                            length=1.0, axis=0.5, dm=[0.8, "$dm$"],

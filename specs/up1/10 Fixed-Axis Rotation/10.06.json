@@ -127,10 +127,10 @@
    "title": "Shifting the axis; adding parts",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: know I about the centre of mass? Shift it to any parallel axis.\n• Ask: check: rod centre to rod end? (d = L/2 gives ⅓ML².)\n• Simply: I = I_cm + Md²; add the parts.",
+   "notes": "• Discuss: know I about the centre of mass? Shift it to any parallel axis.\n• Ask: check: rod centre to rod end? (d = L/2 gives ⅓ML².)\n• Simply: I = I_CM + Md²; add the parts.",
    "body": [
     {
-     "eq": "I = I_{\\mathrm{cm}} + Md^2"
+     "eq": "I = I_{\\mathrm{CM}} + Md^2"
     },
     {
      "eq": "\\frac{M L^{2}}{12} + M\\left(\\frac{L}{2}\\right)^2 = \\frac{M L^{2}}{3}"
@@ -318,7 +318,7 @@
    "title": "Your turn: answer",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: I_cm is MR² for a thin wall, ½MR² for a solid.\n• Ask: which is larger? (Thin-walled.)\n• Simply: I_cm + MR².",
+   "notes": "• Discuss: I_CM is MR² for a thin wall, ½MR² for a solid.\n• Ask: which is larger? (Thin-walled.)\n• Simply: I_CM + MR².",
    "body": [
     {
      "eq": "(a)\\;\\; I = M R^{2} + MR^2 = 2 M R^{2}",
@@ -342,7 +342,7 @@
      "text": "$I = \\int r^2\\,dm$: rod $\\tfrac{1}{12}ML^2$, disk $\\tfrac{1}{2}MR^2$."
     },
     {
-     "text": "Parallel axis: $I = I_{\\mathrm{cm}} + Md^2$."
+     "text": "Parallel axis: $I = I_{\\mathrm{CM}} + Md^2$."
     },
     {
      "text": "Parts: add their $I$ about one axis."
@@ -369,7 +369,7 @@
   },
   {
    "id": "c_pa",
-   "text": "Parallel-axis theorem: I = I_cm + M d^2; for a compound object the moments of inertia of its parts about the same axis add.",
+   "text": "Parallel-axis theorem: I = I_CM + M d^2; for a compound object the moments of inertia of its parts about the same axis add.",
    "sources": [
     "up1_section"
    ],

@@ -259,5 +259,5 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - Chapter 10-11 drawers: `engine/rotation.py` (spinner, rod on an axis, forces in a plane with optional angle arcs
   and position vectors, pulley, swinging rod) and `engine/angular.py` (rolling wheel, slope, bullet and disk,
   gyroscope side and top views). Symbolic results (rolling, slipping, I integrals) come from SymPy with asserts.
-- 11.5 Moon exercise: the Moon's g is computed from the chapter 13 Moon data (the book gives no value).
+- 11.5 Moon exercise: uses the book's own Moon g, 1.67 m/s^2 from 5.5 (G is not taught until chapter 13).
 - 11.5 is short, so it has our own follow-up (double the spin, half the precession rate), marked as ours in notes.

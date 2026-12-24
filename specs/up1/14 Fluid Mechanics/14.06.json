@@ -197,7 +197,7 @@
    "title": "Example 1: solution",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: water is 1.00 \\times 10^{3} kg/m³.\n• Ask: what happens when she breathes out? (Density rises; she sinks lower.)\n• Simply: her mass is not needed.",
+   "notes": "• Discuss: water is 1.00 ×10³ kg/m³.\n• Ask: what happens when she breathes out? (Density rises; she sinks lower.)\n• Simply: her mass is not needed.",
    "body": [
     {
      "eq": "\\rho = \\frac{V_{sub}}{V}\\,\\rho_{water} = (0.970)\\,\\rho_{water} = 970\\;\\mathrm{kg/m^3}",
@@ -264,7 +264,7 @@
    "title": "Example 3: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: F_B = 1.81 N, so the block's volume is 1.85 \\times 10^{-4} m³.\n• Ask: is the answer exactly the table value? (Close: the weights have only 3 figures.)\n• Simply: lost weight gives volume, then density.",
+   "notes": "• Discuss: F_B = 1.81 N, so the block's volume is 1.85 ×10⁻⁴ m³.\n• Ask: is the answer exactly the table value? (Close: the weights have only 3 figures.)\n• Simply: lost weight gives volume, then density.",
    "body": [
     {
      "text": "Buoyant force: $F_B = w - w' = 1.81$ N."

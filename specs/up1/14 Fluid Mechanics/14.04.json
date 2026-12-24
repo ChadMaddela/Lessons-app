@@ -250,7 +250,7 @@
    "title": "Example 3: solution",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: water 1.00 \\times 10^{3}, olive oil 9.20 \\times 10^{2} kg/m³; heights measured from the boundary level.\n• Ask: why are the pressures equal at the dashed line? (Same depth in the same liquid below it.)\n• Simply: lighter liquid, taller column.",
+   "notes": "• Discuss: water 1.00 ×10³, olive oil 9.20 ×10² kg/m³; heights measured from the boundary level.\n• Ask: why are the pressures equal at the dashed line? (Same depth in the same liquid below it.)\n• Simply: lighter liquid, taller column.",
    "body": [
     {
      "text": "1 = water, 2 = oil, $h_2 = 10.0$ cm. Same pressure at the dashed line:"

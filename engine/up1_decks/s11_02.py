@@ -32,7 +32,11 @@ def rolling() -> dict:
     assert sp.simplify(mus - sp.tan(th) / 3) == 0
     assert sp.simplify(mus_general - sp.tan(th) / (1 + m * R ** 2 / I)) == 0
     assert sp.simplify(general - m * G * sp.sin(th) / (m + I / R ** 2)) == 0
-    return {"a": "\\frac{mg\\sin\\theta}{m + I_{\\mathrm{CM}}/R^2}", "a_cyl": _tex(cyl[a]), "al_cyl": _tex(cyl[al]), "f_cyl": _tex(cyl[f]),
+    disp = {"a_cyl": 2 * G * sp.sin(th) / 3, "al_cyl": 2 * G * sp.sin(th) / (3 * R), "f_cyl": m * G * sp.sin(th) / 3}
+    for k, v in disp.items():
+        assert sp.simplify(cyl[{"a_cyl": a, "al_cyl": al, "f_cyl": f}[k]] - v) == 0
+    return {"a": "\\frac{mg\\sin\\theta}{m + I_{\\mathrm{CM}}/R^2}", "a_cyl": "\\tfrac{2}{3}g\\sin\\theta", "al_cyl": "\\frac{2g\\sin\\theta}{3R}",
+            "f_cyl": "\\tfrac{1}{3}mg\\sin\\theta",
             "mus": _tex(mus), "f_gen": _tex(sp.simplify(sol[f]))}
 
 
@@ -94,10 +98,16 @@ def spec() -> dict:
         slide("k02", "concepts", "Rolling down a slope", 3,
               ("friction acts up the slope at the contact point; it makes the body turn.", "which force gives a "
                "torque about the centre? (Friction only.)", "three equations, three unknowns."),
-              [EQ("mg\\sin\\theta - f_s = ma_{\\mathrm{CM}}"),
-               EQ("f_s R = I_{\\mathrm{CM}}\\,\\alpha, \\quad a_{\\mathrm{CM}} = R\\alpha"),
-               EQ(f"a_{{\\mathrm{{CM}}}} = {ro['a']}")],
+              [T("Down the slope is +."),
+               EQ("mg\\sin\\theta - f_s = ma_{\\mathrm{CM}}"),
+               EQ("f_s R = I_{\\mathrm{CM}}\\,\\alpha, \\quad a_{\\mathrm{CM}} = R\\alpha")],
               diagram="d_slope"),
+        slide("k02b", "concepts", "Solving for the acceleration", 2,
+              ("put α = a/R into the torque equation, then into the force equation.", "bigger I: a larger or "
+               "smaller? (Smaller.)", "friction from torque, then a."),
+              [EQ("f_s = \\frac{I_{\\mathrm{CM}}\\,\\alpha}{R} = I_{\\mathrm{CM}}\\frac{a_{\\mathrm{CM}}}{R^2}"),
+               EQ("mg\\sin\\theta - I_{\\mathrm{CM}}\\frac{a_{\\mathrm{CM}}}{R^2} = ma_{\\mathrm{CM}}"),
+               EQ(f"a_{{\\mathrm{{CM}}}} = {ro['a']}")]),
         slide("k03", "concepts", "The friction it needs", 2,
               ("static friction has a top limit, μ_s N; if it needs more, the body slips.", "steeper slope: more "
                "or less friction needed? (More.)", "enough friction, or it slips."),
@@ -127,15 +137,19 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 3,
               ("the mass and the radius cancel out of a: every solid cylinder gets the same a.", "is a smaller than "
                "g sin θ? (Yes, two thirds of it.)", "some of the energy goes into turning."),
-              [EQ("I_{\\mathrm{CM}} = \\tfrac{1}{2}mR^2"),
-               EQ(f"a_{{\\mathrm{{CM}}}} = {ro['a_cyl']}, \\quad \\alpha = {ro['al_cyl']}", answer=True),
-               EQ(f"f_s = {ro['f_cyl']} \\;\\Rightarrow\\; \\mu_s \\ge {ro['mus']}", answer=True)]),
+              [EQ(f"I_{{\\mathrm{{CM}}}} = \\tfrac{{1}}{{2}}mR^2: \\quad a_{{\\mathrm{{CM}}}} = "
+                  f"\\frac{{mg\\sin\\theta}}{{m + \\tfrac{{1}}{{2}}m}} = {ro['a_cyl']}", answer=True),
+               EQ(f"\\alpha = \\frac{{a_{{\\mathrm{{CM}}}}}}{{R}} = {ro['al_cyl']}", answer=True),
+               EQ(f"f_s = I_{{\\mathrm{{CM}}}}\\frac{{a_{{\\mathrm{{CM}}}}}}{{R^2}} = \\tfrac{{1}}{{2}}m"
+                  f"\\left(\\tfrac{{2}}{{3}}g\\sin\\theta\\right) = {ro['f_cyl']}"),
+               EQ(f"\\mu_s \\ge \\frac{{f_s}}{{mg\\cos\\theta}} = {ro['mus']}", answer=True)]),
         slide("e2", "example", "Example 2: it slips", 3,
               ("the same cylinder on a slope too steep or too slick: it slips.", "does α depend on the slope "
                "through sin θ or cos θ? (cos θ, through N.)", "kinetic friction: a and α found separately."),
               [T("The solid cylinder now slips; the coefficient is $\\mu_k$."),
                EQ(f"a_{{\\mathrm{{CM}}}} = {sl['a']}", answer=True),
-               EQ(f"\\alpha = {sl['al']}", answer=True)]),
+               EQ(f"\\alpha = \\frac{{(\\mu_k mg\\cos\\theta)R}}{{\\tfrac{{1}}{{2}}mR^2}} = {sl['al']}", answer=True),
+               T("It slips when $\\mu_s < \\tfrac{1}{3}\\tan\\theta$ (Example 1).")]),
         slide("e3a", "example", "Example 3: a Mars rover wheel", 2,
               ("the book's example; treat the wheel as a thin-walled hollow cylinder.", "what is I for a thin "
                "hollow cylinder? (mR².)", "energy: no forces needed."),
@@ -145,7 +159,9 @@ def spec() -> dict:
         slide("e3b", "example", "Example 3: solution", 3,
               (f"the mass and the radius cancel; the book gets {rv['book']} m/s too.", "why does it matter that it "
                "rolls? (Half the energy goes into turning.)", "mgh = mv² for a hoop."),
-              [EQ("mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}(mR^2)\\left(\\frac{v}{R}\\right)^2 = mv^2"),
+              [T("Thin-walled hollow cylinder: $I_{\\mathrm{CM}} = mR^2$."),
+               EQ("mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}(mR^2)\\left(\\frac{v}{R}\\right)^2"),
+               EQ("mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}mv^2 = mv^2"),
                EQ(f"v = \\sqrt{{gh}} = \\sqrt{{({rv['gm']})({rv['h']})}} = \\sqrt{{{rv['gh']}}} = "
                   f"{rv['v']}\\;\\mathrm{{m/s}}", answer=True)]),
 
@@ -155,9 +171,11 @@ def spec() -> dict:
               [T(f"A hollow (thin-walled) cylinder is on a {ck['deg']}° slope with $\\mu_s = {ck['mu']}$."),
                T("Does it roll without slipping? What about a solid cylinder?")]),
         slide("y02", "example", "Your turn: answer", 3,
-              (f"the hollow one {hv}; the solid one {sv}.", "why does the solid one need less friction? (Smaller I, "
-               "so less torque is needed.)", "compare the needed μ_s with the real one."),
-              [EQ(f"\\tan {ck['deg']}^\\circ = {ck['tan']}"),
+              (f"the hollow one {hv}; the solid one {sv}.", "why does the solid one need less friction? (Smaller "
+               "I/mR², so less of the weight goes into turning.)", "compare the needed μ_s with the real one."),
+              [EQ("1 + \\frac{mR^2}{I_{\\mathrm{CM}}}:\\;\\; \\mathrm{hollow}\\;(I_{\\mathrm{CM}} = mR^2) = 2, \\;\\; "
+                  "\\mathrm{solid}\\;(I_{\\mathrm{CM}} = \\tfrac{1}{2}mR^2) = 3"),
+               EQ(f"\\tan {ck['deg']}^\\circ = {ck['tan']}"),
                EQ(f"\\mathrm{{hollow}}:\\; \\mu_s \\ge \\tfrac{{1}}{{2}}\\tan\\theta = {ck['nh']}", answer=True),
                EQ(f"\\mathrm{{solid}}:\\; \\mu_s \\ge \\tfrac{{1}}{{3}}\\tan\\theta = {ck['ns']}", answer=True),
                T(f"With $\\mu_s = {ck['mu']}$: the hollow cylinder {hv}, the solid one {sv}.")]),

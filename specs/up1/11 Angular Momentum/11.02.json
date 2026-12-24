@@ -10,7 +10,7 @@
  "week": 11,
  "tag": "Section 11.2",
  "title": "Rolling Motion",
- "minutes": 37,
+ "minutes": 39,
  "outcomes": [
   "Describe rolling without slipping and how its moving and turning quantities are linked.",
   "Find the linear and angular accelerations in rolling with and without slipping.",
@@ -26,7 +26,7 @@
   {
    "id": "concepts",
    "title": "Concepts",
-   "minutes": 13
+   "minutes": 15
   },
   {
    "id": "example",
@@ -100,16 +100,35 @@
    "notes": "• Discuss: friction acts up the slope at the contact point; it makes the body turn.\n• Ask: which force gives a torque about the centre? (Friction only.)\n• Simply: three equations, three unknowns.",
    "body": [
     {
+     "text": "Down the slope is +."
+    },
+    {
      "eq": "mg\\sin\\theta - f_s = ma_{\\mathrm{CM}}"
     },
     {
      "eq": "f_s R = I_{\\mathrm{CM}}\\,\\alpha, \\quad a_{\\mathrm{CM}} = R\\alpha"
+    }
+   ],
+   "diagram": "d_slope"
+  },
+  {
+   "id": "k02b",
+   "section": "concepts",
+   "title": "Solving for the acceleration",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: put α = a/R into the torque equation, then into the force equation.\n• Ask: bigger I: a larger or smaller? (Smaller.)\n• Simply: friction from torque, then a.",
+   "body": [
+    {
+     "eq": "f_s = \\frac{I_{\\mathrm{CM}}\\,\\alpha}{R} = I_{\\mathrm{CM}}\\frac{a_{\\mathrm{CM}}}{R^2}"
+    },
+    {
+     "eq": "mg\\sin\\theta - I_{\\mathrm{CM}}\\frac{a_{\\mathrm{CM}}}{R^2} = ma_{\\mathrm{CM}}"
     },
     {
      "eq": "a_{\\mathrm{CM}} = \\frac{mg\\sin\\theta}{m + I_{\\mathrm{CM}}/R^2}"
     }
-   ],
-   "diagram": "d_slope"
+   ]
   },
   {
    "id": "k03",
@@ -197,14 +216,18 @@
    "notes": "• Discuss: the mass and the radius cancel out of a: every solid cylinder gets the same a.\n• Ask: is a smaller than g sin θ? (Yes, two thirds of it.)\n• Simply: some of the energy goes into turning.",
    "body": [
     {
-     "eq": "I_{\\mathrm{CM}} = \\tfrac{1}{2}mR^2"
-    },
-    {
-     "eq": "a_{\\mathrm{CM}} = \\frac{2 g \\sin\\theta}{3}, \\quad \\alpha = \\frac{2 g \\sin\\theta}{3 R}",
+     "eq": "I_{\\mathrm{CM}} = \\tfrac{1}{2}mR^2: \\quad a_{\\mathrm{CM}} = \\frac{mg\\sin\\theta}{m + \\tfrac{1}{2}m} = \\tfrac{2}{3}g\\sin\\theta",
      "answer": true
     },
     {
-     "eq": "f_s = \\frac{g m \\sin\\theta}{3} \\;\\Rightarrow\\; \\mu_s \\ge \\frac{\\tan\\theta}{3}",
+     "eq": "\\alpha = \\frac{a_{\\mathrm{CM}}}{R} = \\frac{2g\\sin\\theta}{3R}",
+     "answer": true
+    },
+    {
+     "eq": "f_s = I_{\\mathrm{CM}}\\frac{a_{\\mathrm{CM}}}{R^2} = \\tfrac{1}{2}m\\left(\\tfrac{2}{3}g\\sin\\theta\\right) = \\tfrac{1}{3}mg\\sin\\theta"
+    },
+    {
+     "eq": "\\mu_s \\ge \\frac{f_s}{mg\\cos\\theta} = \\frac{\\tan\\theta}{3}",
      "answer": true
     }
    ]
@@ -225,8 +248,11 @@
      "answer": true
     },
     {
-     "eq": "\\alpha = \\frac{2 g \\mu_{k} \\cos\\theta}{R}",
+     "eq": "\\alpha = \\frac{(\\mu_k mg\\cos\\theta)R}{\\tfrac{1}{2}mR^2} = \\frac{2 g \\mu_{k} \\cos\\theta}{R}",
      "answer": true
+    },
+    {
+     "text": "It slips when $\\mu_s < \\tfrac{1}{3}\\tan\\theta$ (Example 1)."
     }
    ]
   },
@@ -259,7 +285,13 @@
    "notes": "• Discuss: the mass and the radius cancel; the book gets 9.63 m/s too.\n• Ask: why does it matter that it rolls? (Half the energy goes into turning.)\n• Simply: mgh = mv² for a hoop.",
    "body": [
     {
-     "eq": "mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}(mR^2)\\left(\\frac{v}{R}\\right)^2 = mv^2"
+     "text": "Thin-walled hollow cylinder: $I_{\\mathrm{CM}} = mR^2$."
+    },
+    {
+     "eq": "mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}(mR^2)\\left(\\frac{v}{R}\\right)^2"
+    },
+    {
+     "eq": "mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}mv^2 = mv^2"
     },
     {
      "eq": "v = \\sqrt{gh} = \\sqrt{(3.71)(25.0)} = \\sqrt{92.75} = 9.63\\;\\mathrm{m/s}",
@@ -289,8 +321,11 @@
    "title": "Your turn: answer",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the hollow one slips; the solid one rolls.\n• Ask: why does the solid one need less friction? (Smaller I, so less torque is needed.)\n• Simply: compare the needed μ_s with the real one.",
+   "notes": "• Discuss: the hollow one slips; the solid one rolls.\n• Ask: why does the solid one need less friction? (Smaller I/mR², so less of the weight goes into turning.)\n• Simply: compare the needed μ_s with the real one.",
    "body": [
+    {
+     "eq": "1 + \\frac{mR^2}{I_{\\mathrm{CM}}}:\\;\\; \\mathrm{hollow}\\;(I_{\\mathrm{CM}} = mR^2) = 2, \\;\\; \\mathrm{solid}\\;(I_{\\mathrm{CM}} = \\tfrac{1}{2}mR^2) = 3"
+    },
     {
      "eq": "\\tan 60^\\circ = 1.732"
     },

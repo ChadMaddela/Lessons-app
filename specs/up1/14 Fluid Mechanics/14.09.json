@@ -207,7 +207,7 @@
    "title": "Example 1: solution",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: the radius is 18.00/2 cm, and R = 1.41 \\times 10^{1} Pa·s/m³.\n• Ask: what if the duct were half as wide? (1/16 of the flow.)\n• Simply: small push, slow flow.",
+   "notes": "• Discuss: the radius is 18.00/2 cm, and R = 1.41 ×10¹ Pa·s/m³.\n• Ask: what if the duct were half as wide? (1/16 of the flow.)\n• Simply: small push, slow flow.",
    "body": [
     {
      "eq": "Q = \\frac{\\Delta p\\, \\pi r^4}{8 \\eta l} = 3.84 \\times 10^{-3}\\;\\mathrm{m^3/s}",

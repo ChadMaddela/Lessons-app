@@ -132,7 +132,10 @@
      "text": "A flywheel turns at 600 rpm. A second flywheel, at rest, has 3 times its $I$."
     },
     {
-     "text": "They are coupled and turn together. Find ω, and the share of $K$ lost."
+     "text": "They are coupled and turn together on a frictionless shaft (no outside torque)."
+    },
+    {
+     "text": "Find ω, and the share of $K$ lost."
     }
    ]
   },
@@ -149,7 +152,7 @@
      "answer": true
     },
     {
-     "eq": "\\frac{K_f}{K_i} = \\frac{(4I)\\,\\omega^2}{I\\omega_0^2} = \\tfrac{1}{4}"
+     "eq": "\\frac{K_f}{K_i} = \\frac{(4I)\\,\\omega^2}{I\\omega_0^2} = 4\\left(\\frac{\\omega}{\\omega_0}\\right)^2 = 4\\left(\\frac{1}{4}\\right)^2 = \\tfrac{1}{4}"
     },
     {
      "text": "So 75% of the kinetic energy is lost."
@@ -165,7 +168,7 @@
    "notes": "• Discuss: the book's gymnast, treated as a thin rod turning about its centre.\n• Ask: what is I for a rod about its centre? (mL²/12.)\n• Simply: I_i ω_i = I_f ω_f, then time of fall.",
    "body": [
     {
-     "text": "A 80.0 kg gymnast, a 1.8 m rod, turns at 1.0 rev/s."
+     "text": "An 80.0 kg gymnast, modelled as a 1.8 m rod turning about its centre, spins at 1.0 rev/s."
     },
     {
      "text": "She tucks into a 0.9 m rod. (a) Find her new ω."
@@ -214,7 +217,7 @@
      "answer": true
     },
     {
-     "text": "About 2 full turns before she lands."
+     "text": "Almost 2 full turns before she lands (she starts the drop with no vertical speed)."
     }
    ]
   },
@@ -243,21 +246,20 @@
    "section": "example",
    "title": "Example 3: solution",
    "minutes": 3,
-   "layout": "content_diagram",
+   "layout": "content",
    "notes": "• Discuss: the book prints 1.2 rad/s; K drops from 250 J to 0.31 J.\n• Ask: where is the bullet at the end? (At the rim, at distance R.)\n• Simply: mvR = Iω.",
    "body": [
     {
      "eq": "L_i = mvR = (0.0020)(500.0)(0.5) = 0.50\\;\\mathrm{kg}\\cdot\\mathrm{m}^2\\mathrm{/s}"
     },
     {
-     "eq": "I_f = \\left(m + \\tfrac{1}{2}M\\right)R^2 = (1.602)(0.5)^2 = 0.4005\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
+     "eq": "I_f = \\left(m + \\tfrac{1}{2}M\\right)R^2 = (0.0020 + 1.6)(0.5)^2 = (1.602)(0.5)^2 = 0.4005\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
     },
     {
      "eq": "\\omega = \\frac{L_i}{I_f} = \\frac{0.50}{0.4005} = 1.25\\;\\mathrm{rad/s}",
      "answer": true
     }
-   ],
-   "diagram": "d_bullet"
+   ]
   },
   {
    "id": "y01",
@@ -268,7 +270,7 @@
    "notes": "• Discuss: the book's exercise; it prints no answer.\n• Ask: more I: faster or slower? (Slower.)\n• Simply: I_i ω_i = I_f ω_f.",
    "body": [
     {
-     "text": "A merry-go-round turns freely at 4.0 rev/min."
+     "text": "A merry-go-round turns freely at 4.0 rpm."
     },
     {
      "text": "Children climb on and its $I$ grows by 25%. Find the new rate."
@@ -287,7 +289,7 @@
      "eq": "I_f = 1.25\\,I_i"
     },
     {
-     "eq": "\\omega_f = \\frac{4.0}{1.25} = 3.2\\;\\mathrm{rev/min}",
+     "eq": "\\omega_f = \\frac{4.0}{1.25} = 3.2\\;\\mathrm{rpm}",
      "answer": true
     }
    ]

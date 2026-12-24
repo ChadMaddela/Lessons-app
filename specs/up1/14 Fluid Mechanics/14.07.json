@@ -175,7 +175,7 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: Q = 5.00 \\times 10^{-4} m³/s; the nozzle radius is 0.250 cm.\n• Ask: how many times faster in the nozzle? (About 13.)\n• Simply: same Q, smaller A, bigger v.",
+   "notes": "• Discuss: Q = 5.00 ×10⁻⁴ m³/s; the nozzle radius is 0.250 cm.\n• Ask: how many times faster in the nozzle? (About 13.)\n• Simply: same Q, smaller A, bigger v.",
    "body": [
     {
      "eq": "v_1 = \\frac{Q}{\\pi r_1^2} = 1.96\\;\\mathrm{m/s}",
