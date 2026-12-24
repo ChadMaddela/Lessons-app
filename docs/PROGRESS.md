@@ -151,3 +151,8 @@ Started with the 12.02 sample for approval before the other 110.
 Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, reviewed (lesson-reviewer must-fix items done), pushed per chapter. Chapter 9
   (9.02-9.11) built with new momentum drawers; review next. Chapters 10-11 to follow; 12-14 to be rebuilt for the
   plain-text notes. Waiting for: Chad's bulk approval of chapters 5-11 at the end.
+- 2026-12-24: Chapter 9 review fixes done and pushed. Chapter 10 (10.02-10.09) built with `engine/rotation.py`
+  drawers; lesson-reviewer found every boxed answer right; must-fix items done (missing steps, part labels, named
+  and angled forces in 10.07, pendulum drop, stray escapes in 10.05); all checks pass; pushed. Chapter 11
+  (11.02-11.05) built with `engine/angular.py` drawers (rolling wheel, slope, bullet and disk, gyroscope); all
+  checks pass; review running. Next: chapter 11 fixes and push, rebuild 12-14, then Chad's bulk approval of 5-11.

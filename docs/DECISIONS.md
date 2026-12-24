@@ -256,3 +256,8 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - `common.sf` rounds half up after a 12-digit pass, so float noise (17.549999) no longer rounds down.
 - A title slide whose spec title contains a line break uses it (long words such as "Non-Conservative").
 - Push to origin after each finished chapter (Chad, 2026-12-23).
+- Chapter 10-11 drawers: `engine/rotation.py` (spinner, rod on an axis, forces in a plane with optional angle arcs
+  and position vectors, pulley, swinging rod) and `engine/angular.py` (rolling wheel, slope, bullet and disk,
+  gyroscope side and top views). Symbolic results (rolling, slipping, I integrals) come from SymPy with asserts.
+- 11.5 Moon exercise: the Moon's g is computed from the chapter 13 Moon data (the book gives no value).
+- 11.5 is short, so it has our own follow-up (double the spin, half the precession rate), marked as ours in notes.
