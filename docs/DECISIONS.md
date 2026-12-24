@@ -261,3 +261,5 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   gyroscope side and top views). Symbolic results (rolling, slipping, I integrals) come from SymPy with asserts.
 - 11.5 Moon exercise: uses the book's own Moon g, 1.67 m/s^2 from 5.5 (G is not taught until chapter 13).
 - 11.5 is short, so it has our own follow-up (double the spin, half the precession rate), marked as ours in notes.
+- The privacy import test allows `importlib` in `engine/up1_decks/__init__.py` only: it imports nothing but its own
+  `sCC_SS` section modules (name checked by a regex). The test had failed since the auto-registration (ba25d76).

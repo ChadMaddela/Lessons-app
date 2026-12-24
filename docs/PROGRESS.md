@@ -155,4 +155,6 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   drawers; lesson-reviewer found every boxed answer right; must-fix items done (missing steps, part labels, named
   and angled forces in 10.07, pendulum drop, stray escapes in 10.05); all checks pass; pushed. Chapter 11
   (11.02-11.05) built with `engine/angular.py` drawers (rolling wheel, slope, bullet and disk, gyroscope); all
-  checks pass; review running. Next: chapter 11 fixes and push, rebuild 12-14, then Chad's bulk approval of 5-11.
+  checks pass; review must-fix items done; pushed. Chapters 12-14 rebuilt with the short notes (all pass).
+  85 tests OK (privacy import test now allows the deck registry's own `importlib` loader); `build_sample.py`
+  passes. Waiting for: Chad's bulk approval of chapters 5-11.

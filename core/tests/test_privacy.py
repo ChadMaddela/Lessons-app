@@ -244,6 +244,7 @@ class GuardTests(TempRootTestCase):
             "privacy_gate/guard.py": {"socket", "asyncio", "_overlapped"},  # the guard itself (wraps asyncio's proactor)
             "engine/render.py": {"win32com", "pythoncom"},  # PowerPoint renders slides on this PC
             "core/views.py": {"startfile"},  # "Open lesson folder" in Explorer
+            "engine/up1_decks/__init__.py": {"importlib"},  # loads only its own sCC_SS section modules
         }
         offenders = []
         for package in ("core", "engine", "lessons_site", "privacy_gate"):
