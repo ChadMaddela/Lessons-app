@@ -99,8 +99,10 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 4,
               ("x gives the ratio of tensions; y then gives the size.", "do the tensions add up to the weight? (No: "
                "only their vertical parts do.)", "x, then y."),
-              [EQ(f"x:\\; T_1\\cos {tl['a1']}^\\circ = T_2\\cos {tl['a2']}^\\circ \\;\\Rightarrow\\; T_2 = {tl['k']}T_1"),
-               EQ(f"y:\\; T_1\\sin {tl['a1']}^\\circ + T_2\\sin {tl['a2']}^\\circ = mg = {tl['w']}\\;\\mathrm{{N}}"),
+              [EQ(f"x:\\; T_1\\cos {tl['a1']}^\\circ = T_2\\cos {tl['a2']}^\\circ"),
+               EQ(f"T_2 = {tl['k']}T_1"),
+               EQ(f"y:\\; T_1\\sin {tl['a1']}^\\circ + T_2\\sin {tl['a2']}^\\circ = mg"),
+               EQ(f"mg = {tl['w']}\\;\\mathrm{{N}}"),
                EQ(f"{tl['c']}\\,T_1 = {tl['w']}"),
                EQ(f"T_1 = {tl['T1']}\\;\\mathrm{{N}}, \\quad T_2 = {tl['T2']}\\;\\mathrm{{N}}", answer=True)],
               diagram="d_light"),
@@ -115,7 +117,8 @@ def spec() -> dict:
               ("the scale must push harder than gravity to speed the person up.", "what would it read in free fall? "
                "(Zero.)", "F = m(g + a)."),
               [EQ("F_s - mg = ma \\;\\Rightarrow\\; F_s = m(g + a)"),
-               EQ(f"(a)\\;\\; F_s = ({el['m']})({el['g']} + {el['a']}) = {el['Fa']}\\;\\mathrm{{N}}", answer=True),
+               EQ(f"(a)\\;\\; F_s = ({el['m']})({el['g']} + {el['a']})"),
+               EQ(f"F_s = {el['Fa']}\\;\\mathrm{{N}}", answer=True),
                EQ(f"(b)\\;\\; a = 0: \\; F_s = {el['Fb']}\\;\\mathrm{{N}}", answer=True),
                T("At steady speed the scale shows the true weight.")], diagram="d_scale"),
 
