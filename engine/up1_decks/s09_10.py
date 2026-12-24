@@ -92,7 +92,9 @@ def spec() -> dict:
               ("dm = λ r dθ and λ = M / 2πr; the M and r cancel.", "is there any mass at the answer? (No.)",
                "integrate cos and sin."),
               [EQ("x = r\\cos\\theta, \\quad y = r\\sin\\theta"),
-               EQ("dm = \\lambda r\\,d\\theta = \\frac{M}{2\\pi}d\\theta"),
+               EQ("\\lambda = \\frac{M}{2\\pi r}, \\quad dm = \\lambda r\\,d\\theta = \\frac{M}{2\\pi}d\\theta"),
+               EQ("x_{\\mathrm{CM}} = \\frac{1}{M}\\int x\\,dm = \\frac{1}{M}\\int_0^{2\\pi} r\\cos\\theta\\,"
+                  "\\frac{M}{2\\pi}d\\theta"),
                EQ(f"x_{{\\mathrm{{CM}}}} = \\frac{{r}}{{2\\pi}}\\int_0^{{2\\pi}}\\cos\\theta\\,d\\theta = {ho['ix']}"),
                EQ(f"y_{{\\mathrm{{CM}}}} = \\frac{{r}}{{2\\pi}}\\int_0^{{2\\pi}}\\sin\\theta\\,d\\theta = {ho['iy']}"),
                T("The centre of the hoop.")], diagram="d_hoop"),

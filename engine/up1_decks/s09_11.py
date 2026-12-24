@@ -28,7 +28,7 @@ def thrust() -> dict:
     W = t["m0"] * G
     return {"u": sci(t["u"], 2), "rate": sci(t["rate"], 2), "m0": sci(t["m0"], 2), "burn": g(t["burn"]),
             "F": sci(F, 2), "times": [g(s) for s in t["times"]], "a": [sf(acc[s], 2) if acc[s] else "0" for s in t["times"]],
-            "mf": sci(mf, 2), "ratio": sf(t["m0"] / mf, 3), "ln": sf(math.log(t["m0"] / mf), 3), "dv": sf(dv, 3),
+            "mf": sci(mf, 2), "ratio": sf(t["m0"] / mf, 4), "ln": sf(math.log(t["m0"] / mf), 4), "dv": sf(dv, 3),
             "g": g(G), "W": sci(W, 3), "x": sf(W / F, 2), "gt": g(G * t["burn"])}
 
 
@@ -50,16 +50,18 @@ def spec() -> dict:
                "small mass back, big mass forward."),
               [T("Rocket + fuel: closed system, total momentum conserved.", "c_idea"),
                T("Each bit of fuel $dm_g$ leaves at speed $u$ backward, relative to the rocket.", "c_idea"),
-               EQ("m\\,dv = u\\,dm_g = -u\\,dm")], diagram="d_rocket"),
+               EQ("m\\,dv = u\\,dm_g = -u\\,dm"),
+               T("$dm = -dm_g$: the rocket's mass falls.", "c_idea")], diagram="d_rocket"),
         slide("k02", "concepts", "The rocket equation", 3,
               ("integrate the last line from the start mass to the end mass.", "double the exhaust speed: double "
                "the Δv? (Yes.)", "Δv grows with u and the mass ratio."),
-              [EQ("\\Delta v = u\\,\\ln\\frac{m_0}{m}"),
+              [EQ("\\int dv = -u\\int_{m_0}^{m}\\frac{dm}{m}"),
+               EQ("\\Delta v = u\\,\\ln\\frac{m_0}{m}"),
                T("$m_0$: start mass; $m$: mass left.", "c_eq"),
                T("Burning more fuel helps less and less (the log).", "c_eq")]),
         slide("k03", "concepts", "Thrust and gravity", 3,
-              ("thrust is the exhaust speed times the burn rate.", "in gravity, why burn fast? (Gravity takes gΔt "
-               "for every second.)", "F = u|dm/dt|; subtract gΔt."),
+              ("thrust is the exhaust speed times the burn rate.", "in gravity, why burn fast? (Gravity takes g "
+               "each second, gΔt in total.)", "F = u|dm/dt|; subtract gΔt."),
               [EQ("F = u\\left|\\frac{dm}{dt}\\right|"),
                T("Lifting off in gravity:", "c_grav"),
                EQ("\\Delta v = u\\,\\ln\\frac{m_0}{m} - g\\,\\Delta t")]),

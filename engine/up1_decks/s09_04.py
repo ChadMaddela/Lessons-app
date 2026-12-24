@@ -72,7 +72,7 @@ def spec() -> dict:
                "F = dp/dt."),
               [EQ("\\vec{F}_{\\mathrm{ave}} = \\frac{\\Delta\\vec{p}}{\\Delta t}, \\quad \\vec{F} = \\frac{d\\vec{p}}{dt}"),
                T("Net external force = rate of change of momentum.", "c_rate"),
-               T("Constant mass: $\\vec{F} = m\\vec{a}$. It also works when mass changes (rockets).", "c_rate")]),
+               T("Constant mass: $\\vec{F} = m\\vec{a}$. Changing mass (rockets): see 9.11.", "c_rate")]),
         slide("k03", "concepts", "Steps", 2,
               ("the same three steps in every example.", "do we need the force's shape in time? (No, only the "
                "average.)", "FΔt = mΔv."),

@@ -46,7 +46,8 @@ def triangle() -> dict:
     x = sum(m * v for m, v in zip(t["m"], t["x"])) / M
     y = sum(m * v for m, v in zip(t["m"], t["y"])) / M
     return {"m": [g(v) for v in t["m"]], "x": [g(v) for v in t["x"]], "y": [g(v) for v in t["y"]], "M": g(M),
-            "sx": g(sum(m * v for m, v in zip(t["m"], t["x"]))), "sy": g(sum(m * v for m, v in zip(t["m"], t["y"]))),
+            "sx": g(sum(m * v for m, v in zip(t["m"], t["x"]))), "px": " + ".join(f"({g(m)})({g(v)})" for m, v in zip(t["m"], t["x"])),
+            "py": " + ".join(f"({g(m)})({g(v)})" for m, v in zip(t["m"], t["y"])), "sy": g(sum(m * v for m, v in zip(t["m"], t["y"]))),
             "xc": sf(x, 3), "yc": sf(y, 3), "raw": (t, x, y)}
 
 
@@ -65,25 +66,26 @@ def spec() -> dict:
                                                                            "dimensions."),
                T("Find its velocity and acceleration.")]),
 
-        slide("k01", "concepts", "Internal forces cancel", 3,
-              ("inside a system the forces come in third-law pairs.", "can you lift yourself by your own belt? (No: "
-               "internal forces cancel.)", "only outside forces count."),
-              [T("Internal forces cancel in pairs.", "c_ext"),
-               EQ("\\vec{F}_{\\mathrm{ext}} = \\frac{d\\vec{p}_{\\mathrm{tot}}}{dt} = M\\vec{a}_{\\mathrm{CM}}"),
-               T("The centre of mass moves like one particle of mass $M$.", "c_ext")]),
-        slide("k02", "concepts", "Where the centre of mass is", 3,
+        slide("k01", "concepts", "Where the centre of mass is", 3,
               ("a mass-weighted average of positions.", "two equal masses: where is it? (Halfway between.)",
                "heavier pieces pull it closer."),
               [EQ("\\vec{r}_{\\mathrm{CM}} = \\frac{1}{M}\\sum_j m_j\\vec{r}_j, \\quad M = \\sum_j m_j"),
                EQ("x_{\\mathrm{CM}} = \\frac{1}{M}\\sum_j m_j x_j"),
                T("The same for $y$ and $z$.", "c_pos"),
                T("It need not sit on any mass: a ring, a hollow ball.", "c_pos")]),
-        slide("k03", "concepts", "Velocity of the centre of mass", 2,
+        slide("k02", "concepts", "Velocity of the centre of mass", 2,
               ("differentiate the position formula.", "no outside force: what does v_CM do? (Stays the same.)",
                "weighted average of velocities."),
               [EQ("\\vec{v}_{\\mathrm{CM}} = \\frac{1}{M}\\sum_j m_j\\vec{v}_j = \\frac{\\vec{p}_{\\mathrm{tot}}}{M}"),
                T("Steps: choose axes; locate each mass; add the masses; use the formula for each "
                  "coordinate.", "c_pos")]),
+
+        slide("k03", "concepts", "Internal forces cancel", 3,
+              ("inside a system the forces come in third-law pairs.", "can you lift yourself by your own belt? (No: "
+               "internal forces cancel.)", "only outside forces count."),
+              [T("Internal forces cancel in pairs.", "c_ext"),
+               EQ("\\vec{F}_{\\mathrm{ext}} = \\frac{d\\vec{p}_{\\mathrm{tot}}}{dt} = M\\vec{a}_{\\mathrm{CM}}"),
+               T("The centre of mass moves like one particle of mass $M$.", "c_ext")]),
 
         slide("e1a", "example", "Example 1: Earth and Moon", 2,
               ("the book's Earth-Moon example; origin at Earth's centre.", "outside Earth or inside? (Inside.)",
@@ -109,20 +111,22 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: solution", 4,
               ("on the face x = a sit two Na and two Cl, half the total mass.", "why are x, y and z equal? (The cube "
                "looks the same along each axis.)", "half the mass at x = a."),
-              [EQ(f"m_{{Na}} = {na['mNa']}, \\quad m_{{Cl}} = {na['mCl']}, \\quad M = {na['M']}\\;\\mathrm{{kg}}"),
+              [EQ(f"m_{{\\mathrm{{Na}}}} = {na['mNa']}, \\quad m_{{\\mathrm{{Cl}}}} = {na['mCl']}, \\quad M = {na['M']}\\;\\mathrm{{kg}}"),
+               T(f"Mass on the face $x = a$: $2m_{{\\mathrm{{Na}}}} + 2m_{{\\mathrm{{Cl}}}} = {na['face']}$ kg."),
                EQ(f"x_{{\\mathrm{{CM}}}} = \\frac{{({na['face']})({na['a']})}}{{{na['M']}}} = {na['x']}\\;\\mathrm{{m}}"),
                EQ(f"x_{{\\mathrm{{CM}}}} = y_{{\\mathrm{{CM}}}} = z_{{\\mathrm{{CM}}}} = {na['x']}\\;\\mathrm{{m}}",
                   answer=True),
                T(f"The centre of the cube; ${na['r']}$ m from the origin.")]),
 
         slide("y01", "example", "Your turn: three masses", 2,
-              ("our own exercise.", "nearer which mass? (The heaviest pulls hardest.)", "weighted average."),
+              ("our own exercise.", "nearer the 2 kg or the 3 kg mass? (The 3 kg.)", "weighted average."),
               [T(f"{tr['m'][0]} kg at ({tr['x'][0]}, {tr['y'][0]}), {tr['m'][1]} kg at ({tr['x'][1]}, {tr['y'][1]}) "
                  f"and {tr['m'][2]} kg at ({tr['x'][2]}, {tr['y'][2]}), in metres."),
                T("Find the centre of mass.")], diagram="d_tri_q"),
         slide("y02", "example", "Your turn: answer", 2,
               ("add the masses, then each coordinate.", "is it inside the triangle? (Yes.)", "Σmx/M, Σmy/M."),
               [EQ(f"M = {tr['M']}\\;\\mathrm{{kg}}"),
+               EQ(f"\\sum m x = {tr['px']} = {tr['sx']},\\quad \\sum m y = {tr['py']} = {tr['sy']}"),
                EQ(f"x_{{\\mathrm{{CM}}}} = \\frac{{{tr['sx']}}}{{{tr['M']}}} = {tr['xc']}\\;\\mathrm{{m}}", answer=True),
                EQ(f"y_{{\\mathrm{{CM}}}} = \\frac{{{tr['sy']}}}{{{tr['M']}}} = {tr['yc']}\\;\\mathrm{{m}}", answer=True)],
               diagram="d_tri"),

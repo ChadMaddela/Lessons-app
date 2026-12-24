@@ -25,7 +25,7 @@ def car() -> dict:
     p = c["m"] * c["v"]
     ratio = p / (data(9)["molecule"]["m"] * data(9)["molecule"]["v"])
     K1, K2 = 0.5 * c["m"] * c["v"] ** 2, 0.5 * c["m"] * (2 * c["v"]) ** 2
-    return {"m": g(c["m"]), "v": g(c["v"]), "p": g(p), "ratio": sci(ratio, 1), "orders": g(math.floor(math.log10(ratio))),
+    return {"m": g(c["m"]), "v": g(c["v"]), "p": g(p), "ratio": sci(ratio, 1), "orders": g(round(math.log10(ratio))),
             "book": g(c["book_orders"]), "v2": g(2 * c["v"]), "p2": g(2 * p), "K1": sci(K1, 3), "K2": sci(K2, 3),
             "pf": g(2 * p / p), "kf": g(round(K2 / K1, 6))}
 
@@ -74,8 +74,8 @@ def spec() -> dict:
               [T(f"A {ca['m']} kg car moves at {ca['v']} m/s."),
                T("Find its momentum and compare it with the molecule's.")]),
         slide("e2b", "example", "Example 2: solution", 3,
-              (f"the book says {ca['book']} orders of magnitude; the ratio is about {ca['ratio']}, which is "
-               f"{ca['orders']} orders.", "which is harder to stop? (The car, by far.)", "divide the two."),
+              (f"the book says {ca['book']} orders of magnitude; the ratio is about {ca['ratio']}, nearer "
+               f"$10^{{{ca['orders']}}}$.", "which is harder to stop? (The car, by far.)", "divide the two."),
               [EQ(f"p = ({ca['m']})({ca['v']}) = {ca['p']}\\;\\mathrm{{kg}}\\cdot\\mathrm{{m/s}}", answer=True),
                EQ(f"\\frac{{p_{{\\mathrm{{car}}}}}}{{p_{{\\mathrm{{molecule}}}}}} = \\frac{{{ca['p']}}}{{{mo['p']}}}"
                   f" \\approx {ca['ratio']}", answer=True)]),

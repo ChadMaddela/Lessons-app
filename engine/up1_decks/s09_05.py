@@ -35,7 +35,8 @@ def spec() -> dict:
         slide("k01", "concepts", "Newton's third law in a collision", 3,
               ("in a collision each object pushes the other equally and oppositely, for the same time.", "do they get "
                "equal and opposite impulses? (Yes.)", "equal and opposite."),
-              [EQ("\\vec{F}_{21} = -\\vec{F}_{12}"),
+              [T("$\\vec{F}_{21}$: force on 1 from 2; $\\vec{F}_{12}$: force on 2 from 1.", "c_third"),
+               EQ("\\vec{F}_{21} = -\\vec{F}_{12}, \\quad \\frac{d\\vec{p}_1}{dt} = \\vec{F}_{21}"),
                EQ("\\frac{d\\vec{p}_1}{dt} = -\\frac{d\\vec{p}_2}{dt}"),
                T("What one object gains, the other loses.", "c_third")], diagram="d_carts"),
         slide("k02", "concepts", "The total stays the same", 3,
@@ -67,7 +68,8 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 3,
               ("the ice pushes up and gravity pulls down, but they cancel: no net external force sideways.", "is the "
                "total momentum zero after? (Yes.)", "0 = m₁v₁ + m₂v₂."),
-              [EQ(f"0 = m_1 v_1 + m_2 v_2 = ({sk['m1']})v_1 + ({sk['m2']})({sk['v2']})"),
+              [T("Right is positive."),
+               EQ(f"0 = m_1 v_1 + m_2 v_2 = ({sk['m1']})v_1 + ({sk['m2']})({sk['v2']})"),
                EQ(f"v_1 = -\\frac{{{sk['p2']}}}{{{sk['m1']}}} = {sk['v1']}\\;\\mathrm{{m/s}}", answer=True),
                T(f"{sk['v1a']} m/s to the left.")]),
 
@@ -96,5 +98,5 @@ def spec() -> dict:
                    claim("c_closed", "A closed system has constant mass and no net external force.")],
                   [drawing("d_carts", "collide", "Two carts before and after a collision: the total momentum is the "
                            "same.",
-                           rows=[["before", [["$m_1$", 0.2, "$\\vec{v}_1$", 1, 0.9], ["$m_2$", 0.7, "$\\vec{v}_2$", 1, 0.75]]],
-                                 ["after", [["$m_1$", 0.4, "$\\vec{v}_1'$", 1, 0.9], ["$m_2$", 0.8, "$\\vec{v}_2'$", 1, 0.75]]]])])
+                           rows=[["before", [["$m_1$", 0.2, "$\\vec{v}_1$", 1.4, 0.9], ["$m_2$", 0.7, "$\\vec{v}_2$", 0.6, 0.75]]],
+                                 ["after", [["$m_1$", 0.4, "$\\vec{v}_1'$", 0.7, 0.9], ["$m_2$", 0.8, "$\\vec{v}_2'$", 1.4, 0.75]]]])])

@@ -39,11 +39,13 @@ def hockey() -> dict:
 
 def crash() -> dict:
     """The book's Example 4: a 3000 kg truck hits a 1200 kg car at rest and stops; the car slides 10 m with
-    mu_k = 0.62. Car: v = sqrt(2 mu g d); truck: v_T = (m_c / m_T) v."""
+    mu_k = 0.62. Car: v = sqrt(2 mu g d); truck: v_T = (m_c / m_T) v. Check: K after (car) is larger than K before
+    (truck), so the book's crash could not happen as stated; the deck says so."""
     c = data(9)["crash"]
     vc = math.sqrt(2 * c["mu"] * G * c["d"])
     return {"mT": g(c["mT"]), "mc": g(c["mc"]), "d": g(c["d"]), "mu": g(c["mu"]), "g": g(G), "vc": sf(vc, 3),
-            "vT": sf(c["mc"] / c["mT"] * vc, 2)}
+            "vT": sf(c["mc"] / c["mT"] * vc, 2), "KT": sci(0.5 * c["mc"] ** 2 / c["mT"] * vc ** 2, 2),
+            "Kc": sci(0.5 * c["mc"] * vc ** 2, 2), "x": sf(c["mT"] / c["mc"], 2)}
 
 
 def hammer() -> dict:
@@ -54,8 +56,8 @@ def hammer() -> dict:
     vH, v = h["d_hit"] / h["t_hit"], h["d_tree"] / h["t_tree"]
     MH = h["M"] * v / (vH - v)
     Ki, Kf = 0.5 * MH * vH ** 2, 0.5 * (MH + h["M"]) * v ** 2
-    return {"M": g(h["M"]), "vH": g(vH), "v": sf(v, 3), "dt": g(h["d_tree"]), "tt": g(h["t_tree"]), "MH": sf(MH, 2),
-            "MH3": sf(MH, 3), "Ki": sf(Ki, 3), "Kf": sf(Kf, 3), "lost": sf(Ki - Kf, 2), "tot": sf(MH + h["M"], 3),
+    return {"M": g(h["M"]), "vH": g(vH), "v": sf(v, 4), "dt": g(h["d_tree"]), "tt": g(h["t_tree"]), "MH": sf(MH, 2),
+            "MH3": sf(MH, 3), "Ki": sf(Ki, 3), "Kf": sf(Kf, 3), "lost": sf(Ki - Kf, 2), "tot": sf(MH + h["M"], 4),
             "book_m": g(h["book_MH_used"]), "book": g(h["book_lost"])}
 
 
@@ -122,7 +124,7 @@ def spec() -> dict:
                T(f"Red: {hk['v1a']} m/s left. Blue: {hk['v2a']} m/s right.")]),
 
         slide("e3a", "example", "Example 3: a car crash", 2,
-              ("the book's crash example: work back from the skid.", "elastic? (No: the truck stops, the car slides.)",
+              ("the book's crash example: work back from the skid.", "elastic? (We check the energy after solving.)",
                "skid gives car speed; momentum gives truck speed."),
               [T(f"A {cr['mT']} kg truck hits a {cr['mc']} kg car at rest and stops at once."),
                T(f"The car slides {cr['d']} m to a stop; $\\mu_k$ = {cr['mu']}."),
@@ -134,6 +136,14 @@ def spec() -> dict:
                EQ(f"v_c = \\sqrt{{2({cr['mu']})({cr['g']})({cr['d']})}} = {cr['vc']}\\;\\mathrm{{m/s}}"),
                EQ(f"m_T v_T = m_c v_c \\;\\Rightarrow\\; v_T = \\frac{{{cr['mc']}}}{{{cr['mT']}}}({cr['vc']}) = "
                   f"{cr['vT']}\\;\\mathrm{{m/s}}", answer=True)]),
+        slide("e3c", "example", "Example 3: check the energy", 2,
+              (f"K after is about {cr['x']} times K before: the collision would have to add energy.",
+               "what could be wrong? (A real truck does not stop dead; it keeps rolling.)",
+               "always check K: it can only go down in a crash."),
+              [EQ(f"K_i = \\tfrac{{1}}{{2}}m_T v_T^2 \\approx {cr['KT']}\\;\\mathrm{{J}}"),
+               EQ(f"K_f = \\tfrac{{1}}{{2}}m_c v_c^2 \\approx {cr['Kc']}\\;\\mathrm{{J}}"),
+               T("$K_f > K_i$: a crash cannot gain energy."),
+               T("So the book's story cannot be exact: the truck would not stop dead.")]),
 
         slide("y01", "example", "Your turn: a thrown hammer", 2,
               ("the book's superhero example, renamed. Speeds come from distance over time.", "light or heavy "
@@ -144,8 +154,9 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 4,
               (f"the book uses {hm['book_m']} kg for K and prints {hm['book']} J lost.", "where did the energy go? "
                "(Bending, heat, sound.)", "momentum, then K."),
-              [EQ(f"v = \\frac{{{hm['dt']}}}{{{hm['tt']}}} = {hm['v']}\\;\\mathrm{{m/s}}, \\quad "
-                  f"M_H = \\frac{{Mv}}{{v_H - v}} = {hm['MH']}\\;\\mathrm{{kg}}", answer=True),
+              [T(f"$M$ = {hm['M']} kg (suit); $v_H$ = {hm['vH']} m/s; $v = {hm['dt']}/{hm['tt']}$ = {hm['v']} m/s."),
+               EQ(f"M_H v_H = (M_H + M)\\,v \\;\\Rightarrow\\; M_H = \\frac{{Mv}}{{v_H - v}} = {hm['MH3']}"
+                  f"\\;\\mathrm{{kg}}", answer=True),
                EQ(f"K_i = \\tfrac{{1}}{{2}}({hm['MH3']})({hm['vH']})^2 = {hm['Ki']}\\;\\mathrm{{J}}"),
                EQ(f"K_f = \\tfrac{{1}}{{2}}({hm['tot']})({hm['v']})^2 = {hm['Kf']}\\;\\mathrm{{J}}"),
                EQ(f"K_i - K_f \\approx {hm['lost']}\\;\\mathrm{{J}}", answer=True)]),

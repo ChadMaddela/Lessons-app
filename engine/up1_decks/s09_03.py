@@ -22,7 +22,7 @@ def meteor() -> dict:
     M = m["rho"] * V
     J = M * m["v"]
     F = J / m["t"]
-    return {"R": g(m["R"]), "rho": g(m["rho"]), "v": sci(m["v"], 3), "t": g(m["t"]), "V": sci(V, 3), "M": sci(M, 3),
+    return {"R": g(m["R"]), "rho": g(m["rho"]), "v": sci(m["v"], 3), "t": g(m["t"]), "V": sci(V, 4), "M": sci(M, 3),
             "J": sci(J, 3), "F": sci(F, 3), "book": sci(m["book_F"], 3), "E": sci(m["earth_m"], 3),
             "a": sci(F / m["earth_m"], 2)}
 
@@ -35,7 +35,7 @@ def airbag() -> dict:
     m = a["W"] / G
     F1, F2 = m * a["v"] / a["t_bag"], m * a["v"] / a["t_wheel"]
     n = a["limit_assumed"]
-    return {"W": g(a["W"]), "v": g(a["v"]), "t1": g(a["t_bag"]), "t2": sf(a["t_wheel"], 2), "g": g(G), "m": sf(m, 3),
+    return {"W": g(a["W"]), "v": g(a["v"]), "t1": g(a["t_bag"]), "t2": sf(a["t_wheel"], 2), "g": g(G), "m": sf(m, 4), "m3": sf(m, 3),
             "F1": sf(F1, 3), "F2": sci(F2, 3), "r1": sf(F1 / a["W"], 2), "r2": sf(F2 / a["W"], 2),
             "book2": f"{a['book_F_wheel']:,}", "n": g(n), "nW": g(n * a["W"]), "tn": sf(m * a["v"] / (n * a["W"]), 3)}
 
@@ -88,21 +88,22 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 4,
               (f"the book prints ${me['book']}$ N; its own inputs give ${me['F']}$ N.", "why is Earth's acceleration "
                "so small? (Its mass is enormous.)", "m, J = mΔv, F = J/Δt."),
-              [EQ(f"m = \\rho\\,\\tfrac{{4}}{{3}}\\pi R^3 = ({me['rho']})({me['V']}) = {me['M']}\\;\\mathrm{{kg}}"),
+              [EQ(f"V = \\tfrac{{4}}{{3}}\\pi R^3 = \\tfrac{{4}}{{3}}\\pi ({me['R']})^3 = {me['V']}\\;\\mathrm{{m}}^3"),
+               EQ(f"m = \\rho V = ({me['rho']})({me['V']}) = {me['M']}\\;\\mathrm{{kg}}"),
                EQ(f"J = m\\,\\Delta v = ({me['M']})({me['v']}) = {me['J']}\\;\\mathrm{{N}}\\cdot\\mathrm{{s}}"),
                EQ(f"F_{{\\mathrm{{ave}}}} = \\frac{{J}}{{\\Delta t}} = {me['F']}\\;\\mathrm{{N}}", answer=True),
                EQ(f"a_E = \\frac{{F}}{{M_E}} = \\frac{{{me['F']}}}{{{me['E']}}} = {me['a']}\\;\\mathrm{{m/s}}^2",
                   answer=True)]),
 
         slide("e2a", "example", "Example 2: seatbelt and airbag", 2,
-              ("the book's car-crash example.", "which stop hurts more, 2.5 s or 0.20 s? (The short one.)",
+              ("the book's car-crash example.", f"which stop hurts more, {ab['t1']} s or {ab['t2']} s? (The short one.)",
                "same Δp, different Δt."),
               [T(f"A driver weighing {ab['W']} N is in a car moving at {ab['v']} m/s that crashes."),
                T(f"Belt and airbag stop the driver in {ab['t1']} s; without them the steering wheel does it in "
                  f"{ab['t2']} s."),
                T("Find the average force on the driver each time.")]),
         slide("e2b", "example", "Example 2: solution", 4,
-              (f"the book prints {ab['book2']} N because it rounds the mass first.", "how many times the driver's "
+              (f"the book rounds the mass to {ab['m3']} kg first and prints {ab['book2']} N.", "how many times the driver's "
                f"weight? (About {ab['r1']} and {ab['r2']}.)", "F = mΔv/Δt."),
               [EQ(f"m = \\frac{{W}}{{g}} = \\frac{{{ab['W']}}}{{{ab['g']}}} = {ab['m']}\\;\\mathrm{{kg}}"),
                EQ(f"F_{{\\mathrm{{bag}}}} = \\frac{{({ab['m']})({ab['v']})}}{{{ab['t1']}}} = {ab['F1']}\\;\\mathrm{{N}}",
@@ -111,7 +112,7 @@ def spec() -> dict:
                   "\\;\\mathrm{N}", answer=True),
                T("The force points backward, against the motion.")]),
 
-        slide("y01", "example", "Your turn: a gentler stop", 2,
+        slide("y01", "example", "Your turn: gentler than the wheel", 2,
               ("our own follow-up to Example 2.", "longer or shorter than the airbag's time? (Shorter.)",
                "Δt = mΔv/F."),
               [T(f"For the driver of Example 2, how long must the stop take so the average force is only "

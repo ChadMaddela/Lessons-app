@@ -20,13 +20,14 @@ def traffic(swap: bool = False) -> dict:
     Your turn (ours): the two speeds swapped."""
     t = data(9)["traffic"]
     kc, kT = (t["vT_kmh"], t["vc_kmh"]) if swap else (t["vc_kmh"], t["vT_kmh"])
-    vc, vT = kc / 3.6, kT / 3.6
+    f = t["kmh_per_ms"]
+    vc, vT = kc / f, kT / f
     M = t["mc"] + t["mT"]
     vx, vy = t["mc"] * vc / M, t["mT"] * vT / M
     v = math.hypot(vx, vy)
     th = math.degrees(math.atan2(vy, vx))
     return {"mc": g(t["mc"]), "mT": g(t["mT"]), "kc": g(kc), "kT": g(kT), "vc": sf(vc, 4), "vT": sf(vT, 4), "M": g(M),
-            "vx": sf(vx, 3), "vy": sf(vy, 3), "v": sf(v, 3), "kmh": sf(v * 3.6, 3), "th": sf(th, 2),
+            "vx": sf(vx, 3), "vy": sf(vy, 3), "v": sf(v, 3), "kmh": sf(v * f, 3), "f": g(f), "th": sf(th, 2),
             "co": sf(90 - th, 2), "pc": t["mc"] * vc, "pT": t["mT"] * vT}
 
 
@@ -42,8 +43,8 @@ def scuba() -> dict:
     px, py = -(m1 * v1 + m2 * v2 * c), -(m2 * v2 * sn)
     p3 = math.hypot(px, py)
     return {"lb": [g(s["tank_lb"]), g(s["m1_lb"]), g(s["m2_lb"])], "mph": [g(s["v1_mph"]), g(s["v2_mph"])],
-            "deg": g(s["deg"]), "M": sf(M, 3), "m1": sf(m1, 3), "m2": sf(m2, 3), "m3": sf(m3, 3), "v1": sf(v1, 4),
-            "v2": sf(v2, 3), "px": sf(px, 3), "py": sf(py, 3), "p3": sf(p3, 3), "v3": sf(p3 / m3, 3),
+            "deg": g(s["deg"]), "M": sf(M, 4), "m1": sf(m1, 4), "m2": sf(m2, 4), "m3": sf(m3, 3), "v1": sf(v1, 5),
+            "v2": sf(v2, 4), "px": sf(px, 3), "py": sf(py, 3), "p3": sf(p3, 3), "v3": sf(p3 / m3, 3),
             "phi": sf(math.degrees(math.atan2(-py, -px)), 3), "cos": sf(c, 4), "sin": sf(sn, 4),
             "lbkg": g(s["lb_kg"]), "mphms": g(s["mph_ms"]), "bm": g(s["book_m3"]), "bv": g(s["book_v3"]),
             "bp": g(s["book_phi"]), "vec": [m1 * v1, 0.0, m2 * v2 * c, m2 * v2 * sn, px, py]}
@@ -73,7 +74,8 @@ def spec() -> dict:
               [T("1. Choose a closed system and axes.", "c_steps"),
                T("2. Conserve momentum in $x$; solve.", "c_steps"),
                T("3. Conserve momentum in $y$; solve.", "c_steps"),
-               T("4. Combine: $v = \\sqrt{v_x^2 + v_y^2}$, $\\tan\\theta = v_y/v_x$.", "c_steps")]),
+               T("4. Combine:", "c_steps"),
+               EQ("v = \\sqrt{v_x^2 + v_y^2}, \\quad \\tan\\theta = \\frac{v_y}{v_x}")]),
 
         slide("e1a", "example", "Example 1: a crash at a crossroads", 2,
               ("the book's traffic example; east is +x, north is +y.", "which way will the wreck go? (North of east, "
@@ -84,8 +86,8 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: components", 2,
               ("convert to m/s, then conserve momentum in x and in y.", "is kinetic energy conserved? (No: they "
                "stick.)", "x and y separately."),
-              [EQ(f"v_c = \\frac{{{tr['kc']}}}{{3.6}} = {tr['vc']}\\;\\mathrm{{m/s}}, \\quad v_T = "
-                  f"\\frac{{{tr['kT']}}}{{3.6}} = {tr['vT']}\\;\\mathrm{{m/s}}"),
+              [EQ(f"v_c = \\frac{{{tr['kc']}}}{{{tr['f']}}} = {tr['vc']}\\;\\mathrm{{m/s}}, \\quad v_T = "
+                  f"\\frac{{{tr['kT']}}}{{{tr['f']}}} = {tr['vT']}\\;\\mathrm{{m/s}}"),
                EQ(f"x:\\;\\; m_c v_c = M v_x \\;\\Rightarrow\\; v_x = \\frac{{({tr['mc']})({tr['vc']})}}{{{tr['M']}}} = "
                   f"{tr['vx']}\\;\\mathrm{{m/s}}"),
                EQ(f"y:\\;\\; m_T v_T = M v_y \\;\\Rightarrow\\; v_y = \\frac{{({tr['mT']})({tr['vT']})}}{{{tr['M']}}} = "
@@ -108,7 +110,8 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: units and mass", 2,
               (f"convert to SI first: 1 lb is {sc['lbkg']} kg, 1 mi/h is {sc['mphms']} m/s.", "where does the mass come from? "
                "(What is left of the tank.)", "SI first."),
-              [EQ(f"M = {sc['M']}, \\quad m_1 = {sc['m1']}, \\quad m_2 = {sc['m2']}\\;\\mathrm{{kg}}"),
+              [EQ(f"M = ({sc['lb'][0]})({sc['lbkg']}) = {sc['M']}\\;\\mathrm{{kg}}"),
+               EQ(f"m_1 = {sc['m1']}, \\quad m_2 = {sc['m2']}\\;\\mathrm{{kg}}"),
                EQ(f"v_1 = {sc['v1']}, \\quad v_2 = {sc['v2']}\\;\\mathrm{{m/s}}"),
                EQ(f"m_3 = {sc['M']} - {sc['m1']} - {sc['m2']} = {sc['m3']}\\;\\mathrm{{kg}}", answer=True)]),
         slide("e2c", "example", "Example 2: momentum of piece 3", 4,
