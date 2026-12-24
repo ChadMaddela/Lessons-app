@@ -353,9 +353,13 @@ def fill_body(shape, items: list[Item]) -> None:
 
 
 def set_text(shape, text: str) -> None:
+    """One paragraph; a "\\n" in the text becomes a line break (for a title that must break at a set place)."""
     tx = clear_paragraphs(shape.text_frame)
     p = etree.SubElement(tx, qn("a:p"))
-    add_run(p, text)
+    for k, part in enumerate(text.split("\n")):
+        if k:
+            etree.SubElement(p, qn("a:br"))
+        add_run(p, part)
 
 
 def add_footer(slide, layout, footer_text: str) -> None:
@@ -493,7 +497,8 @@ def build_deck(lesson: Lesson, template: Path, out_path: Path, work_dir: Path) -
         title = ps.title + (" (continued)" if ps.continued else "")
 
         if ps.layout == d.LAYOUT_TITLE:
-            set_text(placeholder(slide, d.IDX_TITLE), lesson.title)
+            # a title slide may give its own line-broken form of the lesson title
+            set_text(placeholder(slide, d.IDX_TITLE), ps.title if "\n" in ps.title else lesson.title)
             set_text(placeholder(slide, d.IDX_COURSE), lesson.course.title.replace(" - ", " \u2013 "))
             set_text(placeholder(slide, d.IDX_WEEK), lesson.tag or f"Week {lesson.week}")
             set_text(placeholder(slide, d.IDX_INSTRUCTOR), lesson.course.instructor)

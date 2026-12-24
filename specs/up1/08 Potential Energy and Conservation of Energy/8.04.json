@@ -1,0 +1,361 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 8,
+ "tag": "Section 8.4",
+ "title": "Conservation of Energy",
+ "minutes": 29,
+ "outcomes": [
+  "Formulate the principle of conservation of mechanical energy, with or without the presence of non-conservative forces.",
+  "Use the conservation of mechanical energy to calculate various properties of simple systems."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Conservation of Energy",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: energy changes form but the total stays the same.\n• Ask: a ball rolls down a smooth ramp: where does its speed come from? (Its lost height.)\n• Simply: energy changes form."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: K + U stays fixed unless friction or drag act.\n• Ask: what happens to energy lost to friction? (Heat.)\n• Simply: before = after.",
+   "body": [
+    {
+     "text": "State conservation of mechanical energy."
+    },
+    {
+     "text": "Include friction and drag when they act."
+    },
+    {
+     "text": "Use it to find speeds and heights."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Mechanical energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: add kinetic and potential energy: that is E.\n• Ask: a ball thrown up: at the top, which energy is largest? (Potential.)\n• Simply: E = K + U.",
+   "body": [
+    {
+     "eq": "E = K + U"
+    },
+    {
+     "text": "Only conservative forces doing work: $E$ stays the same.",
+     "claim": "c_cons"
+    },
+    {
+     "eq": "K_A + U_A = K_B + U_B"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "With friction or drag",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: non-conservative forces change E by the work they do.\n• Ask: a sled slides to a stop: where did its K go? (Heat from friction.)\n• Simply: W_nc = ΔE.",
+   "body": [
+    {
+     "eq": "W_{nc} = \\Delta E = \\Delta K + \\Delta U"
+    },
+    {
+     "text": "Friction and drag make $W_{nc}$ negative: energy goes to heat.",
+     "claim": "c_nc"
+    },
+    {
+     "text": "A normal force from a fixed surface does no work.",
+     "claim": "c_nc"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Steps",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same pattern every time: pick two points and compare.\n• Ask: do we need the time? (No.)\n• Simply: before = after (+ losses).",
+   "body": [
+    {
+     "text": "1. Choose the system and the two points.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "2. List the forces; which do work?",
+     "claim": "c_steps"
+    },
+    {
+     "text": "3. Choose the zero of each $U$.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "4. Write $K + U$ at both points (add $W_{nc}$ if needed); solve.",
+     "claim": "c_steps"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a pendulum",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's pendulum example.\n• Ask: where is it fastest? (At the bottom.)\n• Simply: height to speed.",
+   "body": [
+    {
+     "text": "A small mass on a 1.0 m string is let go from rest at 30° from the vertical."
+    },
+    {
+     "text": "Find its speed at the lowest point."
+    }
+   ],
+   "diagram": "d_pend"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the string's tension is at right angles to the motion, so it does no work.\n• Ask: does the mass matter? (No, it cancels.)\n• Simply: mgh = ½mv².",
+   "body": [
+    {
+     "eq": "h = L(1 - \\cos\\theta)"
+    },
+    {
+     "eq": "h = (1.0)(1 - 0.8660) = 0.134\\;\\mathrm{m}"
+    },
+    {
+     "eq": "mgh = \\tfrac{1}{2}mv^2 \\;\\Rightarrow\\; v = \\sqrt{2gh}"
+    },
+    {
+     "eq": "v = \\sqrt{2(9.8)(0.1340)} = 1.62\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_pend"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a falling panel",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's air-resistance example.\n• Ask: without air, how fast would it land? (Much faster.)\n• Simply: energy lost = U before − K after.",
+   "body": [
+    {
+     "text": "A 15 kg panel falls 1000 m from a hovering helicopter."
+    },
+    {
+     "text": "It hits the ground at 45 m/s."
+    },
+    {
+     "text": "How much mechanical energy did air resistance take?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book rounds this to 130 kJ; its own numbers give 132 kJ.\n• Ask: what fraction was lost? (About 90%.)\n• Simply: U_i − K_f.",
+   "body": [
+    {
+     "eq": "U_i = mgh = (15)(9.8)(1000) = 147\\;\\mathrm{kJ}"
+    },
+    {
+     "eq": "K_f = \\tfrac{1}{2}(15)(45)^2 = 15.2\\;\\mathrm{kJ}"
+    },
+    {
+     "eq": "E_{lost} = U_i - K_f = 147 - 15.2 = 132\\;\\mathrm{kJ}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: the pendulum again",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: half the top speed: is it halfway down? (No: K is a quarter.)\n• Simply: same energy, two points.",
+   "body": [
+    {
+     "text": "For the pendulum of Example 1, how high above the lowest point is the mass when its speed is 0.81 m/s?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: energy at the release equals energy at that point.\n• Ask: is it above or below halfway? (Above.)\n• Simply: mgh₀ = ½mv² + mgh.",
+   "body": [
+    {
+     "eq": "mgh_0 = \\tfrac{1}{2}mv^2 + mgh \\;\\Rightarrow\\; h = h_0 - \\frac{v^2}{2g}"
+    },
+    {
+     "eq": "h = 0.134 - \\frac{0.81^2}{2(9.8)} = 0.134 - 0.0335 = 0.10\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: potential energy graphs.\n• Ask: when is E constant? (Only conservative forces do work.)\n• Simply: before = after.",
+   "body": [
+    {
+     "text": "$E = K + U$."
+    },
+    {
+     "text": "No friction or drag: $K_A + U_A = K_B + U_B$."
+    },
+    {
+     "text": "Otherwise: $W_{nc} = \\Delta E$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's pendulum and falling panel, and its pendulum exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_cons",
+   "text": "Mechanical energy E = K + U is constant when only conservative forces do work.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_nc",
+   "text": "The work of non-conservative forces equals the change in mechanical energy, W_nc = Delta E.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_steps",
+   "text": "Strategy: define the system, identify forces, choose the zero of potential energy, and equate K + U at the points of interest.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_pend",
+   "kind": "concept:pendulum",
+   "caption": "The pendulum released from rest at 30° from the vertical (red), and at its lowest point; h is the drop.",
+   "params": {
+    "theta": 30.0
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 8.4, conservation of energy",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.04%3A_Conservation_of_Energy",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

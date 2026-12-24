@@ -1,0 +1,663 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 8,
+ "tag": "Section 8.5",
+ "title": "Potential Energy Diagrams and Stability",
+ "minutes": 28,
+ "outcomes": [
+  "Create and interpret graphs of potential energy.",
+  "Explain the connection between stability and potential energy."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Potential Energy Diagrams and Stability",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a graph of U tells you where an object can go and where it rests.\n• Ask: a marble in a bowl: where does it settle? (At the bottom.)\n• Simply: read motion from a U graph."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: turning points, equilibrium and stability from one graph.\n• Ask: can an object be where U > E? (No.)\n• Simply: U below E: allowed.",
+   "body": [
+    {
+     "text": "Draw and read potential energy graphs."
+    },
+    {
+     "text": "Find turning points and allowed regions."
+    },
+    {
+     "text": "Tell stable from unstable equilibrium."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Where can it go?",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: K = E − U can never be negative.\n• Ask: on the graph, where is the object fastest? (Where U is lowest.)\n• Simply: only where U ≤ E.",
+   "body": [
+    {
+     "eq": "K = E - U(x) \\ge 0 \\;\\Rightarrow\\; U(x) \\le E"
+    },
+    {
+     "text": "Turning points: where $U = E$, so $K = 0$.",
+     "claim": "c_turn"
+    },
+    {
+     "text": "The gap between the $E$ line and the curve is $K$.",
+     "claim": "c_turn"
+    }
+   ],
+   "diagram": "d_well"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Force from the slope",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the force is minus the slope: it pushes downhill on the graph.\n• Ask: where the curve is flat, what is F? (Zero.)\n• Simply: F = −dU/dx.",
+   "body": [
+    {
+     "eq": "F = -\\frac{dU}{dx}"
+    },
+    {
+     "text": "Flat point ($dU/dx = 0$): equilibrium.",
+     "claim": "c_eq"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Stable or unstable",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a valley pulls back; a hilltop pushes away.\n• Ask: pencil on its tip: stable? (No.)\n• Simply: valley stable, hilltop unstable.",
+   "body": [
+    {
+     "text": "Minimum of $U$: stable; a small push brings it back.",
+     "claim": "c_stab"
+    },
+    {
+     "text": "Maximum of $U$: unstable; a small push sends it away.",
+     "claim": "c_stab"
+    },
+    {
+     "text": "Test: $d^2U/dx^2 > 0$ stable, $< 0$ unstable.",
+     "claim": "c_stab"
+    }
+   ],
+   "diagram": "d_well"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Two simple graphs",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a thrown ball and a spring.\n• Ask: spring: where is the speed largest? (At x = 0.)\n• Simply: line and bowl.",
+   "body": [
+    {
+     "text": "Gravity: $U = mgy$, a straight line; top at $y_{max} = E/mg$.",
+     "claim": "c_simple"
+    },
+    {
+     "text": "Spring: $U = \\tfrac{1}{2}kx^2$, a bowl; turning points $\\pm\\sqrt{2E/k}$.",
+     "claim": "c_simple"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a double well",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example: two valleys with a hump between.\n• Ask: with E below zero, can it cross the hump? (No.)\n• Simply: where is U ≤ E?",
+   "body": [
+    {
+     "eq": "U(x) = 2(x^4 - x^2)"
+    },
+    {
+     "text": "$U$ in J, $x$ in m; the total energy is $E$ = -0.25 J."
+    },
+    {
+     "text": "(a) Where can the particle move? (b) Where are the equilibrium points, and are they stable?"
+    }
+   ],
+   "diagram": "d_well"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution (a)",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: complete the square to solve U ≤ E.\n• Ask: how many regions? (Two, one in each valley.)\n• Simply: U ≤ E.",
+   "body": [
+    {
+     "eq": "2\\left(x^2 - \\tfrac{1}{2}\\right)^2 \\le E + \\tfrac{1}{2} = 0.25"
+    },
+    {
+     "eq": "0.146 \\le x^2 \\le 0.854"
+    },
+    {
+     "eq": "0.38 \\le |x| \\le 0.92\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "It stays in one valley: it cannot get over the hump at $x = 0$."
+    }
+   ],
+   "diagram": "d_well"
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: solution (b)",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: flat points from dU/dx = 0, then the second derivative.\n• Ask: which point is unstable? (The hump at x = 0.)\n• Simply: valley stable, hump unstable.",
+   "body": [
+    {
+     "eq": "\\frac{dU}{dx} = 8x^3 - 4x = 0 \\;\\Rightarrow\\; x = 0,\\; \\pm\\tfrac{1}{\\sqrt{2}}"
+    },
+    {
+     "eq": "\\frac{d^2U}{dx^2} = 24x^2 - 4"
+    },
+    {
+     "eq": "U''(0) = -4, \\quad U''(\\pm 0.707) = +8"
+    },
+    {
+     "text": "$x = 0$: unstable. $x = \\pm0.707$ m: stable."
+    }
+   ],
+   "diagram": "d_well"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: more energy",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise: raise E above zero.\n• Ask: can it cross the hump now? (Yes: E > U(0) = 0.)\n• Simply: same steps, new E.",
+   "body": [
+    {
+     "text": "Repeat Example 1(a) with $E$ = +0.25 J."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the lower limit on x² is now negative, so x = 0 is allowed.\n• Ask: equilibrium points change? (No: they depend only on U.)\n• Simply: U ≤ E.",
+   "body": [
+    {
+     "eq": "2\\left(x^2 - \\tfrac{1}{2}\\right)^2 \\le 0.75 \\;\\Rightarrow\\; x^2 \\le 1.11"
+    },
+    {
+     "eq": "|x| \\le 1.05\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "One region: it swings across both valleys."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: where our energy comes from.\n• Ask: where is K largest? (Where U is lowest.)\n• Simply: read the graph.",
+   "body": [
+    {
+     "text": "Allowed where $U \\le E$; turning points where $U = E$."
+    },
+    {
+     "text": "$F = -dU/dx$."
+    },
+    {
+     "text": "Valley: stable. Hilltop: unstable."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's double well, and its exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_turn",
+   "text": "Motion is allowed only where U <= E; turning points are where U = E and K = 0.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eq",
+   "text": "The force is F = -dU/dx; equilibrium is where dU/dx = 0.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_stab",
+   "text": "A minimum of U is a stable equilibrium and a maximum is unstable.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_simple",
+   "text": "For gravity U = m g y (a line); for a spring U = (1/2) k x^2 (a parabola), with turning points at +-sqrt(2E/k).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_well",
+   "kind": "concept:graph",
+   "caption": "U(x) = 2(x⁴ − x²), with the energy E = -0.25 J (dashed).",
+   "params": {
+    "curves": [
+     [
+      "$U(x)$",
+      [
+       -1.16,
+       -1.14,
+       -1.12,
+       -1.1,
+       -1.08,
+       -1.06,
+       -1.04,
+       -1.02,
+       -1.0,
+       -0.98,
+       -0.96,
+       -0.94,
+       -0.92,
+       -0.9,
+       -0.88,
+       -0.86,
+       -0.84,
+       -0.82,
+       -0.8,
+       -0.78,
+       -0.76,
+       -0.74,
+       -0.72,
+       -0.7,
+       -0.68,
+       -0.66,
+       -0.64,
+       -0.62,
+       -0.6,
+       -0.58,
+       -0.56,
+       -0.54,
+       -0.52,
+       -0.5,
+       -0.48,
+       -0.46,
+       -0.44,
+       -0.42,
+       -0.4,
+       -0.38,
+       -0.36,
+       -0.34,
+       -0.32,
+       -0.3,
+       -0.28,
+       -0.26,
+       -0.24,
+       -0.22,
+       -0.2,
+       -0.18,
+       -0.16,
+       -0.14,
+       -0.12,
+       -0.1,
+       -0.08,
+       -0.06,
+       -0.04,
+       -0.02,
+       0.0,
+       0.02,
+       0.04,
+       0.06,
+       0.08,
+       0.1,
+       0.12,
+       0.14,
+       0.16,
+       0.18,
+       0.2,
+       0.22,
+       0.24,
+       0.26,
+       0.28,
+       0.3,
+       0.32,
+       0.34,
+       0.36,
+       0.38,
+       0.4,
+       0.42,
+       0.44,
+       0.46,
+       0.48,
+       0.5,
+       0.52,
+       0.54,
+       0.56,
+       0.58,
+       0.6,
+       0.62,
+       0.64,
+       0.66,
+       0.68,
+       0.7,
+       0.72,
+       0.74,
+       0.76,
+       0.78,
+       0.8,
+       0.82,
+       0.84,
+       0.86,
+       0.88,
+       0.9,
+       0.92,
+       0.94,
+       0.96,
+       0.98,
+       1.0,
+       1.02,
+       1.04,
+       1.06,
+       1.08,
+       1.1,
+       1.12,
+       1.14,
+       1.16
+      ],
+      [
+       0.9300787199999991,
+       0.7787203199999992,
+       0.6382387200000008,
+       0.5082000000000004,
+       0.3881779200000004,
+       0.2777539200000003,
+       0.1765171200000002,
+       0.08406431999999997,
+       0.0,
+       -0.07606368000000008,
+       -0.14450688000000023,
+       -0.20570208000000023,
+       -0.2600140799999999,
+       -0.3078000000000001,
+       -0.34940927999999993,
+       -0.3851836799999999,
+       -0.41545727999999993,
+       -0.44055648000000003,
+       -0.4608000000000001,
+       -0.47649887999999996,
+       -0.48795648,
+       -0.49546848,
+       -0.49932288,
+       -0.49979999999999997,
+       -0.49717248,
+       -0.49170528,
+       -0.48365568000000003,
+       -0.4732732800000001,
+       -0.4608,
+       -0.44647008,
+       -0.43051008,
+       -0.41313888,
+       -0.39456768000000003,
+       -0.375,
+       -0.35463168,
+       -0.33365088,
+       -0.31223808,
+       -0.29056607999999995,
+       -0.26880000000000004,
+       -0.24709728,
+       -0.22560767999999998,
+       -0.20447328000000004,
+       -0.18382848000000002,
+       -0.1638,
+       -0.14450688,
+       -0.12606048,
+       -0.10856447999999999,
+       -0.09211488,
+       -0.07680000000000002,
+       -0.06270048,
+       -0.04988928,
+       -0.03843168,
+       -0.02838528,
+       -0.019800000000000005,
+       -0.012718080000000001,
+       -0.00717408,
+       -0.00319488,
+       -0.00079968,
+       0.0,
+       -0.00079968,
+       -0.00319488,
+       -0.00717408,
+       -0.012718080000000001,
+       -0.019800000000000005,
+       -0.02838528,
+       -0.03843168,
+       -0.04988928,
+       -0.06270048,
+       -0.07680000000000002,
+       -0.09211488,
+       -0.10856447999999999,
+       -0.12606048,
+       -0.14450688,
+       -0.1638,
+       -0.18382848000000002,
+       -0.20447328000000004,
+       -0.22560767999999998,
+       -0.24709728,
+       -0.26880000000000004,
+       -0.29056607999999995,
+       -0.31223808,
+       -0.33365088,
+       -0.35463168,
+       -0.375,
+       -0.39456768000000003,
+       -0.41313888,
+       -0.43051008,
+       -0.44647008,
+       -0.4608,
+       -0.4732732800000001,
+       -0.48365568000000003,
+       -0.49170528,
+       -0.49717248,
+       -0.49979999999999997,
+       -0.49932288,
+       -0.49546848,
+       -0.48795648,
+       -0.47649887999999996,
+       -0.4608000000000001,
+       -0.44055648000000003,
+       -0.41545727999999993,
+       -0.3851836799999999,
+       -0.34940927999999993,
+       -0.3078000000000001,
+       -0.2600140799999999,
+       -0.20570208000000023,
+       -0.14450688000000023,
+       -0.07606368000000008,
+       0.0,
+       0.08406431999999997,
+       0.1765171200000002,
+       0.2777539200000003,
+       0.3881779200000004,
+       0.5082000000000004,
+       0.6382387200000008,
+       0.7787203199999992,
+       0.9300787199999991
+      ],
+      "red",
+      116,
+      "left"
+     ]
+    ],
+    "xlabel": "$x$ (m)",
+    "ylabel": "$U$ (J)",
+    "xticks": [
+     [
+      -1,
+      "−1"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ],
+    "yticks": [
+     [
+      -0.25,
+      "−0.25"
+     ],
+     [
+      -0.5000000000000001,
+      "−0.5"
+     ]
+    ],
+    "dashed": [
+     [
+      -1.16,
+      -0.25,
+      1.16,
+      -0.25
+     ]
+    ],
+    "points": [
+     [
+      0.7071067811865476,
+      -0.5000000000000001,
+      "Q",
+      "ink",
+      "center"
+     ],
+     [
+      -0.7071067811865476,
+      -0.5000000000000001,
+      "−Q",
+      "ink",
+      "center"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 8.5, potential energy diagrams and stability",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.05%3A_Potential_Energy_Diagrams_and_Stability",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

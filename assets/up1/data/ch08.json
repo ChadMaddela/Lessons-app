@@ -1,0 +1,16 @@
+{
+  "source": "University Physics Vol. 1, chapter 8 (LibreTexts copy, CC BY 4.0): worked examples and exercises of 8.2-8.6. Known misprints and rounding: 8.2 Example 4 prints U_B = mg y_B + ((1/2) k y_B)^2; it is (1/2) k y_B^2 (its -0.12 J is right). 8.3 Example 2 prints the forces as +-8 N i; with F = -c x^3 they are -+8 N i (toward the origin, as its text says). 8.4 Example 8.8 prints 130 kJ dissipated; its own inputs give 132 kJ. 8.6 shares are of all world energy use in 2010. Exercise answers the book does not print are computed here; values marked assumed are ours.",
+  "g": 9.8,
+  "hiker": {"m": 75, "above_base": 147, "above_sea": 195},
+  "spring_pe": {"k_Ncm": 4, "L0": 20, "L1": 23, "L2": 26},
+  "vspring": {"w": 1.2, "k": 6.0},
+  "forces": [["a*x*y**3", "a*y*x**3"], ["a*y**2/x", "2*a*y*log(x/b)"], ["a*x/(x**2 + y**2)", "a*y/(x**2 + y**2)"]],
+  "force_turn": {"cx": 5, "cy": 10},
+  "quartic": {"c": 8, "E": 2},
+  "pendulum": {"L": 1.0, "deg": 30, "v_turn": 0.81},
+  "panel": {"m": 15, "h": 1000, "v": 45, "book_diss_kJ": 130},
+  "well": {"E": -0.25, "E_turn": 0.25},
+  "shares": {"year": 2010, "fossil": 80.6, "renewable": 16.7, "nuclear": 2.7},
+  "energies": {"gasoline_gal": 1.2e8, "food_day": 1.2e7, "car_m": 1000, "car_kmh": 90, "book_car": 3.1e5},
+  "person_assumed": {"m": 70}
+}

@@ -1,0 +1,388 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 8,
+ "tag": "Section 8.3",
+ "title": "Conservative and Non-Conservative Forces",
+ "minutes": 32,
+ "outcomes": [
+  "Characterize a conservative force in several different ways.",
+  "Specify mathematical conditions that must be satisfied by a conservative force and its components.",
+  "Relate the conservative force between particles of a system to the potential energy of the system.",
+  "Calculate the components of a conservative force in various cases."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 15
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Conservative and\nNon-Conservative Forces",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: some forces give back the work done against them; others lose it.\n• Ask: lift a book and let it fall: do you get the energy back? (Yes, as speed.)\n• Simply: give back or lose."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three ways to recognise a conservative force.\n• Ask: is friction conservative? (No.)\n• Simply: path does not matter.",
+   "body": [
+    {
+     "text": "Describe a conservative force in several ways."
+    },
+    {
+     "text": "Test a force with derivatives."
+    },
+    {
+     "text": "Find a force from its potential energy."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Path does not matter",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: for gravity or a spring, the work from A to B is the same by any route.\n• Ask: carry a box upstairs by the lift or the stairs: same work against gravity? (Yes.)\n• Simply: same start, same end, same work.",
+   "body": [
+    {
+     "text": "Conservative force: the work from A to B is the same along every path.",
+     "claim": "c_path"
+    },
+    {
+     "eq": "\\oint \\vec{F}\\cdot d\\vec{r} = 0"
+    },
+    {
+     "text": "So around any closed loop it does no net work.",
+     "claim": "c_path"
+    },
+    {
+     "text": "Examples: gravity, a spring force.",
+     "claim": "c_path"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Non-conservative forces",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: friction and air drag lose energy; the longer the path, the more they take.\n• Ask: push a box round a room and back: net work by friction? (Negative, not zero.)\n• Simply: depends on the path.",
+   "body": [
+    {
+     "text": "Friction and air drag depend on the path: they are non-conservative.",
+     "claim": "c_nc"
+    },
+    {
+     "text": "Their energy goes to heat and sound, not back into motion.",
+     "claim": "c_nc"
+    },
+    {
+     "text": "They have no potential energy.",
+     "claim": "c_nc"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "A test with derivatives",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: in two dimensions one check tells you if a force is conservative.\n• Ask: why must the two derivatives match? (So the work does not depend on the path.)\n• Simply: compare two slopes.",
+   "body": [
+    {
+     "eq": "\\frac{\\partial F_x}{\\partial y} = \\frac{\\partial F_y}{\\partial x}"
+    },
+    {
+     "text": "Equal: conservative. Not equal: not conservative.",
+     "claim": "c_test"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Force from potential energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the force is minus the slope of U.\n• Ask: where U is flat, what is the force? (Zero.)\n• Simply: downhill on the U graph.",
+   "body": [
+    {
+     "eq": "F_x = -\\frac{dU}{dx}"
+    },
+    {
+     "eq": "\\vec{F} = -\\frac{\\partial U}{\\partial x}\\hat{i} - \\frac{\\partial U}{\\partial y}\\hat{j}"
+    },
+    {
+     "text": "The force points toward lower potential energy.",
+     "claim": "c_grad"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: conservative or not?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's first example; a and b are constants.\n• Ask: which do you guess? (Try the test.)\n• Simply: ∂F_x/∂y against ∂F_y/∂x.",
+   "body": [
+    {
+     "text": "Which of these forces are conservative?"
+    },
+    {
+     "eq": "(a)\\;\\; \\vec{F} = \\left(a x y^{3}\\right)\\hat{i} + \\left(a x^{3} y\\right)\\hat{j}"
+    },
+    {
+     "eq": "(b)\\;\\; \\vec{F} = \\left(\\frac{a y^{2}}{x}\\right)\\hat{i} + \\left(2 a y \\ln{\\left(\\frac{x}{b} \\right)}\\right)\\hat{j}"
+    },
+    {
+     "eq": "(c)\\;\\; \\vec{F} = \\left(\\frac{a x}{x^{2} + y^{2}}\\right)\\hat{i} + \\left(\\frac{a y}{x^{2} + y^{2}}\\right)\\hat{j}"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: take each derivative, then compare.\n• Ask: in (b), why does ln(x/b) give 2y/x? (The derivative of ln x is 1/x.)\n• Simply: equal means conservative.",
+   "body": [
+    {
+     "eq": "(a)\\;\\; \\frac{\\partial F_x}{\\partial y} = 3 a x y^{2}, \\quad \\frac{\\partial F_y}{\\partial x} = 3 a x^{2} y"
+    },
+    {
+     "eq": "(b)\\;\\; \\frac{\\partial F_x}{\\partial y} = \\frac{2 a y}{x}, \\quad \\frac{\\partial F_y}{\\partial x} = \\frac{2 a y}{x}"
+    },
+    {
+     "eq": "(c)\\;\\; \\frac{\\partial F_x}{\\partial y} = - \\frac{2 a x y}{\\left(x^{2} + y^{2}\\right)^{2}}, \\quad \\frac{\\partial F_y}{\\partial x} = - \\frac{2 a x y}{\\left(x^{2} + y^{2}\\right)^{2}}"
+    },
+    {
+     "text": "(a) not conservative; (b) conservative; (c) conservative."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a quartic potential",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's second example: a particle in a steep-walled bowl.\n• Ask: where does it stop for an instant? (Where U = E.)\n• Simply: U = E, then F = −dU/dx.",
+   "body": [
+    {
+     "text": "$U(x) = \\tfrac{1}{4}cx^4$ with $c$ = 8 N/m³; the total energy is 2 J."
+    },
+    {
+     "text": "(a) Where is the kinetic energy zero?"
+    },
+    {
+     "text": "(b) What is the force there?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book prints ±8 N î; the signs are the other way round: the force points back to the origin.\n• Ask: why toward the origin? (U falls that way.)\n• Simply: U = E, then −dU/dx.",
+   "body": [
+    {
+     "eq": "(a)\\;\\; \\tfrac{1}{4}(8)x^4 = 2 \\;\\Rightarrow\\; x^4 = 1 \\;\\Rightarrow\\; x = \\pm 1\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; F_x = -\\frac{dU}{dx} = -cx^3"
+    },
+    {
+     "eq": "F_x = \\mp 8\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "At $+x$ it pulls toward $-x$, and the other way round."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: the curved-path force",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: this is the force of the curved-path example in section 7.2.\n• Ask: what do you need? (Two derivatives.)\n• Simply: the derivative test.",
+   "body": [
+    {
+     "eq": "\\vec{F} = (5\\;\\mathrm{N/m})\\,y\\,\\hat{i} + (10\\;\\mathrm{N/m})\\,x\\,\\hat{j}"
+    },
+    {
+     "text": "Is this force conservative?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the two slopes differ.\n• Ask: so does its work depend on the path? (Yes.)\n• Simply: unequal: not conservative.",
+   "body": [
+    {
+     "eq": "\\frac{\\partial F_x}{\\partial y} = 5\\;\\mathrm{N/m}, \\quad \\frac{\\partial F_y}{\\partial x} = 10\\;\\mathrm{N/m}"
+    },
+    {
+     "text": "They are not equal: not conservative."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: conservation of energy.\n• Ask: name a non-conservative force. (Friction.)\n• Simply: path matters or not.",
+   "body": [
+    {
+     "text": "Conservative: path-independent work; zero round a loop."
+    },
+    {
+     "text": "Test: $\\partial F_x/\\partial y = \\partial F_y/\\partial x$."
+    },
+    {
+     "text": "$F_x = -dU/dx$; friction has no $U$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's three forces and quartic potential; the exercise force is from its section 7.2 example.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_path",
+   "text": "A conservative force does the same work along any path between two points, so zero work around any closed path; gravity and spring forces are conservative.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_nc",
+   "text": "Friction and air resistance are non-conservative (dissipative); they have no potential energy.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_test",
+   "text": "A 2D force is conservative when dF_x/dy = dF_y/dx.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_grad",
+   "text": "A conservative force is the negative gradient of its potential energy, F_x = -dU/dx.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 8.3, conservative and non-conservative forces",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.03%3A_Conservative_and_Non-Conservative_Forces",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

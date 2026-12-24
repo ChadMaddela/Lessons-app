@@ -1,0 +1,432 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 8,
+ "tag": "Section 8.2",
+ "title": "Potential Energy of a System",
+ "minutes": 34,
+ "outcomes": [
+  "Relate the difference of potential energy to work done on a particle for a system without friction or air drag.",
+  "Explain the meaning of the zero of the potential energy function for a system.",
+  "Calculate and apply the gravitational potential energy for an object near Earth's surface and the elastic potential energy of a mass-spring system."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 20
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Potential Energy of a System",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: stored energy that can turn back into motion.\n• Ask: a book on a high shelf: where is its energy? (In its height: it can fall.)\n• Simply: energy of position."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: potential energy belongs to a force such as gravity or a spring.\n• Ask: can potential energy be negative? (Yes, below the chosen zero.)\n• Simply: mgy and ½kx².",
+   "body": [
+    {
+     "text": "Link a change in potential energy to work."
+    },
+    {
+     "text": "Choose where potential energy is zero."
+    },
+    {
+     "text": "Use $U = mgy$ and $U = \\tfrac{1}{2}kx^2$."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Potential energy from work",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the change in U is minus the work the force does.\n• Ask: a ball falls: gravity does positive work; U goes up or down? (Down.)\n• Simply: ΔU = −W.",
+   "body": [
+    {
+     "eq": "\\Delta U = U_B - U_A = -W_{AB}"
+    },
+    {
+     "text": "Only differences in $U$ matter.",
+     "claim": "c_du"
+    },
+    {
+     "text": "With no friction or drag: $\\Delta K = -\\Delta U$.",
+     "claim": "c_dk"
+    },
+    {
+     "text": "$U$ belongs to the system, for example the object and Earth.",
+     "claim": "c_du"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Choosing the zero",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: you pick where U = 0; differences do not change.\n• Ask: measure from the floor or the table: does ΔU change? (No.)\n• Simply: pick a zero and stick to it.",
+   "body": [
+    {
+     "text": "$U$ needs a reference point where it is zero.",
+     "claim": "c_zero"
+    },
+    {
+     "text": "Choose it to make the numbers easy, often the lowest point.",
+     "claim": "c_zero"
+    },
+    {
+     "text": "Below the zero, $U$ is negative.",
+     "claim": "c_zero"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Gravity and springs",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: two potential energies we use all the time.\n• Ask: stretch or squeeze a spring: sign of U? (Positive both ways.)\n• Simply: mgy, ½kx².",
+   "body": [
+    {
+     "eq": "U_{grav} = mgy, \\quad U_{spring} = \\tfrac{1}{2}kx^2"
+    },
+    {
+     "text": "$y$: height above the chosen zero (up is positive).",
+     "claim": "c_forms"
+    },
+    {
+     "text": "$x$: stretch or squeeze from the relaxed length.",
+     "claim": "c_forms"
+    },
+    {
+     "text": "Several forces: add their potential energies.",
+     "claim": "c_forms"
+    }
+   ],
+   "diagram": "d_spring"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a hiker on a hill",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's hiker example; zero at the base.\n• Ask: what is U at sea level, below the base? (Negative.)\n• Simply: mgy with y from the base.",
+   "body": [
+    {
+     "text": "A 75 kg hiker climbs a hill 147 m high; the summit is 195 m above sea level."
+    },
+    {
+     "text": "Take $U = 0$ at the base. Find $U$ at the base, at the summit and at sea level."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: sea level is 48 m below the base, so y is negative there.\n• Ask: what changes from base to summit? (U rises by mg times 147 m.)\n• Simply: mgy.",
+   "body": [
+    {
+     "eq": "mg = (75)(9.8) = 735\\;\\mathrm{N}"
+    },
+    {
+     "eq": "U_{base} = 0"
+    },
+    {
+     "eq": "U_{summit} = (735)(147) = 108\\;\\mathrm{kJ}",
+     "answer": true
+    },
+    {
+     "eq": "U_{sea} = (735)(-48) = -35.3\\;\\mathrm{kJ}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: spring potential energy",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's spring example.\n• Ask: twice the stretch: how much more U? (Four times.)\n• Simply: ½kx².",
+   "body": [
+    {
+     "text": "A spring with $k$ = 4 N/cm is 20 cm long when relaxed."
+    },
+    {
+     "text": "(a) Find $U$ when it is 23 cm long."
+    },
+    {
+     "text": "(b) How much more $U$ when it is 26 cm long?"
+    }
+   ],
+   "diagram": "d_spring"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: 4 N/cm = 400 N/m; x is the stretch, not the length.\n• Ask: why is (b) four times (a)? (Double the stretch, squared.)\n• Simply: ½kx².",
+   "body": [
+    {
+     "eq": "(a)\\;\\; U = \\tfrac{1}{2}(400)(0.03)^2 = 0.18\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; U = \\tfrac{1}{2}(400)(0.06)^2 = 0.72\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\Delta U = 0.72 - 0.18 = 0.54\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a block on a hanging spring",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's vertical spring: gravity and the spring together.\n• Ask: where does it stop for a moment? (At the lowest point: K = 0.)\n• Simply: add both energies.",
+   "body": [
+    {
+     "text": "A block of weight 1.2 N hangs from a spring with $k$ = 6.0 N/m."
+    },
+    {
+     "text": "It is let go from rest with the spring relaxed. Take $y = 0$ and $U = 0$ there, up positive."
+    },
+    {
+     "text": "(a) Lowest point? (b) Total $U$ halfway down? (c) Speed there?"
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: total energy stays zero, so K = −U at every point. The book's formula for U_B has a misprint; its number is right.\n• Ask: is U negative halfway? (Yes: gravity's part wins.)\n• Simply: K + U = 0.",
+   "body": [
+    {
+     "eq": "(a)\\;\\; mgy_C + \\tfrac{1}{2}ky_C^2 = 0 \\;\\Rightarrow\\; y_C = -\\frac{2mg}{k} = -0.40\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; U_B = (1.2)(-0.20) + \\tfrac{1}{2}(6.0)(-0.20)^2 = -0.12\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "(c)\\;\\; K_B = 0.12\\;\\mathrm{J}, \\quad m = \\frac{1.2}{9.8} = 0.122\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "v = \\sqrt{\\frac{2K_B}{m}} = 1.4\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a new zero",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise: the same hiker, zero at sea level.\n• Ask: will ΔU from base to summit change? (No.)\n• Simply: y from sea level.",
+   "body": [
+    {
+     "text": "Take $U = 0$ at sea level for the hiker of Example 1."
+    },
+    {
+     "text": "Find $U$ at the base, at the summit and at sea level."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: every value shifts by the same amount.\n• Ask: summit minus base? (108 kJ, as before.)\n• Simply: new zero, same differences.",
+   "body": [
+    {
+     "eq": "U_{base} = (735)(48) = 35.3\\;\\mathrm{kJ}",
+     "answer": true
+    },
+    {
+     "eq": "U_{summit} = (735)(195) = 143\\;\\mathrm{kJ}",
+     "answer": true
+    },
+    {
+     "eq": "U_{sea} = 0",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: which forces have a potential energy.\n• Ask: what is ΔU in terms of work? (−W.)\n• Simply: stored energy of position.",
+   "body": [
+    {
+     "text": "$\\Delta U = -W$; only differences matter."
+    },
+    {
+     "text": "Pick the zero; stick to it."
+    },
+    {
+     "text": "$U = mgy$ and $U = \\tfrac{1}{2}kx^2$."
+    },
+    {
+     "text": "No friction: $\\Delta K = -\\Delta U$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's hiker, spring and hanging block, and its hiker exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_du",
+   "text": "The change in potential energy is the negative of the work done by the force: Delta U = -W; potential energy belongs to a system.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_dk",
+   "text": "Without friction or drag, Delta K = -Delta U.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_zero",
+   "text": "Potential energy is defined relative to a chosen zero; only differences are physical.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_forms",
+   "text": "Near Earth's surface U = m g y; for a spring U = (1/2) k x^2; the total is the sum over the forces.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_spring",
+   "kind": "concept:spring_block",
+   "caption": "A stretched spring stores energy ½kx².",
+   "params": {
+    "stretch": 0.8
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 8.2, potential energy of a system",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.02%3A_Potential_Energy_of_a_System",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

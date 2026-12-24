@@ -1,0 +1,348 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 8,
+ "tag": "Section 8.6",
+ "title": "Sources of Energy",
+ "minutes": 25,
+ "outcomes": [
+  "Describe energy transformations and conversions in general terms.",
+  "Explain what it means for an energy source to be renewable or nonrenewable."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Sources of Energy",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: all the energy we use comes from a few sources and changes form.\n• Ask: where does the energy in your breakfast come from? (The Sun, through plants.)\n• Simply: energy changes form."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: name the forms and follow the changes.\n• Ask: is coal renewable? (No.)\n• Simply: forms and sources.",
+   "body": [
+    {
+     "text": "Describe how energy changes from one form to another."
+    },
+    {
+     "text": "Tell renewable from non-renewable sources."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Forms of energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the same energy, many names.\n• Ask: what form is stored in a battery? (Chemical.)\n• Simply: many forms, one quantity.",
+   "body": [
+    {
+     "text": "Thermal: random motion of atoms; heat when it flows.",
+     "claim": "c_forms"
+    },
+    {
+     "text": "Chemical: stored in molecules, as in fuel and food.",
+     "claim": "c_forms"
+    },
+    {
+     "text": "Electrical and radiant (light and other waves).",
+     "claim": "c_forms"
+    },
+    {
+     "text": "Nuclear: released when some mass turns into energy.",
+     "claim": "c_forms"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Energy changes form",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: follow the chain; at every step some becomes waste heat.\n• Ask: a power station burns coal: name the steps. (Chemical, thermal, mechanical, electrical.)\n• Simply: a chain of changes.",
+   "body": [
+    {
+     "text": "Food to thermal energy and work in your body.",
+     "claim": "c_change"
+    },
+    {
+     "text": "Sunlight to chemical energy in plants.",
+     "claim": "c_change"
+    },
+    {
+     "text": "Coal to heat, to a turning turbine, to electricity.",
+     "claim": "c_change"
+    },
+    {
+     "text": "The total stays the same; some always becomes waste heat.",
+     "claim": "c_change"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Renewable or not",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: renewable: nature refills it quickly compared with our lifetime.\n• Ask: is wind renewable? (Yes.)\n• Simply: refilled quickly or used up.",
+   "body": [
+    {
+     "text": "Non-renewable: fossil fuels (coal, oil, gas) and nuclear fuel.",
+     "claim": "c_renew"
+    },
+    {
+     "text": "Renewable: hydro, wind, solar, biomass; geothermal lasts for ages.",
+     "claim": "c_renew"
+    },
+    {
+     "text": "Burning fossil fuels releases CO₂, which warms the climate.",
+     "claim": "c_renew"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "World energy use, 2010",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: most of our energy still comes from fossil fuels.\n• Ask: which share is smallest? (Nuclear.)\n• Simply: mostly fossil fuels.",
+   "body": [
+    {
+     "text": "Fossil fuels: 80.6%.",
+     "claim": "c_share"
+    },
+    {
+     "text": "Renewables: 16.7%.",
+     "claim": "c_share"
+    },
+    {
+     "text": "Nuclear: 2.7%.",
+     "claim": "c_share"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a car's energy",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: compare kinetic energy with fuel energy.\n• Ask: guess: how many times bigger is a gallon of fuel? (Hundreds.)\n• Simply: ½mv², then divide.",
+   "body": [
+    {
+     "text": "A 1000 kg car moves at 90 km/h."
+    },
+    {
+     "text": "One gallon of gasoline holds about $1.2 \\times 10^{8}$ J."
+    },
+    {
+     "text": "How many times the car's kinetic energy is that?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's table lists 3.1 × 10⁵ J for this car.\n• Ask: so why do cars need so much fuel? (Most goes to heat, drag and friction.)\n• Simply: ½mv² then divide.",
+   "body": [
+    {
+     "eq": "v = \\frac{90}{3.6} = 25\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "K = \\tfrac{1}{2}(1000)(25)^2 = 3.1 \\times 10^{5}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\frac{1.2 \\times 10^{8}}{3.1 \\times 10^{5}} \\approx 390",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a day of food",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the mass 70 kg is our own choice.\n• Ask: could you really climb that high? (No: the body wastes most of it as heat.)\n• Simply: h = E/mg.",
+   "body": [
+    {
+     "text": "A day's food holds about $1.2 \\times 10^{7}$ J."
+    },
+    {
+     "text": "If all of it lifted a 70 kg person, how high would they rise?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: set mgh equal to the food energy.\n• Ask: higher than a mountain? (Yes.)\n• Simply: h = E/mg.",
+   "body": [
+    {
+     "eq": "h = \\frac{E}{mg} = \\frac{1.2 \\times 10^{7}}{(70)(9.8)} = 1.7 \\times 10^{4}\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "About 17 km."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next chapter: momentum and collisions.\n• Ask: name two renewable sources. (Wind, solar.)\n• Simply: energy changes form; the total stays.",
+   "body": [
+    {
+     "text": "Energy takes many forms and changes between them."
+    },
+    {
+     "text": "The total is conserved; some always ends as waste heat."
+    },
+    {
+     "text": "Fossil fuels supply most of our energy; renewables are growing."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the shares are the book's world energy chart, and the energies come from its Table 8.1 (section 8.2).\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_forms",
+   "text": "Energy appears as thermal, chemical, electrical, radiant and nuclear energy, among others.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_change",
+   "text": "Energy is converted between forms with the total conserved; most final transformations produce waste heat.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_renew",
+   "text": "Renewable sources are replenished on short time scales; fossil fuels and nuclear fuel are non-renewable; burning fossil fuels releases CO2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_share",
+   "text": "In 2010 fossil fuels supplied 80.6%, renewables 16.7% and nuclear 2.7% of world energy use (book figure).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 8.6, sources of energy",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.06%3A_Sources_of_Energy",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
