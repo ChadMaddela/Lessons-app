@@ -156,7 +156,11 @@
    "notes": "• Discuss: intensity is power per area; a wave spreading out shares its power over a growing area.\n• Ask: move twice as far from a small source: how much intensity? (A quarter.)\n• Simply: I = P/(4πr²).",
    "body": [
     {
-     "eq": "I = \\frac{P}{A}\\quad(\\mathrm{W/m^2})"
+     "eq": "I = \\frac{P}{S}\\quad(\\mathrm{W/m^2})"
+    },
+    {
+     "text": "$S$: the area the power crosses (m²).",
+     "claim": "c_int"
     },
     {
      "text": "A small source sends power out evenly over a sphere:",
@@ -206,7 +210,10 @@
      "text": "(a) No: $P \\propto \\sqrt{\\mu}$. 4 times μ gives 2 times $P$."
     },
     {
-     "eq": "v = \\sqrt{\\frac{90.0}{0.140}} = 25.35\\;\\mathrm{m/s}, \\quad P = 404\\;\\mathrm{W}",
+     "eq": "v = \\sqrt{\\frac{90.0}{0.140}} = 25.35\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "P = 2(202) = 404\\;\\mathrm{W}",
      "answer": true
     }
    ]
@@ -226,7 +233,7 @@
      "text": "Power: $P = \\tfrac{1}{2}\\mu A^2\\omega^2 v$."
     },
     {
-     "text": "Intensity $I = P/A$; from a small source $P/(4\\pi r^2)$."
+     "text": "Intensity $I = P/S$; from a small source $P/(4\\pi r^2)$."
     }
    ]
   },
@@ -271,7 +278,7 @@
    "kind": "concept:string_pulley",
    "caption": "A string driven by a vibrator and held taut by a hanging mass.",
    "params": {
-    "mass": "$M$",
+    "mass": "",
     "length": "$L$"
    }
   },
@@ -281,7 +288,8 @@
    "caption": "A small source: the same power passes through each sphere.",
    "params": {
     "i1": "",
-    "i2": ""
+    "i2": "",
+    "source": ""
    }
   }
  ],

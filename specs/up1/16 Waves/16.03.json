@@ -97,7 +97,7 @@
    "title": "A sine wave",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: k counts radians per metre; ω counts radians per second.\n• Ask: which sign means moving to +x? (Minus.)\n• Simply: y = A sin(kx − ωt + φ).",
+   "notes": "• Discuss: k counts radians per metre; ω counts radians per second. The book's cosine form slips a sign: minus ωt means moving to +x.\n• Ask: which sign means moving to +x? (Minus.)\n• Simply: y = A sin(kx − ωt + φ).",
    "body": [
     {
      "eq": "y(x, t) = A\\sin(kx - \\omega t + \\phi)"
@@ -193,6 +193,10 @@
      "eq": "a_y = \\frac{\\partial^2 y}{\\partial t^2} = -A\\omega^2\\sin(kx - \\omega t + \\phi)"
     },
     {
+     "text": "$\\partial y/\\partial t$: rate of change in time, with $x$ held fixed.",
+     "claim": "c_medium"
+    },
+    {
      "text": "Largest: $A\\omega$ and $A\\omega^2$. The wave speed is ω/$k$.",
      "claim": "c_medium"
     }
@@ -207,11 +211,11 @@
    "notes": "• Discuss: our follow-up to the book's example.\n• Ask: which is faster here, the wave or the string? (The string, a little.)\n• Simply: Aω, Aω².",
    "body": [
     {
-     "eq": "v_{y,\\max} = A\\omega = (0.2)(1.57) = 0.314\\;\\mathrm{m/s}",
+     "eq": "v_{y,\\mathrm{max}} = A\\omega = (0.2)(1.57) = 0.314\\;\\mathrm{m/s}",
      "answer": true
     },
     {
-     "eq": "a_{y,\\max} = A\\omega^2 = (0.2)(1.57)^2 = 0.493\\;\\mathrm{m/s}^2",
+     "eq": "a_{y,\\mathrm{max}} = A\\omega^2 = (0.2)(1.57)^2 = 0.493\\;\\mathrm{m/s}^2",
      "answer": true
     },
     {

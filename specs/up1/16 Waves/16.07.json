@@ -72,10 +72,10 @@
    "title": "A standing wave",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: send a wave along a string; it reflects; the two overlap.\n• Ask: at a node, does the string ever move? (No.)\n• Simply: y = 2A sin kx cos ωt.",
+   "notes": "• Discuss: send a wave along a string; it reflects; the two overlap. The book slips a sign in this expansion; its result is right.\n• Ask: at a node, does the string ever move? (No.)\n• Simply: y = 2A sin kx cos ωt.",
    "body": [
     {
-     "text": "Two equal waves moving in opposite directions add to:",
+     "text": "Add $y_1 = A\\sin(kx - \\omega t)$ and $y_2 = A\\sin(kx + \\omega t)$:",
      "claim": "c_standing"
     },
     {
@@ -145,7 +145,7 @@
    "title": "Example: a string on a pulley",
    "minutes": 2,
    "layout": "content_diagram",
-   "notes": "• Discuss: the book's example: the hanging weight sets the tension.\n• Ask: what is F_T here? (mg.)\n• Simply: v first, then λₙ and fₙ.",
+   "notes": "• Discuss: the book's example: the hanging weight sets the tension. The book writes g in m/s; it means m/s².\n• Ask: what is F_T here? (mg.)\n• Simply: v first, then λₙ and fₙ.",
    "body": [
     {
      "text": "A string 2.00 m long between a vibrator and a pulley has μ = 0.006 kg/m."

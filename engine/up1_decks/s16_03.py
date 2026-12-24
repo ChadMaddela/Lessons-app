@@ -60,7 +60,8 @@ def spec() -> dict:
                EQ("y(x, t) = f(x - vt)"),
                T("$x - vt$: moving to $+x$; $x + vt$: moving to $-x$.", "c_pulse")]),
         slide("k02", "concepts", "A sine wave", 3,
-              ("k counts radians per metre; ω counts radians per second.", "which sign means moving to +x? "
+              ("k counts radians per metre; ω counts radians per second. The book's cosine form slips a sign: minus "
+               "ωt means moving to +x.", "which sign means moving to +x? "
                "(Minus.)", "y = A sin(kx − ωt + φ)."),
               [EQ("y(x, t) = A\\sin(kx - \\omega t + \\phi)"),
                EQ("k = \\frac{2\\pi}{\\lambda}, \\qquad \\omega = \\frac{2\\pi}{T}"),
@@ -91,12 +92,13 @@ def spec() -> dict:
                "same as the wave speed? (No.)", "medium speed ≠ wave speed."),
               [EQ("v_y = \\frac{\\partial y}{\\partial t} = -A\\omega\\cos(kx - \\omega t + \\phi)"),
                EQ("a_y = \\frac{\\partial^2 y}{\\partial t^2} = -A\\omega^2\\sin(kx - \\omega t + \\phi)"),
+               T("$\\partial y/\\partial t$: rate of change in time, with $x$ held fixed.", "c_medium"),
                T("Largest: $A\\omega$ and $A\\omega^2$. The wave speed is ω/$k$.", "c_medium")]),
         slide("e1c", "example", "Example 1: the string itself", 3,
               ("our follow-up to the book's example.", "which is faster here, the wave or the string? (The string, "
                "a little.)", "Aω, Aω²."),
-              [EQ(f"v_{{y,\\max}} = A\\omega = ({wf['A']})({wf['w']}) = {wf['vy']}\\;\\mathrm{{m/s}}", answer=True),
-               EQ(f"a_{{y,\\max}} = A\\omega^2 = ({wf['A']})({wf['w']})^2 = {wf['ay']}\\;\\mathrm{{m/s}}^2",
+              [EQ(f"v_{{y,\\mathrm{{max}}}} = A\\omega = ({wf['A']})({wf['w']}) = {wf['vy']}\\;\\mathrm{{m/s}}", answer=True),
+               EQ(f"a_{{y,\\mathrm{{max}}}} = A\\omega^2 = ({wf['A']})({wf['w']})^2 = {wf['ay']}\\;\\mathrm{{m/s}}^2",
                   answer=True),
                T(f"The wave itself moves at {wf['v']} m/s, along $x$.")]),
 

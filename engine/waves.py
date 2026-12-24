@@ -72,7 +72,7 @@ def string_pulley(box: d.Box, stem: Path, mode: int = 0, mass: str = "$m$", leng
     ys = h - 1.4
     cv.ax.add_patch(Rectangle((-0.1, ys - 0.35), 0.6, 0.7, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.4,
                               zorder=3))
-    cv.label((0.2, ys + 0.6), source, SMALL, d.GRAPHITE)
+    cv.label((0.2, ys - 0.6), source, SMALL, d.GRAPHITE)
     x0, x1 = 0.5, 0.5 + L
     r = 0.22
     if mode:
@@ -83,14 +83,14 @@ def string_pulley(box: d.Box, stem: Path, mode: int = 0, mass: str = "$m$", leng
     else:
         cv.line((x0, ys), (x1, ys), d.INK, 1.4, z=3)
     cv.ax.add_patch(Circle((x1, ys - r), r, facecolor="white", edgecolor=c(d.INK), lw=1.4, zorder=4))
-    cv.line((x1, ys - r), (x1 - 0.5, -0.2), d.GRAPHITE, 1.6, z=2)
-    hatch(cv, (x1 - 1.0, -0.2), (x1 - 0.1, -0.2), (0, -1))
+    cv.line((x1, ys - r), (x1, -0.2), d.GRAPHITE, 3.0, z=2)
+    hatch(cv, (x1 - 0.45, -0.2), (x1 + 0.05, -0.2), (0, -1))
     cv.line((x1 + r, ys - r), (x1 + r, 0.7), d.INK, 1.4, z=3)
     cv.ax.add_patch(Rectangle((x1 + r - 0.3, 0.1), 0.6, 0.6, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.4,
                               zorder=3))
     cv.label((x1 + r, 0.4), mass, LABEL_PT)
-    _arrow(cv, (x0, ys - 0.75), (x1, ys - 0.75), d.GRAPHITE, 1.1, BOTH)
-    cv.label(((x0 + x1) / 2, ys - 1.0), length, LABEL_PT, d.GRAPHITE)
+    _arrow(cv, (x0, ys + 0.6), (x1, ys + 0.6), d.GRAPHITE, 1.1, BOTH)
+    cv.label(((x0 + x1) / 2, ys + 0.85), length, LABEL_PT, d.GRAPHITE)
     return cv.save(stem)
 
 

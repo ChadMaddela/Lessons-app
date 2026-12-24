@@ -83,7 +83,7 @@
      "claim": "c_reflect"
     },
     {
-     "text": "Either way it keeps its speed and shape.",
+     "text": "Either way it keeps its speed and size.",
      "claim": "c_reflect"
     }
    ],
@@ -154,6 +154,10 @@
     },
     {
      "eq": "y_R = \\left[2A\\cos\\frac{\\phi}{2}\\right]\\sin\\left(kx - \\omega t + \\frac{\\phi}{2}\\right)"
+    },
+    {
+     "text": "Amplitude of the sum: $A_R = 2A|\\cos(\\phi/2)|$.",
+     "claim": "c_phase"
     },
     {
      "text": "$\\phi = 0$: amplitude $2A$. $\\phi = \\pi$: zero.",
@@ -636,8 +640,8 @@
        8.660254037844387
       ],
       "grey",
-      30,
-      "left"
+      87,
+      "right"
      ],
      [
       "$y_2$",

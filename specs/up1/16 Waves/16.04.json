@@ -172,7 +172,7 @@
      "eq": "v = \\sqrt{\\frac{F_T}{\\mu}} \\;\\Rightarrow\\; F_T = \\mu v^2"
     },
     {
-     "eq": "F_T = (5.78 \\times 10^{-3})(427)^2 = 1055\\;\\mathrm{N}",
+     "eq": "F_T = (5.78 \\times 10^{-3})(427.2)^2 = 1055\\;\\mathrm{N}",
      "answer": true
     }
    ]

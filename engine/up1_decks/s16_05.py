@@ -78,7 +78,8 @@ def spec() -> dict:
         slide("k03", "concepts", "Intensity", 3,
               ("intensity is power per area; a wave spreading out shares its power over a growing area.",
                "move twice as far from a small source: how much intensity? (A quarter.)", "I = P/(4πr²)."),
-              [EQ("I = \\frac{P}{A}\\quad(\\mathrm{W/m^2})"),
+              [EQ("I = \\frac{P}{S}\\quad(\\mathrm{W/m^2})"),
+               T("$S$: the area the power crosses (m²).", "c_int"),
                T("A small source sends power out evenly over a sphere:", "c_int"),
                EQ("I = \\frac{P}{4\\pi r^2}"),
                T("So intensity falls as $1/r^2$, amplitude as $1/r$.", "c_int")], diagram="d_sphere"),
@@ -94,15 +95,15 @@ def spec() -> dict:
                "fixed.)", "P ∝ √μ at fixed tension."),
               [EQ("P = \\tfrac{1}{2}\\mu A^2\\omega^2\\sqrt{\\frac{F_T}{\\mu}} = \\tfrac{1}{2}A^2\\omega^2\\sqrt{\\mu F_T}"),
                T(f"(a) No: $P \\propto \\sqrt{{\\mu}}$. {vb['k4']} times μ gives {vb['k2']} times $P$."),
-               EQ(f"v = \\sqrt{{\\frac{{{vb['F']}}}{{{vb['mu4']}}}}} = {vb['v4']}\\;\\mathrm{{m/s}}, \\quad "
-                  f"P = {vb['P4']}\\;\\mathrm{{W}}", answer=True)]),
+               EQ(f"v = \\sqrt{{\\frac{{{vb['F']}}}{{{vb['mu4']}}}}} = {vb['v4']}\\;\\mathrm{{m/s}}"),
+               EQ(f"P = {vb['k2']}({vb['P']}) = {vb['P4']}\\;\\mathrm{{W}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: what happens when two waves meet.", "which two quantities enter P squared? (A and ω.)",
                "P = ½μA²ω²v."),
               [T("Energy per wavelength: $E_\\lambda = \\tfrac{1}{2}\\mu A^2\\omega^2\\lambda$."),
                T("Power: $P = \\tfrac{1}{2}\\mu A^2\\omega^2 v$."),
-               T("Intensity $I = P/A$; from a small source $P/(4\\pi r^2)$.")], layout="summary"),
+               T("Intensity $I = P/S$; from a small source $P/(4\\pi r^2)$.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's string "
                "vibrator, with ω corrected; the heavier string is the book's question with our numbers.",
@@ -123,6 +124,6 @@ def spec() -> dict:
                    claim("c_int", "Intensity is power per unit area, I = P/A; for a spherical wave from a point source "
                                   "I = P/(4 pi r^2).")],
                   [drawing("d_vib", "string_pulley", "A string driven by a vibrator and held taut by a hanging mass.",
-                           mass="$M$", length="$L$"),
+                           mass="", length="$L$"),
                    drawing("d_sphere", "point_source", "A small source: the same power passes through each sphere.",
-                           i1="", i2="")])
+                           i1="", i2="", source="")])

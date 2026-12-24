@@ -45,9 +45,10 @@ def spec() -> dict:
                T("Give examples of standing waves beyond strings.")]),
 
         slide("k01", "concepts", "A standing wave", 3,
-              ("send a wave along a string; it reflects; the two overlap.", "at a node, does the string ever move? "
+              ("send a wave along a string; it reflects; the two overlap. The book slips a sign in this expansion; "
+               "its result is right.", "at a node, does the string ever move? "
                "(No.)", "y = 2A sin kx cos ωt."),
-              [T("Two equal waves moving in opposite directions add to:", "c_standing"),
+              [T("Add $y_1 = A\\sin(kx - \\omega t)$ and $y_2 = A\\sin(kx + \\omega t)$:", "c_standing"),
                EQ("y(x, t) = \\left[2A\\sin kx\\right]\\cos\\omega t"),
                T("Each point just moves up and down; the shape does not travel.", "c_standing"),
                T("Nodes never move; antinodes swing the most.", "c_standing")]),
@@ -66,7 +67,7 @@ def spec() -> dict:
                T("Driving at one of these frequencies is resonance.", "c_modes")], diagram="d_modes"),
 
         slide("e1a", "example", "Example: a string on a pulley", 2,
-              ("the book's example: the hanging weight sets the tension.", "what is F_T here? (mg.)",
+              ("the book's example: the hanging weight sets the tension. The book writes g in m/s; it means m/s².", "what is F_T here? (mg.)",
                "v first, then λₙ and fₙ."),
               [T(f"A string {s['L']} m long between a vibrator and a pulley has μ = {s['mu']} kg/m."),
                T(f"It holds a {s['m']} kg hanging mass. Use $g$ = {s['g']} m/s²."),

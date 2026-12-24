@@ -21,7 +21,7 @@ def guitar() -> dict:
     v = math.sqrt(gt["FT"] / gt["mu_hi"])
     F_lo = gt["mu_lo"] * v ** 2
     v2 = math.sqrt(2 * gt["FT"] / gt["mu_hi"])
-    return {"mh": sci(gt["mu_hi"], 3), "ml": sci(gt["mu_lo"], 3), "F": sf(gt["FT"], 4), "v": sf(v, 3),
+    return {"mh": sci(gt["mu_hi"], 3), "ml": sci(gt["mu_lo"], 3), "F": sf(gt["FT"], 4), "v": sf(v, 3), "v4": sf(v, 4),
             "ratio": sf(gt["mu_lo"] / gt["mu_hi"], 3), "Flo": sf(F_lo, 4), "F2": sf(2 * gt["FT"], 4),
             "v2": sf(v2, 3), "r2": sf(math.sqrt(2), 3)}
 
@@ -72,7 +72,7 @@ def spec() -> dict:
                "which string is under more tension? (The low E.)", "v = √(F_T/μ); F_T = μv²."),
               [EQ(f"v = \\sqrt{{\\frac{{{gt['F']}}}{{{gt['mh']}}}}} = {gt['v']}\\;\\mathrm{{m/s}}", answer=True),
                EQ("v = \\sqrt{\\frac{F_T}{\\mu}} \\;\\Rightarrow\\; F_T = \\mu v^2"),
-               EQ(f"F_T = ({gt['ml']})({gt['v']})^2 = {gt['Flo']}\\;\\mathrm{{N}}", answer=True)]),
+               EQ(f"F_T = ({gt['ml']})({gt['v4']})^2 = {gt['Flo']}\\;\\mathrm{{N}}", answer=True)]),
 
         slide("y01", "example", "Your turn: double the tension", 2,
               ("the book's question, which prints no answer; we add the number.", "does v double? (No.)",

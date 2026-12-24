@@ -27,7 +27,7 @@ def phase() -> dict:
     ar32 = abs(2 * A * math.cos(3 * math.pi / 4))
     same = math.degrees(2 * math.acos(0.5))
     xs = [4 * math.pi * i / N for i in range(N + 1)]
-    curves = [["$y_1$", xs, [A * math.sin(x + ph) for x in xs], "grey", 30, "left"],
+    curves = [["$y_1$", xs, [A * math.sin(x + ph) for x in xs], "grey", round((2 * math.pi + math.pi / 2 - ph) / xs[-1] * N), "right"],
               ["$y_2$", xs, [A * math.sin(x) for x in xs], "blue", 47, "left"],
               ["$y_1 + y_2$", xs, [A * (math.sin(x + ph) + math.sin(x)) for x in xs], "red", 105, "left"]]
     return {"A": g(A), "deg": g(deg), "half": g(deg / 2), "cos": sf(math.cos(ph / 2), 3), "ar": sf(ar, 3),
@@ -53,7 +53,7 @@ def spec() -> dict:
                "it flip? (No.)", "fixed end: flipped; free end: upright."),
               [T("At a fixed end the pulse comes back upside down.", "c_reflect"),
                T("At a free end (a ring on a rod) it comes back upright.", "c_reflect"),
-               T("Either way it keeps its speed and shape.", "c_reflect")], diagram="d_fixed"),
+               T("Either way it keeps its speed and size.", "c_reflect")], diagram="d_fixed"),
         slide("k02", "concepts", "Into a different string", 3,
               ("at a joint between two strings, part of the pulse goes on and part comes back.", "into a heavier "
                "string, is the reflected pulse flipped? (Yes, like a wall.)", "part goes on, part comes back."),
@@ -73,6 +73,7 @@ def spec() -> dict:
                "cancelling? (π.)", "A_R = 2A cos(φ/2)."),
               [EQ("y_1 = A\\sin(kx - \\omega t + \\phi), \\quad y_2 = A\\sin(kx - \\omega t)"),
                EQ("y_R = \\left[2A\\cos\\frac{\\phi}{2}\\right]\\sin\\left(kx - \\omega t + \\frac{\\phi}{2}\\right)"),
+               T("Amplitude of the sum: $A_R = 2A|\\cos(\\phi/2)|$.", "c_phase"),
                T("$\\phi = 0$: amplitude $2A$. $\\phi = \\pi$: zero.", "c_phase")]),
 
         slide("e1a", "example", "Example: adding two waves", 2,

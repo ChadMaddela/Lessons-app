@@ -269,3 +269,7 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   the correct 1.49 m (T = 2 pi sqrt(2H/3g)) and names the book's value in the notes.
 - 15.7 leaves out the quality factor: the book's Q formulas are not dimensionally right.
 - 15.3, 15.4, 15.6, 15.7 have no book examples; ours use the assumed values under "own" in ch15.json.
+- `engine/waves.py` holds the chapter 16-17 drawers (pulses, modes, tubes, speakers, Doppler, Mach cone).
+- 16.5 uses omega = 2 pi (60) = 377.0 rad/s (book 376.80) and P = 202 W; intensity uses I = P/S so A stays the
+  amplitude.
+- 16.6 figure case phi = 3 pi/2 gives A_R = 14.1 m (the book's caption says 15 m).

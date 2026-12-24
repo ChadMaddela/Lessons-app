@@ -162,3 +162,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
 - 2026-12-24: Chapter 15 (15.02-15.07) built with `engine/oscillation.py` drawers; all checks pass; renders viewed;
   lesson-reviewer: all answers right; its must-fix items (shown arithmetic, rotation sense, tension/period symbol,
   ln spacing, label overlap, A(omega_0) vs the true peak) and most nice-to-haves done; pushed.
+- 2026-12-24: Chapter 15 approved by Chad. Building chapters 16 and 17.
+- 2026-12-24: Chapter 16 (16.02-16.07) built with `engine/waves.py` drawers; all checks pass; renders viewed;
+  lesson-reviewer: all answers right; must-fix items (shown 1055 N working, I = P/S, A_R defined, the two waves
+  of a standing wave named, partial-derivative line, misprint notes, label overlaps, pulley post) done; pushed.
