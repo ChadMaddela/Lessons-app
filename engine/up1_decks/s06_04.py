@@ -20,14 +20,14 @@ def crate() -> dict:
     rows = []
     for P in c["P"]:
         if P <= fs:
-            rows.append((sf(P, 4), "static", sf(P, 4)))
+            rows.append((sf(P, 3), "static", sf(P, 3)))
         else:
             rows.append((sf(P, 4), "kinetic", sf(fk, 3)))
     Pm = c["P"][-1]
     xs = [0.0, fs, fs, Pm]
     ys = [0.0, fs, fk, fk]
     return {"m": sf(c["m"], 3), "mus": sf(c["mus"], 3), "muk": sf(c["muk"], 3), "N": sf(N, 3), "fs": sf(fs, 3),
-            "fk": sf(fk, 3), "rows": rows, "Pm": sf(Pm, 4), "a": sf((Pm - float(sf(fk, 3))) / c["m"], 3),
+            "fk": sf(fk, 3), "fk4": sf(fk, 4), "rows": rows, "Pm": sf(Pm, 4), "a": sf((Pm - fk) / c["m"], 3),
             "curve": [["static: f = P", xs[:2], ys[:2], "red", 1, "right"],
                       ["kinetic", xs[1:], ys[1:], "red", 2, "right"]],
             "xt": [[fs, sf(fs, 3)]], "yt": [[fs, sf(fs, 3)], [fk, sf(fk, 3)]]}
@@ -47,7 +47,7 @@ def block_turn() -> dict:
     N = b["m"] * G
     Pmin = b["mus"] * N
     return {"m": sf(b["m"], 2), "mus": sf(b["mus"], 2), "muk": sf(b["muk"], 2), "P": sf(Pmin, 2),
-            "fk": sf(b["muk"] * N, 2), "a": sf((Pmin - b["muk"] * N) / b["m"], 2)}
+            "P3": sf(Pmin, 3), "fk": sf(b["muk"] * N, 3), "a": sf((Pmin - b["muk"] * N) / b["m"], 2)}
 
 
 def spec() -> dict:
@@ -76,12 +76,13 @@ def spec() -> dict:
               [EQ("f_s \\le \\mu_s N, \\quad f_s(\\mathrm{max}) = \\mu_s N"),
                EQ("f_k = \\mu_k N"),
                T("Static friction grows to match the push, up to its limit.", "c_static"),
-               T("Once sliding, friction drops to $\\mu_kN$.", "c_static")], diagram="d_graph"),
+               T("Once sliding, friction drops to $\\mu_kN$.", "c_static"),
+               T("Graph: the crate of Example 1.")], diagram="d_graph"),
         slide("k03", "concepts", "Typical coefficients", 3,
               ("μ has no units and is usually between 0 and 1.", "which pair is the most slippery here? "
                "(Teflon on steel.)", "a property of the pair of surfaces."),
               [T("μ has no units; it depends on both surfaces.", "c_mu"),
-               *[T(f"{row[0]}: $\\mu_s = {g(row[1])}$, $\\mu_k = {g(row[2])}$", "c_mu") for row in tab]]),
+               *[T(f"{row[0]}: $\\mu_s = {row[1]}$, $\\mu_k = {row[2]}$", "c_mu") for row in tab]]),
 
         slide("e1a", "example", "Example 1: a crate on a floor", 2,
               ("the book's Example 6.10.", "which push will move it? (Only one above the limit.)",
@@ -100,8 +101,8 @@ def spec() -> dict:
                *[T(f"A push of {r[0]} N is above the limit: it slides.") for r in c["rows"] if r[1] == "kinetic"],
                EQ(f"f_k = ({c['muk']})({c['N']}) = {c['fk']}\\;\\mathrm{{N}}", answer=True)]),
         slide("e1c", "example", "Example 1: the sliding case", 2,
-              ("net force over mass.", "why not use μ_s here? (It is sliding.)", "push minus kinetic friction."),
-              [EQ(f"a = \\frac{{{c['Pm']} - {c['fk']}}}{{{c['m']}}} = {c['a']}\\;\\mathrm{{m/s^2}}", answer=True),
+              (f"keep f_k = {c['fk4']} N unrounded so the answer is good to three figures.", "why not use μ_s here? (It is sliding.)", "push minus kinetic friction."),
+              [EQ(f"a = \\frac{{{c['Pm']} - {c['fk4']}}}{{{c['m']}}} = {c['a']}\\;\\mathrm{{m/s^2}}", answer=True),
                T("Friction now stays the same, however hard you push.")]),
 
         slide("e2a", "example", "Example 2: a heavier crate", 2,
@@ -114,9 +115,9 @@ def spec() -> dict:
                "moving? (μ_k < μ_s.)", "start: μ_sN; keep: μ_kN."),
               [EQ(f"w = N = {tc['w']}\\;\\mathrm{{N}}"),
                T("To start it:"),
-               EQ(f"\\mu_sN = {tc['fs']}\\;\\mathrm{{N}}", answer=True),
+               EQ(f"\\mu_sN = ({tc['mus']})({tc['w']}) = {tc['fs']}\\;\\mathrm{{N}}", answer=True),
                T("To keep it sliding steadily:"),
-               EQ(f"\\mu_kN = {tc['fk']}\\;\\mathrm{{N}}", answer=True)]),
+               EQ(f"\\mu_kN = ({tc['muk']})({tc['w']}) = {tc['fk']}\\;\\mathrm{{N}}", answer=True)]),
 
         slide("y01", "example", "Your turn: start a block", 2,
               ("the book's Exercise 6.7.", "once it starts, which μ applies? (μ_k.)", "limit, then slide."),
@@ -127,7 +128,7 @@ def spec() -> dict:
               ("the push just beats static friction; then only kinetic friction resists.", "why does it accelerate? "
                "(Kinetic friction is smaller.)", "limit, then slide."),
               [EQ(f"(a)\\;\\; P = \\mu_s mg = {y['P']}\\;\\mathrm{{N}}", answer=True),
-               EQ(f"(b)\\;\\; a = \\frac{{{y['P']} - {y['fk']}}}{{{y['m']}}} = {y['a']}\\;\\mathrm{{m/s^2}}",
+               EQ(f"(b)\\;\\; a = \\frac{{{y['P3']} - {y['fk']}}}{{{y['m']}}} = {y['a']}\\;\\mathrm{{m/s^2}}",
                   answer=True)]),
 
         slide("z01", "close", "Summary", 2,

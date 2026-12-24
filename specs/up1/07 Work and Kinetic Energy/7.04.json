@@ -1,0 +1,384 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 7,
+ "tag": "Section 7.4",
+ "title": "Work-Energy Theorem",
+ "minutes": 31,
+ "outcomes": [
+  "Apply the work-energy theorem to find information about the motion of a particle, given the forces acting on it.",
+  "Use the work-energy theorem to find information about the forces acting on a particle, given information about its motion."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 15
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Work-Energy Theorem",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: the total work on an object equals its change in kinetic energy.\n• Ask: push a cart and it speeds up: where did your work go? (Into its kinetic energy.)\n• Simply: work changes speed."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one equation links forces and motion without time.\n• Ask: do we need the acceleration? (No.)\n• Simply: net work = change in K.",
+   "body": [
+    {
+     "text": "Use the work-energy theorem to find a speed."
+    },
+    {
+     "text": "Use it to find a force from the motion."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The theorem",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: add the work of every force; that total changes the kinetic energy.\n• Ask: a car moves at steady speed: net work? (Zero.)\n• Simply: net work = ΔK.",
+   "body": [
+    {
+     "eq": "W_{net} = K_B - K_A = \\tfrac{1}{2}mv_B^2 - \\tfrac{1}{2}mv_A^2"
+    },
+    {
+     "text": "$W_{net}$: the work done by all the forces together.",
+     "claim": "c_wet"
+    },
+    {
+     "text": "Positive net work: it speeds up; negative: it slows down.",
+     "claim": "c_wet"
+    },
+    {
+     "text": "It comes from Newton's second law.",
+     "claim": "c_wet"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Five steps",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the same habits as with forces.\n• Ask: which forces do no work? (Those at right angles, like N.)\n• Simply: list the works, add, set equal to ΔK.",
+   "body": [
+    {
+     "text": "1. Draw a free-body diagram.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "2. Decide which forces do work, with signs.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "3. Add the works.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "4. Set the total equal to $\\Delta K$ and solve.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "5. Check: steady speed means zero total work.",
+     "claim": "c_steps"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Sliding down a smooth slope",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the normal force does no work, so only gravity counts.\n• Ask: does the shape of the slope matter? (No, only the drop.)\n• Simply: drop in height sets the speed.",
+   "body": [
+    {
+     "eq": "mg\\,(y_A - y_B) = \\tfrac{1}{2}m\\left(v_B^2 - v_A^2\\right)"
+    },
+    {
+     "text": "The mass cancels; the drop $y_A - y_B$ gives the speed.",
+     "claim": "c_slope"
+    },
+    {
+     "text": "This works for any smooth shape, even a curved one.",
+     "claim": "c_slope"
+    }
+   ],
+   "diagram": "d_slope"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a loop-the-loop",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's first example: a toy car on a smooth track.\n• Ask: what must be true at the top? (The track still pushes: N > 0.)\n• Simply: energy plus circular motion.",
+   "body": [
+    {
+     "text": "A toy car starts from rest at height $h$ and runs down into a loop of radius $R$."
+    },
+    {
+     "text": "The track is smooth. How high must $h$ be for the car to go all the way round?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: at the top both N and mg point down, toward the centre. The book's energy line has the sign reversed; gravity does positive work going down.\n• Ask: what if h is exactly 5R/2? (N is zero at the top: it just makes it.)\n• Simply: speed from energy, then N > 0.",
+   "body": [
+    {
+     "eq": "mg\\,(h - 2R) = \\tfrac{1}{2}mv^2"
+    },
+    {
+     "eq": "N + mg = \\frac{mv^2}{R}, \\quad N > 0"
+    },
+    {
+     "eq": "\\frac{2mg(h - 2R)}{R} > mg"
+    },
+    {
+     "eq": "h > \\tfrac{5}{2}R",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: stopping a bullet",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's second example: wood stops a bullet.\n• Ask: what happens to its kinetic energy? (The wood's force takes it all.)\n• Simply: −F d = 0 − K.",
+   "body": [
+    {
+     "text": "A 2.60 g bullet at 335 m/s goes into 8 pine boards, each 0.75 in thick."
+    },
+    {
+     "text": "It stops just at the end. Find the average stopping force."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: 6 in is 0.152 m. The book substitutes 2.66 g by mistake; 2.60 g gives its answer.\n• Ask: is 960 N big? (About the weight of a 98 kg person.)\n• Simply: F = K/d.",
+   "body": [
+    {
+     "eq": "K = \\tfrac{1}{2}mv^2 = \\tfrac{1}{2}(2.60 \\times 10^{-3})(335)^2 = 146\\;\\mathrm{J}"
+    },
+    {
+     "eq": "-F\\,d = 0 - K \\;\\Rightarrow\\; F = \\frac{K}{d}"
+    },
+    {
+     "eq": "F = \\frac{146}{0.152} = 960\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: the loop again",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise after the loop example.\n• Ask: will it make it round? (45 cm is more than 5R/2 = 37.5 cm, so yes.)\n• Simply: drop to the top, then ½mv².",
+   "body": [
+    {
+     "text": "The loop has radius 15 cm. The car starts from rest 45 cm above the bottom."
+    },
+    {
+     "text": "How fast is it going at the top of the loop?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the top is 2R above the bottom.\n• Ask: why only the drop to the top? (Gravity's work depends on height change.)\n• Simply: v² = 2g × drop.",
+   "body": [
+    {
+     "eq": "h - 2R = 0.45 - 0.3 = 0.15\\;\\mathrm{m}"
+    },
+    {
+     "eq": "v^2 = 2(9.8)(0.15) = 2.94\\;\\mathrm{m^2/s^2}"
+    },
+    {
+     "eq": "v = 1.7\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: power, the rate of doing work.\n• Ask: net work zero means what? (Speed unchanged.)\n• Simply: net work = ΔK.",
+   "body": [
+    {
+     "text": "$W_{net} = \\Delta K$."
+    },
+    {
+     "text": "Add the work of every force, with signs."
+    },
+    {
+     "text": "Normal forces on smooth surfaces do no work."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's loop-the-loop and bullet, and its loop exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_wet",
+   "text": "The net work done on a particle equals its change in kinetic energy, W_net = K_B - K_A.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_steps",
+   "text": "Problem-solving: free-body diagram, work of each force with sign, total, set equal to the change in kinetic energy, check.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_slope",
+   "text": "On a frictionless surface of any shape, only gravity does work, so the final speed depends only on the drop in height.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_slope",
+   "kind": "concept:incline",
+   "caption": "A block on a smooth slope: the normal force is at right angles to the motion and does no work.",
+   "params": {
+    "theta": 30,
+    "angle_text": "$\\theta$",
+    "forces": [
+     [
+      "$\\vec{w}$",
+      "weight",
+      1.0,
+      "red"
+     ],
+     [
+      "$\\vec{N}$",
+      "normal",
+      0.85,
+      "blue"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 7.4, work-energy theorem",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/07%3A_Work_and_Kinetic_Energy/7.04%3A_Work-Energy_Theorem",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

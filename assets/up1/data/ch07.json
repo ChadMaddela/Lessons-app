@@ -1,0 +1,19 @@
+{
+  "source": "University Physics Vol. 1, chapter 7 (LibreTexts copy, CC BY 4.0): worked examples and exercises of 7.2-7.5. Known misprints and rounding: 7.2 Example 5 labels the 1.62 J answer 'k =' and writes x_B twice in the strategy (x_A = 6 cm, x_B = 12 cm). 7.2 Example 4's y-method prints (2 m)^(2/3); it is (2 m)^(3/2). 7.3 Example 2(a) prints the speed as 11.50 m/s; 1.50 m/s gives the printed 84.4 J, and part (b) says 'relative to the car' where it means the tracks. 7.3 Example 1(c) prints the neutron mass as 1.68 x 110^-27 kg (1.68 x 10^-27). 7.4 Example 1 writes mg(y2 - y1) = (1/2)mv2^2; the sign is reversed (gravity does positive work going down). 7.4 Example 2 gives 2.60 g but substitutes 2.66 x 10^-3 kg; 2.60 g gives the printed 960 N. 7.5 Example 1 calls 529 W 'somewhat more than one horsepower'; it is about 0.71 hp. Exercise answers the book does not print are computed here.",
+  "g": 9.80,
+  "mower": {"F": 75.0, "deg": 35.0, "d": 25.0},
+  "couch": {"N_kN": 1, "mu": 0.6, "a": 3, "b": 1},
+  "book": {"w": 20, "down": 1, "across": 3},
+  "spring": {"W": 0.54, "x1_cm": 6, "x2_cm": 12},
+  "athlete": {"m": 80, "v": 10},
+  "asteroid": {"K": 4.2e23, "v_kms": 22},
+  "neutron": {"m": 1.68e-27, "v_kms": 2.2},
+  "subway": {"m": 75.0, "v_rel": 1.50, "v_train": 15.0, "book_v": 11.50},
+  "basketball": {"m_g": 624, "d": 15, "t": 2},
+  "loop": {"R_cm": 15, "h_cm": 45, "g": 9.8},
+  "bullet": {"m_g": 2.60, "v": 335, "boards": 8, "board_in": 0.75, "in_cm": 2.54, "book_d": 0.152, "book_m_g": 2.66},
+  "pullup": {"m": 80, "frac": 0.9, "dy": 0.60, "t": 0.8, "g": 9.8},
+  "hp": 746,
+  "car_hill": {"m": 1200, "grade": 0.15, "v_kmh": 90, "useful": 0.75, "g": 9.8},
+  "lifter": {"m": 150, "dy": 2, "t": 3, "g": 9.8}
+}

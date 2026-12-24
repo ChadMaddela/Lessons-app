@@ -54,7 +54,7 @@ def spec() -> dict:
         slide("k02", "concepts", "Drag coefficients", 2,
               ("shape matters: streamlined bodies have small C.", "why do cyclists crouch? (Less area, smaller C.)",
                "smooth shapes slip through."),
-              [T("Typical $C$: about 0.3 for a sports car, 1.0 for a skydiver spread out.", "c_coef"),
+              [T("Typical $C$: about 0.3 for a car, 1.0 for a skydiver spread out.", "c_coef"),
                T("A skydiver in a dive has a much smaller $C$ and $A$.", "c_coef"),
                T("$C$ is found by experiment, for example in wind tunnels.", "c_coef")]),
         slide("k03", "concepts", "Terminal speed", 3,
@@ -66,7 +66,7 @@ def spec() -> dict:
         slide("k04", "concepts", "Small and slow: Stokes' law", 2,
               ("for tiny slow objects drag grows with v, not v².", "which falls faster in syrup, a big or small bead? "
                "(Big.)", "slow and small: drag ∝ v."),
-              [EQ("F_s = 6\\pi r\\eta v"),
+              [EQ("F_{St} = 6\\pi r\\eta v"),
                T("$r$: radius of a sphere; $\\eta$: viscosity of the fluid.", "c_stokes"),
                T("Linear drag $F = -bv$ also models a coasting boat.", "c_stokes")]),
 
@@ -79,7 +79,7 @@ def spec() -> dict:
               (f"put the numbers in; {d['v3']} m/s rounds to {d['v']} m/s.", "is that fast? (About highway speed "
                "and more.)", "square root of 2mg/ρCA."),
               [EQ(f"2mg = 2({d['m']})({d['g']}) = {d['top']}\\;\\mathrm{{N}}"),
-               EQ(f"\\rho C A = ({d['rho']})({d['C']})({d['A']}) = {d['bot']}"),
+               EQ(f"\\rho C A = ({d['rho']})({d['C']})({d['A']}) = {d['bot']}\\;\\mathrm{{kg/m}}"),
                EQ(f"v_T = \\sqrt{{\\frac{{{d['top']}}}{{{d['bot']}}}}} = {d['v']}\\;\\mathrm{{m/s}}", answer=True),
                T(f"That is about {d['kmh']} km/h.")]),
 
@@ -89,10 +89,11 @@ def spec() -> dict:
               [T(f"The engine stops at {bt['v0']} m/s; {bt['t']} s later the speed is {bt['v1']} m/s."),
                T("Drag is $F = -bv$. Find $b/m$ and how far the boat coasts.")]),
         slide("e2b", "example", "Example 2: solution", 3,
-              (f"b/m is {bt['k3']} s⁻¹ to three figures; the distance uses that value.", "why ln? (The speed decays "
+              (f"b/m is about {bt['k']} s⁻¹; keep {bt['k3']} for the distance. Adding up v dt for all time gives "
+               "x_max = v₀/(b/m).", "why ln? (The speed decays "
                "exponentially.)", "v = v₀e^(−bt/m)."),
               [EQ("v = v_0 e^{-bt/m}"),
-               EQ(f"\\frac{{b}}{{m}} = \\frac{{\\ln({bt['v0']}/{bt['v1']})}}{{{bt['t']}}} = {bt['k']}\\;\\mathrm{{s^{{-1}}}}",
+               EQ(f"\\frac{{b}}{{m}} = \\frac{{\\ln({bt['v0']}/{bt['v1']})}}{{{bt['t']}}} = {bt['k3']}\\;\\mathrm{{s^{{-1}}}}",
                   answer=True),
                EQ(f"x_{{max}} = \\frac{{v_0}}{{b/m}} = \\frac{{{bt['v0']}}}{{{bt['k3']}}} = {bt['x']}\\;\\mathrm{{m}}",
                   answer=True)]),
@@ -111,7 +112,7 @@ def spec() -> dict:
               ("next chapter: work and energy.", "what sets terminal speed? (Drag = weight.)", "drag grows with speed."),
               [T("$F_D = \\tfrac{1}{2}C\\rho A v^2$, against the motion."),
                T("Terminal speed: $v_T = \\sqrt{2mg/(\\rho C A)}$."),
-               T("Small, slow objects: $F_s = 6\\pi r\\eta v$.")], layout="summary"),
+               T("Small, slow objects: $F_{St} = 6\\pi r\\eta v$.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's "
                "skydiver and motorboat, and its exercise.",

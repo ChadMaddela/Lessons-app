@@ -86,7 +86,7 @@ def spec() -> dict:
                T("At constant velocity it reads your true weight.", "c_scale")]),
         slide("k04", "concepts", "Connected objects", 3,
               ("a light string over a smooth pulley has one tension and one size of acceleration.", "is the tension "
-               "equal to the hanging weight while it accelerates? (No, less.)", "one string, one T, one a."),
+               "equal to the falling mass's weight while it accelerates? (No, less.)", "one string, one T, one a."),
               [T("A light string over a smooth pulley has the same tension throughout.", "c_string"),
                T("Objects tied together share the same size of acceleration.", "c_string"),
                T("Write Newton's second law for each object, then solve together.", "c_string")]),
@@ -125,15 +125,16 @@ def spec() -> dict:
         slide("e3a", "example", "Example 3: an Atwood machine", 2,
               ("the book's Example 6.5: two masses over one pulley.", "which way does it move? (The heavier side "
                "goes down.)", "one string, two equations."),
-              [T(f"Masses of {at['m1']} kg and {at['m2']} kg hang over a light, smooth pulley."),
+              [T(f"$m_1 = {at['m1']}$ kg and $m_2 = {at['m2']}$ kg hang over a light, smooth pulley."),
                T("They are released from rest."),
-               T("Find the acceleration and the tension.")]),
+               T("Find the acceleration and the tension.")], diagram="d_atwood"),
         slide("e3b", "example", "Example 3: solution", 4,
               (f"take up as positive for m₁ and down as positive for m₂; the book uses g = {at['g']}.",
                "is T between the two weights? (Yes.)", "difference over total."),
-              [EQ("T - m_1g = m_1a, \\quad m_2g - T = m_2a"),
+              [T("Positive: up for $m_1$, down for $m_2$."),
+               EQ("T - m_1g = m_1a, \\quad m_2g - T = m_2a"),
                EQ(f"a = \\frac{{m_2 - m_1}}{{m_1 + m_2}}\\,g = {at['a']}\\;\\mathrm{{m/s^2}}", answer=True),
-               EQ(f"T = m_1(g + a) = {at['T']}\\;\\mathrm{{N}}", answer=True)]),
+               EQ(f"T = m_1(g + a) = {at['T']}\\;\\mathrm{{N}}", answer=True)], diagram="d_atwood"),
 
         slide("y01", "example", "Your turn: a block pulled off a table", 2,
               ("the book's check after Example 6.4; the table has no friction.", "which mass drives the motion? "
@@ -150,7 +151,7 @@ def spec() -> dict:
               ("next: forces with kinematics and calculus.", "what does a scale measure? (Its upward push.)",
                "the five steps."),
               [T("List, sketch, free-body diagram, Newton's law per axis, check."),
-               T("Equilibrium: both sums zero."), T("Scale reading = $m(g + a)$."),
+               T("Equilibrium: both sums zero."), T("Scale reading = $m(g + a)$, $a$ positive upward."),
                T("Connected objects: one tension, one acceleration.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's "
@@ -175,4 +176,6 @@ def spec() -> dict:
                    drawing("d_scale", "fbd", "The person: the scale pushes up, gravity pulls down.",
                            forces=[["$\\vec{F}_s$", 90, 0.9, "blue"], ["$\\vec{w}$", -90, 0.8, "red"]],
                            accel=[90, "$\\vec{a}$"]),
-                   drawing("d_tp", "table_pulley", "A block on a smooth table tied over a pulley to a hanging block.")])
+                   drawing("d_tp", "table_pulley", "A block on a smooth table tied over a pulley to a hanging block."),
+                   drawing("d_atwood", "atwood", "An Atwood machine: two masses over one pulley; the arrows mark "
+                           "the positive direction for each.", arrows=["$+$", "$+$"])])

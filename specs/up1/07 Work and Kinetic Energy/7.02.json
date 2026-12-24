@@ -1,0 +1,494 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 7,
+ "tag": "Section 7.2",
+ "title": "Work",
+ "minutes": 38,
+ "outcomes": [
+  "Represent the work done by any force.",
+  "Evaluate the work done for various forces."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 14
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 18
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Work",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: in physics, work means a force moving something along.\n• Ask: is holding a heavy bag still 'work' in physics? (No: nothing moves.)\n• Simply: force times distance moved."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: work is a number (a scalar) with units of joules.\n• Ask: can work be negative? (Yes.)\n• Simply: force along the motion, times distance.",
+   "body": [
+    {
+     "text": "Find the work done by a constant force."
+    },
+    {
+     "text": "Tell when work is positive, negative or zero."
+    },
+    {
+     "text": "Find the work done by friction, gravity and a spring."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Work by a force",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: only the part of the force along the motion does work.\n• Ask: push straight down on a sliding box: work? (Zero.)\n• Simply: force along the path times the distance.",
+   "body": [
+    {
+     "eq": "W = \\vec{F}\\cdot\\vec{d} = Fd\\cos\\theta"
+    },
+    {
+     "text": "$\\theta$: the angle between the force and the displacement.",
+     "claim": "c_work"
+    },
+    {
+     "text": "Unit: 1 joule (J) = 1 N·m.",
+     "claim": "c_work"
+    },
+    {
+     "text": "For a changing force, add up small pieces: $W = \\int \\vec{F}\\cdot d\\vec{r}$.",
+     "claim": "c_work"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Positive, negative or zero",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the sign tells whether the force helps or resists the motion.\n• Ask: a box slides and you pull back on it: sign of your work? (Negative.)\n• Simply: helps: +; resists: −; sideways: 0.",
+   "body": [
+    {
+     "text": "Force has a part along the motion: positive work.",
+     "claim": "c_sign"
+    },
+    {
+     "text": "Force has a part against the motion: negative work.",
+     "claim": "c_sign"
+    },
+    {
+     "text": "Force at right angles to the motion: zero work.",
+     "claim": "c_sign"
+    },
+    {
+     "text": "So the normal force on a sliding object does no work.",
+     "claim": "c_sign"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Friction and gravity",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: friction always takes away; gravity depends only on the change in height.\n• Ask: carry a book across a level room: work by gravity? (Zero.)\n• Simply: friction: path length; gravity: height change.",
+   "body": [
+    {
+     "eq": "W_{fr} = -f_k\\,\\ell, \\quad W_{grav} = -mg\\,(y_B - y_A)"
+    },
+    {
+     "text": "$\\ell$: the length of the path travelled.",
+     "claim": "c_fric"
+    },
+    {
+     "text": "Gravity's work depends only on the start and end heights.",
+     "claim": "c_grav"
+    },
+    {
+     "text": "Friction's work grows with every metre of the path.",
+     "claim": "c_fric"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Work by a spring",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the spring force changes as it stretches, so we integrate.\n• Ask: stretch twice as far: how much more work? (Four times.)\n• Simply: half k x squared.",
+   "body": [
+    {
+     "eq": "F_x = -kx"
+    },
+    {
+     "eq": "W_{spring} = -\\tfrac{1}{2}k\\left(x_B^2 - x_A^2\\right)"
+    },
+    {
+     "text": "$x$ is measured from the relaxed length.",
+     "claim": "c_spring"
+    },
+    {
+     "text": "The work you do on the spring is the opposite: $+\\tfrac{1}{2}k(x_B^2 - x_A^2)$.",
+     "claim": "c_spring"
+    }
+   ],
+   "diagram": "d_spring"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: pushing a lawn mower",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's first example.\n• Ask: does all of the push move the mower forward? (No: part pushes it down.)\n• Simply: F d cos θ.",
+   "body": [
+    {
+     "text": "You push a mower with 75.0 N at 35.0° below the horizontal."
+    },
+    {
+     "text": "It moves 25.0 m across level ground."
+    },
+    {
+     "text": "How much work do you do on it?"
+    }
+   ],
+   "diagram": "d_mower"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the push and the motion are 35° apart.\n• Ask: who does the work against the downward part? (The ground pushes back; no work.)\n• Simply: F d cos θ.",
+   "body": [
+    {
+     "eq": "W = Fd\\cos\\theta"
+    },
+    {
+     "eq": "W = (75.0)(25.0)(0.819)"
+    },
+    {
+     "eq": "W = 1.54 \\times 10^{3}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_mower"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: moving a couch",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's second example; seen from above.\n• Ask: does friction care about the path? (Yes: longer path, more work.)\n• Simply: friction times path length.",
+   "body": [
+    {
+     "text": "Normal force 1 kN, $\\mu_k$ = 0.6."
+    },
+    {
+     "text": "Path from A to B: 3 m along a wall, then 1 m away from it."
+    },
+    {
+     "text": "(a) Work done by friction from A to B?"
+    },
+    {
+     "text": "(b) Work done against friction to go there and straight back?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same start and end, but friction's work is not zero: it depends on the path.\n• Ask: why is (b) not zero? (Friction resists both ways.)\n• Simply: μN times the whole path.",
+   "body": [
+    {
+     "eq": "f_k = \\mu_k N = (0.6)(1\\;\\mathrm{kN}) = 0.6\\;\\mathrm{kN}"
+    },
+    {
+     "eq": "(a)\\;\\; W_{fr} = -(0.6)(3 + 1) = -2.4\\;\\mathrm{kJ}",
+     "answer": true
+    },
+    {
+     "text": "The straight way back is $\\sqrt{10} = 3.16$ m."
+    },
+    {
+     "eq": "(b)\\;\\; W = (0.6)(7.16) = 4.3\\;\\mathrm{kJ}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: stretching a spring",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's spring example.\n• Ask: will the second 6 cm need the same work as the first? (No: more.)\n• Simply: ½kx², twice.",
+   "body": [
+    {
+     "text": "It takes 0.54 J to stretch a spring 6 cm from its relaxed length."
+    },
+    {
+     "text": "(a) Find the spring constant $k$."
+    },
+    {
+     "text": "(b) How much more work stretches it from 6 cm to 12 cm?"
+    }
+   ],
+   "diagram": "d_spring"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: work in metres: 6 cm = 0.06 m. The book writes k = 3 N/cm, the same value.\n• Ask: why three times the first? (The spring pulls harder further out.)\n• Simply: ½k(x_B² − x_A²).",
+   "body": [
+    {
+     "eq": "(a)\\;\\; k = \\frac{2W}{x^2} = \\frac{2(0.54)}{0.06^2} = 300\\;\\mathrm{N/m}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; W = \\tfrac{1}{2}(300)\\left(0.12^2 - 0.06^2\\right)"
+    },
+    {
+     "eq": "W = 1.62\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "text": "That is 3 times the work for the first 6 cm."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: lowering a book",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's shelf example.\n• Ask: does carrying it across add any work by gravity? (No.)\n• Simply: only the height change counts.",
+   "body": [
+    {
+     "text": "A 20 N book is lowered 1 m from a shelf, then carried 3 m across to a table at that lower height."
+    },
+    {
+     "text": "(a) Work done by gravity?"
+    },
+    {
+     "text": "(b) Then it goes straight back to the shelf. Total work by gravity?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: down: gravity helps; across: nothing; up: gravity resists.\n• Ask: why is (b) zero? (Back to the same height.)\n• Simply: −mg(y_B − y_A).",
+   "body": [
+    {
+     "eq": "(a)\\;\\; W = -(20)(-1) = 20\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; W = 0",
+     "answer": true
+    },
+    {
+     "text": "Gravity's work depends only on the change in height."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: kinetic energy, the energy of motion.\n• Ask: when is work zero? (Force at right angles, or no motion.)\n• Simply: force along the motion, times distance.",
+   "body": [
+    {
+     "text": "$W = Fd\\cos\\theta$, in joules."
+    },
+    {
+     "text": "Friction: $-f_k$ times the path length."
+    },
+    {
+     "text": "Gravity: $-mg\\,\\Delta y$, path does not matter."
+    },
+    {
+     "text": "Spring: $-\\tfrac{1}{2}k(x_B^2 - x_A^2)$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's mower, couch, spring and shelved book.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_work",
+   "text": "Work is the dot product of force and displacement, W = F d cos(theta), in joules (N m); for a varying force it is a line integral.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sign",
+   "text": "Work is positive when the force has a component along the displacement, negative when opposite, and zero when perpendicular; the normal force does no work on a sliding particle.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_grav",
+   "text": "Near Earth's surface W_grav = -m g (y_B - y_A), independent of the path.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_fric",
+   "text": "Kinetic friction does work -f_k times the path length.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_spring",
+   "text": "A spring does work -(1/2) k (x_B^2 - x_A^2), with x measured from equilibrium.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_mower",
+   "kind": "concept:fbd",
+   "caption": "The push on the mower, 35° below the horizontal; the mower moves to the right.",
+   "params": {
+    "forces": [
+     [
+      "$\\vec{F}$",
+      -35.0,
+      1.0,
+      "blue"
+     ]
+    ],
+    "accel": [
+     0,
+     "$\\vec{d}$"
+    ]
+   }
+  },
+  {
+   "id": "d_spring",
+   "kind": "concept:spring_block",
+   "caption": "A stretched spring: x is measured from the relaxed length.",
+   "params": {
+    "stretch": 0.8
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 7.2, work",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/07%3A_Work_and_Kinetic_Energy/7.02%3A_Work",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

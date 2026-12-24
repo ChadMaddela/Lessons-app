@@ -152,7 +152,7 @@
    "title": "Connected objects",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: a light string over a smooth pulley has one tension and one size of acceleration.\n• Ask: is the tension equal to the hanging weight while it accelerates? (No, less.)\n• Simply: one string, one T, one a.",
+   "notes": "• Discuss: a light string over a smooth pulley has one tension and one size of acceleration.\n• Ask: is the tension equal to the falling mass's weight while it accelerates? (No, less.)\n• Simply: one string, one T, one a.",
    "body": [
     {
      "text": "A light string over a smooth pulley has the same tension throughout.",
@@ -274,11 +274,11 @@
    "section": "example",
    "title": "Example 3: an Atwood machine",
    "minutes": 2,
-   "layout": "content",
+   "layout": "content_diagram",
    "notes": "• Discuss: the book's Example 6.5: two masses over one pulley.\n• Ask: which way does it move? (The heavier side goes down.)\n• Simply: one string, two equations.",
    "body": [
     {
-     "text": "Masses of 2.00 kg and 4.00 kg hang over a light, smooth pulley."
+     "text": "$m_1 = 2.00$ kg and $m_2 = 4.00$ kg hang over a light, smooth pulley."
     },
     {
      "text": "They are released from rest."
@@ -286,16 +286,20 @@
     {
      "text": "Find the acceleration and the tension."
     }
-   ]
+   ],
+   "diagram": "d_atwood"
   },
   {
    "id": "e3b",
    "section": "example",
    "title": "Example 3: solution",
    "minutes": 4,
-   "layout": "content",
+   "layout": "content_diagram",
    "notes": "• Discuss: take up as positive for m₁ and down as positive for m₂; the book uses g = 9.8.\n• Ask: is T between the two weights? (Yes.)\n• Simply: difference over total.",
    "body": [
+    {
+     "text": "Positive: up for $m_1$, down for $m_2$."
+    },
     {
      "eq": "T - m_1g = m_1a, \\quad m_2g - T = m_2a"
     },
@@ -307,7 +311,8 @@
      "eq": "T = m_1(g + a) = 26.1\\;\\mathrm{N}",
      "answer": true
     }
-   ]
+   ],
+   "diagram": "d_atwood"
   },
   {
    "id": "y01",
@@ -359,7 +364,7 @@
      "text": "Equilibrium: both sums zero."
     },
     {
-     "text": "Scale reading = $m(g + a)$."
+     "text": "Scale reading = $m(g + a)$, $a$ positive upward."
     },
     {
      "text": "Connected objects: one tension, one acceleration."
@@ -471,6 +476,17 @@
    "kind": "concept:table_pulley",
    "caption": "A block on a smooth table tied over a pulley to a hanging block.",
    "params": {}
+  },
+  {
+   "id": "d_atwood",
+   "kind": "concept:atwood",
+   "caption": "An Atwood machine: two masses over one pulley; the arrows mark the positive direction for each.",
+   "params": {
+    "arrows": [
+     "$+$",
+     "$+$"
+    ]
+   }
   }
  ],
  "references": [

@@ -101,7 +101,7 @@
    "notes": "• Discuss: shape matters: streamlined bodies have small C.\n• Ask: why do cyclists crouch? (Less area, smaller C.)\n• Simply: smooth shapes slip through.",
    "body": [
     {
-     "text": "Typical $C$: about 0.3 for a sports car, 1.0 for a skydiver spread out.",
+     "text": "Typical $C$: about 0.3 for a car, 1.0 for a skydiver spread out.",
      "claim": "c_coef"
     },
     {
@@ -144,7 +144,7 @@
    "notes": "• Discuss: for tiny slow objects drag grows with v, not v².\n• Ask: which falls faster in syrup, a big or small bead? (Big.)\n• Simply: slow and small: drag ∝ v.",
    "body": [
     {
-     "eq": "F_s = 6\\pi r\\eta v"
+     "eq": "F_{St} = 6\\pi r\\eta v"
     },
     {
      "text": "$r$: radius of a sphere; $\\eta$: viscosity of the fluid.",
@@ -185,7 +185,7 @@
      "eq": "2mg = 2(85)(9.80) = 1666\\;\\mathrm{N}"
     },
     {
-     "eq": "\\rho C A = (1.21)(1.0)(0.70) = 0.847"
+     "eq": "\\rho C A = (1.21)(1.0)(0.70) = 0.847\\;\\mathrm{kg/m}"
     },
     {
      "eq": "v_T = \\sqrt{\\frac{1666}{0.847}} = 44\\;\\mathrm{m/s}",
@@ -218,13 +218,13 @@
    "title": "Example 2: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: b/m is 0.139 s⁻¹ to three figures; the distance uses that value.\n• Ask: why ln? (The speed decays exponentially.)\n• Simply: v = v₀e^(−bt/m).",
+   "notes": "• Discuss: b/m is about 0.14 s⁻¹; keep 0.139 for the distance. Adding up v dt for all time gives x_max = v₀/(b/m).\n• Ask: why ln? (The speed decays exponentially.)\n• Simply: v = v₀e^(−bt/m).",
    "body": [
     {
      "eq": "v = v_0 e^{-bt/m}"
     },
     {
-     "eq": "\\frac{b}{m} = \\frac{\\ln(4.0/1.0)}{10} = 0.14\\;\\mathrm{s^{-1}}",
+     "eq": "\\frac{b}{m} = \\frac{\\ln(4.0/1.0)}{10} = 0.139\\;\\mathrm{s^{-1}}",
      "answer": true
     },
     {
@@ -278,7 +278,7 @@
      "text": "Terminal speed: $v_T = \\sqrt{2mg/(\\rho C A)}$."
     },
     {
-     "text": "Small, slow objects: $F_s = 6\\pi r\\eta v$."
+     "text": "Small, slow objects: $F_{St} = 6\\pi r\\eta v$."
     }
    ]
   },

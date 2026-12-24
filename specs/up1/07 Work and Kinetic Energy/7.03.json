@@ -1,0 +1,361 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 7,
+ "tag": "Section 7.3",
+ "title": "Kinetic Energy",
+ "minutes": 29,
+ "outcomes": [
+  "Calculate the kinetic energy of a particle given its mass and its velocity or momentum.",
+  "Evaluate the kinetic energy of a body, relative to different frames of reference."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Kinetic Energy",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: anything moving has energy because it moves.\n• Ask: what has more energy of motion: a rolling marble or a rolling truck at the same speed? (The truck.)\n• Simply: energy of motion."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: kinetic energy depends on mass and speed.\n• Ask: can kinetic energy be negative? (No.)\n• Simply: ½mv².",
+   "body": [
+    {
+     "text": "Find kinetic energy from mass and speed."
+    },
+    {
+     "text": "Find it from momentum."
+    },
+    {
+     "text": "See that it depends on who is watching."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Kinetic energy",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: half the mass times the speed squared.\n• Ask: double the speed: how much more energy? (Four times.)\n• Simply: ½mv².",
+   "body": [
+    {
+     "eq": "K = \\tfrac{1}{2}mv^2"
+    },
+    {
+     "text": "Unit: kg·m²/s² = J, the same as work.",
+     "claim": "c_ke"
+    },
+    {
+     "text": "It depends on speed, not direction, and is never negative.",
+     "claim": "c_ke"
+    },
+    {
+     "text": "For many particles, add each one's $\\tfrac{1}{2}mv^2$.",
+     "claim": "c_ke"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "From momentum",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: momentum p = mv, so K can be written with p.\n• Ask: same momentum, which has more K: light or heavy? (Light.)\n• Simply: p²/2m.",
+   "body": [
+    {
+     "eq": "p = mv \\;\\Rightarrow\\; K = \\frac{p^2}{2m}"
+    },
+    {
+     "text": "Useful when the momentum is known.",
+     "claim": "c_p"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "It depends on the frame",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: speed depends on who measures it, so K does too.\n• Ask: your K sitting in a moving bus, seen by the driver? (Zero.)\n• Simply: measure speed first, then K.",
+   "body": [
+    {
+     "text": "Kinetic energy is measured relative to a chosen frame.",
+     "claim": "c_frame"
+    },
+    {
+     "text": "Use the speed in that frame.",
+     "claim": "c_frame"
+    },
+    {
+     "text": "Names: translational, rotational, thermal; all are $\\tfrac{1}{2}mv^2$ of the parts.",
+     "claim": "c_kinds"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: three moving things",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's first example: tiny to enormous.\n• Ask: which do you guess is largest? (The asteroid, by far.)\n• Simply: ½mv², or rearrange.",
+   "body": [
+    {
+     "text": "(a) An 80 kg athlete runs at 10 m/s. Find $K$."
+    },
+    {
+     "text": "(b) An asteroid at 22 km/s had $K = 4.2 \\times 10^{23}$ J. Find its mass."
+    },
+    {
+     "text": "(c) A neutron, $m = 1.68 \\times 10^{-27}$ kg, moves at 2.2 km/s. Find $K$."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: change km/s to m/s first.\n• Ask: why such a big mass in (b)? (A mountain-sized rock.)\n• Simply: ½mv²; m = 2K/v².",
+   "body": [
+    {
+     "eq": "(a)\\;\\; K = \\tfrac{1}{2}(80)(10)^2 = 4.0\\;\\mathrm{kJ}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; m = \\frac{2K}{v^2} = \\frac{2(4.2 \\times 10^{23})}{(2.2 \\times 10^{4})^2} = 1.7 \\times 10^{15}\\;\\mathrm{kg}",
+     "answer": true
+    },
+    {
+     "eq": "(c)\\;\\; K = \\tfrac{1}{2}(1.68 \\times 10^{-27})(2.2 \\times 10^{3})^2 = 4.1 \\times 10^{-21}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: walking on a train",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's second example.\n• Ask: relative to whom? (That decides the speed.)\n• Simply: speed in the frame, then ½mv².",
+   "body": [
+    {
+     "text": "A 75.0 kg person walks at 1.50 m/s along a train moving at 15.0 m/s."
+    },
+    {
+     "text": "Find $K$ relative to (a) the train, (b) the tracks, (c) the walker."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book prints 11.50 m/s in (a): a slip; 1.50 m/s gives its 84.4 J.\n• Ask: which way is the walker going in (b)? (Either: we do both.)\n• Simply: add or subtract the speeds.",
+   "body": [
+    {
+     "eq": "(a)\\;\\; K = \\tfrac{1}{2}(75.0)(1.50)^2 = 84.4\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "text": "(b) Speed over the tracks: 15.0 ± 1.50, so 16.5 or 13.5 m/s."
+    },
+    {
+     "eq": "K = 10.2\\;\\mathrm{kJ}, \\quad K = 6.83\\;\\mathrm{kJ}",
+     "answer": true
+    },
+    {
+     "text": "(c) Relative to the walker: $K = 0$."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a basketball pass",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's third example, part (a).\n• Ask: which speed? (The horizontal one: distance over time.)\n• Simply: v = d/t, then ½mv².",
+   "body": [
+    {
+     "text": "A 624 g basketball is passed 15 m across the court in 2 s."
+    },
+    {
+     "text": "Find its horizontal kinetic energy."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: grams to kilograms first.\n• Ask: is the energy of its air molecules' random motion bigger? (Yes, far bigger, says the book.)\n• Simply: v = d/t.",
+   "body": [
+    {
+     "eq": "v = \\frac{15}{2} = 7.5\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "K = \\tfrac{1}{2}(0.624)(7.5)^2 = 17.5\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the work-energy theorem links work and kinetic energy.\n• Ask: what unit is K? (Joules.)\n• Simply: ½mv².",
+   "body": [
+    {
+     "text": "$K = \\tfrac{1}{2}mv^2 = p^2/2m$, never negative."
+    },
+    {
+     "text": "Same unit as work: the joule."
+    },
+    {
+     "text": "It depends on the frame used to measure speed."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's athlete, asteroid, neutron, train walker and basketball.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_ke",
+   "text": "Kinetic energy is K = (1/2) m v^2, in joules, never negative; for a system it is the sum over particles.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_p",
+   "text": "With momentum p = m v, K = p^2 / (2 m).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_frame",
+   "text": "Kinetic energy depends on the frame of reference.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_kinds",
+   "text": "Translational, rotational, internal and thermal kinetic energy are all the same physical quantity.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 7.3, kinetic energy",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/07%3A_Work_and_Kinetic_Energy/7.03%3A_Kinetic_Energy",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

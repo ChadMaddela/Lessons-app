@@ -14,11 +14,14 @@ G = data(6)["g"]
 
 
 def skier() -> dict:
-    """The book's Example 1 here: 62 kg skier at constant velocity on a 25 deg slope, friction 45.0 N."""
+    """The book's Example 1 here: 62 kg skier on a 25 deg slope, friction 45.0 N. The book also says 'constant
+    velocity', which would need f = m g sin(theta) (mu_k = tan theta); with 45.0 N she speeds up instead."""
     s = data(6)["skier_mu"]
     c = math.cos(math.radians(s["deg"]))
+    sn = math.sin(math.radians(s["deg"]))
     N = s["m"] * G * c
-    return {"m": g(s["m"]), "deg": g(s["deg"]), "f": sf(s["f"], 3), "g": sf(G, 3), "cos": sf(c, 3), "N": sf(N, 3),
+    return {"fsteady": sf(s["m"] * G * sn, 3), "gs": sf(G * sn, 3), "fm": sf(s["f"] / s["m"], 2),
+            "acc": sf(G * sn - s["f"] / s["m"], 2),"m": g(s["m"]), "deg": g(s["deg"]), "f": sf(s["f"], 3), "g": sf(G, 3), "cos": sf(c, 3), "N": sf(N, 3),
             "mu": sf(s["f"] / N, 2), "tan": sf(math.tan(math.radians(s["deg"])), 3)}
 
 
@@ -80,16 +83,17 @@ def spec() -> dict:
                "friction than a narrow one, same car? (About the same.)", "true contact grows with N."),
               [T("Only tiny high spots of the surfaces actually touch.", "c_area"),
                T("Pressing harder makes more of them touch, so friction grows with $N$.", "c_area"),
-               T("The work done by friction turns into heat.", "c_area")]),
+               T("So a wide tyre and a narrow one grip about the same.", "c_area")]),
 
-        slide("e1a", "example", "Example 1: a skier at steady speed", 2,
-              ("the book's first example here.", "steady speed: what is the net force? (Zero.)", "balanced along "
-               "the slope."),
-              [T(f"A {sk['m']} kg skier slides at constant velocity down a {sk['deg']}° slope."),
+        slide("e1a", "example", "Example 1: a skier on a slope", 2,
+              ("the book's first example here.", "what does friction depend on? (N, not the weight.)", "f over N."),
+              [T(f"A {sk['m']} kg skier slides down a {sk['deg']}° slope."),
                T(f"Friction on the skier is {sk['f']} N."),
                T("Find the coefficient of kinetic friction.")], diagram="d_ski"),
         slide("e1b", "example", "Example 1: solution", 3,
-              ("a little below the book's table value for waxed wood on snow.", "why use N and not the weight? "
+              (f"the book also says 'constant velocity', which would need f = {sk['fsteady']} N (μ_k = tan "
+               f"{sk['deg']}° = {sk['tan']}); with {sk['f']} N she speeds up at {sk['gs']} − {sk['fm']} = "
+               f"{sk['acc']} m/s².", "why use N and not the weight? "
                "(Only the part of the weight into the slope presses on it.)", "f over N."),
               [EQ("N = mg\\cos\\theta"),
                EQ(f"N = ({sk['m']})({sk['g']})({sk['cos']}) = {sk['N']}\\;\\mathrm{{N}}"),
@@ -103,13 +107,13 @@ def spec() -> dict:
                T(f"The truck speeds up at (a) {tr['a1']} m/s² and (b) {tr['a2']} m/s²."),
                T("Find the friction on the crate in each case.")]),
         slide("e2b", "example", "Example 2: solution", 4,
-              (f"in (b) the crate slides back relative to the truck at {tr['rel']} m/s².", "what force speeds up the "
+              (f"in (b) the crate slides back at {tr['rel'].lstrip('-')} m/s² relative to the truck.", "what force speeds up the "
                "crate? (Friction from the bed.)", "needed versus available."),
               [EQ(f"f_s(\\mathrm{{max}}) = ({tr['mus']})({tr['N']}) = {tr['fmax']}\\;\\mathrm{{N}}"),
                EQ(f"(a)\\;\\; \\mathrm{{need}}\\; ma = {tr['n1']}\\;\\mathrm{{N}}: \\; f_s = {tr['n1']}\\;\\mathrm{{N}}",
                   answer=True),
-               EQ(f"(b)\\;\\; \\mathrm{{need}}\\; {tr['n2']}\\;\\mathrm{{N}} > {tr['fmax']}: \\; f_k = {tr['fk']}\\;"
-                  "\\mathrm{N}", answer=True),
+               EQ(f"(b)\\;\\; \\mathrm{{need}}\\; {tr['n2']}\\;\\mathrm{{N}} > {tr['fmax']}\\;\\mathrm{{N}}"),
+               EQ(f"f_k = ({tr['muk']})({tr['N']}) = {tr['fk']}\\;\\mathrm{{N}}", answer=True),
                T(f"In (b) the crate's acceleration is {tr['ac']} m/s².")]),
 
         slide("e3a", "example", "Example 3: a snowboarder", 2,
@@ -126,14 +130,14 @@ def spec() -> dict:
         slide("y01", "example", "Your turn: a gentler slope", 2,
               (f"the book's exercise; we keep μ_k = {sb['mu']}.", "will it speed up? (Check the sign.)",
                "same formula."),
-              [T(f"The same snowboarder now rides a {sb['deg2']}° slope."),
+              [T(f"The same snowboarder, already moving, rides onto a {sb['deg2']}° slope."),
                T("Find the acceleration.")]),
         slide("y02", "example", "Your turn: answer", 2,
               (f"below about {sb['crit']}° (where tan θ = μ_k) the board slows down.", "what does the minus sign mean? "
                "(Slowing down.)", "negative means slowing."),
               [EQ(f"a = ({sb['g']})(\\sin {sb['deg2']}^\\circ - {sb['mu']}\\cos {sb['deg2']}^\\circ) = {sb['a2']}\\;"
                   "\\mathrm{m/s^2}", answer=True),
-               T(f"The snowboarder slows down by {sb['a2m']} m/s² each second.")]),
+               T(f"Its speed drops by {sb['a2m']} m/s each second.")]),
 
         slide("z01", "close", "Summary", 2,
               ("next: centripetal force.", "what does μ_k = tan θ need? (Steady sliding.)", "slopes and limits."),
@@ -164,4 +168,4 @@ def spec() -> dict:
                    drawing("d_ski", "incline", "The skier: weight, normal force and friction.",
                            theta=float(data(6)["skier_mu"]["deg"]),
                            forces=[["$\\vec{w}$", "weight", 1.0, "red"], ["$\\vec{N}$", "normal", 0.9, "blue"],
-                                   ["$\\vec{f}$", "up", 0.4, "grey"]])])
+                                   ["$\\vec{f}$", "up", 0.15, "grey"]])])

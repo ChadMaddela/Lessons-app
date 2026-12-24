@@ -249,5 +249,28 @@ def spring_block(box: d.Box, stem: Path, stretch: float = 0.0) -> tuple[Path, Pa
     return cv.save(stem)
 
 
+def atwood(box: d.Box, stem: Path, left: str = "$m_1$", right: str = "$m_2$",
+           arrows: list | None = None) -> tuple[Path, Path]:
+    """Two blocks hung over one pulley from a ceiling; the right block is drawn lower (heavier). `arrows` =
+    [left label, right label] marks the positive direction for each: up on the left, down on the right."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(w / 2, h - 0.4))
+    hatch(cv, (-1.0, 0), (1.0, 0), (0, 1))
+    r = 0.55
+    pc = (0, -0.75)
+    cv.line((0, 0), pc, d.INK, 1.2, z=3)
+    cv.ax.add_patch(Circle(pc, r, facecolor="white", edgecolor=c(d.INK), lw=1.5, zorder=4))
+    ly, ry = -2.2, -3.0
+    for x, y, name in ((-r, ly, left), (r, ry, right)):
+        cv.line((x, pc[1]), (x, y + 0.35), d.INK, 1.2, z=3)
+        _box(cv, (x, y), 0.75, 0.7, name)
+    if arrows:
+        _arrow(cv, (-r - 0.75, ly - 0.35), (-r - 0.75, ly + 0.45), d.GRAPHITE, lw=1.1, style=THIN)
+        cv.label((-r - 0.95, ly + 0.05), arrows[0], SMALL, d.GRAPHITE, ha="right")
+        _arrow(cv, (r + 0.75, ry + 0.4), (r + 0.75, ry - 0.4), d.GRAPHITE, lw=1.1, style=THIN)
+        cv.label((r + 0.95, ry), arrows[1], SMALL, d.GRAPHITE, ha="left")
+    return cv.save(stem)
+
+
 DRAWERS = {"fbd": fbd, "incline": incline, "contact": contact, "table_pulley": table_pulley,
-           "tightrope": tightrope, "spring_block": spring_block, "fbd_pair": fbd_pair}
+           "tightrope": tightrope, "spring_block": spring_block, "fbd_pair": fbd_pair, "atwood": atwood}

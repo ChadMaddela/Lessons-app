@@ -151,7 +151,7 @@
      "claim": "c_area"
     },
     {
-     "text": "The work done by friction turns into heat.",
+     "text": "So a wide tyre and a narrow one grip about the same.",
      "claim": "c_area"
     }
    ]
@@ -159,13 +159,13 @@
   {
    "id": "e1a",
    "section": "example",
-   "title": "Example 1: a skier at steady speed",
+   "title": "Example 1: a skier on a slope",
    "minutes": 2,
    "layout": "content_diagram",
-   "notes": "• Discuss: the book's first example here.\n• Ask: steady speed: what is the net force? (Zero.)\n• Simply: balanced along the slope.",
+   "notes": "• Discuss: the book's first example here.\n• Ask: what does friction depend on? (N, not the weight.)\n• Simply: f over N.",
    "body": [
     {
-     "text": "A 62 kg skier slides at constant velocity down a 25° slope."
+     "text": "A 62 kg skier slides down a 25° slope."
     },
     {
      "text": "Friction on the skier is 45.0 N."
@@ -182,7 +182,7 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: a little below the book's table value for waxed wood on snow.\n• Ask: why use N and not the weight? (Only the part of the weight into the slope presses on it.)\n• Simply: f over N.",
+   "notes": "• Discuss: the book also says 'constant velocity', which would need f = 257 N (μ_k = tan 25° = 0.466); with 45.0 N she speeds up at 4.14 − 0.73 = 3.4 m/s².\n• Ask: why use N and not the weight? (Only the part of the weight into the slope presses on it.)\n• Simply: f over N.",
    "body": [
     {
      "eq": "N = mg\\cos\\theta"
@@ -222,7 +222,7 @@
    "title": "Example 2: solution",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: in (b) the crate slides back relative to the truck at -2.06 m/s².\n• Ask: what force speeds up the crate? (Friction from the bed.)\n• Simply: needed versus available.",
+   "notes": "• Discuss: in (b) the crate slides back at 2.06 m/s² relative to the truck.\n• Ask: what force speeds up the crate? (Friction from the bed.)\n• Simply: needed versus available.",
    "body": [
     {
      "eq": "f_s(\\mathrm{max}) = (0.400)(490) = 196\\;\\mathrm{N}"
@@ -232,7 +232,10 @@
      "answer": true
     },
     {
-     "eq": "(b)\\;\\; \\mathrm{need}\\; 250\\;\\mathrm{N} > 196: \\; f_k = 147\\;\\mathrm{N}",
+     "eq": "(b)\\;\\; \\mathrm{need}\\; 250\\;\\mathrm{N} > 196\\;\\mathrm{N}"
+    },
+    {
+     "eq": "f_k = (0.300)(490) = 147\\;\\mathrm{N}",
      "answer": true
     },
     {
@@ -285,7 +288,7 @@
    "notes": "• Discuss: the book's exercise; we keep μ_k = 0.20.\n• Ask: will it speed up? (Check the sign.)\n• Simply: same formula.",
    "body": [
     {
-     "text": "The same snowboarder now rides a 10.0° slope."
+     "text": "The same snowboarder, already moving, rides onto a 10.0° slope."
     },
     {
      "text": "Find the acceleration."
@@ -305,7 +308,7 @@
      "answer": true
     },
     {
-     "text": "The snowboarder slows down by 0.23 m/s² each second."
+     "text": "Its speed drops by 0.23 m/s each second."
     }
    ]
   },
@@ -423,7 +426,7 @@
      [
       "$\\vec{f}$",
       "up",
-      0.4,
+      0.15,
       "grey"
      ]
     ]
