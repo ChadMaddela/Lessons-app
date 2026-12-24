@@ -104,11 +104,11 @@ def spec() -> dict:
               ("released from rest at +A: φ = 0. Started at 0 moving right: the curve shifts.", "which curve starts "
                "at x = 0? (The blue one.)", "φ slides the curve along t."),
               [T("$\\phi$ moves the whole curve left or right.", "c_xt"),
-               T("Released from rest at $x = +A$: $\\phi = 0$.", "c_xt"),
-               T("Starts at $x = 0$ moving to $+x$: $\\phi = -\\pi/2$.", "c_xt")], diagram="d_shift"),
+               T("From rest at $+A$: $\\phi = 0$.", "c_xt"),
+               T("From 0, moving to $+x$: $\\phi = -\\pi/2$.", "c_xt")], diagram="d_shift"),
         slide("k05", "concepts", "Velocity and acceleration", 3,
               ("take the slope of x to get v, and the slope of v to get a.", "where is a largest? (At the ends, "
-               "x = ±A.)", "v leads, a is opposite to x."),
+               "x = ±A.)", "v is largest where x is zero; a is opposite to x."),
               [EQ("v(t) = -A\\omega\\sin(\\omega t + \\phi)"),
                EQ("a(t) = -A\\omega^2\\cos(\\omega t + \\phi)"),
                T("Largest: $v_{\\max} = A\\omega$, $a_{\\max} = A\\omega^2$.", "c_va"),
@@ -120,7 +120,7 @@ def spec() -> dict:
               [EQ("ma = -kx \\;\\Rightarrow\\; -m\\omega^2 x = -kx"),
                EQ("\\omega = \\sqrt{\\frac{k}{m}}, \\quad T = 2\\pi\\sqrt{\\frac{m}{k}}, \\quad "
                   "f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}"),
-               T("A stiffer spring is faster; a heavier block is slower.", "c_omega")]),
+               T("Stiffer spring: higher frequency. Heavier block: lower.", "c_omega")]),
 
         slide("e2a", "example", "Example 2: a block on a spring", 2,
               ("the book's example; it starts from rest at +A, so φ = 0.", "what is the phase shift? (0.)",
@@ -141,6 +141,7 @@ def spec() -> dict:
               [EQ(f"v_{{\\max}} = A\\omega = ({bl['A']})({bl['w']}) = {bl['vmax']}\\;\\mathrm{{m/s}}", answer=True),
                EQ(f"a_{{\\max}} = A\\omega^2 = ({bl['A']})({bl['w']})^2 = {bl['amax']}\\;\\mathrm{{m/s}}^2",
                   answer=True),
+               T("With $t$ in seconds:"),
                EQ(f"x = ({bl['A']}\\;\\mathrm{{m}})\\cos({bl['w']}t)"),
                EQ(f"v = -({bl['vmax']}\\;\\mathrm{{m/s}})\\sin({bl['w']}t)"),
                EQ(f"a = -({bl['amax']}\\;\\mathrm{{m/s}}^2)\\cos({bl['w']}t)")]),
@@ -149,7 +150,7 @@ def spec() -> dict:
               ("hang a block: the spring stretches until kΔL = mg. That is the new equilibrium.", "does gravity change "
                "the period? (No: it only moves the centre.)", "gravity shifts the centre, not T."),
               [T("At rest: $k\\Delta L = mg$, so $\\Delta L = mg/k$.", "c_vert"),
-               T("Measure $y$ from this new equilibrium.", "c_vert"),
+               T("Measure $y$ from this new equilibrium (down is +).", "c_vert"),
                T("Then $F_{\\mathrm{net}} = -ky$: the same SHM, same $T$.", "c_vert")], diagram="d_vert"),
 
         slide("y01", "example", "Your turn: hang the block", 2,

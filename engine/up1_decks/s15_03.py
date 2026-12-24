@@ -38,9 +38,9 @@ def curves() -> dict:
     xs = [-1 + 2 * i / N for i in range(N + 1)]
     xe = 0.5
     ue = xe ** 2
-    energy = {"curves": [["$U$", xs, [x * x for x in xs], "red", 8, "left"],
+    energy = {"curves": [["", xs, [x * x for x in xs], "red"],
                          ["$E$", [-1.0, 1.0], [1.0, 1.0], "blue", 1, "left"]],
-              "dashed": [[xe, 0, xe, 1.0]], "xt": [[-1, "$-A$"], [xe, "$x$"], [1, "$A$"]],
+              "dashed": [[xe, 0, xe, 1.0]], "xt": [[-1, "$-A$"], [0, "$0$"], [xe, "$x$"], [1, "$A$"]],
               "texts": [[xe, ue / 2, "$U$", "red", "left"], [xe, (1 + ue) / 2, "$K$", "grey", "left"]]}
     sx = [-2.1 + 4.2 * i / N for i in range(N + 1)]
     stab = {"curves": [["", sx, [x ** 3 - 3 * x for x in sx], "red"]],
@@ -93,7 +93,7 @@ def spec() -> dict:
                T("(a) Find its total energy."),
                T(f"(b) Find $U$, $K$ and its speed at $x$ = {b['x']} m.")], diagram="d_spring"),
         slide("e1b", "example", "Example: solution", 4,
-              (f"check with the formula: same speed. v_max is {b['vmax']} m/s.", "is the speed at x below v_max? "
+              (f"check: ½mv² = K gives the same v. v_max is {b['vmax']} m/s.", "is the speed at x below v_max? "
                "(Yes.)", "E = ½kA²; K = E − U."),
               [EQ(f"E = \\tfrac{{1}}{{2}}kA^2 = \\tfrac{{1}}{{2}}({b['k']})({b['A']})^2 = {b['E']}\\;\\mathrm{{J}}",
                   answer=True),
@@ -133,7 +133,7 @@ def spec() -> dict:
 
         slide("z01", "close", "Summary", 2,
               ("next: SHM seen as the shadow of circular motion.", "a ruler snaps back harder than a loose spring: "
-               "why? (Larger k stores more energy.)", "E = ½kA²."),
+               "why? (Same stretch, larger k: more force and more stored energy.)", "E = ½kA²."),
               [T("$E = \\tfrac{1}{2}kx^2 + \\tfrac{1}{2}mv^2 = \\tfrac{1}{2}kA^2$."),
                T("Energy swaps between $U$ and $K$; the sum stays."),
                T("$F = -dU/dx$: valleys are stable, hilltops unstable.")], layout="summary"),

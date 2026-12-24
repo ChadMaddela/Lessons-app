@@ -71,7 +71,7 @@
    "notes": "• Discuss: the peg goes round at a steady ω; light from above throws its shadow on the x axis.\n• Ask: where is the shadow when the peg is at the top? (At x = 0.)\n• Simply: shadow position = A cos ωt.",
    "body": [
     {
-     "text": "A peg on the rim of a disk, radius $A$, turns at a steady ω.",
+     "text": "A peg on the rim of a disk, radius $A$, turns counterclockwise at a steady ω.",
      "claim": "c_peg"
     },
     {
@@ -97,7 +97,7 @@
    "notes": "• Discuss: the peg's velocity is tangent to the circle, size Aω. The shadow keeps only its x part.\n• Ask: where is the shadow fastest? (At x = 0, when the peg is at the top or bottom.)\n• Simply: v = −Aω sin ωt.",
    "body": [
     {
-     "text": "The peg moves at $v_{\\max} = A\\omega$, along the tangent.",
+     "text": "The peg moves at speed $A\\omega$, along the tangent.",
      "claim": "c_vel"
     },
     {
@@ -105,7 +105,7 @@
      "claim": "c_vel"
     },
     {
-     "eq": "v(t) = -v_{\\max}\\sin\\omega t = -A\\omega\\sin\\omega t"
+     "eq": "v(t) = -A\\omega\\sin\\omega t, \\quad v_{\\max} = A\\omega"
     }
    ],
    "diagram": "d_v"
@@ -119,7 +119,7 @@
    "notes": "• Discuss: the peg's acceleration is centripetal: toward the centre, size Aω².\n• Ask: which way does the shadow accelerate when x > 0? (Toward −x.)\n• Simply: a = −ω²x: the SHM rule.",
    "body": [
     {
-     "text": "The peg accelerates toward the centre: $a_{\\max} = A\\omega^2$.",
+     "text": "The peg accelerates toward the centre at $A\\omega^2$.",
      "claim": "c_acc"
     },
     {
@@ -141,13 +141,13 @@
    "notes": "• Discuss: our example; the peg starts on the +x axis.\n• Ask: how many radians in one turn? (2π.)\n• Simply: ω from the turns per second.",
    "body": [
     {
-     "text": "A peg is 0.10 m from the centre of a disk turning at 2.0 rev/s."
+     "text": "A peg is 0.10 m from the centre of a disk turning counterclockwise at 2.0 rev/s."
     },
     {
      "text": "It starts on the $+x$ axis."
     },
     {
-     "text": "Find ω, the shadow's $v_{\\max}$ and $a_{\\max}$,"
+     "text": "Find ω and the shadow's top speed and acceleration,"
     },
     {
      "text": "and the shadow's position at $t$ = 0.10 s."
@@ -164,19 +164,19 @@
    "notes": "• Discuss: the angle ωt is in radians: set the calculator to radians.\n• Ask: is x at that time positive? (Yes: the peg is still in the first quarter turn.)\n• Simply: ω = 2πf, then A, Aω, Aω².",
    "body": [
     {
-     "eq": "\\omega = 2\\pi f = 2\\pi(2.0) = 12.6\\;\\mathrm{rad/s}",
+     "eq": "\\omega = 2\\pi f = 2\\pi(2.0) = 12.57\\;\\mathrm{rad/s}",
      "answer": true
     },
     {
-     "eq": "v_{\\max} = A\\omega = (0.10)(12.6) = 1.26\\;\\mathrm{m/s}",
+     "eq": "v_{\\max} = A\\omega = (0.10)(12.57) = 1.26\\;\\mathrm{m/s}",
      "answer": true
     },
     {
-     "eq": "a_{\\max} = A\\omega^2 = (0.10)(12.6)^2 = 15.8\\;\\mathrm{m/s}^2",
+     "eq": "a_{\\max} = A\\omega^2 = (0.10)(12.57)^2 = 15.8\\;\\mathrm{m/s}^2",
      "answer": true
     },
     {
-     "eq": "x = (0.10)\\cos(1.26) = (0.10)(0.309) = 0.0309\\;\\mathrm{m}",
+     "eq": "x = (0.10)\\cos(1.257) = (0.10)(0.309) = 0.0309\\;\\mathrm{m}",
      "answer": true
     }
    ]
@@ -211,6 +211,9 @@
     {
      "eq": "T = \\frac{1}{f} = 0.50\\;\\mathrm{s}, \\quad t = \\frac{T}{4} = 0.125\\;\\mathrm{s}",
      "answer": true
+    },
+    {
+     "eq": "\\omega t = \\frac{2\\pi}{T}\\cdot\\frac{T}{4} = \\frac{\\pi}{2}"
     },
     {
      "eq": "v = -A\\omega\\sin\\frac{\\pi}{2} = -1.26\\;\\mathrm{m/s}",
@@ -290,7 +293,7 @@
    "caption": "The peg's velocity and the shadow's velocity.",
    "params": {
     "show": "v",
-    "vec": "$v_{\\max}$",
+    "vec": "$A\\omega$",
     "comp": "$v$"
    }
   },
@@ -300,7 +303,7 @@
    "caption": "The peg's centripetal acceleration and the shadow's acceleration.",
    "params": {
     "show": "a",
-    "vec": "$a_{\\max}$",
+    "vec": "$A\\omega^2$",
     "comp": "$a$"
    }
   }

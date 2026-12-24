@@ -24,8 +24,8 @@ def peg() -> dict:
     T_ = 1 / f
     v0 = -A * w * math.sin(w * T_ / 4)
     assert abs(A * math.cos(w * T_ / 4)) < 1e-15 and abs(v0 + A * w) < 1e-12
-    return {"A": sf(A, 2), "f": sf(f, 2), "t": sf(t, 2), "w": sf(w, 3), "vmax": sf(A * w, 3),
-            "amax": sf(A * w * w, 3), "ph": sf(ph, 3), "cos": sf(math.cos(ph), 3), "x": sf(A * math.cos(ph), 3),
+    return {"A": sf(A, 2), "f": sf(f, 2), "t": sf(t, 2), "w": sf(w, 4), "vmax": sf(A * w, 3),
+            "amax": sf(A * w * w, 3), "ph": sf(ph, 4), "cos": sf(math.cos(ph), 3), "x": sf(A * math.cos(ph), 3),
             "T": sf(T_, 2), "t0": sf(T_ / 4, 3)}
 
 
@@ -44,29 +44,29 @@ def spec() -> dict:
         slide("k01", "concepts", "A peg and its shadow", 3,
               ("the peg goes round at a steady ω; light from above throws its shadow on the x axis.",
                "where is the shadow when the peg is at the top? (At x = 0.)", "shadow position = A cos ωt."),
-              [T("A peg on the rim of a disk, radius $A$, turns at a steady ω.", "c_peg"),
+              [T("A peg on the rim of a disk, radius $A$, turns counterclockwise at a steady ω.", "c_peg"),
                T("Its angle grows as θ = ω$t$.", "c_peg"),
                T("Its shadow on the $x$ axis:", "c_peg"),
                EQ("x(t) = A\\cos\\omega t")], diagram="d_x"),
         slide("k02", "concepts", "The shadow's velocity", 3,
               ("the peg's velocity is tangent to the circle, size Aω. The shadow keeps only its x part.",
                "where is the shadow fastest? (At x = 0, when the peg is at the top or bottom.)", "v = −Aω sin ωt."),
-              [T("The peg moves at $v_{\\max} = A\\omega$, along the tangent.", "c_vel"),
+              [T("The peg moves at speed $A\\omega$, along the tangent.", "c_vel"),
                T("The shadow moves with the $x$ part of that velocity:", "c_vel"),
-               EQ("v(t) = -v_{\\max}\\sin\\omega t = -A\\omega\\sin\\omega t")], diagram="d_v"),
+               EQ("v(t) = -A\\omega\\sin\\omega t, \\quad v_{\\max} = A\\omega")], diagram="d_v"),
         slide("k03", "concepts", "The shadow's acceleration", 3,
               ("the peg's acceleration is centripetal: toward the centre, size Aω².", "which way does the shadow "
                "accelerate when x > 0? (Toward −x.)", "a = −ω²x: the SHM rule."),
-              [T("The peg accelerates toward the centre: $a_{\\max} = A\\omega^2$.", "c_acc"),
+              [T("The peg accelerates toward the centre at $A\\omega^2$.", "c_acc"),
                EQ("a(t) = -A\\omega^2\\cos\\omega t = -\\omega^2 x"),
                T("This is SHM: the disk's ω is the oscillator's ω.", "c_acc")], diagram="d_a"),
 
         slide("e1a", "example", "Example: a peg on a disk", 2,
               ("our example; the peg starts on the +x axis.", "how many radians in one turn? (2π.)",
                "ω from the turns per second."),
-              [T(f"A peg is {p['A']} m from the centre of a disk turning at {p['f']} rev/s."),
+              [T(f"A peg is {p['A']} m from the centre of a disk turning counterclockwise at {p['f']} rev/s."),
                T("It starts on the $+x$ axis."),
-               T("Find ω, the shadow's $v_{\\max}$ and $a_{\\max}$,"),
+               T("Find ω and the shadow's top speed and acceleration,"),
                T(f"and the shadow's position at $t$ = {p['t']} s.")], diagram="d_x"),
         slide("e1b", "example", "Example: solution", 4,
               ("the angle ωt is in radians: set the calculator to radians.", "is x at that time positive? (Yes: the "
@@ -87,6 +87,7 @@ def spec() -> dict:
                "what is the shadow's acceleration then? (Zero: x = 0.)", "t = T/4; speed = v_max."),
               [EQ(f"T = \\frac{{1}}{{f}} = {p['T']}\\;\\mathrm{{s}}, \\quad t = \\frac{{T}}{{4}} = {p['t0']}\\;"
                   f"\\mathrm{{s}}", answer=True),
+               EQ("\\omega t = \\frac{2\\pi}{T}\\cdot\\frac{T}{4} = \\frac{\\pi}{2}"),
                EQ(f"v = -A\\omega\\sin\\frac{{\\pi}}{{2}} = -{p['vmax']}\\;\\mathrm{{m/s}}", answer=True),
                T(f"It moves toward $-x$ at {p['vmax']} m/s, its top speed.")]),
 
@@ -115,6 +116,6 @@ def spec() -> dict:
                   [drawing("d_x", "peg_shadow", "A peg on a turning disk and its shadow on the x axis.",
                            comp="$x = A\\cos\\omega t$"),
                    drawing("d_v", "peg_shadow", "The peg's velocity and the shadow's velocity.", show="v",
-                           vec="$v_{\\max}$", comp="$v$"),
+                           vec="$A\\omega$", comp="$v$"),
                    drawing("d_a", "peg_shadow", "The peg's centripetal acceleration and the shadow's acceleration.",
-                           show="a", vec="$a_{\\max}$", comp="$a$")])
+                           show="a", vec="$A\\omega^2$", comp="$a$")])

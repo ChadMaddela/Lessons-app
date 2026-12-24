@@ -200,11 +200,11 @@
      "claim": "c_xt"
     },
     {
-     "text": "Released from rest at $x = +A$: $\\phi = 0$.",
+     "text": "From rest at $+A$: $\\phi = 0$.",
      "claim": "c_xt"
     },
     {
-     "text": "Starts at $x = 0$ moving to $+x$: $\\phi = -\\pi/2$.",
+     "text": "From 0, moving to $+x$: $\\phi = -\\pi/2$.",
      "claim": "c_xt"
     }
    ],
@@ -216,7 +216,7 @@
    "title": "Velocity and acceleration",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: take the slope of x to get v, and the slope of v to get a.\n• Ask: where is a largest? (At the ends, x = ±A.)\n• Simply: v leads, a is opposite to x.",
+   "notes": "• Discuss: take the slope of x to get v, and the slope of v to get a.\n• Ask: where is a largest? (At the ends, x = ±A.)\n• Simply: v is largest where x is zero; a is opposite to x.",
    "body": [
     {
      "eq": "v(t) = -A\\omega\\sin(\\omega t + \\phi)"
@@ -254,7 +254,7 @@
      "eq": "\\omega = \\sqrt{\\frac{k}{m}}, \\quad T = 2\\pi\\sqrt{\\frac{m}{k}}, \\quad f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}"
     },
     {
-     "text": "A stiffer spring is faster; a heavier block is slower.",
+     "text": "Stiffer spring: higher frequency. Heavier block: lower.",
      "claim": "c_omega"
     }
    ]
@@ -318,6 +318,9 @@
      "answer": true
     },
     {
+     "text": "With $t$ in seconds:"
+    },
+    {
      "eq": "x = (0.02\\;\\mathrm{m})\\cos(4.00t)"
     },
     {
@@ -341,7 +344,7 @@
      "claim": "c_vert"
     },
     {
-     "text": "Measure $y$ from this new equilibrium.",
+     "text": "Measure $y$ from this new equilibrium (down is +).",
      "claim": "c_vert"
     },
     {

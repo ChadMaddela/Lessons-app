@@ -151,7 +151,7 @@
    "title": "Example: solution",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: check with the formula: same speed. v_max is 0.08 m/s.\n• Ask: is the speed at x below v_max? (Yes.)\n• Simply: E = ½kA²; K = E − U.",
+   "notes": "• Discuss: check: ½mv² = K gives the same v. v_max is 0.08 m/s.\n• Ask: is the speed at x below v_max? (Yes.)\n• Simply: E = ½kA²; K = E − U.",
    "body": [
     {
      "eq": "E = \\tfrac{1}{2}kA^2 = \\tfrac{1}{2}(32.00)(0.02)^2 = 6.40 \\times 10^{-3}\\;\\mathrm{J}",
@@ -264,7 +264,7 @@
    "title": "Summary",
    "minutes": 2,
    "layout": "summary",
-   "notes": "• Discuss: next: SHM seen as the shadow of circular motion.\n• Ask: a ruler snaps back harder than a loose spring: why? (Larger k stores more energy.)\n• Simply: E = ½kA².",
+   "notes": "• Discuss: next: SHM seen as the shadow of circular motion.\n• Ask: a ruler snaps back harder than a loose spring: why? (Same stretch, larger k: more force and more stored energy.)\n• Simply: E = ½kA².",
    "body": [
     {
      "text": "$E = \\tfrac{1}{2}kx^2 + \\tfrac{1}{2}mv^2 = \\tfrac{1}{2}kA^2$."
@@ -337,7 +337,7 @@
    "params": {
     "curves": [
      [
-      "$U$",
+      "",
       [
        -1.0,
        -0.9666666666666667,
@@ -464,9 +464,7 @@
        0.9344444444444442,
        1.0
       ],
-      "red",
-      8,
-      "left"
+      "red"
      ],
      [
       "$E$",
@@ -513,6 +511,10 @@
      [
       -1,
       "$-A$"
+     ],
+     [
+      0,
+      "$0$"
      ],
      [
       0.5,

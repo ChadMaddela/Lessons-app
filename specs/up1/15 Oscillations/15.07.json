@@ -64,6 +64,9 @@
     },
     {
      "text": "Explain resonance and how damping changes it."
+    },
+    {
+     "text": "List the features of a system at resonance."
     }
    ]
   },
@@ -76,11 +79,11 @@
    "notes": "• Discuss: an outside force pushes back and forth at its own ω. After a while the system follows that ω, not its own.\n• Ask: at whose frequency does it end up moving? (The driver's.)\n• Simply: forced: it moves at the driver's ω.",
    "body": [
     {
-     "text": "A periodic force $F_0\\sin\\omega t$ drives the oscillator.",
+     "text": "A periodic force $F_0\\sin\\omega t$ drives it; ω is now the driver's.",
      "claim": "c_forced"
     },
     {
-     "eq": "-kx - b\\frac{dx}{dt} + F_0\\sin\\omega t = m\\frac{d^2x}{dt^2}"
+     "eq": "m\\frac{d^2x}{dt^2} + b\\frac{dx}{dt} + kx = F_0\\sin\\omega t"
     },
     {
      "text": "Once steady, $x = A\\cos(\\omega t + \\phi)$ at the driver's ω.",
@@ -109,10 +112,10 @@
      "claim": "c_amp"
     },
     {
-     "eq": "A_{\\max} = \\frac{F_0}{b\\,\\omega_0}"
+     "eq": "A(\\omega_0) = \\frac{F_0}{b\\,\\omega_0}"
     },
     {
-     "text": "This is resonance.",
+     "text": "Resonance: for light damping this is almost the peak.",
      "claim": "c_amp"
     }
    ]
@@ -172,10 +175,10 @@
    "title": "Example: solution",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: at resonance the motion is 5.0 times the steady-push stretch.\n• Ask: why is (b) so much smaller? (ω is far from ω₀.)\n• Simply: A_max = F₀/(bω₀).",
+   "notes": "• Discuss: at resonance the motion is 5.0 times the steady-push stretch.\n• Ask: why is (b) so much smaller? (ω is far from ω₀.)\n• Simply: A(ω₀) = F₀/(bω₀).",
    "body": [
     {
-     "eq": "\\omega_0 = \\sqrt{\\frac{50}{0.50}} = 10.0\\;\\mathrm{rad/s}, \\quad A_{\\max} = \\frac{2.0}{(1.0)(10.0)} = 0.20\\;\\mathrm{m}",
+     "eq": "\\omega_0 = \\sqrt{\\frac{50}{0.50}} = 10.0\\;\\mathrm{rad/s}, \\quad A(\\omega_0) = \\frac{2.0}{(1.0)(10.0)} = 0.20\\;\\mathrm{m}",
      "answer": true
     },
     {
@@ -194,7 +197,7 @@
    "title": "Your turn: a stronger damper",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: our own question, same oscillator and driver.\n• Ask: more damping: larger or smaller peak? (Smaller.)\n• Simply: A_max = F₀/(bω₀).",
+   "notes": "• Discuss: our own question, same oscillator and driver.\n• Ask: more damping: larger or smaller peak? (Smaller.)\n• Simply: A(ω₀) = F₀/(bω₀).",
    "body": [
     {
      "text": "The damper is changed to $b$ = 2.0 kg/s."
@@ -210,10 +213,10 @@
    "title": "Your turn: answer",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: A_max is inversely proportional to b.\n• Ask: how do engineers keep bridges from resonating? (Add damping.)\n• Simply: bigger b, smaller peak.",
+   "notes": "• Discuss: A(ω₀) is inversely proportional to b.\n• Ask: how do engineers keep bridges from resonating? (Add damping.)\n• Simply: bigger b, smaller peak.",
    "body": [
     {
-     "eq": "A_{\\max} = \\frac{F_0}{b\\,\\omega_0} = \\frac{2.0}{(2.0)(10.0)} = 0.10\\;\\mathrm{m}",
+     "eq": "A(\\omega_0) = \\frac{F_0}{b\\,\\omega_0} = \\frac{2.0}{(2.0)(10.0)} = 0.10\\;\\mathrm{m}",
      "answer": true
     },
     {
@@ -260,7 +263,7 @@
   },
   {
    "id": "c_amp",
-   "text": "The steady-state amplitude is A = F0 / sqrt(m^2 (omega^2 - omega_0^2)^2 + b^2 omega^2); at omega = omega_0 it is F0 / (b omega_0).",
+   "text": "The steady-state amplitude is A = F0 / sqrt(m^2 (omega^2 - omega_0^2)^2 + b^2 omega^2); at omega = omega_0 it is F0 / (b omega_0), close to the peak for light damping.",
    "sources": [
     "up1_section"
    ],
@@ -291,7 +294,7 @@
    "params": {
     "curves": [
      [
-      "small $b$",
+      "$b$",
       [
        0.0,
        0.1,
@@ -703,7 +706,7 @@
       "left"
      ],
      [
-      "",
+      "$2b$",
       [
        0.0,
        0.1,
@@ -1111,11 +1114,11 @@
        0.012883132528016617
       ],
       "blue",
-      0,
+      112,
       "left"
      ],
      [
-      "large $b$",
+      "$4b$",
       [
        0.0,
        0.1,

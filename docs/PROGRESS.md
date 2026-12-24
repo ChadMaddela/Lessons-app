@@ -159,3 +159,6 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   85 tests OK (privacy import test now allows the deck registry's own `importlib` loader); `build_sample.py`
   passes.
 - 2026-12-24: Chapters 5-11 approved by Chad. Building chapter 15 (15.02-15.07).
+- 2026-12-24: Chapter 15 (15.02-15.07) built with `engine/oscillation.py` drawers; all checks pass; renders viewed;
+  lesson-reviewer: all answers right; its must-fix items (shown arithmetic, rotation sense, tension/period symbol,
+  ln spacing, label overlap, A(omega_0) vs the true peak) and most nice-to-haves done; pushed.

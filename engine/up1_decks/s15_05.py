@@ -39,7 +39,7 @@ def beam() -> dict:
     T_ = 1 / b["f"]
     H = 3 * G * T_ ** 2 / (8 * math.pi ** 2)
     assert abs(2 * math.pi * math.sqrt((H ** 2 / 3) / (G * H / 2)) - T_) < 1e-12
-    return {"f": sf(b["f"], 2), "mt": g(b["m_t"]), "T": sf(T_, 2), "g": sf(G, 3), "H": sf(H, 3),
+    return {"f": sf(b["f"], 2), "mt": g(b["m_t"]), "mkg": sci(b["m_t"] * 1000, 3), "T": sf(T_, 2), "g": sf(G, 3), "H": sf(H, 3),
             "bookH": sf(b["book_H"], 3), "bookL": sf(b["book_L"], 3), "ratio": g(round(b["book_H"] / H))}
 
 
@@ -52,7 +52,7 @@ def torsion() -> dict:
     kap = I * w ** 2
     th = math.radians(t["deg"])
     return {"L": sf(t["L"], 2), "m": sf(t["m"], 3), "T": sf(t["T"], 2), "I": sf(I, 3), "w": sf(w, 4),
-            "k": sf(kap, 3), "book": sf(t["book_kappa"], 3), "deg": g(t["deg"]), "th": sf(th, 3),
+            "k": sf(kap, 3), "k4": sf(kap, 4), "book": sf(t["book_kappa"], 3), "deg": g(t["deg"]), "th": sf(th, 4),
             "tau": sf(kap * th, 3)}
 
 
@@ -84,13 +84,14 @@ def spec() -> dict:
               ("a small bob on a light string. Tension pulls along the string; only part of the weight pulls along "
                "the swing.", "which force pulls the bob back to the bottom? (mg sin θ.)", "restoring force = −mg sin θ."),
               [T("A small bob of mass $m$ on a light string of length $L$.", "c_simple"),
-               T("Tension $T$ and $mg\\cos\\theta$ act along the string.", "c_simple"),
+               T("Tension $F_T$ and $mg\\cos\\theta$ act along the string.", "c_simple"),
                T("Along the arc: $F = -mg\\sin\\theta$, back toward the bottom.", "c_simple")], diagram="d_forces"),
         slide("k02", "concepts", "Small angles", 3,
               (f"at {sm['deg']}°, θ = {sm['th']} rad and sin θ = {sm['sin']}: {sm['pc']} % apart.",
                "is sin θ ≈ θ true for big angles? (No.)", "small θ: sin θ ≈ θ ⇒ SHM."),
               [T("For small angles (θ in radians), $\\sin\\theta \\approx \\theta$.", "c_small"),
                T(f"At {sm['deg']}°: θ = {sm['th']} rad, $\\sin\\theta$ = {sm['sin']}.", "c_small"),
+               EQ("s = L\\theta: \\; mL\\frac{d^2\\theta}{dt^2} = -mg\\sin\\theta \\approx -mg\\,\\theta"),
                EQ("\\frac{d^2\\theta}{dt^2} = -\\frac{g}{L}\\,\\theta"),
                T("Same form as $a = -\\omega^2 x$: SHM.", "c_small")]),
         slide("k03", "concepts", "The period of a simple pendulum", 3,
@@ -108,7 +109,8 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 3,
               ("square both sides, then solve for g.", "why keep so many digits? (L and T are measured very "
                "precisely.)", "g = 4π²L/T²."),
-              [EQ("T = 2\\pi\\sqrt{\\frac{L}{g}} \\;\\Rightarrow\\; g = \\frac{4\\pi^2 L}{T^2}"),
+              [EQ(f"L = {mg['Lcm']}\\;\\mathrm{{cm}} = {mg['L']}\\;\\mathrm{{m}}"),
+               EQ("T = 2\\pi\\sqrt{\\frac{L}{g}} \\;\\Rightarrow\\; g = \\frac{4\\pi^2 L}{T^2}"),
                EQ(f"g = \\frac{{4\\pi^2({mg['L']})}}{{({mg['T']})^2}} = {mg['g']}\\;\\mathrm{{m/s}}^2", answer=True)]),
 
         slide("k04", "concepts", "The physical pendulum", 3,
@@ -121,15 +123,15 @@ def spec() -> dict:
         slide("e2a", "example", "Example 2: a swinging beam", 2,
               ("the book's example: a tall building's sway, modelled as a uniform beam swinging about one end.",
                "do we need the mass? (No: it cancels.)", "I about the end, L to the middle."),
-              [T(f"A uniform beam of mass {bm['mt']} t swings about one end, at {bm['f']} Hz."),
+              [T(f"A uniform beam of mass {bm['mt']} t (${bm['mkg']}$ kg) swings about one end, at {bm['f']} Hz."),
                T("Model it as a physical pendulum."),
                T(f"How long is the beam? Use $g$ = {bm['g']} m/s².")]),
         slide("e2b", "example", "Example 2: solution", 4,
               (f"the book gets {bm['bookH']} m: it put the pivot-to-CM distance into ⅓ML², which needs the full "
                f"length. Its answer is {bm['ratio']} times too long.", "where is the CM of a uniform beam? (Halfway.)",
                "I = ⅓MH², L = H/2."),
-              [EQ("I = \\tfrac{1}{3}MH^2, \\quad L = \\tfrac{H}{2} \\;\\Rightarrow\\; "
-                  "T = 2\\pi\\sqrt{\\frac{2H}{3g}}"),
+              [EQ("I = \\tfrac{1}{3}MH^2, \\quad L = \\tfrac{H}{2}: \\quad \\frac{I}{MgL} = "
+                  "\\frac{MH^2/3}{MgH/2} = \\frac{2H}{3g}"),
                EQ(f"T = \\frac{{1}}{{f}} = \\frac{{1}}{{{bm['f']}}} = {bm['T']}\\;\\mathrm{{s}}"),
                EQ(f"H = \\frac{{3gT^2}}{{8\\pi^2}} = \\frac{{3({bm['g']})({bm['T']})^2}}{{8\\pi^2}} = "
                   f"{bm['H']}\\;\\mathrm{{m}}", answer=True)]),
@@ -143,25 +145,25 @@ def spec() -> dict:
                EQ("T = 2\\pi\\sqrt{\\frac{I}{\\kappa}}")], diagram="d_tors"),
         slide("e3a", "example", "Example 3: a rod on a wire", 2,
               ("the book's example; we add part (b).", "I of a rod about its centre? (ML²/12.)", "I, then κ."),
-              [T(f"A {to['L']} m, {to['m']} kg rod hangs from a wire at its centre."),
+              [T(f"A rod of length ℓ = {to['L']} m and mass {to['m']} kg hangs from a wire at its centre."),
                T(f"It twists back and forth with a period of {to['T']} s."),
                T("(a) Find the torsion constant κ of the wire."),
                T(f"(b) Find the wire's torque when the rod is turned {to['deg']}°.")], diagram="d_tors"),
         slide("e3b", "example", "Example 3: solution", 4,
               (f"the book rounds κ to {to['book']}; to three figures it is {to['k']}. Part (b) is ours.",
                "why change degrees to radians? (τ = −κθ needs radians.)", "κ = I(2π/T)²."),
-              [EQ(f"I = \\tfrac{{1}}{{12}}ML^2 = \\tfrac{{1}}{{12}}({to['m']})({to['L']})^2 = {to['I']}\\;"
+              [EQ(f"I = \\tfrac{{1}}{{12}}M\\ell^2 = \\tfrac{{1}}{{12}}({to['m']})({to['L']})^2 = {to['I']}\\;"
                   f"\\mathrm{{kg}}\\cdot\\mathrm{{m}}^2"),
-               EQ(f"\\kappa = I\\left(\\frac{{2\\pi}}{{T}}\\right)^2 = ({to['I']})({to['w']})^2 = {to['k']}{TU}",
+               EQ(f"\\kappa = I\\left(\\frac{{2\\pi}}{{T}}\\right)^2 = ({to['I']})({to['w']})^2 = {to['k']}{TU}/\\mathrm{{rad}}",
                   answer=True),
-               EQ(f"|\\tau| = \\kappa\\theta = ({to['k']})({to['th']}) = {to['tau']}{TU}", answer=True)]),
+               EQ(f"|\\tau| = \\kappa\\theta = ({to['k4']})({to['th']}) = {to['tau']}{TU}", answer=True)]),
 
         slide("y01", "example", "Your turn: pendulums", 2,
               ("(a) is ours; (b) is the book's question, which prints no answer.", "which letter is missing from "
                "T = 2π√(L/g)? (m.)", "solve for L; look for m."),
               [T(f"(a) A clock pendulum has a period of {cl['T']} s. How long is it? Use $g$ = {cl['g']} m/s²."),
                T(f"(b) Two pendulums of the same length have bobs of {cl['m1']} kg and {cl['m2']} kg."),
-               T(f"Both start at {cl['deg']}°. Which has the longer period?", level=1)]),
+               T(f"Both start at {cl['deg']}°. Which has the longer period?")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("the mass cancels: heavier bobs need more force, and get it.", "does the small angle matter? "
                "(Yes: it keeps the motion SHM.)", "L = g(T/2π)²; T has no m."),

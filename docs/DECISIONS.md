@@ -263,3 +263,9 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - 11.5 is short, so it has our own follow-up (double the spin, half the precession rate), marked as ours in notes.
 - The privacy import test allows `importlib` in `engine/up1_decks/__init__.py` only: it imports nothing but its own
   `sCC_SS` section modules (name checked by a regex). The test had failed since the auto-registration (ba25d76).
+- Chapter 15 drawers live in `engine/oscillation.py` (springs, peg and shadow, pendulums, torsion, damper); x(t),
+  energy and resonance graphs reuse `kinematics.graph` with points computed in the deck module.
+- 15.5 beam example: the book's 5.96 m is wrong (it puts the pivot-to-CM distance into I = ML^2/3); the deck shows
+  the correct 1.49 m (T = 2 pi sqrt(2H/3g)) and names the book's value in the notes.
+- 15.7 leaves out the quality factor: the book's Q formulas are not dimensionally right.
+- 15.3, 15.4, 15.6, 15.7 have no book examples; ours use the assumed values under "own" in ch15.json.

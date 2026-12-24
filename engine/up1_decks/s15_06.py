@@ -24,7 +24,7 @@ def oscillator() -> dict:
     w = math.sqrt(w0 ** 2 - gam ** 2)
     bc = math.sqrt(4 * m * k)
     assert b < bc
-    return {"m": sf(m, 2), "k": sf(k, 2), "b": sf(b, 2), "w0": sf(w0, 3), "gam": sf(gam, 3), "w": sf(w, 3),
+    return {"m": sf(m, 2), "k": sf(k, 2), "b": sf(b, 2), "w0": sf(w0, 3), "gam": sf(gam, 2), "w": sf(w, 3),
             "w02": sf(w0 ** 2, 3), "gam2": sf(gam ** 2, 3), "bc": sf(bc, 3), "th": sf(math.log(2) / gam, 3),
             "pc": sf(100 * (w0 - w) / w0, 1)}
 
@@ -53,8 +53,8 @@ def curves() -> dict:
               ["$A_0 e^{-bt/2m}$", ts, env, "grey", 60, "left"], ["", ts, [-e for e in env], "grey"]]
     t3 = [15 * i / N for i in range(N + 1)]
     cases = [["under", t3, [under(0.2, t) for t in t3], "red", 38, "left"],
-             ["critical", t3, [(1 + t) * math.exp(-t) for t in t3], "blue", 16, "left"],
-             ["over", t3, [over(2.0, t) for t in t3], "grey", 75, "left"]]
+             ["critical", t3, [(1 + t) * math.exp(-t) for t in t3], "blue", 30, "left"],
+             ["over", t3, [over(2.0, t) for t in t3], "grey", 22, "left"]]
     return {"damped": damped, "cases": cases}
 
 
@@ -100,15 +100,15 @@ def spec() -> dict:
         slide("e1b", "example", "Example: (a) and (b)", 4,
               ("b/2m has units of 1/s.", f"is the change in ω big? (No: {o['pc']} %.)", "ω = √(ω₀² − (b/2m)²)."),
               [EQ(f"\\omega_0 = \\sqrt{{\\frac{{{o['k']}}}{{{o['m']}}}}} = {o['w0']}\\;\\mathrm{{rad/s}}, \\quad "
-                  f"\\frac{{b}}{{2m}} = {o['gam']}\\;\\mathrm{{s}}^{{-1}}"),
+                  f"\\frac{{b}}{{2m}} = \\frac{{{o['b']}}}{{2({o['m']})}} = {o['gam']}\\;\\mathrm{{s}}^{{-1}}"),
                EQ(f"\\omega = \\sqrt{{{o['w02']} - {o['gam2']}}} = {o['w']}\\;\\mathrm{{rad/s}}", answer=True),
                EQ(f"b_c = \\sqrt{{4mk}} = \\sqrt{{4({o['m']})({o['k']})}} = {o['bc']}\\;\\mathrm{{kg/s}}", answer=True),
                T(f"$b$ = {o['b']} kg/s is less than $b_c$: underdamped.")]),
         slide("e1c", "example", "Example: (c) half the amplitude", 3,
               ("take the natural log of both sides.", "does halving take longer with less damping? (Yes.)",
                "e^(−bt/2m) = ½."),
-              [EQ("e^{-bt/2m} = \\tfrac{1}{2} \\;\\Rightarrow\\; t = \\frac{2m\\ln 2}{b}"),
-               EQ(f"t = \\frac{{\\ln 2}}{{{o['gam']}}} = {o['th']}\\;\\mathrm{{s}}", answer=True)]),
+              [EQ("e^{-bt/2m} = \\tfrac{1}{2} \\;\\Rightarrow\\; t = \\frac{2m\\,(\\ln 2)}{b}"),
+               EQ(f"t = \\frac{{(\\ln 2)}}{{{o['gam']}}} = {o['th']}\\;\\mathrm{{s}}", answer=True)]),
 
         slide("y01", "example", "Your turn: a car's shock absorber", 2,
               ("our own numbers for one wheel of a car.", "why would a car want critical damping? (No bouncing, quick "

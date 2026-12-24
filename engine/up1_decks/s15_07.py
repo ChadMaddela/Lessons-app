@@ -44,7 +44,7 @@ def curves() -> dict:
     w0 = math.sqrt(k / m)
     ws = [2 * w0 * i / N for i in range(N + 1)]
     out = []
-    for mult, name, colour, i in ((1, "small $b$", "red", 108), (2, "", "blue", 0), (4, "large $b$", "grey", 150)):
+    for mult, name, colour, i in ((1, "$b$", "red", 108), (2, "$2b$", "blue", 112), (4, "$4b$", "grey", 150)):
         out.append([name, ws, [amp(F0, m, k, mult * b, w) for w in ws], colour, i, "left"])
     return {"curves": out, "xt": [[w0, "$\\omega_0$"]]}
 
@@ -60,14 +60,15 @@ def spec() -> dict:
                "swings at by itself.)", "drive it, then watch the amplitude."),
               [T("Define forced oscillations."),
                T("Write the equation of motion of a forced, damped oscillator."),
-               T("Explain resonance and how damping changes it.")]),
+               T("Explain resonance and how damping changes it."),
+               T("List the features of a system at resonance.")]),
 
         slide("k01", "concepts", "A driving force", 3,
               ("an outside force pushes back and forth at its own ω. After a while the system follows that ω, "
                "not its own.", "at whose frequency does it end up moving? (The driver's.)", "forced: it moves at "
                "the driver's ω."),
-              [T("A periodic force $F_0\\sin\\omega t$ drives the oscillator.", "c_forced"),
-               EQ("-kx - b\\frac{dx}{dt} + F_0\\sin\\omega t = m\\frac{d^2x}{dt^2}"),
+              [T("A periodic force $F_0\\sin\\omega t$ drives it; ω is now the driver's.", "c_forced"),
+               EQ("m\\frac{d^2x}{dt^2} + b\\frac{dx}{dt} + kx = F_0\\sin\\omega t"),
                T("Once steady, $x = A\\cos(\\omega t + \\phi)$ at the driver's ω.", "c_forced"),
                T("$\\omega_0 = \\sqrt{k/m}$ is its natural angular frequency.", "c_forced")], diagram="d_damper"),
         slide("k02", "concepts", "How big is the motion?", 3,
@@ -75,8 +76,8 @@ def spec() -> dict:
                "vanishes? (The first.)", "A largest near ω₀."),
               [EQ("A = \\frac{F_0}{\\sqrt{m^2(\\omega^2 - \\omega_0^2)^2 + b^2\\omega^2}}"),
                T("Driving at the natural frequency, $\\omega = \\omega_0$:", "c_amp"),
-               EQ("A_{\\max} = \\frac{F_0}{b\\,\\omega_0}"),
-               T("This is resonance.", "c_amp")]),
+               EQ("A(\\omega_0) = \\frac{F_0}{b\\,\\omega_0}"),
+               T("Resonance: for light damping this is almost the peak.", "c_amp")]),
         slide("k03", "concepts", "Resonance and damping", 3,
               ("each curve is the same oscillator with a different damper.", "what happens to the peak with less "
                "damping? (Taller and narrower.)", "small b: tall, sharp peak."),
@@ -94,9 +95,9 @@ def spec() -> dict:
                T("(c) Compare with the stretch $F_0/k$ from a steady push.")]),
         slide("e1b", "example", "Example: solution", 4,
               (f"at resonance the motion is {o['gain']} times the steady-push stretch.", "why is (b) so much "
-               "smaller? (ω is far from ω₀.)", "A_max = F₀/(bω₀)."),
+               "smaller? (ω is far from ω₀.)", "A(ω₀) = F₀/(bω₀)."),
               [EQ(f"\\omega_0 = \\sqrt{{\\frac{{{o['k']}}}{{{o['m']}}}}} = {o['w0']}\\;\\mathrm{{rad/s}}, \\quad "
-                  f"A_{{\\max}} = \\frac{{{o['F0']}}}{{({o['b']})({o['w0']})}} = {o['ares']}\\;\\mathrm{{m}}",
+                  f"A(\\omega_0) = \\frac{{{o['F0']}}}{{({o['b']})({o['w0']})}} = {o['ares']}\\;\\mathrm{{m}}",
                   answer=True),
                EQ(f"A = \\frac{{{o['F0']}}}{{\\sqrt{{({o['m']})^2({o['w2']} - {o['w02']})^2 + ({o['b']})^2({o['w']})^2}}}}"
                   f" = {o['a5']}\\;\\mathrm{{m}}", answer=True),
@@ -104,13 +105,13 @@ def spec() -> dict:
 
         slide("y01", "example", "Your turn: a stronger damper", 2,
               ("our own question, same oscillator and driver.", "more damping: larger or smaller peak? (Smaller.)",
-               "A_max = F₀/(bω₀)."),
+               "A(ω₀) = F₀/(bω₀)."),
               [T(f"The damper is changed to $b$ = {o['b2']} kg/s."),
                T(f"Find the amplitude at resonance ($F_0$ = {o['F0']} N, $\\omega_0$ = {o['w0']} rad/s).")]),
         slide("y02", "example", "Your turn: answer", 2,
-              ("A_max is inversely proportional to b.", "how do engineers keep bridges from resonating? (Add "
+              ("A(ω₀) is inversely proportional to b.", "how do engineers keep bridges from resonating? (Add "
                "damping.)", "bigger b, smaller peak."),
-              [EQ(f"A_{{\\max}} = \\frac{{F_0}}{{b\\,\\omega_0}} = \\frac{{{o['F0']}}}{{({o['b2']})({o['w0']})}} = "
+              [EQ(f"A(\\omega_0) = \\frac{{F_0}}{{b\\,\\omega_0}} = \\frac{{{o['F0']}}}{{({o['b2']})({o['w0']})}} = "
                   f"{o['ares2']}\\;\\mathrm{{m}}", answer=True),
                T(f"Smaller than {o['ares']} m: more damping, lower peak.")]),
 
@@ -136,7 +137,7 @@ def spec() -> dict:
                                      "oscillates at the driving frequency, not its natural frequency "
                                      "omega_0 = sqrt(k/m)."),
                    claim("c_amp", "The steady-state amplitude is A = F0 / sqrt(m^2 (omega^2 - omega_0^2)^2 + "
-                                  "b^2 omega^2); at omega = omega_0 it is F0 / (b omega_0)."),
+                                  "b^2 omega^2); at omega = omega_0 it is F0 / (b omega_0), close to the peak for light damping."),
                    claim("c_res", "The amplitude peaks near the natural frequency (resonance); smaller damping gives "
                                   "a taller and narrower resonance peak.")],
                   [drawing("d_damper", "damper", "A damped spring driven by an outside force.",

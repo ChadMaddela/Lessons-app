@@ -168,7 +168,7 @@
    "notes": "• Discuss: b/2m has units of 1/s.\n• Ask: is the change in ω big? (No: 0.5 %.)\n• Simply: ω = √(ω₀² − (b/2m)²).",
    "body": [
     {
-     "eq": "\\omega_0 = \\sqrt{\\frac{50}{0.50}} = 10.0\\;\\mathrm{rad/s}, \\quad \\frac{b}{2m} = 1.00\\;\\mathrm{s}^{-1}"
+     "eq": "\\omega_0 = \\sqrt{\\frac{50}{0.50}} = 10.0\\;\\mathrm{rad/s}, \\quad \\frac{b}{2m} = \\frac{1.0}{2(0.50)} = 1.0\\;\\mathrm{s}^{-1}"
     },
     {
      "eq": "\\omega = \\sqrt{100 - 1.00} = 9.95\\;\\mathrm{rad/s}",
@@ -192,10 +192,10 @@
    "notes": "• Discuss: take the natural log of both sides.\n• Ask: does halving take longer with less damping? (Yes.)\n• Simply: e^(−bt/2m) = ½.",
    "body": [
     {
-     "eq": "e^{-bt/2m} = \\tfrac{1}{2} \\;\\Rightarrow\\; t = \\frac{2m\\ln 2}{b}"
+     "eq": "e^{-bt/2m} = \\tfrac{1}{2} \\;\\Rightarrow\\; t = \\frac{2m\\,(\\ln 2)}{b}"
     },
     {
-     "eq": "t = \\frac{\\ln 2}{1.00} = 0.693\\;\\mathrm{s}",
+     "eq": "t = \\frac{(\\ln 2)}{1.0} = 0.693\\;\\mathrm{s}",
      "answer": true
     }
    ]
@@ -1969,7 +1969,7 @@
        4.8944371280292126e-06
       ],
       "blue",
-      16,
+      30,
       "left"
      ],
      [
@@ -2301,7 +2301,7 @@
        0.01935637774793069
       ],
       "grey",
-      75,
+      22,
       "left"
      ]
     ],
