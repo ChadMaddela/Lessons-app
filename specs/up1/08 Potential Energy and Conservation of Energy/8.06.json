@@ -170,7 +170,7 @@
      "text": "A 1000 kg car moves at 90 km/h."
     },
     {
-     "text": "One gallon of gasoline holds about $1.2 \\times 10^{8}$ J."
+     "text": "One gallon (about 3.8 L) of gasoline holds about $1.2 \\times 10^{8}$ J."
     },
     {
      "text": "How many times the car's kinetic energy is that?"
@@ -222,7 +222,7 @@
    "notes": "• Discuss: set mgh equal to the food energy.\n• Ask: higher than a mountain? (Yes.)\n• Simply: h = E/mg.",
    "body": [
     {
-     "eq": "h = \\frac{E}{mg} = \\frac{1.2 \\times 10^{7}}{(70)(9.8)} = 1.7 \\times 10^{4}\\;\\mathrm{m}",
+     "eq": "h = \\frac{E_{\\mathrm{food}}}{mg} =\\frac{1.2 \\times 10^{7}}{(70)(9.8)} = 1.7 \\times 10^{4}\\;\\mathrm{m}",
      "answer": true
     },
     {
@@ -255,7 +255,7 @@
    "title": "References",
    "minutes": 1,
    "layout": "references",
-   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the shares are the book's world energy chart, and the energies come from its Table 8.1 (section 8.2).\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the shares are the book's world energy chart, and the energies come from its Table 8.1.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
   }
  ],
  "claims": [

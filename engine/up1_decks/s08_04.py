@@ -75,7 +75,7 @@ def spec() -> dict:
               ("the string's tension is at right angles to the motion, so it does no work.", "does the mass matter? "
                "(No, it cancels.)", "mgh = ½mv²."),
               [EQ("h = L(1 - \\cos\\theta)"),
-               EQ(f"h = ({pd['L']})(1 - {pd['cos']}) = {pd['h']}\\;\\mathrm{{m}}"),
+               EQ(f"h = ({pd['L']})(1 - {pd['cos']}) = {pd['h4']}\\;\\mathrm{{m}}"),
                EQ("mgh = \\tfrac{1}{2}mv^2 \\;\\Rightarrow\\; v = \\sqrt{2gh}"),
                EQ(f"v = \\sqrt{{2({pd['g']})({pd['h4']})}} = {pd['v']}\\;\\mathrm{{m/s}}", answer=True)],
               diagram="d_pend"),
@@ -89,9 +89,10 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: solution", 3,
               (f"the book rounds this to {pn['book']} kJ; its own numbers give {pn['lost']} kJ.", "what fraction was "
                f"lost? (About {pn['pc']}%.)", "U_i − K_f."),
-              [EQ(f"U_i = mgh = ({pn['m']})({pn['g']})({pn['h']}) = {pn['U']}\\;\\mathrm{{kJ}}"),
+              [T("Zero of $U$ at the ground; $K_i = 0$ (the helicopter hovers)."),
+               EQ(f"U_i = mgh = ({pn['m']})({pn['g']})({pn['h']}) = {pn['U']}\\;\\mathrm{{kJ}}"),
                EQ(f"K_f = \\tfrac{{1}}{{2}}({pn['m']})({pn['v']})^2 = {pn['K']}\\;\\mathrm{{kJ}}"),
-               EQ(f"E_{{lost}} = U_i - K_f = {pn['U']} - {pn['K']} = {pn['lost']}\\;\\mathrm{{kJ}}", answer=True)]),
+               EQ(f"E_{{\\mathrm{{lost}}}} = U_i - K_f = {pn['U']} - {pn['K']} = {pn['lost']}\\;\\mathrm{{kJ}}", answer=True)]),
 
         slide("y01", "example", "Your turn: the pendulum again", 2,
               ("the book's exercise.", f"half the top speed: is it halfway down? (No: K is a quarter.)",
@@ -101,8 +102,9 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("energy at the release equals energy at that point.", "is it above or below halfway? (Above.)",
                "mgh₀ = ½mv² + mgh."),
-              [EQ("mgh_0 = \\tfrac{1}{2}mv^2 + mgh \\;\\Rightarrow\\; h = h_0 - \\frac{v^2}{2g}"),
-               EQ(f"h = {pd['h']} - \\frac{{{pd['vt']}^2}}{{2({pd['g']})}} = {pd['h']} - {pd['drop']} = {pd['h2']}"
+              [T(f"$h_0$ = {pd['h']} m: the release height ($h$ in Example 1). $h$: the new height."),
+               EQ("mgh_0 = \\tfrac{1}{2}mv^2 + mgh \\;\\Rightarrow\\; h = h_0 - \\frac{v^2}{2g}"),
+               EQ(f"h = {pd['h']} -\\frac{{{pd['vt']}^2}}{{2({pd['g']})}} = {pd['h']} - {pd['drop']} = {pd['h2']}"
                   "\\;\\mathrm{m}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,

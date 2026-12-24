@@ -55,7 +55,8 @@ def spec() -> dict:
         slide("s01", "intro", TITLE, 2, ("stored energy that can turn back into motion.", "a book on a high shelf: "
               "where is its energy? (In its height: it can fall.)", "energy of position."), layout="title"),
         slide("s02", "intro", "What you will be able to do", 1,
-              ("potential energy belongs to a force such as gravity or a spring.", "can potential energy be negative? "
+              ("potential energy belongs to a system, such as an object and Earth, or a spring.",
+               "can potential energy be negative? "
                "(Yes, below the chosen zero.)", "mgy and ½kx²."),
               [T("Link a change in potential energy to work."), T("Choose where potential energy is zero."),
                T("Use $U = mgy$ and $U = \\tfrac{1}{2}kx^2$.")]),
@@ -76,7 +77,7 @@ def spec() -> dict:
         slide("k03", "concepts", "Gravity and springs", 3,
               ("two potential energies we use all the time.", "stretch or squeeze a spring: sign of U? (Positive "
                "both ways.)", "mgy, ½kx²."),
-              [EQ("U_{grav} = mgy, \\quad U_{spring} = \\tfrac{1}{2}kx^2"),
+              [EQ("U_{\\mathrm{grav}} = mgy, \\quad U_{\\mathrm{spring}} = \\tfrac{1}{2}kx^2"),
                T("$y$: height above the chosen zero (up is positive).", "c_forms"),
                T("$x$: stretch or squeeze from the relaxed length.", "c_forms"),
                T("Several forces: add their potential energies.", "c_forms")], diagram="d_spring"),
@@ -91,18 +92,20 @@ def spec() -> dict:
               (f"sea level is {hb['y_sea'].lstrip('-')} m below the base, so y is negative there.",
                f"what changes from base to summit? (U rises by mg times {hb['up']} m.)", "mgy."),
               [EQ(f"mg = ({hb['m']})({hb['g']}) = {hb['w']}\\;\\mathrm{{N}}"),
-               EQ("U_{base} = 0"),
-               EQ(f"U_{{summit}} = ({hb['w']})({hb['y_summit']}) = {hb['U_summit']}\\;\\mathrm{{kJ}}", answer=True),
-               EQ(f"U_{{sea}} = ({hb['w']})({hb['y_sea']}) = {hb['U_sea']}\\;\\mathrm{{kJ}}", answer=True)]),
+               EQ("U_{\\mathrm{base}} = 0"),
+               EQ(f"U_{{\\mathrm{{summit}}}} = ({hb['w']})({hb['y_summit']}) = {hb['U_summit']}\\;\\mathrm{{kJ}}",
+                  answer=True),
+               EQ(f"U_{{\\mathrm{{sea}}}} = ({hb['w']})({hb['y_sea']}) = {hb['U_sea']}\\;\\mathrm{{kJ}}", answer=True)]),
 
         slide("e2a", "example", "Example 2: spring potential energy", 2,
-              ("the book's spring example.", "twice the stretch: how much more U? (Four times.)", "½kx²."),
+              ("the book's spring example.", "twice the stretch: how many times the U? (Four times.)", "½kx²."),
               [T(f"A spring with $k$ = {sp['kc']} N/cm is {sp['L0']} cm long when relaxed."),
                T(f"(a) Find $U$ when it is {sp['L1']} cm long."),
                T(f"(b) How much more $U$ when it is {sp['L2']} cm long?")], diagram="d_spring"),
         slide("e2b", "example", "Example 2: solution", 3,
-              (f"{sp['kc']} N/cm = {sp['k']} N/m; x is the stretch, not the length.", "why is (b) four times (a)? "
-               "(Double the stretch, squared.)", "½kx²."),
+              (f"{sp['kc']} N/cm = {sp['k']} N/m; x is the stretch, not the length.", "why is U at "
+               f"{sp['L2']} cm four times U at {sp['L1']} cm? (Double the stretch, squared.) So the increase is three "
+               "times (a).", "½kx²."),
               [EQ(f"(a)\\;\\; U = \\tfrac{{1}}{{2}}({sp['k']})({sp['x1']})^2 = {sp['U1']}\\;\\mathrm{{J}}",
                   answer=True),
                EQ(f"(b)\\;\\; U = \\tfrac{{1}}{{2}}({sp['k']})({sp['x2']})^2 = {sp['U2']}\\;\\mathrm{{J}}"),
@@ -113,7 +116,8 @@ def spec() -> dict:
                "(At the lowest point: K = 0.)", "add both energies."),
               [T(f"A block of weight {vs['w']} N hangs from a spring with $k$ = {vs['k']} N/m."),
                T("It is let go from rest with the spring relaxed. Take $y = 0$ and $U = 0$ there, up positive."),
-               T("(a) Lowest point? (b) Total $U$ halfway down? (c) Speed there?")]),
+               T("C: the lowest point. B: halfway down, $y_B = y_C/2$."),
+               T("(a) Find $y_C$. (b) Total $U$ at B? (c) Speed at B?")]),
         slide("e3b", "example", "Example 3: solution", 4,
               ("total energy stays zero, so K = −U at every point. The book's formula for U_B has a misprint; its "
                "number is right.", "is U negative halfway? (Yes: gravity's part wins.)", "K + U = 0."),
@@ -133,9 +137,10 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answers", 2,
               ("every value shifts by the same amount.", f"summit minus base? ({hb['U_summit']} kJ, as before.)",
                "new zero, same differences."),
-              [EQ(f"U_{{base}} = ({hs['w']})({hs['y_base']}) = {hs['U_base']}\\;\\mathrm{{kJ}}", answer=True),
-               EQ(f"U_{{summit}} = ({hs['w']})({hs['y_summit']}) = {hs['U_summit']}\\;\\mathrm{{kJ}}", answer=True),
-               EQ("U_{sea} = 0", answer=True)]),
+              [EQ(f"U_{{\\mathrm{{base}}}} = ({hs['w']})({hs['y_base']}) = {hs['U_base']}\\;\\mathrm{{kJ}}", answer=True),
+               EQ(f"U_{{\\mathrm{{summit}}}} = ({hs['w']})({hs['y_summit']}) = {hs['U_summit']}\\;\\mathrm{{kJ}}",
+                  answer=True),
+               EQ("U_{\\mathrm{sea}} = 0", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: which forces have a potential energy.", "what is ΔU in terms of work? (−W.)",

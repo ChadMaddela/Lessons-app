@@ -161,7 +161,7 @@
      "eq": "h = L(1 - \\cos\\theta)"
     },
     {
-     "eq": "h = (1.0)(1 - 0.8660) = 0.134\\;\\mathrm{m}"
+     "eq": "h = (1.0)(1 - 0.8660) = 0.1340\\;\\mathrm{m}"
     },
     {
      "eq": "mgh = \\tfrac{1}{2}mv^2 \\;\\Rightarrow\\; v = \\sqrt{2gh}"
@@ -201,13 +201,16 @@
    "notes": "• Discuss: the book rounds this to 130 kJ; its own numbers give 132 kJ.\n• Ask: what fraction was lost? (About 90%.)\n• Simply: U_i − K_f.",
    "body": [
     {
+     "text": "Zero of $U$ at the ground; $K_i = 0$ (the helicopter hovers)."
+    },
+    {
      "eq": "U_i = mgh = (15)(9.8)(1000) = 147\\;\\mathrm{kJ}"
     },
     {
      "eq": "K_f = \\tfrac{1}{2}(15)(45)^2 = 15.2\\;\\mathrm{kJ}"
     },
     {
-     "eq": "E_{lost} = U_i - K_f = 147 - 15.2 = 132\\;\\mathrm{kJ}",
+     "eq": "E_{\\mathrm{lost}} = U_i - K_f = 147 - 15.2 = 132\\;\\mathrm{kJ}",
      "answer": true
     }
    ]
@@ -234,10 +237,13 @@
    "notes": "• Discuss: energy at the release equals energy at that point.\n• Ask: is it above or below halfway? (Above.)\n• Simply: mgh₀ = ½mv² + mgh.",
    "body": [
     {
+     "text": "$h_0$ = 0.134 m: the release height ($h$ in Example 1). $h$: the new height."
+    },
+    {
      "eq": "mgh_0 = \\tfrac{1}{2}mv^2 + mgh \\;\\Rightarrow\\; h = h_0 - \\frac{v^2}{2g}"
     },
     {
-     "eq": "h = 0.134 - \\frac{0.81^2}{2(9.8)} = 0.134 - 0.0335 = 0.10\\;\\mathrm{m}",
+     "eq": "h = 0.134 -\\frac{0.81^2}{2(9.8)} = 0.134 - 0.0335 = 0.10\\;\\mathrm{m}",
      "answer": true
     }
    ]

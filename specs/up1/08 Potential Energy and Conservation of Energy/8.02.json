@@ -53,7 +53,7 @@
    "title": "What you will be able to do",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: potential energy belongs to a force such as gravity or a spring.\n• Ask: can potential energy be negative? (Yes, below the chosen zero.)\n• Simply: mgy and ½kx².",
+   "notes": "• Discuss: potential energy belongs to a system, such as an object and Earth, or a spring.\n• Ask: can potential energy be negative? (Yes, below the chosen zero.)\n• Simply: mgy and ½kx².",
    "body": [
     {
      "text": "Link a change in potential energy to work."
@@ -122,7 +122,7 @@
    "notes": "• Discuss: two potential energies we use all the time.\n• Ask: stretch or squeeze a spring: sign of U? (Positive both ways.)\n• Simply: mgy, ½kx².",
    "body": [
     {
-     "eq": "U_{grav} = mgy, \\quad U_{spring} = \\tfrac{1}{2}kx^2"
+     "eq": "U_{\\mathrm{grav}} = mgy, \\quad U_{\\mathrm{spring}} = \\tfrac{1}{2}kx^2"
     },
     {
      "text": "$y$: height above the chosen zero (up is positive).",
@@ -167,14 +167,14 @@
      "eq": "mg = (75)(9.8) = 735\\;\\mathrm{N}"
     },
     {
-     "eq": "U_{base} = 0"
+     "eq": "U_{\\mathrm{base}} = 0"
     },
     {
-     "eq": "U_{summit} = (735)(147) = 108\\;\\mathrm{kJ}",
+     "eq": "U_{\\mathrm{summit}} = (735)(147) = 108\\;\\mathrm{kJ}",
      "answer": true
     },
     {
-     "eq": "U_{sea} = (735)(-48) = -35.3\\;\\mathrm{kJ}",
+     "eq": "U_{\\mathrm{sea}} = (735)(-48) = -35.3\\;\\mathrm{kJ}",
      "answer": true
     }
    ]
@@ -185,7 +185,7 @@
    "title": "Example 2: spring potential energy",
    "minutes": 2,
    "layout": "content_diagram",
-   "notes": "• Discuss: the book's spring example.\n• Ask: twice the stretch: how much more U? (Four times.)\n• Simply: ½kx².",
+   "notes": "• Discuss: the book's spring example.\n• Ask: twice the stretch: how many times the U? (Four times.)\n• Simply: ½kx².",
    "body": [
     {
      "text": "A spring with $k$ = 4 N/cm is 20 cm long when relaxed."
@@ -205,7 +205,7 @@
    "title": "Example 2: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: 4 N/cm = 400 N/m; x is the stretch, not the length.\n• Ask: why is (b) four times (a)? (Double the stretch, squared.)\n• Simply: ½kx².",
+   "notes": "• Discuss: 4 N/cm = 400 N/m; x is the stretch, not the length.\n• Ask: why is U at 26 cm four times U at 23 cm? (Double the stretch, squared.) So the increase is three times (a).\n• Simply: ½kx².",
    "body": [
     {
      "eq": "(a)\\;\\; U = \\tfrac{1}{2}(400)(0.03)^2 = 0.18\\;\\mathrm{J}",
@@ -235,7 +235,10 @@
      "text": "It is let go from rest with the spring relaxed. Take $y = 0$ and $U = 0$ there, up positive."
     },
     {
-     "text": "(a) Lowest point? (b) Total $U$ halfway down? (c) Speed there?"
+     "text": "C: the lowest point. B: halfway down, $y_B = y_C/2$."
+    },
+    {
+     "text": "(a) Find $y_C$. (b) Total $U$ at B? (c) Speed at B?"
     }
    ]
   },
@@ -289,15 +292,15 @@
    "notes": "• Discuss: every value shifts by the same amount.\n• Ask: summit minus base? (108 kJ, as before.)\n• Simply: new zero, same differences.",
    "body": [
     {
-     "eq": "U_{base} = (735)(48) = 35.3\\;\\mathrm{kJ}",
+     "eq": "U_{\\mathrm{base}} = (735)(48) = 35.3\\;\\mathrm{kJ}",
      "answer": true
     },
     {
-     "eq": "U_{summit} = (735)(195) = 143\\;\\mathrm{kJ}",
+     "eq": "U_{\\mathrm{summit}} = (735)(195) = 143\\;\\mathrm{kJ}",
      "answer": true
     },
     {
-     "eq": "U_{sea} = 0",
+     "eq": "U_{\\mathrm{sea}} = 0",
      "answer": true
     }
    ]

@@ -11,6 +11,6 @@
   "panel": {"m": 15, "h": 1000, "v": 45, "book_diss_kJ": 130},
   "well": {"E": -0.25, "E_turn": 0.25},
   "shares": {"year": 2010, "fossil": 80.6, "renewable": 16.7, "nuclear": 2.7},
-  "energies": {"gasoline_gal": 1.2e8, "food_day": 1.2e7, "car_m": 1000, "car_kmh": 90, "book_car": 3.1e5},
+  "energies": {"gasoline_gal": 1.2e8, "food_day": 1.2e7, "car_m": 1000, "car_kmh": 90, "book_car": 3.1e5, "gal_L": 3.785},
   "person_assumed": {"m": 70}
 }

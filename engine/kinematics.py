@@ -23,10 +23,11 @@ def _axis(cv: Canvas, a, b) -> None:
 
 def graph(box: d.Box, stem: Path, curves: list | None = None, points: list | None = None,
           xlabel: str = "$t$", ylabel: str = "$x$", xticks: list | None = None, yticks: list | None = None,
-          dashed: list | None = None) -> tuple[Path, Path]:
+          dashed: list | None = None, texts: list | None = None) -> tuple[Path, Path]:
     """A graph of one or more curves. curves = [[label, xs, ys, colour, label_index, label_ha], ...] in data units;
     points = [[x, y, text, colour, ha], ...] marked dots; xticks/yticks = [[value, text], ...];
-    dashed = [[x0, y0, x1, y1], ...] thin guide lines. The horizontal axis is drawn at y = 0."""
+    dashed = [[x0, y0, x1, y1], ...] thin guide lines; texts = [[x, y, text, colour, ha], ...] labels without a
+    dot, centred 0.2 in above the point, or just to its right with ha "left". The horizontal axis is drawn at y = 0."""
     curves, points = curves or [], points or []
     xs = [x for cu in curves for x in cu[1]] + [p[0] for p in points] + [0.0]
     ys = [y for cu in curves for y in cu[2]] + [p[1] for p in points] + [0.0]
@@ -67,6 +68,12 @@ def graph(box: d.Box, stem: Path, curves: list | None = None, points: list | Non
             ha = rest[1] if len(rest) > 1 else "left"
             dx = 0.12 if ha == "left" else -0.12 if ha == "right" else 0.0
             cv.label((x * kx + dx, y * ky + 0.25), text, SMALL, colour, ha=ha)
+    for x, y, text, *rest in texts or []:
+        colour = COLORS[rest[0]] if rest else d.GRAPHITE
+        if len(rest) > 1 and rest[1] == "left":  # beside the point, to its right
+            cv.label((x * kx + 0.1, y * ky), text, SMALL, colour, ha="left")
+        else:
+            cv.label((x * kx, y * ky + 0.2), text, SMALL, colour)
     return cv.save(stem)
 
 

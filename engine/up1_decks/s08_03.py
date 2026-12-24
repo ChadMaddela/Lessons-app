@@ -70,6 +70,8 @@ def spec() -> dict:
               ("in two dimensions one check tells you if a force is conservative.", "why must the two derivatives "
                "match? (So the work does not depend on the path.)", "compare two slopes."),
               [EQ("\\frac{\\partial F_x}{\\partial y} = \\frac{\\partial F_y}{\\partial x}"),
+               T("$\\partial F_x/\\partial y$: differentiate $F_x$ with respect to $y$, holding $x$ fixed.", "c_test"),
+               EQ("\\frac{\\partial}{\\partial y}(axy^3) = 3axy^2"),
                T("Equal: conservative. Not equal: not conservative.", "c_test")]),
         slide("k04", "concepts", "Force from potential energy", 3,
               ("the force is minus the slope of U.", "where U is flat, what is the force? (Zero.)",
@@ -85,8 +87,8 @@ def spec() -> dict:
                *[EQ(f"({chr(97 + i)})\\;\\; \\vec{{F}} = \\left({t['Fx']}\\right)\\hat{{i}} + \\left({t['Fy']}\\right)\\hat{{j}}")
                  for i, t in enumerate(ts)]]),
         slide("e1b", "example", "Example 1: solution", 4,
-              ("take each derivative, then compare.", "in (b), why does ln(x/b) give 2y/x? (The derivative of ln x "
-               "is 1/x.)", "equal means conservative."),
+              ("take each derivative, then compare.", "in (b), why does 2ay ln(x/b) give 2ay/x? (The derivative "
+               "of ln x is 1/x.)", "equal means conservative."),
               [*[EQ(f"({chr(97 + i)})\\;\\; \\frac{{\\partial F_x}}{{\\partial y}} = {t['dx']}, \\quad "
                     f"\\frac{{\\partial F_y}}{{\\partial x}} = {t['dy']}", answer=False) for i, t in enumerate(ts)],
                T(f"(a) {verdict[0]}; (b) {verdict[1]}; (c) {verdict[2]}.")]),
@@ -103,8 +105,8 @@ def spec() -> dict:
               [EQ(f"(a)\\;\\; \\tfrac{{1}}{{4}}({q['c']})x^4 = {q['E']} \\;\\Rightarrow\\; x^4 = {q['x4']}"
                   f" \\;\\Rightarrow\\; x = \\pm {q['x']}\\;\\mathrm{{m}}", answer=True),
                EQ("(b)\\;\\; F_x = -\\frac{dU}{dx} = -cx^3"),
-               EQ(f"F_x = \\mp {q['F']}\\;\\mathrm{{N}}", answer=True),
-               T("At $+x$ it pulls toward $-x$, and the other way round.")]),
+               EQ(f"F_x = -({q['c']})(\\pm {q['x']})^3", answer=False),
+               T(f"$F_x$ = −{q['F']} N at $x$ = +{q['x']} m; +{q['F']} N at $x$ = −{q['x']} m: toward the origin.")]),
 
         slide("y01", "example", "Your turn: the curved-path force", 2,
               ("this is the force of the curved-path example in section 7.2.", "what do you need? (Two derivatives.)",

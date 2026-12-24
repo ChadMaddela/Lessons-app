@@ -71,7 +71,7 @@ def spec() -> dict:
               ("compare kinetic energy with fuel energy.", "guess: how many times bigger is a gallon of fuel? "
                "(Hundreds.)", "½mv², then divide."),
               [T(f"A {cf['m']} kg car moves at {cf['kmh']} km/h."),
-               T(f"One gallon of gasoline holds about ${cf['fuel']}$ J."),
+               T(f"One gallon (about {sf(data(8)['energies']['gal_L'], 2)} L) of gasoline holds about ${cf['fuel']}$ J."),
                T("How many times the car's kinetic energy is that?")]),
         slide("e1b", "example", "Example 1: solution", 2,
               (f"the book's table lists ${cf['book']}$ J for this car.", "so why do cars need so much fuel? (Most "
@@ -87,7 +87,7 @@ def spec() -> dict:
                T(f"If all of it lifted a {fd['m']} kg person, how high would they rise?")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("set mgh equal to the food energy.", "higher than a mountain? (Yes.)", "h = E/mg."),
-              [EQ(f"h = \\frac{{E}}{{mg}} = \\frac{{{fd['E']}}}{{({fd['m']})({fd['g']})}} = {fd['h']}\\;\\mathrm{{m}}",
+              [EQ(f"h = \\frac{{E_{{\\mathrm{{food}}}}}}{{mg}} =\\frac{{{fd['E']}}}{{({fd['m']})({fd['g']})}} = {fd['h']}\\;\\mathrm{{m}}",
                   answer=True),
                T(f"About {fd['hkm']} km.")]),
 
@@ -99,7 +99,7 @@ def spec() -> dict:
                T("Fossil fuels supply most of our energy; renewables are growing.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text is our own, from the LibreTexts copy (CC BY 4.0); the shares are the book's world energy chart, "
-               "and the energies come from its Table 8.1 (section 8.2).",
+               "and the energies come from its Table 8.1.",
                "where can you read more? (The section page.)", "anyone may reuse this book if they credit it."),
               layout="references"),
     ]
