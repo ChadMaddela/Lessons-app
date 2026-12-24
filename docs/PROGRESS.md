@@ -157,4 +157,5 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   (11.02-11.05) built with `engine/angular.py` drawers (rolling wheel, slope, bullet and disk, gyroscope); all
   checks pass; review must-fix items done; pushed. Chapters 12-14 rebuilt with the short notes (all pass).
   85 tests OK (privacy import test now allows the deck registry's own `importlib` loader); `build_sample.py`
-  passes. Waiting for: Chad's bulk approval of chapters 5-11.
+  passes.
+- 2026-12-24: Chapters 5-11 approved by Chad. Building chapter 15 (15.02-15.07).
