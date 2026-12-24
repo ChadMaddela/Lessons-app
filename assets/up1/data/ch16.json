@@ -1,0 +1,13 @@
+{
+  "source": "University Physics Vol. 1, chapter 16 (LibreTexts copy, CC BY 4.0): worked examples and exercises of 16.2-16.7. Known misprints and errors: 16.2 prints c = 2.99792458 x 108 m/s for x 10^8. 16.3 gives the crest condition kx - wt = n pi + pi/2 (odd n are troughs; 2 n pi + pi/2 is meant), writes the cosine form with +wt for a wave moving to +x, and has a sign slip in the interference example's substitution (its result |v| = w/k is right). 16.5 string vibrator: prints w = 376.80 s^-1 for 2 pi (60 Hz) = 376.99 s^-1 and P = 201.5 W (its own inputs give 201.6 W; the correct w gives 201.8 W); says circular-wave amplitude falls as 1/r (it falls as 1/sqrt r; spherical as 1/r). 16.6 figure caption gives a 15 m resultant for two 10 m waves at phi = 3 pi/2 (2A|cos(phi/2)| = 14.1 m); a caption on reflection contradicts the body text. 16.7 writes g as 9.8 m/s for m/s^2 and has a sign slip in the standing-wave expansion (its result 2A sin kx cos wt is right). Exercise answers the book does not print are computed here.",
+  "g": 9.8,
+  "string_wall": {"L": 30.00, "f": 2.00, "disp_cm": 20.00, "t": 6.00},
+  "snapshot": {"crests0_cm": [2.00, 10.00, 18.00], "crests3_cm": [0.00, 8.00, 16.00], "A_cm": 6.00, "t": 3.00},
+  "wavefn": {"A": 0.2, "k": 6.28, "w": 1.57, "t2": 0.8},
+  "check_wave": {"A": 0.50, "k_pi": 0.20, "w_pi": 4.00, "phi_div": 10},
+  "guitar": {"mu_hi": 3.09e-4, "mu_lo": 5.78e-3, "FT": 56.40, "book_v": 427.23, "book_FT": 1055.00},
+  "vibrator": {"L": 2.00, "m_g": 70.00, "FT": 90.0, "f": 60, "A_cm": 4.00, "book_w": 376.80, "book_P": 201.5},
+  "phase_fig": {"A": 10, "book_AR": 15},
+  "standing": {"L": 2.00, "mu": 0.006, "m": 2.00},
+  "own": {"mu_factor": 4, "mass_factor": 2, "interfere_phi_deg": 60, "pulse_d": 1.2, "pulse_t": 0.40}
+}

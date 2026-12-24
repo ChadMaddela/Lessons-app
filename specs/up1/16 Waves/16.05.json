@@ -1,0 +1,340 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 16,
+ "tag": "Section 16.5",
+ "title": "Energy and Power of a Wave",
+ "minutes": 26,
+ "outcomes": [
+  "Explain how energy travels with a pulse or wave.",
+  "Describe, using a mathematical expression, how the energy in a wave depends on the amplitude of the wave."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Energy and Power of a Wave",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: ocean waves can move rocks; an earthquake wave can knock down a building.\n• Ask: where does a wave's energy come from? (Whatever shakes the source.)\n• Simply: waves carry energy."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: we follow the energy along a string.\n• Ask: a bigger wave: more or less energy? (More.)\n• Simply: energy ∝ A².",
+   "body": [
+    {
+     "text": "Explain how energy travels with a pulse or wave."
+    },
+    {
+     "text": "Show how the energy of a wave depends on its amplitude."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Energy in a moving string",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each little piece of string moves (kinetic) and is stretched (potential).\n• Ask: where on the string is a piece moving fastest? (Where y = 0.)\n• Simply: every piece is a tiny oscillator.",
+   "body": [
+    {
+     "text": "Each piece of string, mass $\\mu\\,dx$, does SHM up and down.",
+     "claim": "c_energy"
+    },
+    {
+     "text": "Over one wavelength, kinetic and potential energy are equal:",
+     "claim": "c_energy"
+    },
+    {
+     "eq": "K_\\lambda = U_\\lambda = \\tfrac{1}{4}\\mu A^2\\omega^2\\lambda"
+    },
+    {
+     "eq": "E_\\lambda = \\tfrac{1}{2}\\mu A^2\\omega^2\\lambda"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Power carried by the wave",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: one wavelength's energy passes a point every period.\n• Ask: double the amplitude: what happens to P? (Four times.)\n• Simply: P = ½μA²ω²v.",
+   "body": [
+    {
+     "eq": "P_{\\mathrm{ave}} = \\frac{E_\\lambda}{T} = \\tfrac{1}{2}\\mu A^2\\omega^2 v"
+    },
+    {
+     "text": "Power grows with $A^2$ and with $\\omega^2$.",
+     "claim": "c_power"
+    },
+    {
+     "text": "A faster wave (higher $v$) also carries more power.",
+     "claim": "c_power"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: a string vibrator",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example; change g to kg and cm to m first.\n• Ask: what do we need before P? (μ, v and ω.)\n• Simply: μ, v, ω, then P.",
+   "body": [
+    {
+     "text": "A string 2.00 m long with mass 70.00 g is under a tension of 90.0 N."
+    },
+    {
+     "text": "A vibrator drives it at 60 Hz with an amplitude of 4.00 cm."
+    },
+    {
+     "text": "Find the average power carried by the wave."
+    }
+   ],
+   "diagram": "d_vib"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book prints ω = 376.80 s⁻¹ and P = 201.5 W; 2π times 60 Hz is 377.0 rad/s.\n• Ask: which quantity has the biggest effect on P? (ω and A: they are squared.)\n• Simply: P = ½μA²ω²v.",
+   "body": [
+    {
+     "eq": "\\mu = \\frac{0.07000}{2.00} = 0.0350\\;\\mathrm{kg/m}, \\quad v = \\sqrt{\\frac{90.0}{0.0350}} = 50.71\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "\\omega = 2\\pi f = 2\\pi(60) = 377.0\\;\\mathrm{rad/s}"
+    },
+    {
+     "eq": "P = \\tfrac{1}{2}(0.0350)(0.0400)^2(377.0)^2(50.71) = 202\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Intensity",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: intensity is power per area; a wave spreading out shares its power over a growing area.\n• Ask: move twice as far from a small source: how much intensity? (A quarter.)\n• Simply: I = P/(4πr²).",
+   "body": [
+    {
+     "eq": "I = \\frac{P}{A}\\quad(\\mathrm{W/m^2})"
+    },
+    {
+     "text": "A small source sends power out evenly over a sphere:",
+     "claim": "c_int"
+    },
+    {
+     "eq": "I = \\frac{P}{4\\pi r^2}"
+    },
+    {
+     "text": "So intensity falls as $1/r^2$, amplitude as $1/r$.",
+     "claim": "c_int"
+    }
+   ],
+   "diagram": "d_sphere"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a heavier string",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book asks whether P is proportional to μ; it prints no answer. We add numbers.\n• Ask: at fixed tension, what happens to v when μ grows? (v drops.)\n• Simply: P = ½μA²ω²v with v = √(F_T/μ).",
+   "body": [
+    {
+     "text": "The vibrator string is replaced by one with 4 times the linear density."
+    },
+    {
+     "text": "Same tension, frequency and amplitude."
+    },
+    {
+     "text": "(a) Is the power proportional to μ? (b) Find the new power."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: μ goes up, v goes down: they partly cancel.\n• Ask: what would make P proportional to μ? (Keeping v fixed.)\n• Simply: P ∝ √μ at fixed tension.",
+   "body": [
+    {
+     "eq": "P = \\tfrac{1}{2}\\mu A^2\\omega^2\\sqrt{\\frac{F_T}{\\mu}} = \\tfrac{1}{2}A^2\\omega^2\\sqrt{\\mu F_T}"
+    },
+    {
+     "text": "(a) No: $P \\propto \\sqrt{\\mu}$. 4 times μ gives 2 times $P$."
+    },
+    {
+     "eq": "v = \\sqrt{\\frac{90.0}{0.140}} = 25.35\\;\\mathrm{m/s}, \\quad P = 404\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: what happens when two waves meet.\n• Ask: which two quantities enter P squared? (A and ω.)\n• Simply: P = ½μA²ω²v.",
+   "body": [
+    {
+     "text": "Energy per wavelength: $E_\\lambda = \\tfrac{1}{2}\\mu A^2\\omega^2\\lambda$."
+    },
+    {
+     "text": "Power: $P = \\tfrac{1}{2}\\mu A^2\\omega^2 v$."
+    },
+    {
+     "text": "Intensity $I = P/A$; from a small source $P/(4\\pi r^2)$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's string vibrator, with ω corrected; the heavier string is the book's question with our numbers.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_energy",
+   "text": "Each element of a string carrying a sinusoidal wave oscillates in SHM; over one wavelength the kinetic and potential energies are each mu A^2 omega^2 lambda / 4, so E_lambda = mu A^2 omega^2 lambda / 2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_power",
+   "text": "The time-averaged power of a sinusoidal wave on a string is P = mu A^2 omega^2 v / 2, proportional to the square of the amplitude and of the angular frequency.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_int",
+   "text": "Intensity is power per unit area, I = P/A; for a spherical wave from a point source I = P/(4 pi r^2).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_vib",
+   "kind": "concept:string_pulley",
+   "caption": "A string driven by a vibrator and held taut by a hanging mass.",
+   "params": {
+    "mass": "$M$",
+    "length": "$L$"
+   }
+  },
+  {
+   "id": "d_sphere",
+   "kind": "concept:point_source",
+   "caption": "A small source: the same power passes through each sphere.",
+   "params": {
+    "i1": "",
+    "i2": ""
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 16.5, energy and power of a wave",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/16%3A_Waves/16.05%3A_Energy_and_Power_of_a_Wave",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

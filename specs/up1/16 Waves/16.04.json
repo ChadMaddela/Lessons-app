@@ -1,0 +1,331 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 16,
+ "tag": "Section 16.4",
+ "title": "Wave Speed on a Stretched String",
+ "minutes": 25,
+ "outcomes": [
+  "Determine the factors that affect the speed of a wave on a string.",
+  "Write a mathematical expression for the speed of a wave on a string and generalize these concepts for other media."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Wave Speed on a Stretched String",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: tighten a guitar string and its note goes up: the wave on it moves faster.\n• Ask: which string sounds lower, a thick one or a thin one? (Thick.)\n• Simply: tension and mass set the speed."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one formula, two quantities.\n• Ask: what would make a wave go faster: more pull or more mass? (More pull.)\n• Simply: v = √(F_T/μ).",
+   "body": [
+    {
+     "text": "Find what sets the speed of a wave on a string."
+    },
+    {
+     "text": "Write the formula for that speed, and the like for other media."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Tension and linear density",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the tension pulls the string back; the mass resists being moved.\n• Ask: a long rope and a short piece of the same rope: same μ? (Yes: same mass per metre.)\n• Simply: μ = mass per length.",
+   "body": [
+    {
+     "text": "Tension $F_T$: the pull along the string (N).",
+     "claim": "c_factors"
+    },
+    {
+     "text": "Linear density: the mass per unit length.",
+     "claim": "c_factors"
+    },
+    {
+     "eq": "\\mu = \\frac{m}{l}\\quad(\\mathrm{kg/m})"
+    },
+    {
+     "text": "Larger $F_T$: faster. Larger μ: slower.",
+     "claim": "c_factors"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Where the speed comes from",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the tension pulls along the string at each end of a small piece; because the string bends, the two pulls do not cancel.\n• Ask: if the string were straight, would there be a net force? (No.)\n• Simply: bent string ⇒ net force ⇒ wave equation.",
+   "body": [
+    {
+     "text": "A small piece $\\Delta x$ has mass $\\mu\\,\\Delta x$.",
+     "claim": "c_derive"
+    },
+    {
+     "text": "Newton's second law on it gives:",
+     "claim": "c_derive"
+    },
+    {
+     "eq": "\\frac{\\partial^2 y}{\\partial x^2} = \\frac{\\mu}{F_T}\\,\\frac{\\partial^2 y}{\\partial t^2}"
+    },
+    {
+     "text": "Compare with the wave equation: $1/v^2 = \\mu/F_T$.",
+     "claim": "c_derive"
+    }
+   ],
+   "diagram": "d_elem"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The speed on a string",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the same idea works in any medium: stiffness over inertia.\n• Ask: for sound, what plays the part of tension? (The bulk modulus.)\n• Simply: v = √(stiffness/inertia).",
+   "body": [
+    {
+     "eq": "v = \\sqrt{\\frac{F_T}{\\mu}}"
+    },
+    {
+     "text": "Other media: $v = \\sqrt{\\beta/\\rho}$ (β: bulk modulus, ρ: density).",
+     "claim": "c_media"
+    },
+    {
+     "text": "The pattern: square root of stiffness over inertia.",
+     "claim": "c_media"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: guitar strings",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: the thinnest and the thickest strings of a guitar.\n• Ask: the thick string has more μ; must its tension be larger or smaller for the same speed? (Larger.)\n• Simply: v from F_T and μ.",
+   "body": [
+    {
+     "text": "High E string: μ = $3.09 \\times 10^{-4}$ kg/m, at a tension of 56.40 N."
+    },
+    {
+     "text": "Low E string: μ = $5.78 \\times 10^{-3}$ kg/m."
+    },
+    {
+     "text": "(a) Find the wave speed on the high E string."
+    },
+    {
+     "text": "(b) What tension gives the low E string the same speed?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: μ is 18.7 times larger, so the tension must be 18.7 times larger too.\n• Ask: which string is under more tension? (The low E.)\n• Simply: v = √(F_T/μ); F_T = μv².",
+   "body": [
+    {
+     "eq": "v = \\sqrt{\\frac{56.40}{3.09 \\times 10^{-4}}} = 427\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "v = \\sqrt{\\frac{F_T}{\\mu}} \\;\\Rightarrow\\; F_T = \\mu v^2"
+    },
+    {
+     "eq": "F_T = (5.78 \\times 10^{-3})(427)^2 = 1055\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: double the tension",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's question, which prints no answer; we add the number.\n• Ask: does v double? (No.)\n• Simply: v ∝ √F_T.",
+   "body": [
+    {
+     "text": "The high E string's tension is doubled."
+    },
+    {
+     "text": "(a) By what factor does the wave speed change?"
+    },
+    {
+     "text": "(b) Find the new speed (it was 427 m/s)."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the square root halves the effect.\n• Ask: how would you double v? (Four times the tension.)\n• Simply: factor √2.",
+   "body": [
+    {
+     "eq": "\\frac{v_2}{v_1} = \\sqrt{\\frac{2F_T}{F_T}} = \\sqrt{2} = 1.41",
+     "answer": true
+    },
+    {
+     "eq": "v_2 = \\sqrt{\\frac{112.8}{3.09 \\times 10^{-4}}} = 604\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the energy a wave carries.\n• Ask: a heavier string at the same tension: faster or slower? (Slower.)\n• Simply: v = √(F_T/μ).",
+   "body": [
+    {
+     "text": "$\\mu = m/l$: mass per length."
+    },
+    {
+     "text": "$v = \\sqrt{F_T/\\mu}$ on a string."
+    },
+    {
+     "text": "In general: the root of stiffness over inertia, e.g. $\\sqrt{\\beta/\\rho}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example and the exercise are the book's guitar strings.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_factors",
+   "text": "The speed of a wave on a string depends on the tension F_T and the linear density mu = m/l.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_derive",
+   "text": "Applying Newton's second law to a small element of string gives d2y/dx2 = (mu/F_T) d2y/dt2, so 1/v^2 = mu/F_T.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_media",
+   "text": "The wave speed on a string is v = sqrt(F_T/mu); for a fluid, v = sqrt(beta/rho): in general the square root of an elastic property over an inertial property.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_elem",
+   "kind": "concept:string_element",
+   "caption": "A small piece of a string bent by a wave; the tension pulls along the string at each end.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 16.4, wave speed on a stretched string",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/16%3A_Waves/16.04%3A_Wave_Speed_on_a_Stretched_String",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

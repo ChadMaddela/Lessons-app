@@ -1,0 +1,402 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 16,
+ "tag": "Section 16.7",
+ "title": "Standing Waves and Resonance",
+ "minutes": 28,
+ "outcomes": [
+  "Describe standing waves and explain how they are produced.",
+  "Describe the modes of a standing wave on a string.",
+  "Provide examples of standing waves beyond the waves on a string."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Standing Waves and Resonance",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: pluck a guitar string: it vibrates in loops that stay in place.\n• Ask: do the loops of a plucked string move along it? (No.)\n• Simply: a wave and its reflection make a pattern that stands still."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: only some frequencies fit on a string of fixed length.\n• Ask: why does a guitar string give one note? (Its length picks the frequencies.)\n• Simply: fit whole loops.",
+   "body": [
+    {
+     "text": "Describe standing waves and how they are made."
+    },
+    {
+     "text": "Describe the modes of a standing wave on a string."
+    },
+    {
+     "text": "Give examples of standing waves beyond strings."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "A standing wave",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: send a wave along a string; it reflects; the two overlap.\n• Ask: at a node, does the string ever move? (No.)\n• Simply: y = 2A sin kx cos ωt.",
+   "body": [
+    {
+     "text": "Two equal waves moving in opposite directions add to:",
+     "claim": "c_standing"
+    },
+    {
+     "eq": "y(x, t) = \\left[2A\\sin kx\\right]\\cos\\omega t"
+    },
+    {
+     "text": "Each point just moves up and down; the shape does not travel.",
+     "claim": "c_standing"
+    },
+    {
+     "text": "Nodes never move; antinodes swing the most.",
+     "claim": "c_standing"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Nodes and antinodes",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: nodes are where sin kx = 0; antinodes where it is ±1.\n• Ask: how far apart are two nodes? (Half a wavelength.)\n• Simply: node to node = λ/2.",
+   "body": [
+    {
+     "text": "Nodes at $x = 0, \\lambda/2, \\lambda, \\ldots$",
+     "claim": "c_nodes"
+    },
+    {
+     "text": "Antinodes halfway between: $x = \\lambda/4, 3\\lambda/4, \\ldots$",
+     "claim": "c_nodes"
+    },
+    {
+     "text": "Node to node: half a wavelength.",
+     "claim": "c_nodes"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Modes of a string fixed at both ends",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: both ends are nodes, so a whole number of half-wavelengths must fit.\n• Ask: is the second mode's frequency twice the first? (Yes.)\n• Simply: λₙ = 2L/n; fₙ = nf₁.",
+   "body": [
+    {
+     "eq": "\\lambda_n = \\frac{2L}{n}, \\qquad f_n = \\frac{nv}{2L} = nf_1"
+    },
+    {
+     "text": "Here $n = 1, 2, 3, \\ldots$ counts the loops.",
+     "claim": "c_modes"
+    },
+    {
+     "text": "$n = 1$: the fundamental. Higher $n$: the harmonics.",
+     "claim": "c_modes"
+    },
+    {
+     "text": "Driving at one of these frequencies is resonance.",
+     "claim": "c_modes"
+    }
+   ],
+   "diagram": "d_modes"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: a string on a pulley",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example: the hanging weight sets the tension.\n• Ask: what is F_T here? (mg.)\n• Simply: v first, then λₙ and fₙ.",
+   "body": [
+    {
+     "text": "A string 2.00 m long between a vibrator and a pulley has μ = 0.006 kg/m."
+    },
+    {
+     "text": "It holds a 2.00 kg hanging mass. Use $g$ = 9.8 m/s²."
+    },
+    {
+     "text": "Find the wave speed, and λ and $f$ of the first three modes."
+    }
+   ],
+   "diagram": "d_setup3"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: the wave speed",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the tension is the weight of the hanging mass.\n• Ask: a heavier mass: faster or slower wave? (Faster.)\n• Simply: F_T = mg; v = √(F_T/μ).",
+   "body": [
+    {
+     "eq": "F_T = mg = (2.00)(9.8) = 19.6\\;\\mathrm{N}"
+    },
+    {
+     "eq": "v = \\sqrt{\\frac{F_T}{\\mu}} = \\sqrt{\\frac{19.6}{0.006}} = 57.2\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_setup"
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example: the first three modes",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: each mode adds one more loop.\n• Ask: what pattern do the frequencies follow? (f, 2f, 3f.)\n• Simply: λₙ = 2L/n; fₙ = v/λₙ.",
+   "body": [
+    {
+     "eq": "\\lambda_1 = 4.00\\;\\mathrm{m}, \\quad \\lambda_2 = 2.00\\;\\mathrm{m}, \\quad \\lambda_3 = 1.33\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "f_1 = \\frac{v}{2L} = \\frac{57.2}{2(2.00)} = 14.3\\;\\mathrm{Hz}",
+     "answer": true
+    },
+    {
+     "eq": "f_2 = 28.6\\;\\mathrm{Hz}, \\quad f_3 = 42.9\\;\\mathrm{Hz}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Other standing waves",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: any medium with boundaries has its own modes: drums, rods, air in a pipe.\n• Ask: what plays the part of a fixed end in a pipe? (A closed end.)\n• Simply: boundaries pick the modes.",
+   "body": [
+    {
+     "text": "Drum skins, rods and air in pipes also have modes.",
+     "claim": "c_other"
+    },
+    {
+     "text": "The same formulas hold with antinodes at both ends.",
+     "claim": "c_other"
+    },
+    {
+     "text": "Sound in pipes comes next chapter.",
+     "claim": "c_other"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a heavier mass",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own follow-up to the example.\n• Ask: does f₁ double? (No.)\n• Simply: f ∝ √F_T.",
+   "body": [
+    {
+     "text": "The hanging mass is changed to 4.00 kg; nothing else changes."
+    },
+    {
+     "text": "Find the new wave speed and the new fundamental frequency."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: 2 times the tension gives √2 = 1.41 times the speed and every frequency.\n• Ask: how would you double f₁? (Four times the mass.)\n• Simply: f₁ = v/(2L).",
+   "body": [
+    {
+     "eq": "v = \\sqrt{\\frac{(4.00)(9.8)}{0.006}} = 80.8\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "f_1 = \\frac{80.8}{2(2.00)} = 20.2\\;\\mathrm{Hz}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: this ends waves; next chapter: sound.\n• Ask: with antinodes at both ends, do the formulas change? (No.)\n• Simply: fₙ = nv/(2L).",
+   "body": [
+    {
+     "text": "A wave and its reflection make a standing wave."
+    },
+    {
+     "text": "Nodes λ/2 apart; antinodes halfway between."
+    },
+    {
+     "text": "Fixed ends: $\\lambda_n = 2L/n$, $f_n = nv/(2L)$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's string on a pulley; the heavier mass is our follow-up.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_standing",
+   "text": "Two identical waves moving in opposite directions superpose to y = 2A sin(kx) cos(omega t), a standing wave that does not propagate.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_nodes",
+   "text": "Nodes are at x = n lambda/2 and antinodes at x = lambda/4, 3 lambda/4, ...; adjacent nodes are half a wavelength apart.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_modes",
+   "text": "On a string fixed at both ends, lambda_n = 2L/n and f_n = n v/(2L) = n f_1; n = 1 is the fundamental, and driving at f_n produces resonance.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_other",
+   "text": "Standing waves also form in membranes, rods and air columns; the same formulas hold for any symmetric boundary conditions (nodes or antinodes at both ends).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_modes",
+   "kind": "concept:modes",
+   "caption": "The first three modes of a string fixed at both ends.",
+   "params": {
+    "labels": [
+     "$n = 1$: $\\lambda_1 = 2L$",
+     "$n = 2$: $\\lambda_2 = L$",
+     "$n = 3$: $\\lambda_3 = 2L/3$"
+    ]
+   }
+  },
+  {
+   "id": "d_setup",
+   "kind": "concept:string_pulley",
+   "caption": "A string between a vibrator and a pulley, with a hanging mass.",
+   "params": {
+    "length": "$L$"
+   }
+  },
+  {
+   "id": "d_setup3",
+   "kind": "concept:string_pulley",
+   "caption": "The string vibrating in its third mode.",
+   "params": {
+    "mode": 3
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 16.7, standing waves and resonance",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/16%3A_Waves/16.07%3A_Standing_Waves_and_Resonance",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
