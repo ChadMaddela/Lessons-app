@@ -1,0 +1,468 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.2",
+ "title": "Rotational Variables",
+ "minutes": 38,
+ "outcomes": [
+  "Describe the physical meaning of rotational variables as applied to fixed-axis rotation.",
+  "Explain how angular velocity is related to tangential speed.",
+  "Calculate the instantaneous angular velocity given the angular position function.",
+  "Find the angular velocity and angular acceleration in a rotating system.",
+  "Calculate the average angular acceleration when the angular velocity is changing.",
+  "Calculate the instantaneous angular acceleration given the angular velocity function."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 21
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Rotational Variables",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a spinning wheel: every point turns through the same angle.\n• Ask: on a merry-go-round, who moves faster, the rider at the edge or near the centre? (The edge.)\n• Simply: same angle, different distances."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three rotational variables: angle, angular velocity, angular acceleration.\n• Ask: what do you think ω stands for? (How fast the angle changes.)\n• Simply: θ, ω, α.",
+   "body": [
+    {
+     "text": "Describe angle, angular velocity and angular acceleration."
+    },
+    {
+     "text": "Relate angular velocity to tangential speed."
+    },
+    {
+     "text": "Find ω and α from a formula, and their averages."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Angular position",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: measure the angle in radians: arc length over radius.\n• Ask: how many radians in one full turn? (2π.)\n• Simply: θ = s/r.",
+   "body": [
+    {
+     "eq": "\\theta = \\frac{s}{r}"
+    },
+    {
+     "text": "$s$: arc length; $r$: radius. Unit: radian (rad).",
+     "claim": "c_theta"
+    },
+    {
+     "text": "One turn: $2\\pi$ rad = 360°.",
+     "claim": "c_theta"
+    }
+   ],
+   "diagram": "d_arc"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Angular velocity",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: how fast the angle changes; counterclockwise is positive.\n• Ask: two riders, one twice as far out: who has the larger v? (The far one, twice as fast.)\n• Simply: ω = dθ/dt; v = rω.",
+   "body": [
+    {
+     "eq": "\\omega = \\frac{d\\theta}{dt}\\quad (\\mathrm{rad/s})"
+    },
+    {
+     "text": "Counterclockwise: +. Clockwise: −.",
+     "claim": "c_omega"
+    },
+    {
+     "text": "Speed of a point at radius $r$:",
+     "claim": "c_omega"
+    },
+    {
+     "eq": "v_t = r\\,\\omega"
+    }
+   ],
+   "diagram": "d_two"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Angular acceleration",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: how fast ω changes.\n• Ask: ω is +, α is −: speeding up or slowing down? (Slowing down.)\n• Simply: α = dω/dt; a_t = rα.",
+   "body": [
+    {
+     "eq": "\\alpha = \\frac{d\\omega}{dt} = \\frac{d^2\\theta}{dt^2}\\quad (\\mathrm{rad/s}^2)"
+    },
+    {
+     "text": "Same sign as ω: speeding up. Opposite: slowing down.",
+     "claim": "c_alpha"
+    },
+    {
+     "eq": "a_t = r\\,\\alpha"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Turns and radians",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: books and machines give rev/s or rpm; formulas need rad/s.\n• Ask: how many rad/s is 60 rpm? (2π.)\n• Simply: one turn = 2π rad.",
+   "body": [
+    {
+     "text": "1 rev = $2\\pi$ rad.",
+     "claim": "c_theta"
+    },
+    {
+     "eq": "\\omega\\;(\\mathrm{rad/s}) = (\\mathrm{rev/s})\\times 2\\pi = (\\mathrm{rpm})\\times\\frac{2\\pi}{60}"
+    },
+    {
+     "text": "Averages: $\\bar{\\omega} = \\Delta\\theta/\\Delta t$, $\\bar{\\alpha} = \\Delta\\omega/\\Delta t$.",
+     "claim": "c_alpha"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a flywheel",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's flywheel; θ grows steadily.\n• Ask: is ω changing? (No: θ grows at a steady rate.)\n• Simply: read ω from the formula.",
+   "body": [
+    {
+     "text": "A flywheel turns counterclockwise with $\\theta = (45.0\\;\\mathrm{rad/s})\\,t$."
+    },
+    {
+     "text": "(a) Find ω. (b) Which way does $\\vec{\\omega}$ point?"
+    },
+    {
+     "text": "(c) Angle turned in 30.0 s? (d) Speed of a point 10 cm from the axis?"
+    }
+   ],
+   "diagram": "d_fly"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: 1350 rad is about 215 turns.\n• Ask: which way is ω for clockwise? (Into the page.)\n• Simply: ω from the slope; v = rω.",
+   "body": [
+    {
+     "eq": "\\omega = \\frac{d\\theta}{dt} = 45.0\\;\\mathrm{rad/s}",
+     "answer": true
+    },
+    {
+     "text": "(b) Counterclockwise: $\\vec{\\omega}$ points out of the page."
+    },
+    {
+     "eq": "\\Delta\\theta = (45.0)(30.0) = 1350\\;\\mathrm{rad}",
+     "answer": true
+    },
+    {
+     "eq": "v_t = r\\omega = (0.10)(45.0) = 4.5\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a bicycle wheel",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's wheel, spun up by hand, then braked.\n• Ask: what must we do to rpm first? (Change to rad/s.)\n• Simply: average α = Δω / Δt.",
+   "body": [
+    {
+     "text": "A wheel goes from rest to 250 rpm in 5.00 s."
+    },
+    {
+     "text": "(a) Find its average angular acceleration."
+    },
+    {
+     "text": "(b) A brake then gives $\\alpha = -87.3\\;\\mathrm{rad/s}^2$. How long to stop?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: change rpm to rad/s first.\n• Ask: why is the brake time so short? (α is large.)\n• Simply: Δt = Δω / α.",
+   "body": [
+    {
+     "eq": "\\omega = (250)\\frac{2\\pi}{60} = 26.2\\;\\mathrm{rad/s}"
+    },
+    {
+     "eq": "\\bar{\\alpha} = \\frac{26.2}{5.00} = 5.24\\;\\mathrm{rad/s}^2",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta t = \\frac{0 - 26.2}{-87.3} = 0.300\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a wind turbine stopping",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's turbine; ω is a formula in t.\n• Ask: at what time is ω zero? (At the stop time.)\n• Simply: average from the ends; instantaneous from the slope.",
+   "body": [
+    {
+     "text": "A turbine slows and stops at 30 s, with"
+    },
+    {
+     "eq": "\\omega(t) = \\frac{(t - 30)^2}{100}\\;\\mathrm{rad/s}"
+    },
+    {
+     "text": "Find the average α, and α at $t$ = 0, 15, 30 s."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: α is negative while it turns: it is slowing down; at the stop it is zero.\n• Ask: is α constant here? (No: it shrinks to zero.)\n• Simply: average from ends, α from dω/dt.",
+   "body": [
+    {
+     "eq": "\\omega(0) = 9.0\\;\\mathrm{rad/s},\\quad \\bar{\\alpha} = \\frac{0 - 9.0}{30} = -0.3\\;\\mathrm{rad/s}^2",
+     "answer": true
+    },
+    {
+     "eq": "\\alpha = \\frac{d\\omega}{dt} = \\frac{t - 30}{50}"
+    },
+    {
+     "eq": "\\alpha(0) = -0.6,\\; \\alpha(15) = -0.3,\\; \\alpha(30) = 0\\;\\mathrm{rad/s}^2",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a jet engine fan",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: what is constant here? (α.)\n• Simply: change rev/s to rad/s first.",
+   "body": [
+    {
+     "text": "Fan blades start from rest and reach 40.0 rev/s in 20 s, at a steady rate."
+    },
+    {
+     "text": "(a) Average angular acceleration? (b) α during those seconds?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: steady rate means α is constant, so it equals the average.\n• Ask: how many rad/s is 1 rev/s? (2π.)\n• Simply: Δω / Δt.",
+   "body": [
+    {
+     "eq": "\\omega = (40.0)(2\\pi) = 251\\;\\mathrm{rad/s}"
+    },
+    {
+     "eq": "\\bar{\\alpha} = \\alpha = \\frac{251}{20} = 12.6\\;\\mathrm{rad/s}^2",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: these three are the rotational x, v and a.\n• Ask: what links ω and v? (v = rω.)\n• Simply: θ, ω, α.",
+   "body": [
+    {
+     "text": "$\\theta = s/r$ in radians; 1 rev = $2\\pi$ rad."
+    },
+    {
+     "text": "$\\omega = d\\theta/dt$, $v_t = r\\omega$."
+    },
+    {
+     "text": "$\\alpha = d\\omega/dt$, $a_t = r\\alpha$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's flywheel, bicycle wheel and wind turbine; the exercise is the book's turbofan.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_theta",
+   "text": "Angular position theta = s/r is measured in radians; one revolution is 2 pi rad = 360 degrees.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_omega",
+   "text": "Angular velocity omega = d theta/dt (rad/s), counterclockwise positive; a point at radius r moves at v_t = r omega.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_alpha",
+   "text": "Angular acceleration alpha = d omega/dt; when alpha and omega have the same sign the rotation speeds up, otherwise it slows down; a_t = r alpha.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_arc",
+   "kind": "concept:arc_angle",
+   "caption": "The radius r turns through angle θ; the point travels the arc s.",
+   "params": {}
+  },
+  {
+   "id": "d_two",
+   "kind": "concept:spinner",
+   "caption": "Two points on a turning disk: the outer one moves faster.",
+   "params": {
+    "points": [
+     [
+      0.45,
+      40,
+      "$r_1$"
+     ],
+     [
+      0.9,
+      40,
+      "$r_2$"
+     ]
+    ],
+    "omega": [
+     "$\\omega$",
+     1
+    ],
+    "radius": ""
+   }
+  },
+  {
+   "id": "d_fly",
+   "kind": "concept:spinner",
+   "caption": "The flywheel turns counterclockwise.",
+   "params": {
+    "omega": [
+     "$\\omega$",
+     1
+    ],
+    "radius": "$r$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 10.2, rotational variables",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/10%3A_Fixed-Axis_Rotation__Introduction/10.02%3A_Rotational_Variables",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
