@@ -1,0 +1,485 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 6,
+ "tag": "Section 6.5",
+ "title": "Friction (Part 2)",
+ "minutes": 36,
+ "outcomes": [
+  "Solve friction problems on inclines.",
+  "Find a coefficient of kinetic friction from steady sliding.",
+  "Decide whether static friction can hold an object or it slips."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 19
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Friction (Part 2)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: friction on slopes, and friction that speeds things up.\n• Ask: how could friction make a crate speed up? (A truck bed drags it along.)\n• Simply: friction on slopes and beds."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: tilted axes again, now with friction.\n• Ask: on a slope, what is N? (mg cos θ.)\n• Simply: slope plus friction.",
+   "body": [
+    {
+     "text": "Solve friction problems on slopes."
+    },
+    {
+     "text": "Measure μ from a steady slide."
+    },
+    {
+     "text": "Decide whether static friction can hold, or the object slips."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Friction on a slope",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: across the slope N balances mg cos θ; along it, friction fights mg sin θ.\n• Ask: on a steeper slope, is friction bigger or smaller? (Smaller: N is smaller.)\n• Simply: tilt the axes.",
+   "body": [
+    {
+     "eq": "N = mg\\cos\\theta, \\quad f_k = \\mu_k mg\\cos\\theta"
+    },
+    {
+     "eq": "a = g(\\sin\\theta - \\mu_k\\cos\\theta)"
+    },
+    {
+     "text": "Down the slope is positive here.",
+     "claim": "c_slope"
+    },
+    {
+     "text": "If $a$ comes out negative, the object slows down.",
+     "claim": "c_slope"
+    }
+   ],
+   "diagram": "d_slope"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Measuring μ with a slope",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: tilt until it slides steadily; then mg sin θ = μ_k mg cos θ.\n• Ask: a coin slides steadily on a book tilted 20°: μ_k? (tan 20°.)\n• Simply: μ = tan θ.",
+   "body": [
+    {
+     "eq": "\\mu_k mg\\cos\\theta = mg\\sin\\theta \\;\\Rightarrow\\; \\mu_k = \\tan\\theta"
+    },
+    {
+     "text": "Steady sliding: the net force is zero.",
+     "claim": "c_tan"
+    },
+    {
+     "text": "It takes a steeper slope to start it: $\\mu_s > \\mu_k$.",
+     "claim": "c_tan"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Static friction can drive motion",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the truck bed drags the crate forward by static friction, up to its limit.\n• Ask: brake hard with a box on the seat: what happens? (It slides forward.)\n• Simply: friction can push forward.",
+   "body": [
+    {
+     "text": "Static friction can speed an object up, as on a truck bed.",
+     "claim": "c_drive"
+    },
+    {
+     "text": "It can supply at most $\\mu_sN$.",
+     "claim": "c_drive"
+    },
+    {
+     "text": "If more is needed, the object slips and $f_k = \\mu_kN$.",
+     "claim": "c_drive"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Why N, not area?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: only the high spots touch; pressing harder makes more of them touch.\n• Ask: does a wide tyre have more friction than a narrow one, same car? (About the same.)\n• Simply: true contact grows with N.",
+   "body": [
+    {
+     "text": "Only tiny high spots of the surfaces actually touch.",
+     "claim": "c_area"
+    },
+    {
+     "text": "Pressing harder makes more of them touch, so friction grows with $N$.",
+     "claim": "c_area"
+    },
+    {
+     "text": "The work done by friction turns into heat.",
+     "claim": "c_area"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a skier at steady speed",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's first example here.\n• Ask: steady speed: what is the net force? (Zero.)\n• Simply: balanced along the slope.",
+   "body": [
+    {
+     "text": "A 62 kg skier slides at constant velocity down a 25° slope."
+    },
+    {
+     "text": "Friction on the skier is 45.0 N."
+    },
+    {
+     "text": "Find the coefficient of kinetic friction."
+    }
+   ],
+   "diagram": "d_ski"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a little below the book's table value for waxed wood on snow.\n• Ask: why use N and not the weight? (Only the part of the weight into the slope presses on it.)\n• Simply: f over N.",
+   "body": [
+    {
+     "eq": "N = mg\\cos\\theta"
+    },
+    {
+     "eq": "N = (62)(9.80)(0.906) = 551\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\mu_k = \\frac{f_k}{N} = \\frac{45.0}{551} = 0.082",
+     "answer": true
+    }
+   ],
+   "diagram": "d_ski"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a crate on a truck",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's third example here.\n• Ask: which friction acts if it does not slip? (Static.)\n• Simply: how much is needed, how much is available?",
+   "body": [
+    {
+     "text": "A 50.0 kg crate sits on a truck bed: $\\mu_s = 0.400$, $\\mu_k = 0.300$."
+    },
+    {
+     "text": "The truck speeds up at (a) 2.00 m/s² and (b) 5.00 m/s²."
+    },
+    {
+     "text": "Find the friction on the crate in each case."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: in (b) the crate slides back relative to the truck at -2.06 m/s².\n• Ask: what force speeds up the crate? (Friction from the bed.)\n• Simply: needed versus available.",
+   "body": [
+    {
+     "eq": "f_s(\\mathrm{max}) = (0.400)(490) = 196\\;\\mathrm{N}"
+    },
+    {
+     "eq": "(a)\\;\\; \\mathrm{need}\\; ma = 100\\;\\mathrm{N}: \\; f_s = 100\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; \\mathrm{need}\\; 250\\;\\mathrm{N} > 196: \\; f_k = 147\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "In (b) the crate's acceleration is 2.94 m/s²."
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a snowboarder",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's fourth example here.\n• Ask: does the mass matter? (No, it cancels.)\n• Simply: a = g(sin − μ cos).",
+   "body": [
+    {
+     "text": "A snowboarder goes down a 13° slope with $\\mu_k = 0.20$."
+    },
+    {
+     "text": "Find the acceleration."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's working shows 0.520 by mistake; the given μ_k = 0.20 gives its answer.\n• Ask: which term wins? (sin, barely.)\n• Simply: a = g(sin − μ cos).",
+   "body": [
+    {
+     "eq": "a = (9.80)(\\sin 13^\\circ - 0.20\\cos 13^\\circ)"
+    },
+    {
+     "eq": "a = 0.29\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "Down the slope."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a gentler slope",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise; we keep μ_k = 0.20.\n• Ask: will it speed up? (Check the sign.)\n• Simply: same formula.",
+   "body": [
+    {
+     "text": "The same snowboarder now rides a 10.0° slope."
+    },
+    {
+     "text": "Find the acceleration."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: below about 11.3° (where tan θ = μ_k) the board slows down.\n• Ask: what does the minus sign mean? (Slowing down.)\n• Simply: negative means slowing.",
+   "body": [
+    {
+     "eq": "a = (9.80)(\\sin 10.0^\\circ - 0.20\\cos 10.0^\\circ) = -0.23\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "The snowboarder slows down by 0.23 m/s² each second."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: centripetal force.\n• Ask: what does μ_k = tan θ need? (Steady sliding.)\n• Simply: slopes and limits.",
+   "body": [
+    {
+     "text": "On a slope: $N = mg\\cos\\theta$; $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$."
+    },
+    {
+     "text": "Steady sliding gives $\\mu_k = \\tan\\theta$."
+    },
+    {
+     "text": "Static friction can push things forward, up to $\\mu_sN$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's skier, truck and snowboarder, and its follow-up exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_slope",
+   "text": "On an incline N = m g cos(theta) and, with kinetic friction, a = g(sin(theta) - mu_k cos(theta)); a negative value means slowing down.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_tan",
+   "text": "Sliding at constant velocity on an incline gives mu_k = tan(theta).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_drive",
+   "text": "Static friction can accelerate an object, up to mu_s N; beyond that it slips.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_area",
+   "text": "Friction depends on the normal force, not the apparent area, because only high spots touch.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_slope",
+   "kind": "concept:incline",
+   "caption": "On a slope: weight, normal force and kinetic friction up the slope.",
+   "params": {
+    "theta": 25,
+    "angle_text": "$\\theta$",
+    "forces": [
+     [
+      "$\\vec{w}$",
+      "weight",
+      1.0,
+      "red"
+     ],
+     [
+      "$\\vec{N}$",
+      "normal",
+      0.85,
+      "blue"
+     ],
+     [
+      "$\\vec{f}_k$",
+      "up",
+      0.5,
+      "grey"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_ski",
+   "kind": "concept:incline",
+   "caption": "The skier: weight, normal force and friction.",
+   "params": {
+    "theta": 25.0,
+    "forces": [
+     [
+      "$\\vec{w}$",
+      "weight",
+      1.0,
+      "red"
+     ],
+     [
+      "$\\vec{N}$",
+      "normal",
+      0.9,
+      "blue"
+     ],
+     [
+      "$\\vec{f}$",
+      "up",
+      0.4,
+      "grey"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 6.5, friction (part 2)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.05%3A_Friction_(Part_2)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

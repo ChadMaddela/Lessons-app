@@ -1,0 +1,528 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 6,
+ "tag": "Section 6.2",
+ "title": "Solving Problems with Newton's Laws (Part 1)",
+ "minutes": 40,
+ "outcomes": [
+  "Identify the forces on a system and draw its free-body diagram.",
+  "Use a problem-solving strategy with Newton's laws.",
+  "Solve problems involving equilibrium, apparent weight and connected objects."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 21
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Solving Problems with Newton's Laws (Part 1)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: now we use Newton's laws to solve real problems, step by step.\n• Ask: what is the first thing to draw? (A free-body diagram.)\n• Simply: a recipe for force problems."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one strategy for every problem in this chapter.\n• Ask: what does 'equilibrium' mean? (Zero net force.)\n• Simply: five steps.",
+   "body": [
+    {
+     "text": "Follow a five-step strategy for force problems."
+    },
+    {
+     "text": "Solve equilibrium problems with components."
+    },
+    {
+     "text": "Find apparent weight in an elevator."
+    },
+    {
+     "text": "Solve problems with connected objects."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "A five-step strategy",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the same steps every time make hard problems routine.\n• Ask: why choose the system first? (It decides which forces are outside.)\n• Simply: list, sketch, diagram, solve, check.",
+   "body": [
+    {
+     "text": "1. List what is given and what is asked.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "2. Sketch the situation.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "3. Choose the system; draw its free-body diagram.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "4. Write $\\sum F_x = ma_x$ and $\\sum F_y = ma_y$; solve.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "5. Check: units, size, direction.",
+     "claim": "c_steps"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Equilibrium in two directions",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: zero acceleration means both sums are zero.\n• Ask: two unknown tensions: how many equations? (Two: x and y.)\n• Simply: both sums zero.",
+   "body": [
+    {
+     "eq": "\\sum F_x = 0, \\quad \\sum F_y = 0"
+    },
+    {
+     "text": "Split each force into x and y parts.",
+     "claim": "c_eq"
+    },
+    {
+     "text": "Two equations solve for two unknowns.",
+     "claim": "c_eq"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Apparent weight",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a scale reads the force it pushes up with, not your true weight.\n• Ask: in an elevator speeding up upward, do you feel heavier? (Yes.)\n• Simply: the scale reads its push.",
+   "body": [
+    {
+     "text": "A scale reads how hard it pushes up on you.",
+     "claim": "c_scale"
+    },
+    {
+     "text": "Accelerating up: it reads more than $mg$.",
+     "claim": "c_scale"
+    },
+    {
+     "text": "Accelerating down: less; in free fall, zero.",
+     "claim": "c_scale"
+    },
+    {
+     "text": "At constant velocity it reads your true weight.",
+     "claim": "c_scale"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Connected objects",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a light string over a smooth pulley has one tension and one size of acceleration.\n• Ask: is the tension equal to the hanging weight while it accelerates? (No, less.)\n• Simply: one string, one T, one a.",
+   "body": [
+    {
+     "text": "A light string over a smooth pulley has the same tension throughout.",
+     "claim": "c_string"
+    },
+    {
+     "text": "Objects tied together share the same size of acceleration.",
+     "claim": "c_string"
+    },
+    {
+     "text": "Write Newton's second law for each object, then solve together.",
+     "claim": "c_string"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a traffic light on two wires",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 6.1.\n• Ask: which wire pulls harder? (The steeper one.)\n• Simply: x and y both balance.",
+   "body": [
+    {
+     "text": "A 15.0 kg traffic light hangs from two wires."
+    },
+    {
+     "text": "The left wire is 30° above the horizontal; the right wire is 45°."
+    },
+    {
+     "text": "Find the tension in each wire."
+    }
+   ],
+   "diagram": "d_light"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: x gives the ratio of tensions; y then gives the size.\n• Ask: do the tensions add up to the weight? (No: only their vertical parts do.)\n• Simply: x, then y.",
+   "body": [
+    {
+     "eq": "x:\\; T_1\\cos 30^\\circ = T_2\\cos 45^\\circ"
+    },
+    {
+     "eq": "T_2 = 1.225T_1"
+    },
+    {
+     "eq": "y:\\; T_1\\sin 30^\\circ + T_2\\sin 45^\\circ = mg"
+    },
+    {
+     "eq": "mg = 147\\;\\mathrm{N}"
+    },
+    {
+     "eq": "1.366\\,T_1 = 147"
+    },
+    {
+     "eq": "T_1 = 108\\;\\mathrm{N}, \\quad T_2 = 132\\;\\mathrm{N}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_light"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a scale in an elevator",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's Example 6.3.\n• Ask: will (b) read more than (a)? (No, less.)\n• Simply: scale push minus weight = ma.",
+   "body": [
+    {
+     "text": "A 75.0 kg person stands on a scale in an elevator."
+    },
+    {
+     "text": "(a) The elevator speeds up upward at 1.20 m/s²."
+    },
+    {
+     "text": "(b) It moves upward at a steady 1 m/s."
+    },
+    {
+     "text": "What does the scale read in each case?"
+    }
+   ],
+   "diagram": "d_scale"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the scale must push harder than gravity to speed the person up.\n• Ask: what would it read in free fall? (Zero.)\n• Simply: F = m(g + a).",
+   "body": [
+    {
+     "eq": "F_s - mg = ma \\;\\Rightarrow\\; F_s = m(g + a)"
+    },
+    {
+     "eq": "(a)\\;\\; F_s = (75.0)(9.80 + 1.20)"
+    },
+    {
+     "eq": "F_s = 825\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; a = 0: \\; F_s = 735\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "At steady speed the scale shows the true weight."
+    }
+   ],
+   "diagram": "d_scale"
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: an Atwood machine",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 6.5: two masses over one pulley.\n• Ask: which way does it move? (The heavier side goes down.)\n• Simply: one string, two equations.",
+   "body": [
+    {
+     "text": "Masses of 2.00 kg and 4.00 kg hang over a light, smooth pulley."
+    },
+    {
+     "text": "They are released from rest."
+    },
+    {
+     "text": "Find the acceleration and the tension."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: take up as positive for m₁ and down as positive for m₂; the book uses g = 9.8.\n• Ask: is T between the two weights? (Yes.)\n• Simply: difference over total.",
+   "body": [
+    {
+     "eq": "T - m_1g = m_1a, \\quad m_2g - T = m_2a"
+    },
+    {
+     "eq": "a = \\frac{m_2 - m_1}{m_1 + m_2}\\,g = 3.27\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "eq": "T = m_1(g + a) = 26.1\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a block pulled off a table",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's check after Example 6.4; the table has no friction.\n• Ask: which mass drives the motion? (Only the hanging one.)\n• Simply: two equations.",
+   "body": [
+    {
+     "text": "A 5.00 kg block on a smooth table is tied over a pulley to a hanging 3.00 kg block."
+    },
+    {
+     "text": "Find the acceleration and the tension."
+    }
+   ],
+   "diagram": "d_tp"
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the hanging weight speeds up both blocks.\n• Ask: why is T less than m₂g? (m₂ is accelerating down.)\n• Simply: hanging weight over total mass.",
+   "body": [
+    {
+     "eq": "a = \\frac{m_2}{m_1 + m_2}\\,g = 3.68\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "eq": "T = \\frac{m_1m_2}{m_1 + m_2}\\,g = 18.4\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: forces with kinematics and calculus.\n• Ask: what does a scale measure? (Its upward push.)\n• Simply: the five steps.",
+   "body": [
+    {
+     "text": "List, sketch, free-body diagram, Newton's law per axis, check."
+    },
+    {
+     "text": "Equilibrium: both sums zero."
+    },
+    {
+     "text": "Scale reading = $m(g + a)$."
+    },
+    {
+     "text": "Connected objects: one tension, one acceleration."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 6.1, 6.3 and 6.5, and the practice is its check after Example 6.4.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_steps",
+   "text": "A strategy: list givens, sketch, choose the system and draw its free-body diagram, apply Newton's second law per axis, check the answer.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eq",
+   "text": "In equilibrium the sums of the x and y force components are each zero.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_scale",
+   "text": "A scale reads the force it exerts; it reads more than the weight when accelerating up, less when accelerating down, and the weight at constant velocity.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_string",
+   "text": "A light string over a frictionless pulley has the same tension throughout, and the connected objects share the same magnitude of acceleration.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_light",
+   "kind": "concept:fbd",
+   "caption": "The traffic light: two wire tensions and the weight (lengths to scale).",
+   "params": {
+    "forces": [
+     [
+      "$\\vec{T}_1$",
+      150,
+      0.7320508075688773,
+      "blue"
+     ],
+     [
+      "$\\vec{T}_2$",
+      45,
+      0.8965754721680536,
+      "blue"
+     ],
+     [
+      "$\\vec{w}$",
+      -90,
+      1.0,
+      "red"
+     ]
+    ],
+    "axes": [
+     "$x$",
+     "$y$"
+    ]
+   }
+  },
+  {
+   "id": "d_scale",
+   "kind": "concept:fbd",
+   "caption": "The person: the scale pushes up, gravity pulls down.",
+   "params": {
+    "forces": [
+     [
+      "$\\vec{F}_s$",
+      90,
+      0.9,
+      "blue"
+     ],
+     [
+      "$\\vec{w}$",
+      -90,
+      0.8,
+      "red"
+     ]
+    ],
+    "accel": [
+     90,
+     "$\\vec{a}$"
+    ]
+   }
+  },
+  {
+   "id": "d_tp",
+   "kind": "concept:table_pulley",
+   "caption": "A block on a smooth table tied over a pulley to a hanging block.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 6.2, solving problems with Newton's laws (part 1)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.02%3A_Solving_Problems_with_Newton's_Laws_(Part_1)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

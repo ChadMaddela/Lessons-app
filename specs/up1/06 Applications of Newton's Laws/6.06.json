@@ -1,0 +1,450 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 6,
+ "tag": "Section 6.6",
+ "title": "Centripetal Force",
+ "minutes": 31,
+ "outcomes": [
+  "Explain the equation for centripetal acceleration.",
+  "Apply Newton's second law to uniform circular motion.",
+  "Use circular motion concepts to solve problems involving banked curves.",
+  "Describe inertial forces and noninertial frames."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Centripetal Force",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: to go round a curve, something must pull you toward the centre.\n• Ask: what keeps a car on a curve? (Friction from the road.)\n• Simply: a pull toward the centre."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the net force on circular motion points to the centre.\n• Ask: is centripetal force a new kind of force? (No: a job some force does.)\n• Simply: F = mv²/r.",
+   "body": [
+    {
+     "text": "Find the centripetal force for circular motion."
+    },
+    {
+     "text": "Find the friction a flat curve needs."
+    },
+    {
+     "text": "Find the ideal speed on a banked curve."
+    },
+    {
+     "text": "Explain 'centrifugal' and Coriolis effects."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Centripetal force",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: it is the net force toward the centre, supplied by some real force.\n• Ask: a ball on a string goes round: which force is centripetal? (The tension.)\n• Simply: net force to the centre.",
+   "body": [
+    {
+     "eq": "F_c = m\\frac{v^2}{r} = mr\\omega^2"
+    },
+    {
+     "text": "It points to the centre, at right angles to the velocity.",
+     "claim": "c_fc"
+    },
+    {
+     "text": "Tension, gravity, friction or a normal force can supply it.",
+     "claim": "c_fc"
+    },
+    {
+     "text": "More force, same speed: a tighter circle.",
+     "claim": "c_fc"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "A flat curve",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: on a level road only static friction points to the centre.\n• Ask: does a heavier car need a rougher road? (No: the mass cancels.)\n• Simply: friction does the turning.",
+   "body": [
+    {
+     "text": "On a level curve, static friction supplies $F_c$.",
+     "claim": "c_flat"
+    },
+    {
+     "eq": "\\mu_s mg \\ge m\\frac{v^2}{r} \\;\\Rightarrow\\; \\mu_s \\ge \\frac{v^2}{rg}"
+    },
+    {
+     "text": "The mass cancels.",
+     "claim": "c_flat"
+    }
+   ],
+   "diagram": "d_flat"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "A banked curve",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: tilt the road so the normal force leans in and does the turning.\n• Ask: why are race tracks banked? (To turn fast without relying on friction.)\n• Simply: tilt the road.",
+   "body": [
+    {
+     "eq": "N\\sin\\theta = m\\frac{v^2}{r}, \\quad N\\cos\\theta = mg"
+    },
+    {
+     "eq": "\\tan\\theta = \\frac{v^2}{rg}"
+    },
+    {
+     "text": "At this ideal speed no friction is needed.",
+     "claim": "c_bank"
+    }
+   ],
+   "diagram": "d_bank"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "'Centrifugal' and Coriolis",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: in a turning car you feel thrown out, but nothing pushes you; the car turns under you.\n• Ask: which way do northern hurricanes spin? (Counter-clockwise.)\n• Simply: feelings in a turning frame.",
+   "body": [
+    {
+     "text": "'Centrifugal force' is felt only in a turning frame; it is fictitious.",
+     "claim": "c_fict"
+    },
+    {
+     "text": "Seen from the ground, you simply tend to go straight.",
+     "claim": "c_fict"
+    },
+    {
+     "text": "The Coriolis effect turns winds: hurricanes spin counter-clockwise in the north.",
+     "claim": "c_fict"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a car on a flat curve",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's first example here.\n• Ask: which force does the turning? (Static friction.)\n• Simply: F = mv²/r, then μ.",
+   "body": [
+    {
+     "text": "A 900.0 kg car takes a level curve of radius 500.0 m at 25.00 m/s."
+    },
+    {
+     "text": "Find the centripetal force, and the smallest $\\mu_s$ that works."
+    }
+   ],
+   "diagram": "d_flat"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: friction must supply the whole centripetal force.\n• Ask: would a heavier car need more μ? (No.)\n• Simply: mv²/r, then v²/rg.",
+   "body": [
+    {
+     "eq": "F_c = \\frac{mv^2}{r} = \\frac{900.0 \\times 25.00^2}{500.0} = 1125\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "\\mu_s = \\frac{v^2}{rg} = \\frac{25.00^2}{(500.0)(9.80)} = 0.13",
+     "answer": true
+    },
+    {
+     "text": "Any road with a larger $\\mu_s$ will do."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a steeply banked curve",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's second example here; no friction.\n• Ask: what does the turning? (The normal force's inward part.)\n• Simply: tan θ = v²/rg.",
+   "body": [
+    {
+     "text": "A frictionless curve of radius 100.0 m is banked at 31.0°."
+    },
+    {
+     "text": "Find the ideal speed."
+    }
+   ],
+   "diagram": "d_bank"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book uses tan 31.0° = 0.609 and gets 24.4 m/s; it also says about 165 km/h, which is a slip: it is about 87 km/h.\n• Ask: faster than ideal: which way would it slide? (Up the bank.)\n• Simply: v = √(rg tan θ).",
+   "body": [
+    {
+     "eq": "v = \\sqrt{rg\\tan\\theta}"
+    },
+    {
+     "eq": "v = \\sqrt{(100.0)(9.80)(0.601)} = 24.3\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "That is about 87 km/h."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a country curve",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise; change km/h to m/s first.\n• Ask: how? (Divide by 3.6.)\n• Simply: v²/rg.",
+   "body": [
+    {
+     "text": "A car takes a flat curve of radius 182.9 m at 96.8 km/h."
+    },
+    {
+     "text": "What is the smallest $\\mu_s$ that keeps it from slipping?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: convert, then the same formula.\n• Ask: is that possible on dry concrete? (Yes, μ_s ≈ 1.)\n• Simply: v²/rg.",
+   "body": [
+    {
+     "eq": "v = \\frac{96.8}{3.6} = 26.89\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "\\mu_s = \\frac{26.89^2}{(182.9)(9.80)} = 0.40",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: drag and terminal speed.\n• Ask: what supplies F_c on a flat curve? (Friction.)\n• Simply: net force inward.",
+   "body": [
+    {
+     "text": "$F_c = mv^2/r$, toward the centre, from some real force."
+    },
+    {
+     "text": "Flat curve: $\\mu_s \\ge v^2/rg$."
+    },
+    {
+     "text": "Banked curve: $\\tan\\theta = v^2/rg$."
+    },
+    {
+     "text": "'Centrifugal force' is felt only in a turning frame."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's flat and banked curves, and its exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_fc",
+   "text": "The net force in uniform circular motion points to the centre: F_c = m v^2 / r; any force can supply it.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_flat",
+   "text": "On an unbanked curve static friction supplies the centripetal force, so mu_s >= v^2 / (r g), independent of mass.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_bank",
+   "text": "On an ideally banked curve tan(theta) = v^2 / (r g) and no friction is needed.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_fict",
+   "text": "Centrifugal force is a fictitious force of rotating frames; the Coriolis effect deflects winds, so northern hurricanes rotate counterclockwise.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_flat",
+   "kind": "concept:fbd",
+   "caption": "The car on a flat curve (centre to the left): friction points to the centre.",
+   "params": {
+    "forces": [
+     [
+      "$\\vec{N}$",
+      90,
+      0.8,
+      "blue"
+     ],
+     [
+      "$\\vec{w}$",
+      -90,
+      0.8,
+      "red"
+     ],
+     [
+      "$\\vec{f}_s$",
+      180,
+      0.6,
+      "blue"
+     ]
+    ],
+    "accel": [
+     180,
+     "$\\vec{a}_c$"
+    ]
+   }
+  },
+  {
+   "id": "d_bank",
+   "kind": "concept:fbd",
+   "caption": "The car on a banked curve (centre to the left): the normal force leans in.",
+   "params": {
+    "forces": [
+     [
+      "$\\vec{N}$",
+      121.0,
+      0.95,
+      "blue"
+     ],
+     [
+      "$\\vec{w}$",
+      -90,
+      0.8,
+      "red"
+     ]
+    ],
+    "axes": [
+     "",
+     ""
+    ],
+    "accel": [
+     180,
+     "$\\vec{a}_c$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 6.6, centripetal force",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.06%3A_Centripetal_Force",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 6,
+ "tag": "Section 6.3",
+ "title": "Solving Problems with Newton's Laws (Part 2)",
+ "minutes": 35,
+ "outcomes": [
+  "Apply problem-solving techniques to problems combining Newton's laws and kinematics.",
+  "Use calculus when a force varies with time or speed."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 20
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Solving Problems with Newton's Laws (Part 2)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: forces give acceleration; then kinematics and calculus finish the job.\n• Ask: if you know a, how do you get v? (v = v₀ + at, or integrate.)\n• Simply: force, then motion."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: Newton gives a; chapters 3 and 4 give the motion.\n• Ask: what links force to motion? (Acceleration.)\n• Simply: a is the bridge.",
+   "body": [
+    {
+     "text": "Combine Newton's laws with the motion equations."
+    },
+    {
+     "text": "Handle forces in two directions."
+    },
+    {
+     "text": "Use calculus when a force changes with time or speed."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Force gives acceleration",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: find a from the forces, then use it in the motion equations.\n• Ask: does a constant force give constant acceleration? (Yes.)\n• Simply: a is the link.",
+   "body": [
+    {
+     "eq": "\\vec{a} = \\frac{\\sum\\vec{F}}{m}"
+    },
+    {
+     "text": "Constant force: use the chapter 3 and 4 equations.",
+     "claim": "c_kin"
+    },
+    {
+     "text": "Or work backwards: from the motion, find $a$, then the force.",
+     "claim": "c_kin"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "When the force changes",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: if F depends on time, integrate a to get v.\n• Ask: is v = at still right if a grows with t? (No.)\n• Simply: integrate.",
+   "body": [
+    {
+     "eq": "a(t) = \\frac{F(t)}{m}, \\quad v = v_0 + \\int_0^t a\\,dt"
+    },
+    {
+     "text": "Use this when the force depends on time.",
+     "claim": "c_calc"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "When the force depends on speed",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: drag grows with speed, so a changes as the object moves.\n• Ask: why does a thrown ball slow faster at first? (Drag is largest when it is fastest.)\n• Simply: swap dt for dy.",
+   "body": [
+    {
+     "eq": "a\\,dy = v\\,dv"
+    },
+    {
+     "text": "It comes from $dt = dy/v = dv/a$.",
+     "claim": "c_calc"
+    },
+    {
+     "text": "Separate $v$ and $y$, then integrate.",
+     "claim": "c_calc"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a sprinter's push",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 6.6.\n• Ask: who pushes the player forward? (The ground.)\n• Simply: a from the motion, then F.",
+   "body": [
+    {
+     "text": "A 70.0 kg player goes from rest to 8.00 m/s in 2.50 s."
+    },
+    {
+     "text": "Find her average acceleration and the average forward force on her."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: motion first, then Newton.\n• Ask: what exerts this force? (The ground, by the third law.)\n• Simply: a, then F.",
+   "body": [
+    {
+     "eq": "a = \\frac{\\Delta v}{\\Delta t}"
+    },
+    {
+     "eq": "a = \\frac{8.00}{2.50} = 3.20\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "eq": "F = ma = (70.0)(3.20) = 224\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a model helicopter",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 6.7 and its follow-up exercise.\n• Ask: is the force along the velocity? (No: along the change of velocity.)\n• Simply: Δv/Δt, then F = ma.",
+   "body": [
+    {
+     "text": "A 1.50 kg model helicopter has constant acceleration."
+    },
+    {
+     "eq": "\\vec{v}(0) = 5.00\\,\\hat{j}\\;\\mathrm{m/s}, \\quad \\vec{v}(2.00\\;\\mathrm{s}) = \\left(6.00\\hat{i} + 12.00\\hat{j}\\right)\\;\\mathrm{m/s}"
+    },
+    {
+     "text": "Find the net force: size and direction."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: subtract the velocities, divide by the time, times the mass.\n• Ask: which way does it point? (Up and to the right.)\n• Simply: vector Δv/Δt.",
+   "body": [
+    {
+     "eq": "\\vec{a} = \\frac{\\Delta\\vec{v}}{\\Delta t} = \\left(3.00\\hat{i} + 3.50\\hat{j}\\right)\\;\\mathrm{m/s^2}"
+    },
+    {
+     "eq": "\\sum\\vec{F} = m\\vec{a} = \\left(4.50\\hat{i} + 5.25\\hat{j}\\right)\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "F = 6.91\\;\\mathrm{N}, \\quad \\theta = 49.4^\\circ",
+     "answer": true
+    },
+    {
+     "text": "The angle is measured from the horizontal $\\hat{i}$ axis."
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a baggage tractor",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 6.8: the push grows with time.\n• Ask: can we use v = at? (No: a is not constant.)\n• Simply: a(t), then integrate.",
+   "body": [
+    {
+     "text": "A 650.0 kg tractor pulls carts of 250.0 kg and 150.0 kg, from rest."
+    },
+    {
+     "text": "The driving force is $F = 820.0\\,t$ N for 3.00 s."
+    },
+    {
+     "text": "Find the speed at the end, and the force on the cable behind the tractor."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book rounds a two ways and gets 938 N; one value throughout gives 937 N.\n• Ask: why is the cable force less than F? (Part of F speeds up the tractor.)\n• Simply: whole train, then tractor.",
+   "body": [
+    {
+     "eq": "a = \\frac{820.0\\,t}{1050.0} = 0.7810\\,t \\;\\Rightarrow\\; v = 0.3905\\,t^2"
+    },
+    {
+     "eq": "v(3.00) = 3.51\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "Tractor alone: $F - T = m_{tractor}\\,a$."
+    },
+    {
+     "eq": "T = 2460 - (650.0)(0.7810)(3.00) = 937\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a shell fired straight up",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise after Example 6.9.\n• Ask: is calculus needed without air? (No: a = −g is constant.)\n• Simply: v² = v₀² − 2gh.",
+   "body": [
+    {
+     "text": "A 10.0 kg shell is fired straight up at 50.0 m/s."
+    },
+    {
+     "text": "Ignoring air, how high does it go?"
+    },
+    {
+     "text": "The book adds drag $F_D = 0.0100\\,v^2$ N: how high then?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: with drag, a = −0.00100v² − g; separate and integrate a dy = v dv (the book's Example 6.9).\n• Ask: why lower with drag? (Drag adds to gravity on the way up.)\n• Simply: drag costs height.",
+   "body": [
+    {
+     "eq": "h = \\frac{v_0^2}{2g} = \\frac{50.0^2}{2(9.80)} = 128\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "With drag, integrating $a\\,dy = v\\,dv$ gives:"
+    },
+    {
+     "eq": "h = 500\\ln\\left(1 + \\frac{0.0100\\,v_0^2}{mg}\\right) = 114\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: friction.\n• Ask: what do you find first, a or v? (a, from the forces.)\n• Simply: force, then motion.",
+   "body": [
+    {
+     "text": "Forces give $\\vec{a}$; the motion equations give the rest."
+    },
+    {
+     "text": "Force changing with time: integrate $a\\,dt$."
+    },
+    {
+     "text": "Force changing with speed: use $a\\,dy = v\\,dv$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's Examples 6.6 to 6.9 and the shell exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_kin",
+   "text": "Newton's second law gives the acceleration; kinematics relates it to velocity and position, in either direction.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_calc",
+   "text": "For a time-varying force integrate a = dv/dt; for a speed- or position-dependent acceleration use a ds = v dv.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 6.3, solving problems with Newton's laws (part 2)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.03%3A_Solving_Problems_with_Newton's_Laws_(Part_2)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,477 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 6,
+ "tag": "Section 6.4",
+ "title": "Friction (Part 1)",
+ "minutes": 32,
+ "outcomes": [
+  "Describe the general characteristics of friction.",
+  "List the various types of friction.",
+  "Calculate the magnitudes of static and kinetic frictional forces."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 16
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Friction (Part 1)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: friction lets us walk, drive and hold things; it also wastes energy.\n• Ask: why is a heavy box harder to start than to keep moving? (Static friction is bigger.)\n• Simply: surfaces resist sliding."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: two kinds of friction, two formulas.\n• Ask: which is bigger, static or kinetic? (Usually static.)\n• Simply: μN.",
+   "body": [
+    {
+     "text": "Describe friction and where it comes from."
+    },
+    {
+     "text": "Tell static friction from kinetic friction."
+    },
+    {
+     "text": "Use $f_s \\le \\mu_sN$ and $f_k = \\mu_kN$."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What friction is",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: rough high spots and sticking molecules resist sliding.\n• Ask: does friction point along or across the surface? (Along it.)\n• Simply: surfaces grip.",
+   "body": [
+    {
+     "text": "Friction acts along the contact surface, against sliding.",
+     "claim": "c_fric"
+    },
+    {
+     "text": "Static friction: surfaces not sliding relative to each other.",
+     "claim": "c_kinds"
+    },
+    {
+     "text": "Kinetic friction: surfaces sliding.",
+     "claim": "c_kinds"
+    },
+    {
+     "text": "It comes from rough spots and from molecules sticking.",
+     "claim": "c_fric"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The two formulas",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: static friction matches the push, up to a limit; kinetic friction is fixed.\n• Ask: push a heavy box gently: how big is the friction? (Equal to your push.)\n• Simply: up to a limit, then fixed.",
+   "body": [
+    {
+     "eq": "f_s \\le \\mu_s N, \\quad f_s(\\mathrm{max}) = \\mu_s N"
+    },
+    {
+     "eq": "f_k = \\mu_k N"
+    },
+    {
+     "text": "Static friction grows to match the push, up to its limit.",
+     "claim": "c_static"
+    },
+    {
+     "text": "Once sliding, friction drops to $\\mu_kN$.",
+     "claim": "c_static"
+    }
+   ],
+   "diagram": "d_graph"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Typical coefficients",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: μ has no units and is usually between 0 and 1.\n• Ask: which pair is the most slippery here? (Teflon on steel.)\n• Simply: a property of the pair of surfaces.",
+   "body": [
+    {
+     "text": "μ has no units; it depends on both surfaces.",
+     "claim": "c_mu"
+    },
+    {
+     "text": "Rubber on dry concrete: $\\mu_s = 1$, $\\mu_k = 0.7$",
+     "claim": "c_mu"
+    },
+    {
+     "text": "Wood on wood: $\\mu_s = 0.5$, $\\mu_k = 0.3$",
+     "claim": "c_mu"
+    },
+    {
+     "text": "Steel on steel (dry): $\\mu_s = 0.6$, $\\mu_k = 0.3$",
+     "claim": "c_mu"
+    },
+    {
+     "text": "Shoes on ice: $\\mu_s = 0.1$, $\\mu_k = 0.05$",
+     "claim": "c_mu"
+    },
+    {
+     "text": "Teflon on steel: $\\mu_s = 0.04$, $\\mu_k = 0.04$",
+     "claim": "c_mu"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a crate on a floor",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Example 6.10.\n• Ask: which push will move it? (Only one above the limit.)\n• Simply: find the limit first.",
+   "body": [
+    {
+     "text": "A 20.0 kg crate rests on a floor: $\\mu_s = 0.700$, $\\mu_k = 0.600$."
+    },
+    {
+     "text": "Horizontal pushes of 20.00, 30.00, 120.0 and 180.0 N are tried in turn."
+    },
+    {
+     "text": "Find the friction force each time."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: compare each push with the limit.\n• Ask: what if the push is exactly 137 N? (On the edge of slipping.)\n• Simply: below the limit, friction = push.",
+   "body": [
+    {
+     "eq": "N = mg = 196\\;\\mathrm{N}"
+    },
+    {
+     "eq": "f_s(\\mathrm{max}) = (0.700)(196) = 137\\;\\mathrm{N}"
+    },
+    {
+     "text": "Pushes of 20.00, 30.00, 120.0 N are below 137 N: the crate stays put and $f_s$ equals the push."
+    },
+    {
+     "text": "A push of 180.0 N is above the limit: it slides."
+    },
+    {
+     "eq": "f_k = (0.600)(196) = 118\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: the sliding case",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: net force over mass.\n• Ask: why not use μ_s here? (It is sliding.)\n• Simply: push minus kinetic friction.",
+   "body": [
+    {
+     "eq": "a = \\frac{180.0 - 118}{20.0} = 3.10\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "text": "Friction now stays the same, however hard you push."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a heavier crate",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: numbers from the book's text.\n• Ask: which is bigger, the force to start or to keep it going? (To start.)\n• Simply: μN twice.",
+   "body": [
+    {
+     "text": "A 100 kg crate: $\\mu_s = 0.45$, $\\mu_k = 0.30$."
+    },
+    {
+     "text": "How hard must you push to start it, and to keep it sliding steadily?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: steady sliding means zero net force, so the push equals kinetic friction.\n• Ask: why is it easier once moving? (μ_k < μ_s.)\n• Simply: start: μ_sN; keep: μ_kN.",
+   "body": [
+    {
+     "eq": "w = N = 980\\;\\mathrm{N}"
+    },
+    {
+     "text": "To start it:"
+    },
+    {
+     "eq": "\\mu_sN = 440\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "To keep it sliding steadily:"
+    },
+    {
+     "eq": "\\mu_kN = 290\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: start a block",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Exercise 6.7.\n• Ask: once it starts, which μ applies? (μ_k.)\n• Simply: limit, then slide.",
+   "body": [
+    {
+     "text": "A 1.0 kg block rests on a floor: $\\mu_s = 0.50$, $\\mu_k = 0.40$."
+    },
+    {
+     "text": "(a) What is the smallest horizontal push that moves it?"
+    },
+    {
+     "text": "(b) What is its acceleration under that push?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the push just beats static friction; then only kinetic friction resists.\n• Ask: why does it accelerate? (Kinetic friction is smaller.)\n• Simply: limit, then slide.",
+   "body": [
+    {
+     "eq": "(a)\\;\\; P = \\mu_s mg = 4.9\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; a = \\frac{4.9 - 3.9}{1.0} = 0.98\\;\\mathrm{m/s^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: friction on slopes and in moving trucks.\n• Ask: what sets kinetic friction? (μ_k and N.)\n• Simply: μN.",
+   "body": [
+    {
+     "text": "Static friction matches the push up to $\\mu_sN$."
+    },
+    {
+     "text": "Kinetic friction is $\\mu_kN$."
+    },
+    {
+     "text": "Usually $\\mu_k < \\mu_s$: easier to keep moving than to start."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the coefficients are from the book's Table 6.1, the crate is its Example 6.10, the block its Exercise 6.7.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_fric",
+   "text": "Friction acts parallel to the contact surfaces and opposes relative motion; it comes from surface roughness and molecular adhesion.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_kinds",
+   "text": "Static friction acts between surfaces at rest relative to each other; kinetic friction acts between sliding surfaces.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_static",
+   "text": "Static friction matches the applied force up to mu_s N; kinetic friction is mu_k N.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mu",
+   "text": "Friction coefficients are unitless and depend on both surfaces (book Table 6.1).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_graph",
+   "kind": "concept:graph",
+   "caption": "Friction against push for the crate: it matches the push, then drops to the kinetic value.",
+   "params": {
+    "curves": [
+     [
+      "static: f = P",
+      [
+       0.0,
+       137.2
+      ],
+      [
+       0.0,
+       137.2
+      ],
+      "red",
+      1,
+      "right"
+     ],
+     [
+      "kinetic",
+      [
+       137.2,
+       137.2,
+       180.0
+      ],
+      [
+       137.2,
+       117.6,
+       117.6
+      ],
+      "red",
+      2,
+      "right"
+     ]
+    ],
+    "xlabel": "$P$ (N)",
+    "ylabel": "$f$ (N)",
+    "xticks": [
+     [
+      137.2,
+      "137"
+     ]
+    ],
+    "yticks": [
+     [
+      137.2,
+      "137"
+     ],
+     [
+      117.6,
+      "118"
+     ]
+    ],
+    "dashed": [
+     [
+      0,
+      137.0,
+      137.0,
+      137.0
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 6.4, friction (part 1)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.04%3A_Friction_(Part_1)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

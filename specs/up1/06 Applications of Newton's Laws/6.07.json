@@ -1,0 +1,407 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 6,
+ "tag": "Section 6.7",
+ "title": "Drag Force and Terminal Speed",
+ "minutes": 30,
+ "outcomes": [
+  "Express the drag force mathematically.",
+  "Describe applications of the drag force.",
+  "Define terminal velocity.",
+  "Determine an object's terminal velocity given its mass."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Drag Force and Terminal Speed",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: air and water push back on anything moving through them.\n• Ask: why does a parachute work? (Big area, big drag.)\n• Simply: air pushes back."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: drag grows with speed until it balances weight.\n• Ask: does a falling stone speed up for ever? (No.)\n• Simply: drag stops the speeding up.",
+   "body": [
+    {
+     "text": "Describe the drag force and what it depends on."
+    },
+    {
+     "text": "Find the terminal speed of a falling body."
+    },
+    {
+     "text": "Use Stokes' law for small, slow objects."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The drag force",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: drag points opposite to the velocity and grows with speed.\n• Ask: hand out of a car window: faster, more push? (Yes, much more.)\n• Simply: push from the air, against the motion.",
+   "body": [
+    {
+     "eq": "F_D = \\tfrac{1}{2}C\\rho A v^2"
+    },
+    {
+     "text": "$C$: drag coefficient (shape); $\\rho$: density of the air or water.",
+     "claim": "c_drag"
+    },
+    {
+     "text": "$A$: area facing the flow; $v$: speed.",
+     "claim": "c_drag"
+    },
+    {
+     "text": "Double the speed: four times the drag.",
+     "claim": "c_drag"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Drag coefficients",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: shape matters: streamlined bodies have small C.\n• Ask: why do cyclists crouch? (Less area, smaller C.)\n• Simply: smooth shapes slip through.",
+   "body": [
+    {
+     "text": "Typical $C$: about 0.3 for a sports car, 1.0 for a skydiver spread out.",
+     "claim": "c_coef"
+    },
+    {
+     "text": "A skydiver in a dive has a much smaller $C$ and $A$.",
+     "claim": "c_coef"
+    },
+    {
+     "text": "$C$ is found by experiment, for example in wind tunnels.",
+     "claim": "c_coef"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Terminal speed",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: as speed rises, drag rises, until it equals the weight; then a = 0.\n• Ask: after that, does the diver stop? (No: falls at steady speed.)\n• Simply: drag = weight.",
+   "body": [
+    {
+     "text": "At terminal speed the net force is zero.",
+     "claim": "c_term"
+    },
+    {
+     "eq": "mg = \\tfrac{1}{2}C\\rho A v_T^2"
+    },
+    {
+     "eq": "v_T = \\sqrt{\\frac{2mg}{\\rho C A}}"
+    }
+   ],
+   "diagram": "d_fall"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Small and slow: Stokes' law",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: for tiny slow objects drag grows with v, not v².\n• Ask: which falls faster in syrup, a big or small bead? (Big.)\n• Simply: slow and small: drag ∝ v.",
+   "body": [
+    {
+     "eq": "F_s = 6\\pi r\\eta v"
+    },
+    {
+     "text": "$r$: radius of a sphere; $\\eta$: viscosity of the fluid.",
+     "claim": "c_stokes"
+    },
+    {
+     "text": "Linear drag $F = -bv$ also models a coasting boat.",
+     "claim": "c_stokes"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a skydiver",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example; spread out, so C is large.\n• Ask: which forces act? (Weight down, drag up.)\n• Simply: set drag = weight.",
+   "body": [
+    {
+     "text": "Mass 85 kg, $C$ = 1.0, $A$ = 0.70 m², air $\\rho$ = 1.21 kg/m³."
+    },
+    {
+     "text": "Find the terminal speed."
+    }
+   ],
+   "diagram": "d_fall"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: put the numbers in; 44.4 m/s rounds to 44 m/s.\n• Ask: is that fast? (About highway speed and more.)\n• Simply: square root of 2mg/ρCA.",
+   "body": [
+    {
+     "eq": "2mg = 2(85)(9.80) = 1666\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\rho C A = (1.21)(1.0)(0.70) = 0.847"
+    },
+    {
+     "eq": "v_T = \\sqrt{\\frac{1666}{0.847}} = 44\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "That is about 160 km/h."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a coasting motorboat",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example of linear drag, F = −bv.\n• Ask: does the boat ever stop exactly? (No, but it gets close.)\n• Simply: speed falls by the same factor each second.",
+   "body": [
+    {
+     "text": "The engine stops at 4.0 m/s; 10 s later the speed is 1.0 m/s."
+    },
+    {
+     "text": "Drag is $F = -bv$. Find $b/m$ and how far the boat coasts."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: b/m is 0.139 s⁻¹ to three figures; the distance uses that value.\n• Ask: why ln? (The speed decays exponentially.)\n• Simply: v = v₀e^(−bt/m).",
+   "body": [
+    {
+     "eq": "v = v_0 e^{-bt/m}"
+    },
+    {
+     "eq": "\\frac{b}{m} = \\frac{\\ln(4.0/1.0)}{10} = 0.14\\;\\mathrm{s^{-1}}",
+     "answer": true
+    },
+    {
+     "eq": "x_{max} = \\frac{v_0}{b/m} = \\frac{4.0}{0.139} = 29\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a lighter skydiver",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: same shape and area, less mass.\n• Ask: faster or slower than the 85 kg diver? (Slower.)\n• Simply: same formula, new m.",
+   "body": [
+    {
+     "text": "A 50 kg skydiver has the same $C$ and $A$ as in Example 1."
+    },
+    {
+     "text": "Find the terminal speed."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: only m changes.\n• Ask: why slower? (Less weight to balance.)\n• Simply: √(2mg/ρCA).",
+   "body": [
+    {
+     "eq": "v_T = \\sqrt{\\frac{2(50)(9.80)}{0.847}} = 34\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next chapter: work and energy.\n• Ask: what sets terminal speed? (Drag = weight.)\n• Simply: drag grows with speed.",
+   "body": [
+    {
+     "text": "$F_D = \\tfrac{1}{2}C\\rho A v^2$, against the motion."
+    },
+    {
+     "text": "Terminal speed: $v_T = \\sqrt{2mg/(\\rho C A)}$."
+    },
+    {
+     "text": "Small, slow objects: $F_s = 6\\pi r\\eta v$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's skydiver and motorboat, and its exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_drag",
+   "text": "The drag force is F_D = (1/2) C rho A v^2, opposite to the velocity.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_coef",
+   "text": "The drag coefficient depends on shape and is found experimentally; a car is about 0.3 and a spread-out skydiver about 1.0.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_term",
+   "text": "At terminal velocity drag equals weight, so v_T = sqrt(2 m g / (rho C A)).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_stokes",
+   "text": "For small, slow spheres Stokes' law gives F_s = 6 pi r eta v.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_fall",
+   "kind": "concept:fbd",
+   "caption": "A falling skydiver: drag up, weight down.",
+   "params": {
+    "forces": [
+     [
+      "$\\vec{F}_D$",
+      90,
+      0.8,
+      "blue"
+     ],
+     [
+      "$\\vec{w}$",
+      -90,
+      0.8,
+      "red"
+     ]
+    ],
+    "axes": [
+     "",
+     ""
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 6.7, drag force and terminal speed",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/06%3A_Applications_of_Newton's_Laws/6.07%3A_Drag_Force_and_Terminal_Speed",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
