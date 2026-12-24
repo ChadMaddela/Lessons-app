@@ -77,7 +77,11 @@
    "notes": "• Discuss: in a collision each object pushes the other equally and oppositely, for the same time.\n• Ask: do they get equal and opposite impulses? (Yes.)\n• Simply: equal and opposite.",
    "body": [
     {
-     "eq": "\\vec{F}_{21} = -\\vec{F}_{12}"
+     "text": "$\\vec{F}_{21}$: force on 1 from 2; $\\vec{F}_{12}$: force on 2 from 1.",
+     "claim": "c_third"
+    },
+    {
+     "eq": "\\vec{F}_{21} = -\\vec{F}_{12}, \\quad \\frac{d\\vec{p}_1}{dt} = \\vec{F}_{21}"
     },
     {
      "eq": "\\frac{d\\vec{p}_1}{dt} = -\\frac{d\\vec{p}_2}{dt}"
@@ -181,6 +185,9 @@
    "notes": "• Discuss: the ice pushes up and gravity pulls down, but they cancel: no net external force sideways.\n• Ask: is the total momentum zero after? (Yes.)\n• Simply: 0 = m₁v₁ + m₂v₂.",
    "body": [
     {
+     "text": "Right is positive."
+    },
+    {
      "eq": "0 = m_1 v_1 + m_2 v_2 = (60)v_1 + (40)(3.0)"
     },
     {
@@ -260,14 +267,14 @@
         "$m_1$",
         0.2,
         "$\\vec{v}_1$",
-        1,
+        1.4,
         0.9
        ],
        [
         "$m_2$",
         0.7,
         "$\\vec{v}_2$",
-        1,
+        0.6,
         0.75
        ]
       ]
@@ -279,14 +286,14 @@
         "$m_1$",
         0.4,
         "$\\vec{v}_1'$",
-        1,
+        0.7,
         0.9
        ],
        [
         "$m_2$",
         0.8,
         "$\\vec{v}_2'$",
-        1,
+        1.4,
         0.75
        ]
       ]

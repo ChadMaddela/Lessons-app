@@ -70,27 +70,6 @@
   {
    "id": "k01",
    "section": "concepts",
-   "title": "Internal forces cancel",
-   "minutes": 3,
-   "layout": "content",
-   "notes": "• Discuss: inside a system the forces come in third-law pairs.\n• Ask: can you lift yourself by your own belt? (No: internal forces cancel.)\n• Simply: only outside forces count.",
-   "body": [
-    {
-     "text": "Internal forces cancel in pairs.",
-     "claim": "c_ext"
-    },
-    {
-     "eq": "\\vec{F}_{\\mathrm{ext}} = \\frac{d\\vec{p}_{\\mathrm{tot}}}{dt} = M\\vec{a}_{\\mathrm{CM}}"
-    },
-    {
-     "text": "The centre of mass moves like one particle of mass $M$.",
-     "claim": "c_ext"
-    }
-   ]
-  },
-  {
-   "id": "k02",
-   "section": "concepts",
    "title": "Where the centre of mass is",
    "minutes": 3,
    "layout": "content",
@@ -113,7 +92,7 @@
    ]
   },
   {
-   "id": "k03",
+   "id": "k02",
    "section": "concepts",
    "title": "Velocity of the centre of mass",
    "minutes": 2,
@@ -126,6 +105,27 @@
     {
      "text": "Steps: choose axes; locate each mass; add the masses; use the formula for each coordinate.",
      "claim": "c_pos"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Internal forces cancel",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: inside a system the forces come in third-law pairs.\n• Ask: can you lift yourself by your own belt? (No: internal forces cancel.)\n• Simply: only outside forces count.",
+   "body": [
+    {
+     "text": "Internal forces cancel in pairs.",
+     "claim": "c_ext"
+    },
+    {
+     "eq": "\\vec{F}_{\\mathrm{ext}} = \\frac{d\\vec{p}_{\\mathrm{tot}}}{dt} = M\\vec{a}_{\\mathrm{CM}}"
+    },
+    {
+     "text": "The centre of mass moves like one particle of mass $M$.",
+     "claim": "c_ext"
     }
    ]
   },
@@ -197,7 +197,10 @@
    "notes": "• Discuss: on the face x = a sit two Na and two Cl, half the total mass.\n• Ask: why are x, y and z equal? (The cube looks the same along each axis.)\n• Simply: half the mass at x = a.",
    "body": [
     {
-     "eq": "m_{Na} = 3.816 \\times 10^{-26}, \\quad m_{Cl} = 5.885 \\times 10^{-26}, \\quad M = 3.881 \\times 10^{-25}\\;\\mathrm{kg}"
+     "eq": "m_{\\mathrm{Na}} = 3.816 \\times 10^{-26}, \\quad m_{\\mathrm{Cl}} = 5.885 \\times 10^{-26}, \\quad M = 3.881 \\times 10^{-25}\\;\\mathrm{kg}"
+    },
+    {
+     "text": "Mass on the face $x = a$: $2m_{\\mathrm{Na}} + 2m_{\\mathrm{Cl}} = 1.940 \\times 10^{-25}$ kg."
     },
     {
      "eq": "x_{\\mathrm{CM}} = \\frac{(1.940 \\times 10^{-25})(2.36 \\times 10^{-10})}{3.881 \\times 10^{-25}} = 1.18 \\times 10^{-10}\\;\\mathrm{m}"
@@ -217,7 +220,7 @@
    "title": "Your turn: three masses",
    "minutes": 2,
    "layout": "content_diagram",
-   "notes": "• Discuss: our own exercise.\n• Ask: nearer which mass? (The heaviest pulls hardest.)\n• Simply: weighted average.",
+   "notes": "• Discuss: our own exercise.\n• Ask: nearer the 2 kg or the 3 kg mass? (The 3 kg.)\n• Simply: weighted average.",
    "body": [
     {
      "text": "1 kg at (0, 0), 2 kg at (2, 0) and 3 kg at (0, 1), in metres."
@@ -238,6 +241,9 @@
    "body": [
     {
      "eq": "M = 6\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "\\sum m x = (1)(0) + (2)(2) + (3)(0) = 4,\\quad \\sum m y = (1)(0) + (2)(0) + (3)(1) = 3"
     },
     {
      "eq": "x_{\\mathrm{CM}} = \\frac{4}{6} = 0.667\\;\\mathrm{m}",

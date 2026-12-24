@@ -113,7 +113,7 @@
      "eq": "\\Delta\\vec{p}_{\\mathrm{Earth}} = -\\Delta\\vec{p}_{\\mathrm{ball}}"
     },
     {
-     "eq": "\\Delta\\vec{v} = \\frac{\\Delta\\vec{p}}{M}"
+     "eq": "\\Delta\\vec{v}_E = \\frac{\\Delta\\vec{p}_E}{M_E}"
     },
     {
      "text": "A change of velocity is not a velocity.",
@@ -128,7 +128,7 @@
    "title": "Example 1: colliding carts",
    "minutes": 2,
    "layout": "content_diagram",
-   "notes": "• Discuss: the book's lab-cart example on a smooth track.\n• Ask: faster or slower than the front cart was? (Slower.)\n• Simply: stick together: one final velocity.",
+   "notes": "• Discuss: the book's lab-cart example on a smooth track; the faster cart catches the slower one.\n• Ask: faster or slower than the front cart was? (Faster than the front cart, slower than the back one.)\n• Simply: stick together: one final velocity.",
    "body": [
     {
      "text": "A 675 g cart moves right at 0.75 m/s; a 500 g cart moves right at 1.33 m/s."
@@ -191,10 +191,13 @@
    "title": "Example 2: solution",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: the book rounds p to 1.4 first and prints 2.8 kg·m/s.\n• Ask: would a ball that stopped dead have a smaller Δp? (Yes, half.)\n• Simply: flip the momentum; Earth takes the opposite.",
+   "notes": "• Discuss: up is positive; the book rounds p to 1.4 first and prints 2.8 kg·m/s.\n• Ask: would a ball that stopped dead have a smaller Δp? (Yes, half.)\n• Simply: flip the momentum; Earth takes the opposite.",
    "body": [
     {
-     "eq": "v_1 = \\sqrt{2gh} = 5.42\\;\\mathrm{m/s}, \\quad p_1 = (0.25)(5.42) = 1.36\\;\\mathrm{kg}\\cdot\\mathrm{m/s}"
+     "text": "Up is positive."
+    },
+    {
+     "eq": "v_1 = \\sqrt{2gh} = 5.42\\;\\mathrm{m/s}, \\quad p_1 = (0.25)(-5.42) = -1.36\\;\\mathrm{kg}\\cdot\\mathrm{m/s}"
     },
     {
      "eq": "(a)\\;\\; \\Delta p = p_2 - p_1 = 1.36 - (-1.36) = 2.71\\;\\mathrm{kg}\\cdot\\mathrm{m/s}",
@@ -235,13 +238,13 @@
    "title": "Example 3: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the book prints 133 kg·m/s for Δp; its own numbers give 132.\n• Ask: are the impulses on lander and comet equal? (Equal in size, opposite.)\n• Simply: Δv = Δp/M.",
+   "notes": "• Discuss: Δp = 132.48; the book rounds it to 133 kg·m/s.\n• Ask: are the impulses on lander and comet equal? (Equal in size, opposite.)\n• Simply: Δv = Δp/M.",
    "body": [
     {
-     "eq": "p_1 = (96)(-1.0) = -96, \\quad p_2 = (96)(0.38) = 36.5"
+     "eq": "p_1 = (96)(-1.0) = -96, \\quad p_2 = (96)(0.38) = 36.48"
     },
     {
-     "eq": "\\Delta p = 36.5 - (-96) = 132\\;\\mathrm{kg}\\cdot\\mathrm{m/s}"
+     "eq": "\\Delta p = 36.48 - (-96) = 132\\;\\mathrm{kg}\\cdot\\mathrm{m/s}"
     },
     {
      "eq": "\\Delta v_c = -\\frac{132}{1.0 \\times 10^{13}} = -1.32 \\times 10^{-11}\\;\\mathrm{m/s}",
@@ -278,7 +281,7 @@
      "eq": "m(-2.5) = m\\,v_{bf} + m(-2.5)"
     },
     {
-     "eq": "v_{bf} = 0",
+     "eq": "v_{bf} = 0\\;\\mathrm{m/s}",
      "answer": true
     },
     {
@@ -336,25 +339,25 @@
   {
    "id": "d_carts",
    "kind": "concept:collide",
-   "caption": "Two carts moving right collide and stick together.",
+   "caption": "The faster cart catches the slower one; they stick together.",
    "params": {
     "rows": [
      [
       "before",
       [
        [
-        "$m_1$",
+        "$m_2$",
         0.25,
-        "$\\vec{v}_1$",
-        1,
-        0.9
+        "$\\vec{v}_2$",
+        1.33,
+        0.75
        ],
        [
-        "$m_2$",
+        "$m_1$",
         0.7,
-        "$\\vec{v}_2$",
-        1,
-        0.75
+        "$\\vec{v}_1$",
+        0.75,
+        0.9
        ]
       ]
      ],
@@ -362,18 +365,18 @@
       "after",
       [
        [
-        "$m_1$",
+        "$m_2$",
         0.4,
         "$\\vec{v}_f$",
-        1,
-        0.9
+        1.0,
+        0.75
        ],
        [
-        "$m_2$",
+        "$m_1$",
         null,
         "",
         0,
-        0.75
+        0.9
        ]
       ]
      ]

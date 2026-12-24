@@ -10,7 +10,7 @@
  "week": 9,
  "tag": "Section 9.7",
  "title": "Types of Collisions",
- "minutes": 35,
+ "minutes": 37,
  "outcomes": [
   "Identify the type of collision.",
   "Correctly label a collision as elastic or inelastic.",
@@ -30,7 +30,7 @@
   {
    "id": "example",
    "title": "Worked examples and practice",
-   "minutes": 21
+   "minutes": 23
   },
   {
    "id": "close",
@@ -217,7 +217,7 @@
    "title": "Example 3: a car crash",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the book's crash example: work back from the skid.\n• Ask: elastic? (No: the truck stops, the car slides.)\n• Simply: skid gives car speed; momentum gives truck speed.",
+   "notes": "• Discuss: the book's crash example: work back from the skid.\n• Ask: elastic? (We check the energy after solving.)\n• Simply: skid gives car speed; momentum gives truck speed.",
    "body": [
     {
      "text": "A 3000 kg truck hits a 1200 kg car at rest and stops at once."
@@ -251,6 +251,28 @@
    ]
   },
   {
+   "id": "e3c",
+   "section": "example",
+   "title": "Example 3: check the energy",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: K after is about 2.5 times K before: the collision would have to add energy.\n• Ask: what could be wrong? (A real truck does not stop dead; it keeps rolling.)\n• Simply: always check K: it can only go down in a crash.",
+   "body": [
+    {
+     "eq": "K_i = \\tfrac{1}{2}m_T v_T^2 \\approx 2.9 \\times 10^{4}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "K_f = \\tfrac{1}{2}m_c v_c^2 \\approx 7.3 \\times 10^{4}\\;\\mathrm{J}"
+    },
+    {
+     "text": "$K_f > K_i$: a crash cannot gain energy."
+    },
+    {
+     "text": "So the book's story cannot be exact: the truck would not stop dead."
+    }
+   ]
+  },
+  {
    "id": "y01",
    "section": "example",
    "title": "Your turn: a thrown hammer",
@@ -278,14 +300,17 @@
    "notes": "• Discuss: the book uses 70 kg for K and prints 2540 J lost.\n• Ask: where did the energy go? (Bending, heat, sound.)\n• Simply: momentum, then K.",
    "body": [
     {
-     "eq": "v = \\frac{2}{0.75} = 2.67\\;\\mathrm{m/s}, \\quad M_H = \\frac{Mv}{v_H - v} = 73\\;\\mathrm{kg}",
+     "text": "$M$ = 200 kg (suit); $v_H$ = 10 m/s; $v = 2/0.75$ = 2.667 m/s."
+    },
+    {
+     "eq": "M_H v_H = (M_H + M)\\,v \\;\\Rightarrow\\; M_H = \\frac{Mv}{v_H - v} = 72.7\\;\\mathrm{kg}",
      "answer": true
     },
     {
      "eq": "K_i = \\tfrac{1}{2}(72.7)(10)^2 = 3640\\;\\mathrm{J}"
     },
     {
-     "eq": "K_f = \\tfrac{1}{2}(273)(2.67)^2 = 970\\;\\mathrm{J}"
+     "eq": "K_f = \\tfrac{1}{2}(272.7)(2.667)^2 = 970\\;\\mathrm{J}"
     },
     {
      "eq": "K_i - K_f \\approx 2700\\;\\mathrm{J}",

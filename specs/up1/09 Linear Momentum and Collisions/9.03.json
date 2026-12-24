@@ -162,7 +162,10 @@
    "notes": "• Discuss: the book prints 3.33 × 10¹² N; its own inputs give 3.34 × 10¹² N.\n• Ask: why is Earth's acceleration so small? (Its mass is enormous.)\n• Simply: m, J = mΔv, F = J/Δt.",
    "body": [
     {
-     "eq": "m = \\rho\\,\\tfrac{4}{3}\\pi R^3 = (7970)(6.54 \\times 10^{4}) = 5.22 \\times 10^{8}\\;\\mathrm{kg}"
+     "eq": "V = \\tfrac{4}{3}\\pi R^3 = \\tfrac{4}{3}\\pi (25)^3 = 6.545 \\times 10^{4}\\;\\mathrm{m}^3"
+    },
+    {
+     "eq": "m = \\rho V = (7970)(6.545 \\times 10^{4}) = 5.22 \\times 10^{8}\\;\\mathrm{kg}"
     },
     {
      "eq": "J = m\\,\\Delta v = (5.22 \\times 10^{8})(1.28 \\times 10^{4}) = 6.68 \\times 10^{12}\\;\\mathrm{N}\\cdot\\mathrm{s}"
@@ -202,17 +205,17 @@
    "title": "Example 2: solution",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: the book prints 11,853 N because it rounds the mass first.\n• Ask: how many times the driver's weight? (About 1.1 and 14.)\n• Simply: F = mΔv/Δt.",
+   "notes": "• Discuss: the book rounds the mass to 87.8 kg first and prints 11,853 N.\n• Ask: how many times the driver's weight? (About 1.1 and 14.)\n• Simply: F = mΔv/Δt.",
    "body": [
     {
-     "eq": "m = \\frac{W}{g} = \\frac{860}{9.8} = 87.8\\;\\mathrm{kg}"
+     "eq": "m = \\frac{W}{g} = \\frac{860}{9.8} = 87.76\\;\\mathrm{kg}"
     },
     {
-     "eq": "F_{\\mathrm{bag}} = \\frac{(87.8)(27)}{2.5} = 948\\;\\mathrm{N}",
+     "eq": "F_{\\mathrm{bag}} = \\frac{(87.76)(27)}{2.5} = 948\\;\\mathrm{N}",
      "answer": true
     },
     {
-     "eq": "F_{\\mathrm{wheel}} = \\frac{(87.8)(27)}{0.20} = 1.18 \\times 10^{4}\\;\\mathrm{N}",
+     "eq": "F_{\\mathrm{wheel}} = \\frac{(87.76)(27)}{0.20} = 1.18 \\times 10^{4}\\;\\mathrm{N}",
      "answer": true
     },
     {
@@ -223,7 +226,7 @@
   {
    "id": "y01",
    "section": "example",
-   "title": "Your turn: a gentler stop",
+   "title": "Your turn: gentler than the wheel",
    "minutes": 2,
    "layout": "content",
    "notes": "• Discuss: our own follow-up to Example 2.\n• Ask: longer or shorter than the airbag's time? (Shorter.)\n• Simply: Δt = mΔv/F.",
@@ -245,7 +248,7 @@
      "eq": "F = 2W = 1720\\;\\mathrm{N}"
     },
     {
-     "eq": "\\Delta t = \\frac{m\\,\\Delta v}{F} = \\frac{(87.8)(27)}{1720} = 1.38\\;\\mathrm{s}",
+     "eq": "\\Delta t = \\frac{m\\,\\Delta v}{F} = \\frac{(87.76)(27)}{1720} = 1.38\\;\\mathrm{s}",
      "answer": true
     }
    ]

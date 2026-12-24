@@ -186,7 +186,7 @@
    "title": "Example 2: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the book says 27 orders of magnitude; the ratio is about 7 ×10²⁵, which is 25 orders.\n• Ask: which is harder to stop? (The car, by far.)\n• Simply: divide the two.",
+   "notes": "• Discuss: the book says 27 orders of magnitude; the ratio is about 7 ×10²⁵, nearer 10²⁶.\n• Ask: which is harder to stop? (The car, by far.)\n• Simply: divide the two.",
    "body": [
     {
      "eq": "p = (1400)(15) = 21000\\;\\mathrm{kg}\\cdot\\mathrm{m/s}",

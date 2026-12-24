@@ -84,6 +84,10 @@
     },
     {
      "eq": "m\\,dv = u\\,dm_g = -u\\,dm"
+    },
+    {
+     "text": "$dm = -dm_g$: the rocket's mass falls.",
+     "claim": "c_idea"
     }
    ],
    "diagram": "d_rocket"
@@ -96,6 +100,9 @@
    "layout": "content",
    "notes": "• Discuss: integrate the last line from the start mass to the end mass.\n• Ask: double the exhaust speed: double the Δv? (Yes.)\n• Simply: Δv grows with u and the mass ratio.",
    "body": [
+    {
+     "eq": "\\int dv = -u\\int_{m_0}^{m}\\frac{dm}{m}"
+    },
     {
      "eq": "\\Delta v = u\\,\\ln\\frac{m_0}{m}"
     },
@@ -115,7 +122,7 @@
    "title": "Thrust and gravity",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: thrust is the exhaust speed times the burn rate.\n• Ask: in gravity, why burn fast? (Gravity takes gΔt for every second.)\n• Simply: F = u|dm/dt|; subtract gΔt.",
+   "notes": "• Discuss: thrust is the exhaust speed times the burn rate.\n• Ask: in gravity, why burn fast? (Gravity takes g each second, gΔt in total.)\n• Simply: F = u|dm/dt|; subtract gΔt.",
    "body": [
     {
      "eq": "F = u\\left|\\frac{dm}{dt}\\right|"
@@ -198,7 +205,7 @@
      "eq": "m = 2.0 \\times 10^{4} - (2.0 \\times 10^{2})(30) = 1.4 \\times 10^{4}\\;\\mathrm{kg}"
     },
     {
-     "eq": "\\Delta v = (2.5 \\times 10^{2})\\ln(1.43) = (2.5 \\times 10^{2})(0.357)"
+     "eq": "\\Delta v = (2.5 \\times 10^{2})\\ln(1.429) = (2.5 \\times 10^{2})(0.3567)"
     },
     {
      "eq": "\\Delta v = 89.2\\;\\mathrm{m/s}",

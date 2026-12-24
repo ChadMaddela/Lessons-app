@@ -107,8 +107,11 @@
      "claim": "c_steps"
     },
     {
-     "text": "4. Combine: $v = \\sqrt{v_x^2 + v_y^2}$, $\\tan\\theta = v_y/v_x$.",
+     "text": "4. Combine:",
      "claim": "c_steps"
+    },
+    {
+     "eq": "v = \\sqrt{v_x^2 + v_y^2}, \\quad \\tan\\theta = \\frac{v_y}{v_x}"
     }
    ]
   },
@@ -202,13 +205,16 @@
    "notes": "• Discuss: convert to SI first: 1 lb is 0.45359 kg, 1 mi/h is 0.44704 m/s.\n• Ask: where does the mass come from? (What is left of the tank.)\n• Simply: SI first.",
    "body": [
     {
-     "eq": "M = 14.4, \\quad m_1 = 4.54, \\quad m_2 = 3.18\\;\\mathrm{kg}"
+     "eq": "M = (31.7)(0.45359) = 14.38\\;\\mathrm{kg}"
     },
     {
-     "eq": "v_1 = 105.1, \\quad v_2 = 76.9\\;\\mathrm{m/s}"
+     "eq": "m_1 = 4.536, \\quad m_2 = 3.175\\;\\mathrm{kg}"
     },
     {
-     "eq": "m_3 = 14.4 - 4.54 - 3.18 = 6.67\\;\\mathrm{kg}",
+     "eq": "v_1 = 105.05, \\quad v_2 = 76.89\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "m_3 = 14.38 - 4.536 - 3.175 = 6.67\\;\\mathrm{kg}",
      "answer": true
     }
    ]
@@ -222,10 +228,10 @@
    "notes": "• Discuss: the book rounds kilograms first and prints 6.7 kg, 106 m/s at 6.49°.\n• Ask: why the minus signs? (Piece 3 cancels the other two.)\n• Simply: zero total in x and in y.",
    "body": [
     {
-     "eq": "p_{3x} = -[(4.54)(105.1) + (3.18)(76.9)(0.9455)] = -707"
+     "eq": "p_{3x} = -[(4.536)(105.05) + (3.175)(76.89)(0.9455)] = -707"
     },
     {
-     "eq": "p_{3y} = -(3.18)(76.9)(0.3256) = -79.5"
+     "eq": "p_{3y} = -(3.175)(76.89)(0.3256) = -79.5"
     },
     {
      "eq": "p_3 = 712\\;\\mathrm{kg}\\cdot\\mathrm{m/s}, \\quad v_3 = \\frac{712}{6.67} = 107\\;\\mathrm{m/s}",
