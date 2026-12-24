@@ -24,6 +24,21 @@ def _between(x: float, y: float, deg: float) -> float:
     return (a + 180) % 360 - 180
 
 
+def _dir(deg: float) -> str:
+    """Words for a force direction given in degrees from +x."""
+    deg %= 360
+    axes = {0: "along +x", 90: "along +y", 180: "along −x", 270: "along −y"}
+    if round(deg) in axes:
+        return axes[round(deg)]
+    if deg < 90:
+        return f"{g(round(deg))}° above the +x axis"
+    if deg < 180:
+        return f"{g(round(180 - deg))}° above the −x axis"
+    if deg < 270:
+        return f"{g(round(deg - 180))}° below the −x axis"
+    return f"{g(round(360 - deg))}° below the +x axis"
+
+
 def four() -> dict:
     """The book's Example 1: four forces on a body pinned at the origin (40 N at (4, 0) up; 20 N at (0, -3) to
     the left; 30 N at (-5, 0), 53 degrees below the -x axis; 20 N at (0, 1), 60 degrees above the -x axis).
@@ -37,7 +52,7 @@ def four() -> dict:
         assert abs(t - r * f["F"] * math.sin(math.radians(th))) < 1e-9
         total += t
         rows.append({"k": k, "F": g(f["F"]), "x": g(f["x"]), "y": g(f["y"]), "r": g(r), "th": g(round(th)),
-                     "t": g(round(t))})
+                     "t": g(round(t)), "dir": _dir(f["deg"])})
     return {"rows": rows, "net": sf(total, 3), "raw": fs,
             "sum": " + ".join(f"({rw['t']})" for rw in rows)}
 
@@ -61,7 +76,7 @@ def wrench() -> dict:
     w = data(10)["wrench_assumed"]
     s = math.sin(math.radians(w["deg"]))
     return {"r": sf(w["r"], 2), "F": g(w["F"]), "deg": g(w["deg"]), "sin": sf(s, 3), "t": sf(w["r"] * w["F"] * s, 3),
-            "arm": sf(w["r"] * s, 3)}
+            "arm": sf(w["r"] * s, 3), "f90": sf(w["F"] * s, 3)}
 
 
 def spec() -> dict:
@@ -81,7 +96,7 @@ def spec() -> dict:
                "line: torque? (Zero: θ = 0.)", "τ = rF sin θ."),
               [EQ("\\tau = rF\\sin\\theta \\quad (\\mathrm{N}\\cdot\\mathrm{m})"),
                T("$r$: from the axis to where $F$ acts.", "c_tau"),
-               T("θ: angle between $\\vec{r}$ and $\\vec{F}$; largest at 90°.", "c_tau")], diagram="d_lever"),
+               T("θ: angle from $\\vec{r}$ to $\\vec{F}$, counterclockwise +; largest at 90°.", "c_tau")], diagram="d_lever"),
         slide("k02", "concepts", "The lever arm", 3,
               ("the lever arm is the shortest distance from the axis to the force's line.", "long wrench or short "
                "wrench for a stuck bolt? (Long: bigger lever arm.)", "τ = r⊥F."),
@@ -103,11 +118,9 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: four forces", 2,
               ("the book's four-force example; the body turns about the origin.", "which force turns it clockwise? "
                f"(F₂.)", "τ for each, then add."),
-              [T(f"Forces act on a body pinned at $O$: {rw[0]['F']} N at ({rw[0]['x']}, {rw[0]['y']}) m, "
-                 f"{rw[1]['F']} N at ({rw[1]['x']}, {rw[1]['y']}) m,"),
-               T(f"{rw[2]['F']} N at ({rw[2]['x']}, {rw[2]['y']}) m and {rw[3]['F']} N at ({rw[3]['x']}, "
-                 f"{rw[3]['y']}) m, as drawn."),
-               T("Find each torque about $O$ and the net torque.")], diagram="d_four"),
+              [T("A body is pinned at $O$ (positions in m). Find each torque about $O$ and the net torque:")]
+              + [T(f"$F_{rw_['k']}$ = {rw_['F']} N at ({rw_['x']}, {rw_['y']}), {rw_['dir']}.", level=1) for rw_ in rw]
+              , diagram="d_four"),
         slide("e1b", "example", "Example 1: forces 1 and 2", 3,
               ("θ is measured from r to F; going clockwise makes it negative.", "why is τ₂ negative? (It turns the "
                "body clockwise.)", "rF sin θ with sign."),
@@ -144,7 +157,7 @@ def spec() -> dict:
               [T(f"You pull with {wr['F']} N on a {wr['r']} m wrench, at {wr['deg']}° to the handle."),
                T("Find the torque and the lever arm.")], diagram="d_lever"),
         slide("y02", "example", "Your turn: answer", 2,
-              ("the lever arm is shorter than the handle.", "what pull at 90° gives the same torque? (Smaller.)",
+              ("the lever arm is shorter than the handle.", f"what pull at 90° gives the same torque? ({wr['f90']} N.)",
                "τ = rF sin θ."),
               [EQ(f"\\tau = ({wr['r']})({wr['F']})({wr['sin']}) = {wr['t']}{TU}", answer=True),
                EQ(f"r_\\perp = ({wr['r']})({wr['sin']}) = {wr['arm']}\\;\\mathrm{{m}}", answer=True)]),
@@ -159,7 +172,13 @@ def spec() -> dict:
                "where can you read more? (The section page.)", "anyone may reuse this book if they credit it."),
               layout="references"),
     ]
-    forces = [[f["x"], f["y"], f["deg"], f"{g(f['F'])} N", s] for f, s in zip(raw, (1, -1, 1, 1))]
+    def arc(f) -> list | None:  # the angle the force makes with the nearer x-axis, when it is not on an axis
+        a = f["deg"] % 360
+        if a % 90 == 0:
+            return None
+        base = 180 if 90 < a < 270 else (0 if a < 90 else 360)
+        return [base, f"${g(round(abs(a - base)))}^\\circ$"]
+    forces = [[f["x"], f["y"], f["deg"], f"$F_{k}$", s, arc(f)] for k, (f, s) in enumerate(zip(raw, (1, -1, 1, 1)), 1)]
     ticks_x = sorted({f["x"] for f in raw if f["x"]})
     ticks_y = sorted({f["y"] for f in raw if f["y"]})
     return lesson(ID, TITLE,
@@ -180,5 +199,5 @@ def spec() -> dict:
                    drawing("d_four", "forces_xy", "Four forces on a body pinned at O (positions in metres).",
                            forces=forces, xticks=[[v, g(v)] for v in ticks_x], yticks=[[v, g(v)] for v in ticks_y]),
                    drawing("d_fly", "forces_xy", "The flywheel and the three forces at its rim.", circle=w["r"],
-                           forces=[[w["r"], 0, w["deg1"], "$F_1$", -1], [-w["r"], 0, 90, "$F_2$", 1],
-                                   [0, w["r"], 90, "$F_3$", -1]])])
+                           forces=[[w["r"], 0, w["deg1"], "$F_1$", 1, [0, f"${fw['d1']}^\\circ$"]],
+                                   [-w["r"], 0, 90, "$F_2$", 1], [0, w["r"], 90, "$F_3$", -1]], arrow_in=0.8)])

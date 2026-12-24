@@ -27,8 +27,10 @@ def formulas() -> dict:
     disk = sp.integrate(Rr ** 2 * sigma * 2 * sp.pi * Rr, (Rr, 0, R))
     assert sp.simplify(centre + M * (L / 2) ** 2 - end) == 0
     hoop_cyl, solid_cyl = M * R ** 2, sp.Rational(1, 2) * M * R ** 2
-    return {"centre": sp.latex(centre), "end": sp.latex(end), "disk": sp.latex(disk),
-            "pa": sp.latex(sp.simplify(centre + M * (L / 2) ** 2)),
+    def ml(e) -> str:  # M before L, as written by hand
+        return sp.latex(e).replace("L^{2} M", "M L^{2}")
+    return {"centre": ml(centre), "end": ml(end), "disk": sp.latex(disk),
+            "pa": ml(sp.simplify(centre + M * (L / 2) ** 2)),
             "hoop": sp.latex(hoop_cyl), "hoop_s": sp.latex(sp.simplify(hoop_cyl + M * R ** 2)),
             "solid": sp.latex(solid_cyl), "solid_s": sp.latex(sp.simplify(solid_cyl + M * R ** 2))}
 
@@ -127,6 +129,7 @@ def spec() -> dict:
               ("the sphere: its own ⅖mr² plus md², with d from the axis to its centre.", "what is d here? (Rod "
                "length plus sphere radius.)", "parallel axis for the sphere."),
               [EQ(f"I_{{\\mathrm{{rod}}}} = \\tfrac{{1}}{{3}}({rs['mr']})({rs['L']})^2 = {rs['rod']}"),
+               EQ(f"d = L + r = {rs['L']} + {rs['r']} = {rs['Lr']}\\;\\mathrm{{m}}"),
                EQ(f"I_{{\\mathrm{{sph}}}} = \\tfrac{{2}}{{5}}({rs['mb']})({rs['r']})^2 + ({rs['mb']})({rs['Lr']})^2 = "
                   f"{rs['own']} + {rs['fa']}"),
                EQ(f"I = {rs['rod']} + {rs['own']} + {rs['fa']} = {rs['Ia']}{IU}", answer=True)]),
@@ -149,10 +152,11 @@ def spec() -> dict:
         slide("e3b", "example", "Example 3: solution", 3,
               ("the centre of mass falls (L/2)(1 − cos θ); the rod turns about its end.", "why ⅓mL²? (Rod about its "
                "end.)", "U lost = ½Iω²."),
-              [EQ("mg\\frac{L}{2}(1 - \\cos\\theta) = \\tfrac{1}{2}\\left(\\tfrac{1}{3}mL^2\\right)\\omega^2"),
+              [EQ(f"L = {pe['Lcm']}\\;\\mathrm{{cm}} = {pe['L']}\\;\\mathrm{{m}}, \\quad 1 - \\cos {pe['deg']}^\\circ = {pe['c']}"),
+               EQ("mg\\frac{L}{2}(1 - \\cos\\theta) = \\tfrac{1}{2}\\left(\\tfrac{1}{3}mL^2\\right)\\omega^2"),
                EQ("\\omega = \\sqrt{\\frac{3g(1 - \\cos\\theta)}{L}}"),
                EQ(f"\\omega = \\sqrt{{\\frac{{3({pe['g']})({pe['c']})}}{{{pe['L']}}}}} = {pe['w']}\\;\\mathrm{{rad/s}}",
-                  answer=True)], diagram="d_swing"),
+                  answer=True)]),
 
         slide("y01", "example", "Your turn: a cylinder about its side", 2,
               ("the book's exercise uses a thin-walled cylinder; we also do a solid one.", "how far is the centre "
@@ -199,5 +203,5 @@ def spec() -> dict:
                    drawing("d_rs_b", "rod_axis", "Axis through the joint of rod and sphere.",
                            length=s["L"], axis=s["L"], ball=[s["r"], "sphere"],
                            ticks=[[0, "0"], [s["L"], f"{rs['L']} m"]]),
-                   drawing("d_swing", "swing_rod", "The rod released at θ; its centre of mass is at L/2.",
+                   drawing("d_swing", "swing_rod", "The rod released at θ; its centre of mass, at L/2, drops h.",
                            theta=float(pe["deg"]))])

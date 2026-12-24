@@ -231,7 +231,7 @@
      "text": "(a) Find α. (b) Find the angle it turns."
     },
     {
-     "text": "Check both with the equations."
+     "text": "Check (b) with an equation."
     }
    ],
    "diagram": "d_prop"
@@ -286,7 +286,7 @@
    "title": "Your turn: answer",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: that is about 583 turns.\n• Ask: why negative? (It slows down.)\n• Simply: average ω × t.",
+   "notes": "• Discuss: that is about 580 turns.\n• Ask: why negative? (It slows down.)\n• Simply: average ω × t.",
    "body": [
     {
      "eq": "\\omega_0 = (7000)\\frac{2\\pi}{60} = 733\\;\\mathrm{rad/s}"

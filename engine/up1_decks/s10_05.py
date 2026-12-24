@@ -1,5 +1,5 @@
 """10.5 Moment of Inertia and Rotational Kinetic Energy (OpenStax 10.5). Our own words and drawings. Book values
-come from assets/up1/data/ch10.json\\; every number on a slide is computed below."""
+come from assets/up1/data/ch10.json; every number on a slide is computed below."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ IU = "\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
 
 def washers() -> dict:
     """The book's Example 1: six 20 g washers 10 cm apart on a light 0.5 m rod, turning about its middle.
-    I = sum m d^2\\; then without the two washers nearest the axis\\; K = I omega^2 / 2 at 5 rev/s."""
+    I = sum m d^2; then without the two washers nearest the axis; K = I omega^2 / 2 at 5 rev/s."""
     w = data(10)["washers"]
     m = w["m_g"] / 1000
     xs = [i * w["spacing"] for i in range(w["n"])]
@@ -32,8 +32,8 @@ def washers() -> dict:
 
 
 def helicopter() -> dict:
-    """The book's Example 2: four 4.00 m, 50.0 kg blades (thin rods about one end) at 300 rpm\\; the 1000 kg
-    helicopter flies at 20.0 m/s. K_rot = I omega^2 / 2 with I = 4 (1/3) m L^2\\; K_tr = M v^2 / 2. The book prints
+    """The book's Example 2: four 4.00 m, 50.0 kg blades (thin rods about one end) at 300 rpm; the 1000 kg
+    helicopter flies at 20.0 m/s. K_rot = I omega^2 / 2 with I = 4 (1/3) m L^2; K_tr = M v^2 / 2. The book prints
     I = 1067.0 (1066.7)."""
     h = data(10)["helicopter"]
     I = h["blades"] * h["m"] * h["L"] ** 2 / 3
@@ -46,7 +46,7 @@ def helicopter() -> dict:
 
 def boomerang() -> dict:
     """The book's Example 3: a 1.0 kg boomerang (a rod, I = m L^2 / 12, L = 0.7 m) thrown at 30.0 m/s, 40.0 degrees
-    up, spinning at 10.0 rev/s. Total K\\; highest point from the vertical speed (spin and sideways speed keep their
+    up, spinning at 10.0 rev/s. Total K; highest point from the vertical speed (spin and sideways speed keep their
     energy). The book rounds I to 0.041 first (K_R = 80.93 J)."""
     b = data(10)["boomerang"]
     I = b["m"] * b["L"] ** 2 / 12
@@ -59,7 +59,7 @@ def boomerang() -> dict:
 
 
 def submarine() -> dict:
-    """The book's exercise: a propeller with I = 800.0 kg m^2 at 4.0 rev/s loses 50 000 J to the water\\; new rate
+    """The book's exercise: a propeller with I = 800.0 kg m^2 at 4.0 rev/s loses 50 000 J to the water; new rate
     from K_f = K_i - loss (the book prints no answer)."""
     s = data(10)["submarine"]
     w0 = s["rev_s"] * 2 * math.pi
@@ -67,7 +67,7 @@ def submarine() -> dict:
     Kf = Ki - s["lost"]
     w = math.sqrt(2 * Kf / s["I"])
     return {"I": sf(s["I"], 4), "rev": sf(s["rev_s"], 2), "lost": f"{s['lost']:,}".replace(",", "\\,"),
-            "lost_t": f"{s['lost']:,}", "w0": sf(w0, 4), "Ki": sci(Ki, 3), "Kf": sci(Kf, 3), "w": sf(w, 3),
+            "lost_t": f"{s['lost']:,}".replace(",", "\u202f"), "w0": sf(w0, 4), "Ki": sci(Ki, 3), "Kf": sci(Kf, 3), "w": sf(w, 3),
             "revf": sf(w / (2 * math.pi), 2)}
 
 
@@ -84,7 +84,7 @@ def spec() -> dict:
                T("Define the moment of inertia."), T("Use energy conservation with rotation.")]),
 
         slide("k01", "concepts", "Kinetic energy of a turning body", 3,
-              ("each bit moves at v = rω\\; add up all the ½mv².", "do all bits have the same speed? (No: "
+              ("each bit moves at v = rω; add up all the ½mv².", "do all bits have the same speed? (No: "
                "farther out is faster.)", "add ½m(rω)² for every bit."),
               [EQ("K = \\sum_j \\tfrac{1}{2}m_j v_j^2 = \\sum_j \\tfrac{1}{2}m_j (r_j\\omega)^2"),
                EQ("K = \\tfrac{1}{2}\\Big(\\sum_j m_j r_j^2\\Big)\\omega^2"),
@@ -93,7 +93,8 @@ def spec() -> dict:
               ("I says how the mass is spread around the axis.", "move mass farther out: I goes up or down? (Up, "
                "with the square of the distance.)", "mass far from the axis counts most."),
               [EQ("I = \\sum_j m_j r_j^2"),
-               T("$r_j$: distance from the axis. Unit: kg·m².", "c_i"),
+               T("$r_j$: distance of mass $m_j$ from the axis (m).", "c_i"),
+               T("Unit of $I$: kg·m².", "c_i"),
                T("Same body, different axis: different $I$.", "c_i")], diagram="d_rod6"),
         slide("k03", "concepts", "Rotational kinetic energy", 2,
               ("I plays the part of mass, ω the part of v.", "double ω: K? (Four times.)", "½Iω² like ½mv²."),
@@ -101,7 +102,7 @@ def spec() -> dict:
                T("$I \\leftrightarrow m$, $\\omega \\leftrightarrow v$.", "c_k"),
                T("Rolling or flying while spinning: add both kinds of $K$.", "c_k")]),
         slide("k04", "concepts", "Some common shapes", 3,
-              ("from the book's table\\; 10.6 shows how to get them.", "hoop or disk of the same M and R: which is "
+              ("from the book's table; 10.6 shows how to get them.", "hoop or disk of the same M and R: which is "
                "harder to spin? (The hoop: all its mass is at the rim.)", "look them up."),
               [EQ("\\mathrm{hoop}: MR^2, \\quad \\mathrm{solid}\\;\\mathrm{disk}: \\tfrac{1}{2}MR^2"),
                EQ("\\mathrm{rod}\\;(\\mathrm{centre}): \\tfrac{1}{12}ML^2, \\quad \\mathrm{rod}\\;(\\mathrm{end}): "
@@ -111,14 +112,14 @@ def spec() -> dict:
                T("All about an axis through the centre unless stated.", "c_shapes")]),
 
         slide("e1a", "example", "Example 1: washers on a rod", 2,
-              ("the book's washer example\\; the rod's own mass is ignored.", "which washers add most to I? (The "
+              ("the book's washer example; the rod's own mass is ignored.", "which washers add most to I? (The "
                "outer ones.)", "add m d² for each."),
               [T(f"{wa['n']} washers of {wa['mg']} g sit {wa['cm']} cm apart on a light {wa['L']} m rod."),
                T("It turns about its middle."),
                T(f"(a) Find $I$. (b) Find $I$ without the two washers {wa['near']} cm from the axis."),
                T(f"(c) Find $K$ at {wa['rev']} rev/s.")], diagram="d_rod6"),
         slide("e1b", "example", "Example 1: solution", 4,
-              ("two washers at each distance\\; distances in metres.", "why did removing two washers change I so "
+              ("two washers at each distance; distances in metres.", "why did removing two washers change I so "
                "little? (They were close to the axis.)", "Σmd², then ½Iω²."),
               [EQ(f"I = 2({wa['m']})[{wa['sq']}] = {wa['I6']}{IU}", answer=True),
                EQ(f"I' = 2({wa['m']})[{wa['sq4']}] = {wa['I4']}{IU}", answer=True),
@@ -126,7 +127,7 @@ def spec() -> dict:
                EQ(f"K = \\tfrac{{1}}{{2}}({wa['I6']})({wa['w']})^2 = {wa['K']}\\;\\mathrm{{J}}", answer=True)]),
 
         slide("e2a", "example", "Example 2: helicopter blades", 2,
-              ("the book's rescue helicopter\\; each blade is a thin rod turning about one end.", "guess: more energy "
+              ("the book's rescue helicopter; each blade is a thin rod turning about one end.", "guess: more energy "
                "in the spin or in the flight? (The spin.)", "½Iω² against ½Mv²."),
               [T(f"{he['n']} blades, each {he['L']} m long and {he['m']} kg, turn at {he['rpm']} rpm."),
                T(f"The {he['M']} kg helicopter flies at {he['v']} m/s."),
@@ -141,28 +142,34 @@ def spec() -> dict:
                   f"\\frac{{K_T}}{{K_R}} = {he['ratio']}", answer=True)]),
 
         slide("e3a", "example", "Example 3: a boomerang", 2,
-              ("the book's boomerang, treated as a rod\\; no air resistance.", "at the top, is all the K gone? (No: "
+              ("the book's boomerang, treated as a rod; no air resistance.", "at the top, is all the K gone? (No: "
                "the spin and the sideways motion keep theirs.)", "total K, then the height."),
               [T(f"A {bo['m']} kg boomerang ({bo['L']} m long) leaves the hand at {bo['v']} m/s, {bo['deg']}° up."),
-               T(f"It spins at {bo['rev']} rev/s\\; $I = \\tfrac{{1}}{{12}}mL^2$."),
+               T(f"It spins at {bo['rev']} rev/s; $I = \\tfrac{{1}}{{12}}mL^2$."),
                T("(a) Find its total kinetic energy. (b) How high does it rise?")]),
-        slide("e3b", "example", "Example 3: solution", 4,
+        slide("e3b", "example", "Example 3: solution", 3,
               (f"the book rounds I first and prints K_R = {bo['book']} J.", "why only the vertical speed for the "
-               "height? (Only that part of K turns into U.)", "add both K\\; height from v_y."),
-              [EQ(f"I = \\tfrac{{1}}{{12}}({bo['m']})({bo['L']})^2 = {bo['I']}, \\quad \\omega = {bo['w']}\\;\\mathrm{{rad/s}}"),
-               EQ(f"K_R = \\tfrac{{1}}{{2}}I\\omega^2 = {bo['KR']}, \\quad K_T = \\tfrac{{1}}{{2}}mv^2 = {bo['KT']}\\;\\mathrm{{J}}"),
-               EQ(f"K = {bo['KR']} + {bo['KT']} = {bo['K']}\\;\\mathrm{{J}}", answer=True),
+               "height? (Only that part of K turns into U.)", "add both K; height from v_y."),
+              [EQ(f"I = \\tfrac{{1}}{{12}}({bo['m']})({bo['L']})^2 = {bo['I']}{IU}"),
+               EQ(f"\\omega = ({bo['rev']})(2\\pi) = {bo['w']}\\;\\mathrm{{rad/s}}"),
+               EQ(f"K_R = \\tfrac{{1}}{{2}}I\\omega^2 = {bo['KR']}\\;\\mathrm{{J}}, \\quad K_T = \\tfrac{{1}}{{2}}mv^2 = {bo['KT']}\\;\\mathrm{{J}}"),
+               EQ(f"K = {bo['KR']} + {bo['KT']} = {bo['K']}\\;\\mathrm{{J}}", answer=True)]),
+        slide("e3c", "example", "Example 3: how high", 2,
+              ("only the upward part of the speed lifts it.", "at the top, is v zero? (No: the sideways part stays.)",
+               "v_y, then h = v_y²/2g."),
+              [EQ(f"v_y = v\\sin\\theta = ({bo['v']})\\sin {bo['deg']}^\\circ = {bo['vy']}\\;\\mathrm{{m/s}}"),
                EQ(f"h = \\frac{{v_y^2}}{{2g}} = \\frac{{({bo['vy']})^2}}{{2({bo['g']})}} = {bo['h']}\\;\\mathrm{{m}}",
                   answer=True)]),
 
         slide("y01", "example", "Your turn: a submarine propeller", 2,
-              ("the book's exercise\\; it prints no answer.", "will it still turn faster than 3 rev/s? (Work it out.)",
+              ("the book's exercise; it prints no answer.", f"will it still turn faster than 3 rev/s? (Yes, about {su['revf']} rev/s.)",
                "K_f = K_i − loss."),
               [T(f"A propeller with $I = {su['I']}{IU}$ turns at {su['rev']} rev/s when the engine stops."),
                T(f"Water drag takes {su['lost_t']} J from it. How fast does it turn then?")]),
         slide("y02", "example", "Your turn: answer", 3,
               (f"that is about {su['revf']} rev/s.", "where did the energy go? (Into the water.)", "K_f = K_i − loss."),
-              [EQ(f"K_i = \\tfrac{{1}}{{2}}({su['I']})({su['w0']})^2 = {su['Ki']}\\;\\mathrm{{J}}"),
+              [EQ(f"\\omega_i = ({su['rev']})(2\\pi) = {su['w0']}\\;\\mathrm{{rad/s}}"),
+               EQ(f"K_i = \\tfrac{{1}}{{2}}({su['I']})({su['w0']})^2 = {su['Ki']}\\;\\mathrm{{J}}"),
                EQ(f"K_f = {su['Ki']} - {su['lost']} = {su['Kf']}\\;\\mathrm{{J}}"),
                EQ(f"\\omega = \\sqrt{{\\frac{{2K_f}}{{I}}}} = \\sqrt{{\\frac{{2({su['Kf']})}}{{{su['I']}}}}} = {su['w']}\\;\\mathrm{{rad/s}}", answer=True)]),
 
@@ -171,8 +178,8 @@ def spec() -> dict:
               [T("$I = \\sum m r^2$: mass far from the axis counts most."), T("$K = \\tfrac{1}{2}I\\omega^2$."),
                T("Spinning and moving: add both kinds of $K$.")], layout="summary"),
         slide("z02", "close", "References", 1,
-              ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0)\\; the examples are the book's "
-               "washers, helicopter and boomerang\\; the exercise is the book's submarine propeller.",
+              ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's "
+               "washers, helicopter and boomerang; the exercise is the book's submarine propeller.",
                "where can you read more? (The section page.)", "anyone may reuse this book if they credit it."),
               layout="references"),
     ]
@@ -186,7 +193,7 @@ def spec() -> dict:
                    "Calculate the angular velocity of a rotating system when there are energy losses due to "
                    "nonconservative forces."],
                   slides,
-                  [claim("c_k", "A rigid body turning at omega has kinetic energy K = (1/2) I omega^2\\; I plays the "
+                  [claim("c_k", "A rigid body turning at omega has kinetic energy K = (1/2) I omega^2; I plays the "
                                 "part of mass."),
                    claim("c_i", "The moment of inertia I = sum m_j r_j^2 (kg m^2) depends on how the mass is spread "
                                 "about the chosen axis."),

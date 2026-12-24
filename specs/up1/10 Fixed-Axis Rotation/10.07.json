@@ -82,7 +82,7 @@
      "claim": "c_tau"
     },
     {
-     "text": "θ: angle between $\\vec{r}$ and $\\vec{F}$; largest at 90°.",
+     "text": "θ: angle from $\\vec{r}$ to $\\vec{F}$, counterclockwise +; largest at 90°.",
      "claim": "c_tau"
     }
    ],
@@ -158,13 +158,23 @@
    "notes": "• Discuss: the book's four-force example; the body turns about the origin.\n• Ask: which force turns it clockwise? (F₂.)\n• Simply: τ for each, then add.",
    "body": [
     {
-     "text": "Forces act on a body pinned at $O$: 40 N at (4, 0) m, 20 N at (0, -3) m,"
+     "text": "A body is pinned at $O$ (positions in m). Find each torque about $O$ and the net torque:"
     },
     {
-     "text": "30 N at (-5, 0) m and 20 N at (0, 1) m, as drawn."
+     "text": "$F_1$ = 40 N at (4, 0), along +y.",
+     "level": 1
     },
     {
-     "text": "Find each torque about $O$ and the net torque."
+     "text": "$F_2$ = 20 N at (0, -3), along −x.",
+     "level": 1
+    },
+    {
+     "text": "$F_3$ = 30 N at (-5, 0), 53° below the −x axis.",
+     "level": 1
+    },
+    {
+     "text": "$F_4$ = 20 N at (0, 1), 60° above the −x axis.",
+     "level": 1
     }
    ],
    "diagram": "d_four"
@@ -278,7 +288,7 @@
    "title": "Your turn: answer",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the lever arm is shorter than the handle.\n• Ask: what pull at 90° gives the same torque? (Smaller.)\n• Simply: τ = rF sin θ.",
+   "notes": "• Discuss: the lever arm is shorter than the handle.\n• Ask: what pull at 90° gives the same torque? (69.3 N.)\n• Simply: τ = rF sin θ.",
    "body": [
     {
      "eq": "\\tau = (0.25)(80)(0.866) = 17.3\\;\\mathrm{N}\\cdot\\mathrm{m}",
@@ -375,29 +385,39 @@
       4,
       0,
       90,
-      "40 N",
-      1
+      "$F_1$",
+      1,
+      null
      ],
      [
       0,
       -3,
       180,
-      "20 N",
-      -1
+      "$F_2$",
+      -1,
+      null
      ],
      [
       -5,
       0,
       233,
-      "30 N",
-      1
+      "$F_3$",
+      1,
+      [
+       180,
+       "$53^\\circ$"
+      ]
      ],
      [
       0,
       1,
       120,
-      "20 N",
-      1
+      "$F_4$",
+      1,
+      [
+       180,
+       "$60^\\circ$"
+      ]
      ]
     ],
     "xticks": [
@@ -434,7 +454,11 @@
       0,
       150,
       "$F_1$",
-      -1
+      1,
+      [
+       0,
+       "$150^\\circ$"
+      ]
      ],
      [
       -0.5,
@@ -450,7 +474,8 @@
       "$F_3$",
       -1
      ]
-    ]
+    ],
+    "arrow_in": 0.8
    }
   }
  ],

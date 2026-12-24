@@ -101,12 +101,13 @@ def spec() -> dict:
                T(f"(a) What torque takes them from rest to {fa['rev']} rev/s in {fa['tu']} s?"),
                T(f"(b) What torque stops them from {fa['rev']} rev/s in {fa['td']} s?")]),
         slide("y02", "example", "Your turn: answer", 3,
-              ("the sign says the direction: + speeds up (counterclockwise), − slows it.", f"how many rad/s is "
+              ("the negative torque acts against the spin.", f"how many rad/s is "
                f"{fa['rev']} rev/s? ({fa['w']}.)", "τ = Iα."),
               [EQ(f"\\omega = ({fa['rev']})(2\\pi) = {fa['w']}\\;\\mathrm{{rad/s}}"),
-               EQ(f"(a)\\;\\; \\tau = I\\frac{{\\Delta\\omega}}{{\\Delta t}} = ({fa['I']})({fa['au']}) = {fa['tu_']}{TU}",
-                  answer=True),
-               EQ(f"(b)\\;\\; \\tau = ({fa['I']})({fa['ad']}) = {fa['td_']}{TU}", answer=True)]),
+               EQ(f"(a)\\;\\; \\alpha = \\frac{{{fa['w']} - 0}}{{{fa['tu']}}} = {fa['au']}\\;\\mathrm{{rad/s}}^2, \\quad "
+                  f"\\tau = ({fa['I']})({fa['au']}) = {fa['tu_']}{TU}", answer=True),
+               EQ(f"(b)\\;\\; \\alpha = \\frac{{0 - {fa['w']}}}{{{fa['td']}}} = {fa['ad']}\\;\\mathrm{{rad/s}}^2, \\quad "
+                  f"\\tau = ({fa['I']})({fa['ad']}) = {fa['td_']}{TU}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: work and power in rotation.", "what is the rotation version of F = ma? (Στ = Iα.)", "τ = Iα."),

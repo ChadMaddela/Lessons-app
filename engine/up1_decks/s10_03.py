@@ -40,7 +40,7 @@ def centrifuge() -> dict:
     w0 = c["rpm"] * 2 * math.pi / 60
     th = 0.5 * w0 * c["t"]
     return {"rpm": g(c["rpm"]), "t": g(c["t"]), "w0": sf(w0, 3), "a": sf(-w0 / c["t"], 3), "th": sf(th, 3),
-            "rev": sf(th / (2 * math.pi), 3)}
+            "rev": sf(th / (2 * math.pi), 2)}
 
 
 def spec() -> dict:
@@ -110,7 +110,7 @@ def spec() -> dict:
                "slope, then area."),
               [T(f"A propeller's ω falls steadily from {pr['w0']} rad/s to 0 in {pr['t']} s."),
                T("(a) Find α. (b) Find the angle it turns."),
-               T("Check both with the equations.")], diagram="d_prop"),
+               T("Check (b) with an equation.")], diagram="d_prop"),
         slide("e3b", "example", "Example 3: solution", 3,
               ("the graph and the equation must agree.", "what shape is the area? (A triangle.)",
                "slope = α, area = Δθ."),

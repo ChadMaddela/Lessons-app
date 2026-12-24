@@ -25,7 +25,7 @@ def centrifuge() -> dict:
     tot = math.hypot(ac, at)
     return {"r": sf(c["r"], 2), "rcm": g(c["r"] * 100), "rpm": sci(c["rpm"], 2), "T": sf(c["t_stop"], 3),
             "t": sf(c["t"], 3), "w0": sf(w0, 4), "a": sf(a, 3), "at": sf(at, 3), "aw": sf(a * c["t"], 5),
-            "w": sf(w, 3), "v": sf(v, 3), "ac": sf(ac, 3), "tot": sf(tot, 3), "ang": sf(math.degrees(math.atan2(-at, ac)), 2),
+            "w": sf(w, 3), "v": sf(v, 3), "ac": sf(ac, 3), "tot": sf(tot, 3), "ang": sf(math.degrees(math.atan2(-at, ac)), 2), "at_abs": sf(abs(at), 3),
             "book": sf(c["book_ac"], 4)}
 
 
@@ -106,7 +106,9 @@ def spec() -> dict:
               [EQ(f"v_t = r\\omega = ({ce['r']})({ce['w']}) = {ce['v']}\\;\\mathrm{{m/s}}"),
                EQ(f"a_c = \\frac{{v_t^2}}{{r}} = \\frac{{({ce['v']})^2}}{{{ce['r']}}} = {ce['ac']}\\;\\mathrm{{m/s}}^2"),
                EQ(f"a = \\sqrt{{({ce['ac']})^2 + ({ce['at']})^2}} = {ce['tot']}\\;\\mathrm{{m/s}}^2", answer=True),
-               T(f"It points {ce['ang']}° from the centre line, toward the back (clockwise side).")]),
+               EQ(f"\\varphi = \\tan^{{-1}}\\frac{{|a_t|}}{{a_c}} = \\tan^{{-1}}\\frac{{{ce['at_abs']}}}{{{ce['ac']}}} = "
+                  f"{ce['ang']}^\\circ", answer=True),
+               T("φ is measured from the line to the centre, toward the back (clockwise side).")]),
 
         slide("e2a", "example", "Example 2: the fishing line", 2,
               ("our own follow-up to the reel of 10.3, which turns at 110 rad/s² for 2.00 s.", "will the line move "
@@ -126,7 +128,7 @@ def spec() -> dict:
                T(f"It speeds up steadily to {by['w']} rad/s in {by['t']} s."),
                T("How far does the boy travel?")]),
         slide("y02", "example", "Your turn: answer", 2,
-              ("average ω times time gives the angle.", "how many radians? (The middle line.)", "s = rθ."),
+              ("average ω times time gives the angle.", f"how many radians? ({by['th']} rad.)", "s = rθ."),
               [EQ(f"\\theta = \\bar{{\\omega}}\\,t = \\frac{{0 + {by['w']}}}{{2}}({by['t']}) = {by['th']}\\;\\mathrm{{rad}}"),
                EQ(f"s = r\\theta = ({by['r']})({by['th']}) = {by['s']}\\;\\mathrm{{m}}", answer=True)]),
 
@@ -153,8 +155,8 @@ def spec() -> dict:
                                     "acceleration the total acceleration is a_c + a_t, magnitude sqrt(a_c^2 + a_t^2).")],
                   [drawing("d_two", "spinner", "Points farther out move faster.",
                            points=[[0.45, 40, "$r_1$"], [0.9, 40, "$r_2$"]], omega=["$\\omega$", 1], radius=""),
-                   drawing("d_circ", "circular", "A point speeding up on a circle: a_c inward, a_T along the path.",
-                           tangential=True),
+                   drawing("d_circ", "circular", "A point speeding up on a circle: a_c inward, a_t along the path.",
+                           tangential=True, t_label="$\\vec{a}_t$"),
                    drawing("d_cent", "spinner", "The centrifuge turns counterclockwise and is slowing down.",
                            points=[[1.0, 60, "tip"]], omega=["$\\omega$", 1], alpha=["$\\alpha$", -1],
                            radius="$r$")])

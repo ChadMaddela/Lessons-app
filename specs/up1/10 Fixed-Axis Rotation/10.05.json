@@ -10,7 +10,7 @@
  "week": 10,
  "tag": "Section 10.5",
  "title": "Moment of Inertia and Rotational Kinetic Energy",
- "minutes": 40,
+ "minutes": 41,
  "outcomes": [
   "Describe the differences between rotational and translational kinetic energy.",
   "Define the physical concept of moment of inertia in terms of the mass distribution from the rotational axis.",
@@ -32,7 +32,7 @@
   {
    "id": "example",
    "title": "Worked examples and practice",
-   "minutes": 23
+   "minutes": 24
   },
   {
    "id": "close",
@@ -74,7 +74,7 @@
    "title": "Kinetic energy of a turning body",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: each bit moves at v = rω\\; add up all the ½mv².\n• Ask: do all bits have the same speed? (No: farther out is faster.)\n• Simply: add ½m(rω)² for every bit.",
+   "notes": "• Discuss: each bit moves at v = rω; add up all the ½mv².\n• Ask: do all bits have the same speed? (No: farther out is faster.)\n• Simply: add ½m(rω)² for every bit.",
    "body": [
     {
      "eq": "K = \\sum_j \\tfrac{1}{2}m_j v_j^2 = \\sum_j \\tfrac{1}{2}m_j (r_j\\omega)^2"
@@ -100,7 +100,11 @@
      "eq": "I = \\sum_j m_j r_j^2"
     },
     {
-     "text": "$r_j$: distance from the axis. Unit: kg·m².",
+     "text": "$r_j$: distance of mass $m_j$ from the axis (m).",
+     "claim": "c_i"
+    },
+    {
+     "text": "Unit of $I$: kg·m².",
      "claim": "c_i"
     },
     {
@@ -137,7 +141,7 @@
    "title": "Some common shapes",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: from the book's table\\; 10.6 shows how to get them.\n• Ask: hoop or disk of the same M and R: which is harder to spin? (The hoop: all its mass is at the rim.)\n• Simply: look them up.",
+   "notes": "• Discuss: from the book's table; 10.6 shows how to get them.\n• Ask: hoop or disk of the same M and R: which is harder to spin? (The hoop: all its mass is at the rim.)\n• Simply: look them up.",
    "body": [
     {
      "eq": "\\mathrm{hoop}: MR^2, \\quad \\mathrm{solid}\\;\\mathrm{disk}: \\tfrac{1}{2}MR^2"
@@ -160,7 +164,7 @@
    "title": "Example 1: washers on a rod",
    "minutes": 2,
    "layout": "content_diagram",
-   "notes": "• Discuss: the book's washer example\\; the rod's own mass is ignored.\n• Ask: which washers add most to I? (The outer ones.)\n• Simply: add m d² for each.",
+   "notes": "• Discuss: the book's washer example; the rod's own mass is ignored.\n• Ask: which washers add most to I? (The outer ones.)\n• Simply: add m d² for each.",
    "body": [
     {
      "text": "6 washers of 20 g sit 10 cm apart on a light 0.5 m rod."
@@ -183,7 +187,7 @@
    "title": "Example 1: solution",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: two washers at each distance\\; distances in metres.\n• Ask: why did removing two washers change I so little? (They were close to the axis.)\n• Simply: Σmd², then ½Iω².",
+   "notes": "• Discuss: two washers at each distance; distances in metres.\n• Ask: why did removing two washers change I so little? (They were close to the axis.)\n• Simply: Σmd², then ½Iω².",
    "body": [
     {
      "eq": "I = 2(0.020)[(0.25)^2 + (0.15)^2 + (0.050)^2] = 0.0035\\;\\mathrm{kg}\\cdot\\mathrm{m}^2",
@@ -208,7 +212,7 @@
    "title": "Example 2: helicopter blades",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the book's rescue helicopter\\; each blade is a thin rod turning about one end.\n• Ask: guess: more energy in the spin or in the flight? (The spin.)\n• Simply: ½Iω² against ½Mv².",
+   "notes": "• Discuss: the book's rescue helicopter; each blade is a thin rod turning about one end.\n• Ask: guess: more energy in the spin or in the flight? (The spin.)\n• Simply: ½Iω² against ½Mv².",
    "body": [
     {
      "text": "4 blades, each 4.00 m long and 50.0 kg, turn at 300 rpm."
@@ -251,13 +255,13 @@
    "title": "Example 3: a boomerang",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the book's boomerang, treated as a rod\\; no air resistance.\n• Ask: at the top, is all the K gone? (No: the spin and the sideways motion keep theirs.)\n• Simply: total K, then the height.",
+   "notes": "• Discuss: the book's boomerang, treated as a rod; no air resistance.\n• Ask: at the top, is all the K gone? (No: the spin and the sideways motion keep theirs.)\n• Simply: total K, then the height.",
    "body": [
     {
      "text": "A 1.0 kg boomerang (0.7 m long) leaves the hand at 30.0 m/s, 40.0° up."
     },
     {
-     "text": "It spins at 10.0 rev/s\\; $I = \\tfrac{1}{12}mL^2$."
+     "text": "It spins at 10.0 rev/s; $I = \\tfrac{1}{12}mL^2$."
     },
     {
      "text": "(a) Find its total kinetic energy. (b) How high does it rise?"
@@ -268,19 +272,35 @@
    "id": "e3b",
    "section": "example",
    "title": "Example 3: solution",
-   "minutes": 4,
+   "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the book rounds I first and prints K_R = 80.93 J.\n• Ask: why only the vertical speed for the height? (Only that part of K turns into U.)\n• Simply: add both K\\; height from v_y.",
+   "notes": "• Discuss: the book rounds I first and prints K_R = 80.93 J.\n• Ask: why only the vertical speed for the height? (Only that part of K turns into U.)\n• Simply: add both K; height from v_y.",
    "body": [
     {
-     "eq": "I = \\tfrac{1}{12}(1.0)(0.7)^2 = 0.04083, \\quad \\omega = 62.83\\;\\mathrm{rad/s}"
+     "eq": "I = \\tfrac{1}{12}(1.0)(0.7)^2 = 0.04083\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
     },
     {
-     "eq": "K_R = \\tfrac{1}{2}I\\omega^2 = 80.6, \\quad K_T = \\tfrac{1}{2}mv^2 = 450\\;\\mathrm{J}"
+     "eq": "\\omega = (10.0)(2\\pi) = 62.83\\;\\mathrm{rad/s}"
+    },
+    {
+     "eq": "K_R = \\tfrac{1}{2}I\\omega^2 = 80.6\\;\\mathrm{J}, \\quad K_T = \\tfrac{1}{2}mv^2 = 450\\;\\mathrm{J}"
     },
     {
      "eq": "K = 80.6 + 450 = 531\\;\\mathrm{J}",
      "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3c",
+   "section": "example",
+   "title": "Example 3: how high",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: only the upward part of the speed lifts it.\n• Ask: at the top, is v zero? (No: the sideways part stays.)\n• Simply: v_y, then h = v_y²/2g.",
+   "body": [
+    {
+     "eq": "v_y = v\\sin\\theta = (30.0)\\sin 40.0^\\circ = 19.28\\;\\mathrm{m/s}"
     },
     {
      "eq": "h = \\frac{v_y^2}{2g} = \\frac{(19.28)^2}{2(9.8)} = 19.0\\;\\mathrm{m}",
@@ -294,13 +314,13 @@
    "title": "Your turn: a submarine propeller",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the book's exercise\\; it prints no answer.\n• Ask: will it still turn faster than 3 rev/s? (Work it out.)\n• Simply: K_f = K_i − loss.",
+   "notes": "• Discuss: the book's exercise; it prints no answer.\n• Ask: will it still turn faster than 3 rev/s? (Yes, about 3.6 rev/s.)\n• Simply: K_f = K_i − loss.",
    "body": [
     {
      "text": "A propeller with $I = 800.0\\;\\mathrm{kg}\\cdot\\mathrm{m}^2$ turns at 4.0 rev/s when the engine stops."
     },
     {
-     "text": "Water drag takes 50,000 J from it. How fast does it turn then?"
+     "text": "Water drag takes 50 000 J from it. How fast does it turn then?"
     }
    ]
   },
@@ -312,6 +332,9 @@
    "layout": "content",
    "notes": "• Discuss: that is about 3.6 rev/s.\n• Ask: where did the energy go? (Into the water.)\n• Simply: K_f = K_i − loss.",
    "body": [
+    {
+     "eq": "\\omega_i = (4.0)(2\\pi) = 25.13\\;\\mathrm{rad/s}"
+    },
     {
      "eq": "K_i = \\tfrac{1}{2}(800.0)(25.13)^2 = 2.53 \\times 10^{5}\\;\\mathrm{J}"
     },
@@ -349,13 +372,13 @@
    "title": "References",
    "minutes": 1,
    "layout": "references",
-   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0)\\; the examples are the book's washers, helicopter and boomerang\\; the exercise is the book's submarine propeller.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's washers, helicopter and boomerang; the exercise is the book's submarine propeller.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
   }
  ],
  "claims": [
   {
    "id": "c_k",
-   "text": "A rigid body turning at omega has kinetic energy K = (1/2) I omega^2\\; I plays the part of mass.",
+   "text": "A rigid body turning at omega has kinetic energy K = (1/2) I omega^2; I plays the part of mass.",
    "sources": [
     "up1_section"
    ],

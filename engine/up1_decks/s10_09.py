@@ -48,7 +48,7 @@ def wind() -> dict:
     prints no answer)."""
     w = data(10)["wind"]
     tau = w["tau_kNm"] * 1000
-    return {"kNm": g(w["tau_kNm"]), "tau": sci(tau, 3), "w": g(w["w"]), "P": sci(tau * w["w"], 2),
+    return {"kNm": g(w["tau_kNm"]), "tau": sci(tau, 2), "w": g(w["w"]), "P": sci(tau * w["w"], 2),
             "MW": sf(tau * w["w"] / 1e6, 2)}
 
 
@@ -67,7 +67,7 @@ def spec() -> dict:
               ("a force at the rim moves along an arc r dθ, so its work is F r dθ = τ dθ.", "a torque but no "
                "turning: any work? (No.)", "W = τΔθ (radians)."),
               [EQ("dW = \\Big(\\sum_i \\tau_i\\Big)\\,d\\theta"),
-               EQ("W = \\int_{\\theta_A}^{\\theta_B} \\sum\\tau\\,d\\theta"),
+               EQ("W = \\int_{\\theta_A}^{\\theta_B} \\Big(\\sum_i \\tau_i\\Big)\\,d\\theta"),
                T("Constant torque: $W = \\tau\\,\\Delta\\theta$, θ in radians.", "c_work")], diagram="d_push"),
         slide("k02", "concepts", "Work and kinetic energy", 3,
               ("the net work changes the rotational kinetic energy.", "negative work: speeds up or slows down? "
@@ -93,6 +93,7 @@ def spec() -> dict:
               ("all the work becomes rotational kinetic energy.", "double the torque: ω? (√2 times.)", "W = ½Iω²."),
               [EQ(f"\\Delta\\theta = {sp_['pi']}\\pi = {sp_['th']}\\;\\mathrm{{rad}}"),
                EQ(f"W = \\tau\\Delta\\theta = ({sp_['tau']})({sp_['th']}) = {sp_['W']}\\;\\mathrm{{J}}"),
+               EQ("W = \\tfrac{1}{2}I\\omega^2 - 0"),
                EQ(f"\\omega = \\sqrt{{\\frac{{2W}}{{I}}}} = \\sqrt{{\\frac{{2({sp_['W']})}}{{{sp_['I']}}}}} = "
                   f"{sp_['w']}\\;\\mathrm{{rad/s}}", answer=True)]),
 
@@ -107,13 +108,13 @@ def spec() -> dict:
                "W = FRθ = FD."),
               [EQ(f"\\theta = \\frac{{D}}{{R}} = \\frac{{{pu['D']}}}{{{pu['R']}}} = {pu['th']}\\;\\mathrm{{rad}}"),
                EQ(f"W = (FR)\\theta = FD = ({pu['F']})({pu['D']}) = {pu['W']}\\;\\mathrm{{J}}"),
-               EQ(f"\\omega = \\sqrt{{\\frac{{2({pu['W']})}}{{{pu['I']}}}}} = {pu['w']}\\;\\mathrm{{rad/s}}", answer=True)],
-              diagram="d_pulley"),
+               EQ("W = \\tfrac{1}{2}I\\omega^2 - 0"),
+               EQ(f"\\omega = \\sqrt{{\\frac{{2({pu['W']})}}{{{pu['I']}}}}} = {pu['w']}\\;\\mathrm{{rad/s}}", answer=True)]),
 
         slide("e3a", "example", "Example 3: a boat propeller", 2,
               ("the book's boat engine.", "faster spin for the same power: more or less torque? (Less.)",
                "τ = P/ω."),
-              [T(f"A boat engine delivers ${bo['P']}$ W to the propeller at {bo['rpm']} rev/min."),
+              [T(f"A boat engine delivers ${bo['P']}$ W to the propeller at {bo['rpm']} rpm."),
                T("Find the torque on the propeller shaft.")]),
         slide("e3b", "example", "Example 3: solution", 2,
               (f"the book prints {bo['book']} N·m; two-figure data give two figures.", "what unit is W/(rad/s)? "

@@ -109,7 +109,8 @@ def number_line(box: d.Box, stem: Path, ticks: list | None = None, legs: list | 
     return cv.save(stem)
 
 
-def circular(box: d.Box, stem: Path, tangential: bool = False) -> tuple[Path, Path]:
+def circular(box: d.Box, stem: Path, tangential: bool = False, t_label: str = "$\\vec{a}_T$"
+             ) -> tuple[Path, Path]:
     """A particle on a circle (shape only): velocity along the tangent, centripetal acceleration toward the centre.
     With `tangential`, a tangential acceleration and the total acceleration as well."""
     import math
@@ -142,7 +143,7 @@ def circular(box: d.Box, stem: Path, tangential: bool = False) -> tuple[Path, Pa
         a0 = (p[0] + out[0], p[1] + out[1])
         at = (a0[0] + 0.6 * tang[0], a0[1] + 0.6 * tang[1])
         arr(a0, at, d.GRAPHITE)
-        cv.label((at[0] + 0.3 * math.cos(th), at[1] + 0.3 * math.sin(th)), "$\\vec{a}_T$", LABEL_PT, d.GRAPHITE)
+        cv.label((at[0] + 0.3 * math.cos(th), at[1] + 0.3 * math.sin(th)), t_label, LABEL_PT, d.GRAPHITE)
         tot = (ac[0] + 0.55 * tang[0], ac[1] + 0.55 * tang[1])
         arr(p, tot, d.INK)
         cv.label((tot[0] - 0.2, tot[1] + 0.1), "$\\vec{a}$", LABEL_PT, d.INK)

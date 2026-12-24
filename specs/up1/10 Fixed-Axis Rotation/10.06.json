@@ -96,10 +96,10 @@
    "notes": "• Discuss: the axis decides the limits.\n• Ask: why is the end value bigger? (More mass far away.)\n• Simply: same rod, two axes.",
    "body": [
     {
-     "eq": "I_{\\mathrm{centre}} = \\int_{-L/2}^{L/2} x^2\\,\\frac{M}{L}\\,dx = \\frac{L^{2} M}{12}"
+     "eq": "I_{\\mathrm{centre}} = \\int_{-L/2}^{L/2} x^2\\,\\frac{M}{L}\\,dx = \\frac{M L^{2}}{12}"
     },
     {
-     "eq": "I_{\\mathrm{end}} = \\int_0^L x^2\\,\\frac{M}{L}\\,dx = \\frac{L^{2} M}{3}"
+     "eq": "I_{\\mathrm{end}} = \\int_0^L x^2\\,\\frac{M}{L}\\,dx = \\frac{M L^{2}}{3}"
     }
    ],
    "diagram": "d_rod"
@@ -133,7 +133,7 @@
      "eq": "I = I_{\\mathrm{cm}} + Md^2"
     },
     {
-     "eq": "\\frac{L^{2} M}{12} + M\\left(\\frac{L}{2}\\right)^2 = \\frac{L^{2} M}{3}"
+     "eq": "\\frac{M L^{2}}{12} + M\\left(\\frac{L}{2}\\right)^2 = \\frac{M L^{2}}{3}"
     },
     {
      "text": "Parts about one axis: $I = \\sum_i I_i$.",
@@ -211,6 +211,9 @@
      "eq": "I_{\\mathrm{rod}} = \\tfrac{1}{3}(2.0)(0.5)^2 = 0.167"
     },
     {
+     "eq": "d = L + r = 0.5 + 0.20 = 0.70\\;\\mathrm{m}"
+    },
+    {
      "eq": "I_{\\mathrm{sph}} = \\tfrac{2}{5}(1.0)(0.20)^2 + (1.0)(0.70)^2 = 0.016 + 0.490"
     },
     {
@@ -275,9 +278,12 @@
    "section": "example",
    "title": "Example 3: solution",
    "minutes": 3,
-   "layout": "content_diagram",
+   "layout": "content",
    "notes": "• Discuss: the centre of mass falls (L/2)(1 − cos θ); the rod turns about its end.\n• Ask: why ⅓mL²? (Rod about its end.)\n• Simply: U lost = ½Iω².",
    "body": [
+    {
+     "eq": "L = 30\\;\\mathrm{cm} = 0.30\\;\\mathrm{m}, \\quad 1 - \\cos 30^\\circ = 0.134"
+    },
     {
      "eq": "mg\\frac{L}{2}(1 - \\cos\\theta) = \\tfrac{1}{2}\\left(\\tfrac{1}{3}mL^2\\right)\\omega^2"
     },
@@ -288,8 +294,7 @@
      "eq": "\\omega = \\sqrt{\\frac{3(9.8)(0.134)}{0.30}} = 3.6\\;\\mathrm{rad/s}",
      "answer": true
     }
-   ],
-   "diagram": "d_swing"
+   ]
   },
   {
    "id": "y01",
@@ -476,7 +481,7 @@
   {
    "id": "d_swing",
    "kind": "concept:swing_rod",
-   "caption": "The rod released at θ; its centre of mass is at L/2.",
+   "caption": "The rod released at θ; its centre of mass, at L/2, drops h.",
    "params": {
     "theta": 30.0
    }

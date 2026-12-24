@@ -133,10 +133,13 @@ def rod_axis(box: d.Box, stem: Path, length: float = 1.0, axis: float = 0.0, mas
 
 
 def forces_xy(box: d.Box, stem: Path, forces: list | None = None, circle: float | None = None,
-              xticks: list | None = None, yticks: list | None = None, arrow_in: float = 1.1) -> tuple[Path, Path]:
+              xticks: list | None = None, yticks: list | None = None, arrow_in: float = 1.1,
+              rays: str = "") -> tuple[Path, Path]:
     """Forces acting at points of a plane, positions to scale (data units), axis O at the origin. forces =
     [[x, y, deg, label, side], ...]: an arrow of fixed length from (x, y) at deg from +x; the label sits beside the
-    arrow head (side +1 left of the arrow, -1 right). circle = radius of a disk centred on O (optional)."""
+    arrow head (side +1 left of the arrow, -1 right);
+    an optional sixth item [from_deg, text] draws a dashed reference line and the angle from it to the force. circle = radius of a disk centred on O (optional). rays =
+    a label such as "$\\vec{r}$": a grey position vector from O to each point, labelled at its middle."""
     forces = forces or []
     xs = [f[0] for f in forces] + [0.0] + ([circle, -circle] if circle else [])
     ys = [f[1] for f in forces] + [0.0] + ([circle, -circle] if circle else [])
@@ -161,14 +164,23 @@ def forces_xy(box: d.Box, stem: Path, forces: list | None = None, circle: float 
         cv.line((0.07, v * k), (-0.07, v * k), d.GRAPHITE, 1.0)
         cv.label((0.15, v * k), text, SMALL, d.GRAPHITE, ha="left")
     cv.ax.plot([0], [0], "o", color=c(d.INK), ms=5, zorder=6)
-    cv.label((0.18, 0.22), "$O$", SMALL, d.INK, ha="left")
+    cv.label((-0.15, -0.25), "$O$", SMALL, d.INK, ha="right")
     for x, y, deg, label, *rest in forces:
         side = rest[0] if rest else 1
+        arc = rest[1] if len(rest) > 1 else None
         a = (x * k, y * k)
+        if rays:
+            _arrow(cv, (0, 0), a, d.GRAPHITE, 1.4, THIN)
+            n = _u(math.degrees(math.atan2(a[1], a[0])) + 90)
+            cv.label((a[0] / 2 + 0.25 * n[0], a[1] / 2 + 0.25 * n[1]), rays, SMALL, d.GRAPHITE)
         u = _u(deg)
         b = (a[0] + arrow_in * u[0], a[1] + arrow_in * u[1])
         cv.ax.plot([a[0]], [a[1]], "o", color=c(d.INK), ms=4, zorder=6)
         _arrow(cv, a, b, d.CARDINAL)
+        if arc:
+            ref = _u(arc[0])
+            cv.line(a, (a[0] + 0.75 * ref[0], a[1] + 0.75 * ref[1]), d.GRAPHITE, 0.9, dashed=True)
+            cv.angle(a, arc[0], deg, arc[1])
         n = _u(deg + 90 * side)
         cv.label((b[0] + 0.15 * u[0] + 0.3 * n[0], b[1] + 0.15 * u[1] + 0.3 * n[1]), label, SMALL, d.CARDINAL)
     return cv.save(stem)
@@ -193,25 +205,36 @@ def pulley_pull(box: d.Box, stem: Path, force: str = "$\\vec{F}$", radius: str =
     return cv.save(stem)
 
 
-def swing_rod(box: d.Box, stem: Path, theta: float = 30.0, angle_text: str = "", length: str = "$L$") -> tuple[Path, Path]:
-    """A thin rod hung from a pivot at its top end, released at theta from the vertical (dashed); its centre of mass
-    (red dot) rises L/2 (1 - cos theta) above the lowest position."""
+def swing_rod(box: d.Box, stem: Path, theta: float = 30.0, angle_text: str = "", length: str = "$L$",
+              drop: str = "$h$") -> tuple[Path, Path]:
+    """A thin rod hung from a pivot at its top end, released at theta from the vertical. The lowest position is drawn
+    faint and dashed; the centre of mass (red dot, CM) is at L/2 and drops `drop` = (L/2)(1 - cos theta) between the
+    two positions (marked at the right)."""
     w, h = box.width, box.height
     L = h - 1.0
     cv = Canvas(w, h, origin=(w / 2 + 0.2, h - 0.45))
     hatch(cv, (-0.9, 0), (0.9, 0), (0, 1))
     th = math.radians(theta)
     end = (-L * math.sin(th), -L * math.cos(th))
-    cv.line((0, 0), (0, -L), d.GRAPHITE, 0.9, dashed=True)
+    cv.line((0, 0), (0, -L), d.GRAPHITE, 2.5, dashed=True, z=2)
     cv.line((0, 0), end, d.INK, 5.0, z=3)
     cv.ax.plot([0], [0], "o", color=c(d.INK), ms=6, zorder=6)
-    for p in ((end[0] / 2, end[1] / 2), (0, -L / 2)):
-        cv.ax.add_patch(Circle(p, 0.09, facecolor=c(d.CARDINAL), edgecolor=c(d.CARDINAL), zorder=6))
+    cm_up, cm_low = (end[0] / 2, end[1] / 2), (0, -L / 2)
+    cv.ax.add_patch(Circle(cm_up, 0.09, facecolor=c(d.CARDINAL), edgecolor=c(d.CARDINAL), zorder=6))
+    cv.ax.add_patch(Circle(cm_low, 0.09, facecolor="white", edgecolor=c(d.CARDINAL), lw=1.2, zorder=6))
+    cv.label((cm_up[0] - 0.3, cm_up[1] + 0.05), "CM", SMALL, d.CARDINAL, ha="right")
     cv.angle((0, 0), -90 - theta, -90, "")
     mid = _u(-90 - theta / 2)
     cv.label((1.15 * mid[0], 1.15 * mid[1]), angle_text or f"${theta:g}^\\circ$", SMALL, d.GRAPHITE)
-    cv.label((end[0] / 2 - 0.35, end[1] / 2 - 0.1), length, LABEL_PT, ha="right")
-    cv.label((0.2, -L / 2 - 0.05), "CM", SMALL, d.CARDINAL, ha="left")
+    q = (end[0] * 0.78, end[1] * 0.78)
+    n = _u(-theta + 180)
+    cv.label((q[0] + 0.3 * n[0], q[1] + 0.3 * n[1]), length, LABEL_PT, ha="right")
+    if drop:
+        x = 0.55
+        for y in (cm_up[1], cm_low[1]):
+            cv.line((0.12, y), (x + 0.12, y), d.GRAPHITE, 0.8, dashed=True)
+        _arrow(cv, (x, cm_up[1]), (x, cm_low[1]), d.GRAPHITE, 1.0, THIN)
+        cv.label((x + 0.15, (cm_up[1] + cm_low[1]) / 2), drop, SMALL, d.GRAPHITE, ha="left")
     return cv.save(stem)
 
 

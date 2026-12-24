@@ -204,7 +204,11 @@
      "answer": true
     },
     {
-     "text": "It points 1.6° from the centre line, toward the back (clockwise side)."
+     "eq": "\\varphi = \\tan^{-1}\\frac{|a_t|}{a_c} = \\tan^{-1}\\frac{6.98}{244} = 1.6^\\circ",
+     "answer": true
+    },
+    {
+     "text": "φ is measured from the line to the centre, toward the back (clockwise side)."
     }
    ]
   },
@@ -274,7 +278,7 @@
    "title": "Your turn: answer",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: average ω times time gives the angle.\n• Ask: how many radians? (The middle line.)\n• Simply: s = rθ.",
+   "notes": "• Discuss: average ω times time gives the angle.\n• Ask: how many radians? (50 rad.)\n• Simply: s = rθ.",
    "body": [
     {
      "eq": "\\theta = \\bar{\\omega}\\,t = \\frac{0 + 5}{2}(20) = 50\\;\\mathrm{rad}"
@@ -367,9 +371,10 @@
   {
    "id": "d_circ",
    "kind": "concept:circular",
-   "caption": "A point speeding up on a circle: a_c inward, a_T along the path.",
+   "caption": "A point speeding up on a circle: a_c inward, a_t along the path.",
    "params": {
-    "tangential": true
+    "tangential": true,
+    "t_label": "$\\vec{a}_t$"
    }
   },
   {

@@ -41,8 +41,8 @@ def turbine() -> dict:
     a_t = {s: float(a.subs(t, s)) for s in tb["times"]}
     slope = float(sp.diff(a, t))
     return {"c": g(tb["c"]), "d": g(tb["d"]), "stop": g(tb["t_stop"]), "w0": sf(w0, 2),
-            "abar": sf(-w0 / tb["t_stop"], 1), "den": g(1 / slope), "times": [g(s) for s in tb["times"]],
-            "a": [sf(a_t[s], 1) if a_t[s] else "0" for s in tb["times"]]}
+            "abar": sf(-w0 / tb["t_stop"], 2), "den": g(1 / slope), "times": [g(s) for s in tb["times"]],
+            "a": [sf(a_t[s], 2) if a_t[s] else "0" for s in tb["times"]]}
 
 
 def turbofan() -> dict:
@@ -77,8 +77,9 @@ def spec() -> dict:
                "has the larger v? (The far one, twice as fast.)", "ω = dθ/dt; v = rω."),
               [EQ("\\omega = \\frac{d\\theta}{dt}\\quad (\\mathrm{rad/s})"),
                T("Counterclockwise: +. Clockwise: −.", "c_omega"),
-               T("Speed of a point at radius $r$:", "c_omega"),
-               EQ("v_t = r\\,\\omega")], diagram="d_two"),
+               T("$\\vec{\\omega}$ lies on the axis: curl your right-hand fingers with the turning; "
+                 "your thumb points along $\\vec{\\omega}$.", "c_omega"),
+               T("A point at radius $r$ moves at $v_t = r\\omega$.", "c_omega")], diagram="d_two"),
         slide("k03", "concepts", "Angular acceleration", 3,
               ("how fast ω changes.", "ω is +, α is −: speeding up or slowing down? (Slowing down.)",
                "α = dω/dt; a_t = rα."),
@@ -103,10 +104,10 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 4,
               (f"{fw['turn']} rad is about {fw['rev']} turns.", "which way is ω for clockwise? (Into the page.)",
                "ω from the slope; v = rω."),
-              [EQ(f"\\omega = \\frac{{d\\theta}}{{dt}} = {fw['w']}\\;\\mathrm{{rad/s}}", answer=True),
+              [EQ(f"(a)\\;\\; \\omega = \\frac{{d\\theta}}{{dt}} = {fw['w']}\\;\\mathrm{{rad/s}}", answer=True),
                T("(b) Counterclockwise: $\\vec{\\omega}$ points out of the page."),
-               EQ(f"\\Delta\\theta = ({fw['w']})({fw['t']}) = {fw['turn']}\\;\\mathrm{{rad}}", answer=True),
-               EQ(f"v_t = r\\omega = ({fw['r']})({fw['w']}) = {fw['v']}\\;\\mathrm{{m/s}}", answer=True)]),
+               EQ(f"(c)\\;\\; \\Delta\\theta = ({fw['w']})({fw['t']}) = {fw['turn']}\\;\\mathrm{{rad}}", answer=True),
+               EQ(f"(d)\\;\\; v_t = r\\omega = ({fw['r']})({fw['w']}) = {fw['v']}\\;\\mathrm{{m/s}}", answer=True)]),
 
         slide("e2a", "example", "Example 2: a bicycle wheel", 2,
               ("the book's wheel, spun up by hand, then braked.", "what must we do to rpm first? (Change to rad/s.)",
@@ -118,8 +119,8 @@ def spec() -> dict:
               ("change rpm to rad/s first.", "why is the brake time so short? (α is large.)",
                "Δt = Δω / α."),
               [EQ(f"\\omega = ({bk['rpm']})\\frac{{2\\pi}}{{60}} = {bk['w']}\\;\\mathrm{{rad/s}}"),
-               EQ(f"\\bar{{\\alpha}} = \\frac{{{bk['w']}}}{{{bk['t']}}} = {bk['a']}\\;\\mathrm{{rad/s}}^2", answer=True),
-               EQ(f"\\Delta t = \\frac{{0 - {bk['w']}}}{{{bk['brake']}}} = {bk['stop']}\\;\\mathrm{{s}}", answer=True)]),
+               EQ(f"(a)\\;\\; \\bar{{\\alpha}} = \\frac{{{bk['w']}}}{{{bk['t']}}} = {bk['a']}\\;\\mathrm{{rad/s}}^2", answer=True),
+               EQ(f"(b)\\;\\; \\Delta t = \\frac{{0 - {bk['w']}}}{{{bk['brake']}}} = {bk['stop']}\\;\\mathrm{{s}}", answer=True)]),
 
         slide("e3a", "example", "Example 3: a wind turbine stopping", 2,
               ("the book's turbine; ω is a formula in t.", "at what time is ω zero? (At the stop time.)",
@@ -132,7 +133,8 @@ def spec() -> dict:
                "is α constant here? (No: it shrinks to zero.)", "average from ends, α from dω/dt."),
               [EQ(f"\\omega(0) = {tb['w0']}\\;\\mathrm{{rad/s}},\\quad \\bar{{\\alpha}} = \\frac{{0 - {tb['w0']}}}"
                   f"{{{tb['stop']}}} = {tb['abar']}\\;\\mathrm{{rad/s}}^2", answer=True),
-               EQ(f"\\alpha = \\frac{{d\\omega}}{{dt}} = \\frac{{t - {tb['c']}}}{{{tb['den']}}}"),
+               EQ(f"\\alpha = \\frac{{d\\omega}}{{dt}} = \\frac{{2(t - {tb['c']})}}{{{tb['d']}}} = "
+                  f"\\frac{{t - {tb['c']}}}{{{tb['den']}}}\\;\\mathrm{{rad/s}}^2"),
                EQ(f"\\alpha({ts[0]}) = {a[0]},\\; \\alpha({ts[1]}) = {a[1]},\\; \\alpha({ts[2]}) = {a[2]}"
                   f"\\;\\mathrm{{rad/s}}^2", answer=True)]),
 

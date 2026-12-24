@@ -79,7 +79,7 @@
      "eq": "dW = \\Big(\\sum_i \\tau_i\\Big)\\,d\\theta"
     },
     {
-     "eq": "W = \\int_{\\theta_A}^{\\theta_B} \\sum\\tau\\,d\\theta"
+     "eq": "W = \\int_{\\theta_A}^{\\theta_B} \\Big(\\sum_i \\tau_i\\Big)\\,d\\theta"
     },
     {
      "text": "Constant torque: $W = \\tau\\,\\Delta\\theta$, θ in radians.",
@@ -172,6 +172,9 @@
      "eq": "W = \\tau\\Delta\\theta = (12.0)(50.3) = 603\\;\\mathrm{J}"
     },
     {
+     "eq": "W = \\tfrac{1}{2}I\\omega^2 - 0"
+    },
+    {
      "eq": "\\omega = \\sqrt{\\frac{2W}{I}} = \\sqrt{\\frac{2(603)}{30.0}} = 6.34\\;\\mathrm{rad/s}",
      "answer": true
     }
@@ -199,7 +202,7 @@
    "section": "example",
    "title": "Example 2: solution",
    "minutes": 3,
-   "layout": "content_diagram",
+   "layout": "content",
    "notes": "• Discuss: the axle force does no work: it does not move.\n• Ask: is W = FD a coincidence? (No: Rθ = D.)\n• Simply: W = FRθ = FD.",
    "body": [
     {
@@ -209,11 +212,13 @@
      "eq": "W = (FR)\\theta = FD = (50.0)(1.0) = 50\\;\\mathrm{J}"
     },
     {
+     "eq": "W = \\tfrac{1}{2}I\\omega^2 - 0"
+    },
+    {
      "eq": "\\omega = \\sqrt{\\frac{2(50)}{2.5 \\times 10^{-3}}} = 200\\;\\mathrm{rad/s}",
      "answer": true
     }
-   ],
-   "diagram": "d_pulley"
+   ]
   },
   {
    "id": "e3a",
@@ -224,7 +229,7 @@
    "notes": "• Discuss: the book's boat engine.\n• Ask: faster spin for the same power: more or less torque? (Less.)\n• Simply: τ = P/ω.",
    "body": [
     {
-     "text": "A boat engine delivers $9.0 \\times 10^{4}$ W to the propeller at 300 rev/min."
+     "text": "A boat engine delivers $9.0 \\times 10^{4}$ W to the propeller at 300 rpm."
     },
     {
      "text": "Find the torque on the propeller shaft."
@@ -273,7 +278,7 @@
    "notes": "• Discuss: that is 3.0 MW.\n• Ask: where does that power go? (Into the generator.)\n• Simply: P = τω.",
    "body": [
     {
-     "eq": "P = \\tau\\omega = (5.00 \\times 10^{5})(6) = 3.0 \\times 10^{6}\\;\\mathrm{W}",
+     "eq": "P = \\tau\\omega = (5.0 \\times 10^{5})(6) = 3.0 \\times 10^{6}\\;\\mathrm{W}",
      "answer": true
     }
    ]

@@ -107,11 +107,12 @@
      "claim": "c_omega"
     },
     {
-     "text": "Speed of a point at radius $r$:",
+     "text": "$\\vec{\\omega}$ lies on the axis: curl your right-hand fingers with the turning; your thumb points along $\\vec{\\omega}$.",
      "claim": "c_omega"
     },
     {
-     "eq": "v_t = r\\,\\omega"
+     "text": "A point at radius $r$ moves at $v_t = r\\omega$.",
+     "claim": "c_omega"
     }
    ],
    "diagram": "d_two"
@@ -186,18 +187,18 @@
    "notes": "• Discuss: 1350 rad is about 215 turns.\n• Ask: which way is ω for clockwise? (Into the page.)\n• Simply: ω from the slope; v = rω.",
    "body": [
     {
-     "eq": "\\omega = \\frac{d\\theta}{dt} = 45.0\\;\\mathrm{rad/s}",
+     "eq": "(a)\\;\\; \\omega = \\frac{d\\theta}{dt} = 45.0\\;\\mathrm{rad/s}",
      "answer": true
     },
     {
      "text": "(b) Counterclockwise: $\\vec{\\omega}$ points out of the page."
     },
     {
-     "eq": "\\Delta\\theta = (45.0)(30.0) = 1350\\;\\mathrm{rad}",
+     "eq": "(c)\\;\\; \\Delta\\theta = (45.0)(30.0) = 1350\\;\\mathrm{rad}",
      "answer": true
     },
     {
-     "eq": "v_t = r\\omega = (0.10)(45.0) = 4.5\\;\\mathrm{m/s}",
+     "eq": "(d)\\;\\; v_t = r\\omega = (0.10)(45.0) = 4.5\\;\\mathrm{m/s}",
      "answer": true
     }
    ]
@@ -233,11 +234,11 @@
      "eq": "\\omega = (250)\\frac{2\\pi}{60} = 26.2\\;\\mathrm{rad/s}"
     },
     {
-     "eq": "\\bar{\\alpha} = \\frac{26.2}{5.00} = 5.24\\;\\mathrm{rad/s}^2",
+     "eq": "(a)\\;\\; \\bar{\\alpha} = \\frac{26.2}{5.00} = 5.24\\;\\mathrm{rad/s}^2",
      "answer": true
     },
     {
-     "eq": "\\Delta t = \\frac{0 - 26.2}{-87.3} = 0.300\\;\\mathrm{s}",
+     "eq": "(b)\\;\\; \\Delta t = \\frac{0 - 26.2}{-87.3} = 0.300\\;\\mathrm{s}",
      "answer": true
     }
    ]
@@ -270,14 +271,14 @@
    "notes": "• Discuss: α is negative while it turns: it is slowing down; at the stop it is zero.\n• Ask: is α constant here? (No: it shrinks to zero.)\n• Simply: average from ends, α from dω/dt.",
    "body": [
     {
-     "eq": "\\omega(0) = 9.0\\;\\mathrm{rad/s},\\quad \\bar{\\alpha} = \\frac{0 - 9.0}{30} = -0.3\\;\\mathrm{rad/s}^2",
+     "eq": "\\omega(0) = 9.0\\;\\mathrm{rad/s},\\quad \\bar{\\alpha} = \\frac{0 - 9.0}{30} = -0.30\\;\\mathrm{rad/s}^2",
      "answer": true
     },
     {
-     "eq": "\\alpha = \\frac{d\\omega}{dt} = \\frac{t - 30}{50}"
+     "eq": "\\alpha = \\frac{d\\omega}{dt} = \\frac{2(t - 30)}{100} = \\frac{t - 30}{50}\\;\\mathrm{rad/s}^2"
     },
     {
-     "eq": "\\alpha(0) = -0.6,\\; \\alpha(15) = -0.3,\\; \\alpha(30) = 0\\;\\mathrm{rad/s}^2",
+     "eq": "\\alpha(0) = -0.60,\\; \\alpha(15) = -0.30,\\; \\alpha(30) = 0\\;\\mathrm{rad/s}^2",
      "answer": true
     }
    ]

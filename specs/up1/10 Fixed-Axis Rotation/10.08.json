@@ -229,17 +229,17 @@
    "title": "Your turn: answer",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the sign says the direction: + speeds up (counterclockwise), − slows it.\n• Ask: how many rad/s is 20 rev/s? (125.7.)\n• Simply: τ = Iα.",
+   "notes": "• Discuss: the negative torque acts against the spin.\n• Ask: how many rad/s is 20 rev/s? (125.7.)\n• Simply: τ = Iα.",
    "body": [
     {
      "eq": "\\omega = (20)(2\\pi) = 125.7\\;\\mathrm{rad/s}"
     },
     {
-     "eq": "(a)\\;\\; \\tau = I\\frac{\\Delta\\omega}{\\Delta t} = (30.0)(12.57) = 377\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "eq": "(a)\\;\\; \\alpha = \\frac{125.7 - 0}{10} = 12.57\\;\\mathrm{rad/s}^2, \\quad \\tau = (30.0)(12.57) = 377\\;\\mathrm{N}\\cdot\\mathrm{m}",
      "answer": true
     },
     {
-     "eq": "(b)\\;\\; \\tau = (30.0)(-6.283) = -188\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "eq": "(b)\\;\\; \\alpha = \\frac{0 - 125.7}{20} = -6.283\\;\\mathrm{rad/s}^2, \\quad \\tau = (30.0)(-6.283) = -188\\;\\mathrm{N}\\cdot\\mathrm{m}",
      "answer": true
     }
    ]
