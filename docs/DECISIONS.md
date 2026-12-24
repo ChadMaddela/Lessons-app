@@ -244,3 +244,15 @@ Sections without numeric worked examples (14.02, 14.04) get our own examples usi
 which examples are the book's. Fluid drawings (tanks, U-tubes, hydraulic press, flow profiles) are in
 `engine/fluids.py`; liquids use one new token, `WATER`, a pale tint of BLUE. Book photos are not used (Flickr
 credits). `omml.prepare_latex` now also lifts a power out of the middle of a unit (`m^3/s`).
+
+## 2026-12-24: Chapters 5-9 decks: shared parts and rules
+- Each section is one module in `engine/up1_decks/` (auto-registered); book values and their misprints live in
+  `assets/up1/data/chNN.json` with a source note. Values we choose are marked `_assumed`.
+- Notes are plain text (LaTeX in `$...$` turned to Unicode by `common.plain`). No number is typed into a note or
+  slide: all come from data or f-strings of computed values, including the book's misprinted figures we quote.
+- Drawers: `engine/dynamics.py` (free-body, incline, Atwood, pendulum, angle arcs), `engine/momentum.py`
+  (collisions, bounce, point masses with centre of mass, hoop, rocket); `kinematics.graph` gained free text labels.
+- Question slides use drawings without the answer (`_q`); answer slides add it.
+- `common.sf` rounds half up after a 12-digit pass, so float noise (17.549999) no longer rounds down.
+- A title slide whose spec title contains a line break uses it (long words such as "Non-Conservative").
+- Push to origin after each finished chapter (Chad, 2026-12-23).

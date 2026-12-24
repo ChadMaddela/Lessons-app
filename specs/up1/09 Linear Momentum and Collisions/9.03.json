@@ -1,0 +1,528 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.3",
+ "title": "Impulse and Collisions (Part 1)",
+ "minutes": 31,
+ "outcomes": [
+  "Explain what an impulse is, physically.",
+  "Describe what an impulse does.",
+  "Relate impulses to collisions.",
+  "Apply the impulse-momentum theorem to solve problems."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 16
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Impulse and Collisions (Part 1)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a force acting for a time changes momentum: that is impulse.\n• Ask: why do you bend your knees when you land from a jump? (A longer stop means a smaller force.)\n• Simply: force times time."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: impulse links forces to changes in momentum.\n• Ask: which matters more in a crash, the force or the time? (Both.)\n• Simply: J = FΔt.",
+   "body": [
+    {
+     "text": "Explain what an impulse is and what it does."
+    },
+    {
+     "text": "Relate impulses to collisions."
+    },
+    {
+     "text": "Use the impulse-momentum theorem."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Impulse",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a constant force for a time: impulse is the product.\n• Ask: a small force for a long time and a big force for a short time: same impulse? (They can be.)\n• Simply: force times time.",
+   "body": [
+    {
+     "eq": "\\vec{J} = \\vec{F}\\,\\Delta t"
+    },
+    {
+     "text": "That is for a constant force. In general:",
+     "claim": "c_imp"
+    },
+    {
+     "eq": "\\vec{J} = \\int_{t_i}^{t_f} \\vec{F}(t)\\,dt"
+    },
+    {
+     "text": "Unit: N·s, the same as kg·m/s.",
+     "claim": "c_imp"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Average force",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the area under the force-time graph is the impulse.\n• Ask: is the average force bigger or smaller than the peak? (Smaller.)\n• Simply: same area, flat top.",
+   "body": [
+    {
+     "text": "Impulse = area under the $F$-$t$ graph.",
+     "claim": "c_avg"
+    },
+    {
+     "eq": "\\vec{F}_{\\mathrm{ave}} = \\frac{\\vec{J}}{\\Delta t}"
+    },
+    {
+     "text": "A constant $F_{\\mathrm{ave}}$ over $\\Delta t$ gives the same area.",
+     "claim": "c_avg"
+    }
+   ],
+   "diagram": "d_pulse"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Impulse changes momentum",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: from F = ma: impulse equals mass times the change in velocity.\n• Ask: to stop a car with less force, what must you change? (The stopping time.)\n• Simply: J = mΔv.",
+   "body": [
+    {
+     "eq": "\\vec{J} = m\\vec{v}_f - m\\vec{v}_i = m\\,\\Delta\\vec{v}"
+    },
+    {
+     "text": "Same change in momentum, longer time: smaller force.",
+     "claim": "c_thm"
+    },
+    {
+     "text": "Usual plan: find $J$ from $m\\Delta v$, then $F_{\\mathrm{ave}} = J/\\Delta t$.",
+     "claim": "c_thm"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a meteor strike",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Arizona crater example.\n• Ask: huge force or tiny force on Earth? (Huge force, tiny acceleration.)\n• Simply: mass, then J, then F.",
+   "body": [
+    {
+     "text": "An iron meteor of radius 25 m and density 7970 kg/m³ hits the ground at $1.28 \\times 10^{4}$ m/s."
+    },
+    {
+     "text": "It stops in about 2 s."
+    },
+    {
+     "text": "Find the average force, and Earth's acceleration from it."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book prints 3.33 × 10¹² N; its own inputs give 3.34 × 10¹² N.\n• Ask: why is Earth's acceleration so small? (Its mass is enormous.)\n• Simply: m, J = mΔv, F = J/Δt.",
+   "body": [
+    {
+     "eq": "m = \\rho\\,\\tfrac{4}{3}\\pi R^3 = (7970)(6.54 \\times 10^{4}) = 5.22 \\times 10^{8}\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "J = m\\,\\Delta v = (5.22 \\times 10^{8})(1.28 \\times 10^{4}) = 6.68 \\times 10^{12}\\;\\mathrm{N}\\cdot\\mathrm{s}"
+    },
+    {
+     "eq": "F_{\\mathrm{ave}} = \\frac{J}{\\Delta t} = 3.34 \\times 10^{12}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "a_E = \\frac{F}{M_E} = \\frac{3.34 \\times 10^{12}}{5.97 \\times 10^{24}} = 5.6 \\times 10^{-13}\\;\\mathrm{m/s}^2",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: seatbelt and airbag",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's car-crash example.\n• Ask: which stop hurts more, 2.5 s or 0.20 s? (The short one.)\n• Simply: same Δp, different Δt.",
+   "body": [
+    {
+     "text": "A driver weighing 860 N is in a car moving at 27 m/s that crashes."
+    },
+    {
+     "text": "Belt and airbag stop the driver in 2.5 s; without them the steering wheel does it in 0.20 s."
+    },
+    {
+     "text": "Find the average force on the driver each time."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book prints 11,853 N because it rounds the mass first.\n• Ask: how many times the driver's weight? (About 1.1 and 14.)\n• Simply: F = mΔv/Δt.",
+   "body": [
+    {
+     "eq": "m = \\frac{W}{g} = \\frac{860}{9.8} = 87.8\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "F_{\\mathrm{bag}} = \\frac{(87.8)(27)}{2.5} = 948\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "F_{\\mathrm{wheel}} = \\frac{(87.8)(27)}{0.20} = 1.18 \\times 10^{4}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "The force points backward, against the motion."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a gentler stop",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own follow-up to Example 2.\n• Ask: longer or shorter than the airbag's time? (Shorter.)\n• Simply: Δt = mΔv/F.",
+   "body": [
+    {
+     "text": "For the driver of Example 2, how long must the stop take so the average force is only 2 times the driver's weight?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: solve the impulse equation for the time.\n• Ask: half the force means what time? (Twice as long.)\n• Simply: Δt = mΔv/F.",
+   "body": [
+    {
+     "eq": "F = 2W = 1720\\;\\mathrm{N}"
+    },
+    {
+     "eq": "\\Delta t = \\frac{m\\,\\Delta v}{F} = \\frac{(87.8)(27)}{1720} = 1.38\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the impulse-momentum theorem in more examples.\n• Ask: what is the area under F-t? (The impulse.)\n• Simply: force times time.",
+   "body": [
+    {
+     "text": "$\\vec{J} = \\int \\vec{F}\\,dt = \\vec{F}_{\\mathrm{ave}}\\Delta t$."
+    },
+    {
+     "text": "$\\vec{J} = m\\Delta\\vec{v}$."
+    },
+    {
+     "text": "Longer stop: smaller force."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's meteor and airbag; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_imp",
+   "text": "Impulse is the integral of force over time, J = integral F dt, equal to F Delta t for a constant force; unit N s.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_avg",
+   "text": "The impulse is the area under the force-time curve; the average force is J / Delta t.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_thm",
+   "text": "Impulse equals the change in momentum, J = m Delta v; a longer collision time gives a smaller average force for the same change.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_pulse",
+   "kind": "concept:graph",
+   "caption": "A collision force F(t) (red) and the constant average force with the same area (blue).",
+   "params": {
+    "curves": [
+     [
+      "$F(t)$",
+      [
+       0.0,
+       0.016666666666666666,
+       0.03333333333333333,
+       0.05,
+       0.06666666666666667,
+       0.08333333333333333,
+       0.1,
+       0.11666666666666667,
+       0.13333333333333333,
+       0.15,
+       0.16666666666666666,
+       0.18333333333333332,
+       0.2,
+       0.21666666666666667,
+       0.23333333333333334,
+       0.25,
+       0.26666666666666666,
+       0.2833333333333333,
+       0.3,
+       0.31666666666666665,
+       0.3333333333333333,
+       0.35,
+       0.36666666666666664,
+       0.38333333333333336,
+       0.4,
+       0.4166666666666667,
+       0.43333333333333335,
+       0.45,
+       0.4666666666666667,
+       0.48333333333333334,
+       0.5,
+       0.5166666666666667,
+       0.5333333333333333,
+       0.55,
+       0.5666666666666667,
+       0.5833333333333334,
+       0.6,
+       0.6166666666666667,
+       0.6333333333333333,
+       0.65,
+       0.6666666666666666,
+       0.6833333333333333,
+       0.7,
+       0.7166666666666667,
+       0.7333333333333333,
+       0.75,
+       0.7666666666666667,
+       0.7833333333333333,
+       0.8,
+       0.8166666666666667,
+       0.8333333333333334,
+       0.85,
+       0.8666666666666667,
+       0.8833333333333333,
+       0.9,
+       0.9166666666666666,
+       0.9333333333333333,
+       0.95,
+       0.9666666666666667,
+       0.9833333333333333,
+       1.0
+      ],
+      [
+       0.0,
+       0.0027390523158633312,
+       0.010926199633097178,
+       0.024471741852423214,
+       0.043227271178699546,
+       0.06698729810778066,
+       0.09549150281252627,
+       0.12842758726130288,
+       0.16543469682057085,
+       0.2061073738537634,
+       0.24999999999999994,
+       0.29663167846209976,
+       0.3454915028125263,
+       0.3960441545911204,
+       0.4477357683661733,
+       0.5000000000000001,
+       0.5522642316338265,
+       0.6039558454088795,
+       0.6545084971874737,
+       0.7033683215379,
+       0.7499999999999999,
+       0.7938926261462365,
+       0.834565303179429,
+       0.8715724127386971,
+       0.9045084971874736,
+       0.9330127018922194,
+       0.9567727288213006,
+       0.9755282581475768,
+       0.9890738003669027,
+       0.9972609476841365,
+       1.0,
+       0.9972609476841365,
+       0.989073800366903,
+       0.9755282581475766,
+       0.9567727288213006,
+       0.9330127018922194,
+       0.9045084971874738,
+       0.8715724127386971,
+       0.8345653031794292,
+       0.7938926261462367,
+       0.7500000000000001,
+       0.7033683215379002,
+       0.6545084971874737,
+       0.6039558454088799,
+       0.5522642316338271,
+       0.5000000000000001,
+       0.447735768366173,
+       0.39604415459112025,
+       0.34549150281252644,
+       0.29663167846210015,
+       0.24999999999999994,
+       0.2061073738537635,
+       0.16543469682057077,
+       0.12842758726130316,
+       0.09549150281252634,
+       0.06698729810778081,
+       0.043227271178699546,
+       0.02447174185242325,
+       0.010926199633097235,
+       0.0027390523158633755,
+       1.4997597826618576e-32
+      ],
+      "red",
+      36,
+      "left"
+     ],
+     [
+      "$F_{\\mathrm{ave}}$",
+      [
+       0,
+       1
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      "blue",
+      1,
+      "left"
+     ]
+    ],
+    "xlabel": "$t$",
+    "ylabel": "$F$",
+    "xticks": [
+     [
+      0,
+      "$t_i$"
+     ],
+     [
+      1,
+      "$t_f$"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 9.3, impulse and collisions (part 1)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.03%3A_Impulse_and_Collisions_(Part_1)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

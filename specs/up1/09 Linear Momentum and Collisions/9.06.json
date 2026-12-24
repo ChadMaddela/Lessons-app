@@ -1,0 +1,470 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.6",
+ "title": "Conservation of Linear Momentum (Part 2)",
+ "minutes": 32,
+ "outcomes": [
+  "Explain the meaning of “conservation of momentum”.",
+  "Correctly identify if a system is, or is not, closed.",
+  "Define a system whose momentum is conserved.",
+  "Mathematically express conservation of momentum for a given system.",
+  "Calculate an unknown quantity using conservation of momentum."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 20
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Conservation of Linear Momentum (Part 2)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: now we use conservation of momentum to solve problems.\n• Ask: a ball bounces off the floor: whose momentum changes to balance it? (Earth's.)\n• Simply: before = after."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one strategy, four examples.\n• Ask: what must you check first? (That the system is closed.)\n• Simply: p before = p after.",
+   "body": [
+    {
+     "text": "Choose a closed system."
+    },
+    {
+     "text": "Write momentum before and after."
+    },
+    {
+     "text": "Solve for the unknown."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Strategy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the same four steps every time.\n• Ask: if friction acts, can we still use it? (Yes, if the collision is so short that friction's impulse is tiny.)\n• Simply: pick a closed system; before = after.",
+   "body": [
+    {
+     "text": "1. Choose a closed system.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "2. Write the total momentum before the event.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "3. Write the total momentum after.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "4. Set them equal and solve.",
+     "claim": "c_steps"
+    },
+    {
+     "eq": "\\vec{p}_f = \\vec{p}_i"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Redefining the system",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a bouncing ball alone is not closed; ball plus Earth is.\n• Ask: Earth gets the opposite change: does it move? (Yes, far too little to notice.)\n• Simply: include what pushes.",
+   "body": [
+    {
+     "text": "Not closed? Add the object exerting the outside force.",
+     "claim": "c_redef"
+    },
+    {
+     "eq": "\\Delta\\vec{p}_{\\mathrm{Earth}} = -\\Delta\\vec{p}_{\\mathrm{ball}}"
+    },
+    {
+     "eq": "\\Delta\\vec{v} = \\frac{\\Delta\\vec{p}}{M}"
+    },
+    {
+     "text": "A change of velocity is not a velocity.",
+     "claim": "c_redef"
+    }
+   ],
+   "diagram": "d_bounce"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: colliding carts",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's lab-cart example on a smooth track.\n• Ask: faster or slower than the front cart was? (Slower.)\n• Simply: stick together: one final velocity.",
+   "body": [
+    {
+     "text": "A 675 g cart moves right at 0.75 m/s; a 500 g cart moves right at 1.33 m/s."
+    },
+    {
+     "text": "They collide and stick together."
+    },
+    {
+     "text": "Find their velocity just after."
+    }
+   ],
+   "diagram": "d_carts"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: closed: the track is smooth and level.\n• Ask: if the second cart moved left, what sign could the answer have? (Either; work it out.)\n• Simply: total p ÷ total m.",
+   "body": [
+    {
+     "eq": "m_1 v_1 + m_2 v_2 = (m_1 + m_2)\\,v_f"
+    },
+    {
+     "eq": "v_f = \\frac{(0.675)(0.75) + (0.5)(1.33)}{1.175}"
+    },
+    {
+     "eq": "v_f = 0.997\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "To the right."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a bouncing ball",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's superball; no energy is lost in the bounce.\n• Ask: the ball's momentum flips: what is its change? (Twice its size.)\n• Simply: Δp = p₂ − p₁.",
+   "body": [
+    {
+     "text": "A 0.25 kg ball is dropped from rest from 1.50 m and bounces back to the same height."
+    },
+    {
+     "text": "(a) Find the ball's change of momentum in the bounce."
+    },
+    {
+     "text": "(b) Find Earth's change of momentum and of velocity."
+    }
+   ],
+   "diagram": "d_bounce"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book rounds p to 1.4 first and prints 2.8 kg·m/s.\n• Ask: would a ball that stopped dead have a smaller Δp? (Yes, half.)\n• Simply: flip the momentum; Earth takes the opposite.",
+   "body": [
+    {
+     "eq": "v_1 = \\sqrt{2gh} = 5.42\\;\\mathrm{m/s}, \\quad p_1 = (0.25)(5.42) = 1.36\\;\\mathrm{kg}\\cdot\\mathrm{m/s}"
+    },
+    {
+     "eq": "(a)\\;\\; \\Delta p = p_2 - p_1 = 1.36 - (-1.36) = 2.71\\;\\mathrm{kg}\\cdot\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\;\\; \\Delta p_E = -2.71\\;\\mathrm{kg}\\cdot\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta v_E = \\frac{-2.71}{5.97 \\times 10^{24}} = -4.54 \\times 10^{-25}\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a lander on a comet",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's Philae example; up is positive.\n• Ask: is the comet's change of speed noticeable? (No.)\n• Simply: lander's Δp, then the comet's.",
+   "body": [
+    {
+     "text": "A 96 kg lander hits a comet of mass $1.0 \\times 10^{13}$ kg at 1.0 m/s."
+    },
+    {
+     "text": "It bounces up at 0.38 m/s."
+    },
+    {
+     "text": "By how much did the comet's velocity change?"
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book prints 133 kg·m/s for Δp; its own numbers give 132.\n• Ask: are the impulses on lander and comet equal? (Equal in size, opposite.)\n• Simply: Δv = Δp/M.",
+   "body": [
+    {
+     "eq": "p_1 = (96)(-1.0) = -96, \\quad p_2 = (96)(0.38) = 36.5"
+    },
+    {
+     "eq": "\\Delta p = 36.5 - (-96) = 132\\;\\mathrm{kg}\\cdot\\mathrm{m/s}"
+    },
+    {
+     "eq": "\\Delta v_c = -\\frac{132}{1.0 \\times 10^{13}} = -1.32 \\times 10^{-11}\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: two hockey pucks",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's first hockey example.\n• Ask: guess: what does the blue puck do? (Stops.)\n• Simply: before = after.",
+   "body": [
+    {
+     "text": "Two identical 15 g pucks: blue moves left at 2.5 m/s and hits red, at rest."
+    },
+    {
+     "text": "After, red moves left at 2.5 m/s. Find blue's final velocity."
+    }
+   ],
+   "diagram": "d_pucks"
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: take left as negative; the masses cancel.\n• Ask: is this collision elastic? (Yes: K is the same.)\n• Simply: it hands over all its momentum.",
+   "body": [
+    {
+     "eq": "m(-2.5) = m\\,v_{bf} + m(-2.5)"
+    },
+    {
+     "eq": "v_{bf} = 0",
+     "answer": true
+    },
+    {
+     "text": "Blue stops; red carries on."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: types of collisions.\n• Ask: first step? (Choose a closed system.)\n• Simply: before = after.",
+   "body": [
+    {
+     "text": "Closed system: $\\vec{p}_f = \\vec{p}_i$."
+    },
+    {
+     "text": "Not closed? Add the outside object."
+    },
+    {
+     "text": "Earth takes the opposite $\\Delta\\vec{p}$; its $\\Delta v$ is tiny."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's carts, superball and Philae lander, and its first hockey example.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_steps",
+   "text": "Strategy: identify a closed system, write the total momentum before and after, set them equal, and solve.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_redef",
+   "text": "If a system is not closed, redefine it to include the object exerting the external force; then Delta p of one part is minus Delta p of the other.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_carts",
+   "kind": "concept:collide",
+   "caption": "Two carts moving right collide and stick together.",
+   "params": {
+    "rows": [
+     [
+      "before",
+      [
+       [
+        "$m_1$",
+        0.25,
+        "$\\vec{v}_1$",
+        1,
+        0.9
+       ],
+       [
+        "$m_2$",
+        0.7,
+        "$\\vec{v}_2$",
+        1,
+        0.75
+       ]
+      ]
+     ],
+     [
+      "after",
+      [
+       [
+        "$m_1$",
+        0.4,
+        "$\\vec{v}_f$",
+        1,
+        0.9
+       ],
+       [
+        "$m_2$",
+        null,
+        "",
+        0,
+        0.75
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_bounce",
+   "kind": "concept:bounce",
+   "caption": "The ball just before and just after the bounce: p₂ = −p₁.",
+   "params": {}
+  },
+  {
+   "id": "d_pucks",
+   "kind": "concept:collide",
+   "caption": "Blue moves left toward red, which is at rest.",
+   "params": {
+    "rows": [
+     [
+      "before",
+      [
+       [
+        "red",
+        0.3,
+        "at rest",
+        0,
+        0.9
+       ],
+       [
+        "blue",
+        0.75,
+        "",
+        -1,
+        0.9
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 9.6, conservation of linear momentum (part 2)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.06%3A_Conservation_of_Linear_Momentum_(Part_2)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

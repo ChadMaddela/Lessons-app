@@ -1,0 +1,418 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.4",
+ "title": "Impulse and Collisions (Part 2)",
+ "minutes": 34,
+ "outcomes": [
+  "Explain what an impulse is, physically.",
+  "Describe what an impulse does.",
+  "Relate impulses to collisions.",
+  "Apply the impulse-momentum theorem to solve problems."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 20
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Impulse and Collisions (Part 2)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: impulse equals the change in momentum; force is the rate of change.\n• Ask: a dropped phone: why does a soft case help? (It makes the stop last longer.)\n• Simply: J = Δp."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three worked collisions with one idea.\n• Ask: is impulse a vector? (Yes.)\n• Simply: J = Δp.",
+   "body": [
+    {
+     "text": "State the impulse-momentum theorem."
+    },
+    {
+     "text": "Write Newton's second law with momentum."
+    },
+    {
+     "text": "Find average forces in collisions."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The impulse-momentum theorem",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the impulse is added to the momentum, as vectors.\n• Ask: can an impulse reverse the momentum? (Yes, if it is large enough and opposite.)\n• Simply: final = initial + impulse.",
+   "body": [
+    {
+     "eq": "\\vec{J} = \\Delta\\vec{p} = \\vec{p}_f - \\vec{p}_i"
+    },
+    {
+     "text": "Impulse is a vector; its direction matters.",
+     "claim": "c_thm"
+    },
+    {
+     "text": "Subtract initial from final, keeping signs.",
+     "claim": "c_thm"
+    }
+   ],
+   "diagram": "d_jp"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Force as the rate of change of momentum",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Newton's own form of the second law.\n• Ask: when the mass is fixed, what does this become? (F = ma.)\n• Simply: F = dp/dt.",
+   "body": [
+    {
+     "eq": "\\vec{F}_{\\mathrm{ave}} = \\frac{\\Delta\\vec{p}}{\\Delta t}, \\quad \\vec{F} = \\frac{d\\vec{p}}{dt}"
+    },
+    {
+     "text": "Net external force = rate of change of momentum.",
+     "claim": "c_rate"
+    },
+    {
+     "text": "Constant mass: $\\vec{F} = m\\vec{a}$. It also works when mass changes (rockets).",
+     "claim": "c_rate"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Steps",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the same three steps in every example.\n• Ask: do we need the force's shape in time? (No, only the average.)\n• Simply: FΔt = mΔv.",
+   "body": [
+    {
+     "text": "1. Write the impulse as $F\\,\\Delta t$.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "2. Write it as $m\\,\\Delta v$.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "3. Set them equal and solve.",
+     "claim": "c_steps"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a starship",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's science-fiction example.\n• Ask: a big force or small? (Enormous.)\n• Simply: F = mΔv/Δt.",
+   "body": [
+    {
+     "text": "A starship of mass $2 \\times 10^{9}$ kg starts from rest."
+    },
+    {
+     "text": "It reaches a quarter of the speed of light ($3.0 \\times 10^{8}$ m/s) in 60 s."
+    },
+    {
+     "text": "Find the average force from its engines."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book prints Δv = 7.35 × 10⁷ m/s; a quarter of 3.0 × 10⁸ is 7.5 × 10⁷.\n• Ask: would the crew survive that acceleration? (No.)\n• Simply: FΔt = mΔv.",
+   "body": [
+    {
+     "eq": "\\Delta v = \\tfrac{1}{4}(3.0 \\times 10^{8}) = 7.5 \\times 10^{7}\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "F = \\frac{m\\,\\Delta v}{\\Delta t} = \\frac{(2 \\times 10^{9})(7.5 \\times 10^{7})}{60}"
+    },
+    {
+     "eq": "F = 2.5 \\times 10^{15}\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a dropped phone",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's phone example; ignore the bounce.\n• Ask: how long does the stop take? (About the time to move its own length.)\n• Simply: speed, time, force.",
+   "body": [
+    {
+     "text": "A 0.172 kg phone falls from rest 1.5 m onto a hard floor and does not bounce."
+    },
+    {
+     "text": "Assume it stops in the time it takes to move its own length, 0.14 m."
+    },
+    {
+     "text": "Find the average force from the floor."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: about 21 times its weight of 1.69 N; the book prints 1.68 N for the weight.\n• Ask: if it bounced, more or less force? (More: a bigger Δp.)\n• Simply: v, Δt, then F.",
+   "body": [
+    {
+     "eq": "v = \\sqrt{2gh} = \\sqrt{2(9.8)(1.5)} = 5.42\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "\\Delta t = \\frac{L}{v} = \\frac{0.14}{5.42} = 0.0258\\;\\mathrm{s}"
+    },
+    {
+     "eq": "F = \\frac{m v}{\\Delta t} = \\frac{(0.172)(5.42)}{0.0258} = 36\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "Upward, on the phone."
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a tennis serve",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's serve example; the ball starts nearly at rest.\n• Ask: is gravity important during contact? (No: far too small.)\n• Simply: F = Δp/Δt.",
+   "body": [
+    {
+     "text": "A 0.057 kg tennis ball leaves the racquet at 58 m/s (209 km/h)."
+    },
+    {
+     "text": "The contact lasts 5.0 ms. Find the average force on the ball."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: gravity is only 0.56 N, so ignoring it is safe; the book prints 0.57 N.\n• Ask: how many times the ball's weight? (About 1 × 10³.)\n• Simply: Δp, then divide by Δt.",
+   "body": [
+    {
+     "eq": "\\Delta p = mv = (0.057)(58) = 3.31\\;\\mathrm{kg}\\cdot\\mathrm{m/s}"
+    },
+    {
+     "eq": "F = \\frac{\\Delta p}{\\Delta t} = \\frac{3.31}{5.0 \\times 10^{-3}} = 6.6 \\times 10^{2}\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a gentler starship",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise for Example 1.\n• Ask: minutes, hours or days? (Days.)\n• Simply: Δt = Δv/a.",
+   "body": [
+    {
+     "text": "How long must the starship of Example 1 accelerate so its average acceleration is at most 10$g$?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: same Δv, smaller acceleration, longer time.\n• Ask: how many days? (About 8.9.)\n• Simply: Δt = Δv/a.",
+   "body": [
+    {
+     "eq": "a = 10g = 10(9.8) = 98\\;\\mathrm{m/s}^2"
+    },
+    {
+     "eq": "\\Delta t = \\frac{\\Delta v}{a} = \\frac{7.5 \\times 10^{7}}{98} = 7.7 \\times 10^{5}\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "text": "About 8.9 days."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: momentum is conserved.\n• Ask: F = ? in terms of momentum. (dp/dt.)\n• Simply: J = Δp.",
+   "body": [
+    {
+     "text": "$\\vec{J} = \\Delta\\vec{p}$."
+    },
+    {
+     "text": "$\\vec{F} = d\\vec{p}/dt$; $\\vec{F}_{\\mathrm{ave}} = \\Delta\\vec{p}/\\Delta t$."
+    },
+    {
+     "text": "Steps: $F\\Delta t = m\\Delta v$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's starship, phone drop and tennis serve, and its starship exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_thm",
+   "text": "The impulse-momentum theorem: the impulse equals the change of momentum, J = Delta p, as vectors.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rate",
+   "text": "The net external force equals the rate of change of momentum, F = dp/dt; for constant mass this is F = m a.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_steps",
+   "text": "Strategy: express the impulse as F Delta t and as m Delta v, equate, and solve.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_jp",
+   "kind": "concept:vector_plot",
+   "caption": "Initial momentum plus impulse gives the final momentum.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{p}_i$",
+      3.0,
+      0.6,
+      "blue",
+      1.0
+     ],
+     [
+      "$\\vec{J}$",
+      0.6,
+      2.0,
+      "red",
+      -1.0
+     ]
+    ],
+    "resultant": [
+     "$\\vec{p}_f$",
+     "ink",
+     1.0
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 9.4, impulse and collisions (part 2)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.04%3A_Impulse_and_Collisions_(Part_2)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

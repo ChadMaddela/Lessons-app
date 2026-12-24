@@ -1,0 +1,479 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.7",
+ "title": "Types of Collisions",
+ "minutes": 35,
+ "outcomes": [
+  "Identify the type of collision.",
+  "Correctly label a collision as elastic or inelastic.",
+  "Use kinetic energy along with momentum and impulse to analyze a collision."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 21
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Types of Collisions",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: momentum is always conserved in a collision; kinetic energy may not be.\n• Ask: a lump of clay hits a wall and sticks: where did its kinetic energy go? (Heat, sound, shape.)\n• Simply: momentum always; energy sometimes."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: classify a collision by what happens to K.\n• Ask: is a car crash elastic? (No.)\n• Simply: compare K before and after.",
+   "body": [
+    {
+     "text": "Identify the type of a collision."
+    },
+    {
+     "text": "Label a collision elastic or inelastic."
+    },
+    {
+     "text": "Use kinetic energy with momentum to analyse it."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Four types",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: compare kinetic energy after with before.\n• Ask: a firework bursting: which type? (Explosion: K grows.)\n• Simply: K_f against K_i.",
+   "body": [
+    {
+     "text": "Elastic: $K_f = K_i$.",
+     "claim": "c_types"
+    },
+    {
+     "text": "Inelastic: $0 < K_f < K_i$.",
+     "claim": "c_types"
+    },
+    {
+     "text": "Perfectly inelastic: they stick; the largest loss.",
+     "claim": "c_types"
+    },
+    {
+     "text": "Explosion: $K_f > K_i$, from stored energy.",
+     "claim": "c_types"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Equations",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: momentum gives one equation; for elastic, energy gives a second.\n• Ask: two unknown speeds: how many equations? (Two.)\n• Simply: momentum always, energy if elastic.",
+   "body": [
+    {
+     "eq": "m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}"
+    },
+    {
+     "text": "Elastic: also",
+     "claim": "c_eqs"
+    },
+    {
+     "eq": "\\tfrac{1}{2}m_1 v_{1i}^2 + \\tfrac{1}{2}m_2 v_{2i}^2 = \\tfrac{1}{2}m_1 v_{1f}^2 + \\tfrac{1}{2}m_2 v_{2f}^2"
+    },
+    {
+     "text": "Stuck together: $v_{1f} = v_{2f}$.",
+     "claim": "c_eqs"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Elastic, one at rest",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: solving the two equations once gives these results.\n• Ask: equal masses: what happens? (They swap velocities.)\n• Simply: a shortcut for head-on elastic hits.",
+   "body": [
+    {
+     "text": "Object 2 moving at $v$ hits object 1 at rest:",
+     "claim": "c_el"
+    },
+    {
+     "eq": "v_{1f} = \\frac{2m_2}{m_1 + m_2}v, \\quad v_{2f} = \\frac{m_2 - m_1}{m_1 + m_2}v"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: forming a deuteron",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's nuclear example; take right as positive. The book's text gives the directions the other way; its figure and solution use these.\n• Ask: which way will the deuteron move? (Right: the proton is faster.)\n• Simply: stick together.",
+   "body": [
+    {
+     "text": "A proton moving right at $7.0 \\times 10^{6}$ m/s meets a neutron moving left at $4.0 \\times 10^{6}$ m/s."
+    },
+    {
+     "text": "Take their masses as equal. They stick to form a deuteron."
+    },
+    {
+     "text": "Find the deuteron's velocity."
+    }
+   ],
+   "diagram": "d_deut"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the masses cancel.\n• Ask: elastic or not? (Perfectly inelastic: they stick.)\n• Simply: average of the velocities.",
+   "body": [
+    {
+     "eq": "Mv_p + Mv_n = 2Mv_d \\;\\Rightarrow\\; v_d = \\frac{v_p + v_n}{2}"
+    },
+    {
+     "eq": "v_d = \\frac{7.0 \\times 10^{6} + (-4.0 \\times 10^{6})}{2} = 1.5 \\times 10^{6}\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "To the right."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: an elastic hit",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's second hockey example; left is negative.\n• Ask: does the light puck bounce back? (Yes.)\n• Simply: use the elastic shortcut.",
+   "body": [
+    {
+     "text": "A 12 g blue puck (2) moving left at 2.5 m/s hits a 15 g red puck (1) at rest."
+    },
+    {
+     "text": "The collision is perfectly elastic. Find both final velocities."
+    }
+   ],
+   "diagram": "d_puck2"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book prints 2.22 and −0.28; with left negative the signs are the other way. Check: K is 37.5 mJ before and after.\n• Ask: why does blue bounce back? (It is lighter than red.)\n• Simply: shortcut, then signs.",
+   "body": [
+    {
+     "eq": "v_{1f} = \\frac{2(12)}{15 + 12}(-2.5) = -2.22\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "v_{2f} = \\frac{12 - 15}{15 + 12}(-2.5) = +0.28\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "Red: 2.22 m/s left. Blue: 0.28 m/s right."
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a car crash",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's crash example: work back from the skid.\n• Ask: elastic? (No: the truck stops, the car slides.)\n• Simply: skid gives car speed; momentum gives truck speed.",
+   "body": [
+    {
+     "text": "A 3000 kg truck hits a 1200 kg car at rest and stops at once."
+    },
+    {
+     "text": "The car slides 10 m to a stop; $\\mu_k$ = 0.62."
+    },
+    {
+     "text": "How fast was the truck going?"
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: two stages: the collision, then the slide.\n• Ask: does the car's mass matter for its sliding speed? (No, it cancels.)\n• Simply: energy for the slide, momentum for the hit.",
+   "body": [
+    {
+     "eq": "\\mu_k m_c g\\,d = \\tfrac{1}{2}m_c v_c^2 \\;\\Rightarrow\\; v_c = \\sqrt{2\\mu_k g d}"
+    },
+    {
+     "eq": "v_c = \\sqrt{2(0.62)(9.8)(10)} = 11.0\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "m_T v_T = m_c v_c \\;\\Rightarrow\\; v_T = \\frac{1200}{3000}(11.0) = 4.4\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a thrown hammer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's superhero example, renamed. Speeds come from distance over time.\n• Ask: light or heavy hammer? (Heavy.)\n• Simply: stick together, then K before and after.",
+   "body": [
+    {
+     "text": "A hammer thrown at about 10 m/s hits and sticks to a 200 kg armoured suit at rest."
+    },
+    {
+     "text": "Together they then cover 2 m in 0.75 s."
+    },
+    {
+     "text": "Find the hammer's mass and the kinetic energy lost."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book uses 70 kg for K and prints 2540 J lost.\n• Ask: where did the energy go? (Bending, heat, sound.)\n• Simply: momentum, then K.",
+   "body": [
+    {
+     "eq": "v = \\frac{2}{0.75} = 2.67\\;\\mathrm{m/s}, \\quad M_H = \\frac{Mv}{v_H - v} = 73\\;\\mathrm{kg}",
+     "answer": true
+    },
+    {
+     "eq": "K_i = \\tfrac{1}{2}(72.7)(10)^2 = 3640\\;\\mathrm{J}"
+    },
+    {
+     "eq": "K_f = \\tfrac{1}{2}(273)(2.67)^2 = 970\\;\\mathrm{J}"
+    },
+    {
+     "eq": "K_i - K_f \\approx 2700\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: collisions in two dimensions.\n• Ask: which type loses the most K? (Perfectly inelastic.)\n• Simply: p always; K only if elastic.",
+   "body": [
+    {
+     "text": "Momentum is conserved in every collision."
+    },
+    {
+     "text": "Elastic: $K$ conserved too."
+    },
+    {
+     "text": "Stuck together: largest $K$ loss."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's deuteron, elastic pucks and car crash, and its thrown-hammer example.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_types",
+   "text": "Collisions are elastic (K conserved), inelastic (K decreases), perfectly inelastic (objects stick, maximum K loss) or explosions (K increases).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eqs",
+   "text": "Momentum is conserved in every collision of a closed system; in an elastic collision kinetic energy is also conserved.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_el",
+   "text": "Solving momentum and kinetic energy together gives the final velocities of a head-on elastic collision.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_deut",
+   "kind": "concept:collide",
+   "caption": "A proton and a neutron meet and stick to form a deuteron.",
+   "params": {
+    "rows": [
+     [
+      "before",
+      [
+       [
+        "$p$",
+        0.2,
+        "$\\vec{v}_p$",
+        1,
+        0.7
+       ],
+       [
+        "$n$",
+        0.75,
+        "$\\vec{v}_n$",
+        -1,
+        0.7
+       ]
+      ]
+     ],
+     [
+      "after",
+      [
+       [
+        "$p$",
+        0.45,
+        "$\\vec{v}_d$",
+        1,
+        0.7
+       ],
+       [
+        "$n$",
+        null,
+        "",
+        0,
+        0.7
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_puck2",
+   "kind": "concept:collide",
+   "caption": "Blue (lighter) moves left toward red, at rest.",
+   "params": {
+    "rows": [
+     [
+      "before",
+      [
+       [
+        "red",
+        0.3,
+        "at rest",
+        0,
+        1.0
+       ],
+       [
+        "blue",
+        0.75,
+        "",
+        -1,
+        0.85
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 9.7, types of collisions",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.07%3A_Types_of_Collisions",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

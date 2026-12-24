@@ -1,0 +1,749 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.10",
+ "title": "Center of Mass (Part 2)",
+ "minutes": 34,
+ "outcomes": [
+  "Explain the meaning and usefulness of the concept of center of mass.",
+  "Calculate the center of mass of a given system.",
+  "Apply the center of mass concept in two and three dimensions.",
+  "Calculate the velocity and acceleration of the center of mass."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 20
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Center of Mass (Part 2)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: for a solid object, the sum becomes an integral; and the centre of mass keeps moving the same way unless an outside force acts.\n• Ask: a firework bursts: does the centre of mass change its path? (No.)\n• Simply: integral form; steady motion."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: continuous objects, then how the centre of mass moves.\n• Ask: a uniform rod: where is its centre of mass? (The middle.)\n• Simply: sum becomes integral.",
+   "body": [
+    {
+     "text": "Find the centre of mass of a continuous object."
+    },
+    {
+     "text": "Use the motion of the centre of mass."
+    },
+    {
+     "text": "Explain explosions with it."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Continuous objects",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: cut the object into tiny pieces dm and add them up.\n• Ask: what is λ for a uniform rod of mass M and length L? (M/L.)\n• Simply: Σ becomes ∫.",
+   "body": [
+    {
+     "eq": "\\vec{r}_{\\mathrm{CM}} = \\frac{1}{M}\\int \\vec{r}\\,dm"
+    },
+    {
+     "text": "Thin object: linear density $\\lambda = dm/ds$.",
+     "claim": "c_int"
+    },
+    {
+     "text": "Uniform: $\\lambda$ is constant, so $dm = \\lambda\\,ds$.",
+     "claim": "c_int"
+    }
+   ],
+   "diagram": "d_hoop"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Motion of the centre of mass",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: no outside force: the centre of mass coasts.\n• Ask: a person walks on a boat at rest: does the centre of mass move? (No; the boat moves back.)\n• Simply: v_CM fixed when closed.",
+   "body": [
+    {
+     "eq": "M\\vec{v}_{\\mathrm{CM}} = \\sum_j m_j\\vec{v}_j = \\vec{p}_{\\mathrm{tot}}"
+    },
+    {
+     "text": "Closed system: $\\vec{v}_{\\mathrm{CM},f} = \\vec{v}_{\\mathrm{CM},i}$.",
+     "claim": "c_move"
+    },
+    {
+     "eq": "\\vec{a}_{\\mathrm{CM}} = \\frac{\\vec{F}_{\\mathrm{ext}}}{M}"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Explosions",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the burst is internal: the pieces' forces cancel.\n• Ask: what is the only outside force on a firework shell? (Gravity.)\n• Simply: pieces scatter; CM follows the parabola.",
+   "body": [
+    {
+     "text": "Internal forces do not change the centre-of-mass motion.",
+     "claim": "c_burst"
+    },
+    {
+     "text": "A shell's centre of mass follows the same parabola after it bursts.",
+     "claim": "c_burst"
+    },
+    {
+     "text": "Each piece is its own projectile.",
+     "claim": "c_burst"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a uniform hoop",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's hoop example; origin at the centre.\n• Ask: guess the answer. (The centre, where there is no mass.)\n• Simply: integrate around the ring.",
+   "body": [
+    {
+     "text": "A thin uniform hoop has mass $M$ and radius $r$."
+    },
+    {
+     "text": "Find its centre of mass."
+    }
+   ],
+   "diagram": "d_hoop"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: dm = λ r dθ and λ = M / 2πr; the M and r cancel.\n• Ask: is there any mass at the answer? (No.)\n• Simply: integrate cos and sin.",
+   "body": [
+    {
+     "eq": "x = r\\cos\\theta, \\quad y = r\\sin\\theta"
+    },
+    {
+     "eq": "dm = \\lambda r\\,d\\theta = \\frac{M}{2\\pi}d\\theta"
+    },
+    {
+     "eq": "x_{\\mathrm{CM}} = \\frac{r}{2\\pi}\\int_0^{2\\pi}\\cos\\theta\\,d\\theta = 0"
+    },
+    {
+     "eq": "y_{\\mathrm{CM}} = \\frac{r}{2\\pi}\\int_0^{2\\pi}\\sin\\theta\\,d\\theta = 0"
+    },
+    {
+     "text": "The centre of the hoop."
+    }
+   ],
+   "diagram": "d_hoop"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a uniform rod",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own example; the rod lies on the x axis from 0 to L.\n• Ask: where is it? (The middle.)\n• Simply: ∫x dm / M.",
+   "body": [
+    {
+     "text": "A thin uniform rod of length $L$ lies along $x$ from 0 to $L$."
+    },
+    {
+     "text": "Find its centre of mass."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: dm = λ dx and M = λL.\n• Ask: what if it were thicker at one end? (Shifted to that end.)\n• Simply: middle.",
+   "body": [
+    {
+     "eq": "dm = \\lambda\\,dx, \\quad M = \\lambda L"
+    },
+    {
+     "eq": "x_{\\mathrm{CM}} = \\frac{1}{\\lambda L}\\int_0^L x\\,\\lambda\\,dx = \\frac{L}{2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a bursting shell",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own numbers for the book's fireworks example.\n• Ask: the other half: faster or slower than 20 m/s? (Faster.)\n• Simply: v_CM stays the same.",
+   "body": [
+    {
+     "text": "A shell moves horizontally at 20 m/s at the top of its path, 80 m up."
+    },
+    {
+     "text": "It splits into two equal halves; one drops straight down from rest."
+    },
+    {
+     "text": "Find the other half's velocity, and where each lands."
+    }
+   ],
+   "diagram": "d_shell"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the burst is internal: v_CM keeps its value; both fall for the same time.\n• Ask: where does the centre of mass land? (Where the whole shell would have.)\n• Simply: v_CM fixed.",
+   "body": [
+    {
+     "eq": "2m(20) = m(0) + m v_2 \\;\\Rightarrow\\; v_2 = 40\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "t = \\sqrt{2H/g} = \\sqrt{2(80)/9.8} = 4.04\\;\\mathrm{s}"
+    },
+    {
+     "eq": "x_{\\mathrm{CM}} = (20)(4.04) = 80.8\\;\\mathrm{m}"
+    },
+    {
+     "eq": "x_2 = (40)(4.04) = 162\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "Distances from below the burst. The first half lands right under it."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a tapered rod",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise: the rod gets heavier toward x = L.\n• Ask: past the middle or before? (Past.)\n• Simply: ∫x dm / ∫dm.",
+   "body": [
+    {
+     "text": "A rod from 0 to $L$ has density $\\lambda = kx$, with $L$ = 3.0 m."
+    },
+    {
+     "text": "Find its centre of mass."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: integrate x dm and dm separately; k cancels.\n• Ask: uniform gave L/2; this gives? (2L/3.)\n• Simply: ∫x dm / ∫dm.",
+   "body": [
+    {
+     "eq": "\\int_0^L x(kx)\\,dx = \\frac{L^{3} k}{3}, \\quad \\int_0^L kx\\,dx = \\frac{L^{2} k}{2}"
+    },
+    {
+     "eq": "x_{\\mathrm{CM}} = \\frac{2 L}{3} = 2.0\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: rockets, where the mass changes.\n• Ask: what changes v_CM? (Only an external force.)\n• Simply: integral; steady CM.",
+   "body": [
+    {
+     "text": "$\\vec{r}_{\\mathrm{CM}} = \\frac{1}{M}\\int\\vec{r}\\,dm$."
+    },
+    {
+     "text": "Closed: $\\vec{v}_{\\mathrm{CM}}$ stays the same."
+    },
+    {
+     "text": "Bursts do not change the CM path."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the hoop and fireworks are the book's examples; the rod, the shell's numbers and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_int",
+   "text": "For a continuous object r_CM = (1/M) integral r dm; for a thin object dm = lambda ds with linear mass density lambda.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_move",
+   "text": "With no external force the velocity of the center of mass does not change; a_CM = F_ext / M.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_burst",
+   "text": "Internal forces in an explosion sum to zero, so the center of mass keeps its trajectory; each fragment moves as a projectile.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_hoop",
+   "kind": "concept:hoop",
+   "caption": "A thin hoop of radius r; a small piece of mass dm at angle θ.",
+   "params": {}
+  },
+  {
+   "id": "d_shell",
+   "kind": "concept:graph",
+   "caption": "The shell's path (red), the half that keeps going (blue) and the centre of mass (dashed); the other half drops straight down.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       -80.81220356417687,
+       -78.79189847507244,
+       -76.77159338596802,
+       -74.7512882968636,
+       -72.73098320775918,
+       -70.71067811865476,
+       -68.69037302955034,
+       -66.67006794044592,
+       -64.64976285134149,
+       -62.629457762237074,
+       -60.609152673132655,
+       -58.58884758402823,
+       -56.568542494923804,
+       -54.54823740581939,
+       -52.52793231671497,
+       -50.50762722761054,
+       -48.48732213850612,
+       -46.4670170494017,
+       -44.44671196029728,
+       -42.42640687119286,
+       -40.406101782088435,
+       -38.38579669298401,
+       -36.36549160387959,
+       -34.34518651477517,
+       -32.324881425670746,
+       -30.304576336566328,
+       -28.284271247461902,
+       -26.26396615835748,
+       -24.243661069253065,
+       -22.22335598014864,
+       -20.203050891044217,
+       -18.182745801939795,
+       -16.16244071283537,
+       -14.142135623730956,
+       -12.121830534626532,
+       -10.101525445522109,
+       -8.081220356417685,
+       -6.060915267313262,
+       -4.040610178208847,
+       -2.0203050891044234,
+       -0.0
+      ],
+      [
+       0.0,
+       3.9500000000000046,
+       7.8000000000000025,
+       11.549999999999994,
+       15.199999999999996,
+       18.75,
+       22.200000000000006,
+       25.550000000000004,
+       28.79999999999999,
+       31.949999999999996,
+       35.0,
+       37.95,
+       40.8,
+       43.55,
+       46.19999999999999,
+       48.75,
+       51.2,
+       53.550000000000004,
+       55.8,
+       57.95,
+       60.0,
+       61.95,
+       63.80000000000001,
+       65.55,
+       67.2,
+       68.75,
+       70.2,
+       71.55,
+       72.8,
+       73.94999999999999,
+       75.0,
+       75.95,
+       76.8,
+       77.55,
+       78.2,
+       78.75,
+       79.2,
+       79.55,
+       79.8,
+       79.95,
+       80.0
+      ],
+      "red"
+     ],
+     [
+      "half 2",
+      [
+       0.0,
+       4.040610178208843,
+       8.081220356417687,
+       12.12183053462653,
+       16.162440712835373,
+       20.203050891044217,
+       24.24366106925306,
+       28.284271247461902,
+       32.324881425670746,
+       36.36549160387959,
+       40.406101782088435,
+       44.44671196029728,
+       48.48732213850612,
+       52.52793231671497,
+       56.568542494923804,
+       60.609152673132655,
+       64.64976285134149,
+       68.69037302955033,
+       72.73098320775918,
+       76.77159338596803,
+       80.81220356417687,
+       84.85281374238572,
+       88.89342392059456,
+       92.9340340988034,
+       96.97464427701225,
+       101.01525445522108,
+       105.05586463342993,
+       109.09647481163877,
+       113.13708498984761,
+       117.17769516805647,
+       121.21830534626531,
+       125.25891552447415,
+       129.29952570268298,
+       133.34013588089184,
+       137.38074605910066,
+       141.4213562373095,
+       145.46196641551836,
+       149.5025765937272,
+       153.54318677193606,
+       157.5837969501449,
+       161.62440712835374
+      ],
+      [
+       80.0,
+       79.95,
+       79.80000000000001,
+       79.55,
+       79.2,
+       78.75,
+       78.2,
+       77.55,
+       76.8,
+       75.95,
+       75.0,
+       73.94999999999999,
+       72.8,
+       71.55,
+       70.2,
+       68.75,
+       67.2,
+       65.55,
+       63.8,
+       61.95,
+       60.0,
+       57.95,
+       55.8,
+       53.550000000000004,
+       51.2,
+       48.75,
+       46.19999999999999,
+       43.55,
+       40.8,
+       37.95,
+       35.0,
+       31.949999999999996,
+       28.79999999999999,
+       25.550000000000004,
+       22.200000000000006,
+       18.75,
+       15.199999999999996,
+       11.549999999999994,
+       7.8000000000000025,
+       3.9500000000000046,
+       0.0
+      ],
+      "blue",
+      20,
+      "left"
+     ],
+     [
+      "half 1",
+      [
+       0,
+       0
+      ],
+      [
+       80,
+       0
+      ],
+      "blue",
+      1,
+      "right"
+     ]
+    ],
+    "dashed": [
+     [
+      0.0,
+      80.0,
+      2.0203050891044216,
+      79.95
+     ],
+     [
+      4.040610178208843,
+      79.80000000000001,
+      6.060915267313265,
+      79.55
+     ],
+     [
+      8.081220356417687,
+      79.2,
+      10.101525445522109,
+      78.75
+     ],
+     [
+      12.12183053462653,
+      78.2,
+      14.142135623730951,
+      77.55
+     ],
+     [
+      16.162440712835373,
+      76.8,
+      18.182745801939795,
+      75.95
+     ],
+     [
+      20.203050891044217,
+      75.0,
+      22.22335598014864,
+      73.94999999999999
+     ],
+     [
+      24.24366106925306,
+      72.8,
+      26.263966158357483,
+      71.55
+     ],
+     [
+      28.284271247461902,
+      70.2,
+      30.304576336566328,
+      68.75
+     ],
+     [
+      32.324881425670746,
+      67.2,
+      34.345186514775165,
+      65.55
+     ],
+     [
+      36.36549160387959,
+      63.8,
+      38.385796692984016,
+      61.95
+     ],
+     [
+      40.406101782088435,
+      60.0,
+      42.42640687119286,
+      57.95
+     ],
+     [
+      44.44671196029728,
+      55.8,
+      46.4670170494017,
+      53.550000000000004
+     ],
+     [
+      48.48732213850612,
+      51.2,
+      50.50762722761054,
+      48.75
+     ],
+     [
+      52.52793231671497,
+      46.19999999999999,
+      54.548237405819386,
+      43.55
+     ],
+     [
+      56.568542494923804,
+      40.8,
+      58.58884758402824,
+      37.95
+     ],
+     [
+      60.609152673132655,
+      35.0,
+      62.629457762237074,
+      31.949999999999996
+     ],
+     [
+      64.64976285134149,
+      28.79999999999999,
+      66.67006794044592,
+      25.550000000000004
+     ],
+     [
+      68.69037302955033,
+      22.200000000000006,
+      70.71067811865476,
+      18.75
+     ],
+     [
+      72.73098320775918,
+      15.199999999999996,
+      74.7512882968636,
+      11.549999999999994
+     ],
+     [
+      76.77159338596803,
+      7.8000000000000025,
+      78.79189847507244,
+      3.9500000000000046
+     ]
+    ],
+    "xlabel": "$x$",
+    "ylabel": "$y$",
+    "points": [
+     [
+      0,
+      80,
+      "burst",
+      "ink",
+      "left"
+     ],
+     [
+      80.81220356417687,
+      0,
+      "CM",
+      "grey",
+      "center"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 9.10, center of mass (part 2)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.10%3A_Center_of_Mass_(Part_2)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.11",
+ "title": "Rocket Propulsion",
+ "minutes": 30,
+ "outcomes": [
+  "Describe the application of conservation of momentum when the mass changes with time, as well as the velocity.",
+  "Calculate the speed of a rocket in empty space, at some time, given initial conditions.",
+  "Calculate the speed of a rocket in Earth's gravity field, at some time, given initial conditions."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 15
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Rocket Propulsion",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a rocket pushes gas backward; the gas pushes the rocket forward.\n• Ask: let go of a blown-up balloon: why does it fly? (Air rushes out backward.)\n• Simply: throw mass back, go forward."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: momentum conservation when the mass changes.\n• Ask: does a rocket need air to push on? (No.)\n• Simply: mass changes, momentum is conserved.",
+   "body": [
+    {
+     "text": "Apply momentum conservation when the mass changes."
+    },
+    {
+     "text": "Find a rocket's speed in empty space."
+    },
+    {
+     "text": "Find it in Earth's gravity."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The idea",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: rocket plus fuel is a closed system in deep space.\n• Ask: which way does the exhaust go? (Backward.)\n• Simply: small mass back, big mass forward.",
+   "body": [
+    {
+     "text": "Rocket + fuel: closed system, total momentum conserved.",
+     "claim": "c_idea"
+    },
+    {
+     "text": "Each bit of fuel $dm_g$ leaves at speed $u$ backward, relative to the rocket.",
+     "claim": "c_idea"
+    },
+    {
+     "eq": "m\\,dv = u\\,dm_g = -u\\,dm"
+    }
+   ],
+   "diagram": "d_rocket"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The rocket equation",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: integrate the last line from the start mass to the end mass.\n• Ask: double the exhaust speed: double the Δv? (Yes.)\n• Simply: Δv grows with u and the mass ratio.",
+   "body": [
+    {
+     "eq": "\\Delta v = u\\,\\ln\\frac{m_0}{m}"
+    },
+    {
+     "text": "$m_0$: start mass; $m$: mass left.",
+     "claim": "c_eq"
+    },
+    {
+     "text": "Burning more fuel helps less and less (the log).",
+     "claim": "c_eq"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Thrust and gravity",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: thrust is the exhaust speed times the burn rate.\n• Ask: in gravity, why burn fast? (Gravity takes gΔt for every second.)\n• Simply: F = u|dm/dt|; subtract gΔt.",
+   "body": [
+    {
+     "eq": "F = u\\left|\\frac{dm}{dt}\\right|"
+    },
+    {
+     "text": "Lifting off in gravity:",
+     "claim": "c_grav"
+    },
+    {
+     "eq": "\\Delta v = u\\,\\ln\\frac{m_0}{m} - g\\,\\Delta t"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: thrust in deep space",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's spacecraft example; no gravity.\n• Ask: will the acceleration grow or shrink? (Grow: the mass drops.)\n• Simply: F first, then a = F/m.",
+   "body": [
+    {
+     "text": "A craft starts with mass $2.0 \\times 10^{4}$ kg, including fuel."
+    },
+    {
+     "text": "It burns $2.0 \\times 10^{2}$ kg/s, thrown back at $2.5 \\times 10^{2}$ m/s, for 30 s."
+    },
+    {
+     "text": "Find the thrust, and the acceleration at $t$ = 0, 15, 30, 35 s."
+    }
+   ],
+   "diagram": "d_rocket"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book asks for 35 s but gives no value: the burn is over, so there is no thrust.\n• Ask: why is a larger at 30 s? (Less mass to push.)\n• Simply: a = F / m(t).",
+   "body": [
+    {
+     "eq": "F = u\\left|\\frac{dm}{dt}\\right| = (2.5 \\times 10^{2})(2.0 \\times 10^{2}) = 5.0 \\times 10^{4}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "a(t) = \\frac{5.0 \\times 10^{4}}{2.0 \\times 10^{4} - (2.0 \\times 10^{2})\\,t}"
+    },
+    {
+     "eq": "a(0) = 2.5,\\; a(15) = 2.9,\\; a(30) = 3.6\\;\\mathrm{m/s}^2",
+     "answer": true
+    },
+    {
+     "text": "At 35 s the engine is off: $a$ = 0."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: the speed gained",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own follow-up with the book's numbers.\n• Ask: more or less than a times t at the start? (More: a grows.)\n• Simply: rocket equation.",
+   "body": [
+    {
+     "text": "For the craft of Example 1, how much speed does it gain during the burn?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: mass left = start mass − rate × time.\n• Ask: what would doubling the exhaust speed give? (Twice the Δv.)\n• Simply: Δv = u ln(m₀/m).",
+   "body": [
+    {
+     "eq": "m = 2.0 \\times 10^{4} - (2.0 \\times 10^{2})(30) = 1.4 \\times 10^{4}\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "\\Delta v = (2.5 \\times 10^{2})\\ln(1.43) = (2.5 \\times 10^{2})(0.357)"
+    },
+    {
+     "eq": "\\Delta v = 89.2\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: could it lift off?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own question with the book's craft.\n• Ask: what must the thrust beat? (The weight.)\n• Simply: thrust against weight.",
+   "body": [
+    {
+     "text": "Could the craft of Example 1 lift off from Earth's surface?"
+    },
+    {
+     "text": "Compare its thrust with its starting weight."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: gravity would also take gΔt = 294 m/s over the burn, more than the 89.2 m/s gained.\n• Ask: how do real rockets lift off? (Huge burn rates.)\n• Simply: thrust < weight: no.",
+   "body": [
+    {
+     "eq": "W = m_0 g = (2.0 \\times 10^{4})(9.8) = 1.96 \\times 10^{5}\\;\\mathrm{N}"
+    },
+    {
+     "eq": "F = 5.0 \\times 10^{4}\\;\\mathrm{N} < W",
+     "answer": true
+    },
+    {
+     "text": "No: the weight is about 3.9 times the thrust."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of the chapter.\n• Ask: what sets Δv? (Exhaust speed and mass ratio.)\n• Simply: throw mass back.",
+   "body": [
+    {
+     "text": "$\\Delta v = u\\,\\ln(m_0/m)$."
+    },
+    {
+     "text": "Thrust $F = u\\,|dm/dt|$."
+    },
+    {
+     "text": "In gravity subtract $g\\Delta t$: burn fast."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's spacecraft thrust; the follow-up and exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_idea",
+   "text": "A rocket and its fuel form a closed system in deep space; ejecting mass dm_g backward at speed u gives m dv = -u dm.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eq",
+   "text": "The rocket equation: Delta v = u ln(m0/m).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_grav",
+   "text": "Thrust is F = u |dm/dt|; in a uniform gravitational field Delta v = u ln(m0/m) - g Delta t.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_rocket",
+   "kind": "concept:rocket",
+   "caption": "The rocket (mass m) throws fuel dm_g backward at u relative to it, and moves forward at v.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 9.11, rocket propulsion",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.11%3A_Rocket_Propulsion",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

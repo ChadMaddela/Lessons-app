@@ -1,0 +1,350 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.5",
+ "title": "Conservation of Linear Momentum (Part 1)",
+ "minutes": 23,
+ "outcomes": [
+  "Explain the meaning of “conservation of momentum”.",
+  "Correctly identify if a system is, or is not, closed.",
+  "Define a system whose momentum is conserved.",
+  "Mathematically express conservation of momentum for a given system.",
+  "Calculate an unknown quantity using conservation of momentum."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 12
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 5
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Conservation of Linear Momentum (Part 1)",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: in a closed system the total momentum never changes.\n• Ask: two skaters push apart from rest: what is their total momentum after? (Still zero.)\n• Simply: total p stays fixed."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the law, and when it applies.\n• Ask: is a falling ball a closed system? (Not on its own.)\n• Simply: closed system: p conserved.",
+   "body": [
+    {
+     "text": "Explain conservation of momentum."
+    },
+    {
+     "text": "Tell whether a system is closed."
+    },
+    {
+     "text": "Write the law as an equation and use it."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Newton's third law in a collision",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: in a collision each object pushes the other equally and oppositely, for the same time.\n• Ask: do they get equal and opposite impulses? (Yes.)\n• Simply: equal and opposite.",
+   "body": [
+    {
+     "eq": "\\vec{F}_{21} = -\\vec{F}_{12}"
+    },
+    {
+     "eq": "\\frac{d\\vec{p}_1}{dt} = -\\frac{d\\vec{p}_2}{dt}"
+    },
+    {
+     "text": "What one object gains, the other loses.",
+     "claim": "c_third"
+    }
+   ],
+   "diagram": "d_carts"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The total stays the same",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: add the two rates: the total does not change.\n• Ask: three objects or a million: does it still hold? (Yes.)\n• Simply: sum of p is constant.",
+   "body": [
+    {
+     "eq": "\\frac{d}{dt}(\\vec{p}_1 + \\vec{p}_2) = 0 \\;\\Rightarrow\\; \\vec{p}_1 + \\vec{p}_2 = \\mathrm{constant}"
+    },
+    {
+     "eq": "\\sum_j \\vec{p}_j = \\vec{p}_{\\mathrm{tot}} = \\mathrm{constant}"
+    },
+    {
+     "text": "Holds for any number of objects in a closed system.",
+     "claim": "c_law"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "A closed system",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: two conditions; check both before you use the law.\n• Ask: a car braking on a road: closed? (No: friction from the road.)\n• Simply: fixed mass, no outside force.",
+   "body": [
+    {
+     "text": "1. The mass of the system stays the same.",
+     "claim": "c_closed"
+    },
+    {
+     "text": "2. No net external force acts on it.",
+     "claim": "c_closed"
+    },
+    {
+     "text": "Choose the system to make this true, e.g. both colliding cars.",
+     "claim": "c_closed"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Which systems are closed?",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: practice picking the system.\n• Ask: a ball falling alone? (No: gravity is external.) Ball plus Earth? (Yes.)\n• Simply: include whatever pushes.",
+   "body": [
+    {
+     "text": "Two carts colliding on a level, smooth track: closed.",
+     "claim": "c_closed"
+    },
+    {
+     "text": "A ball falling on its own: not closed (Earth's pull).",
+     "claim": "c_closed"
+    },
+    {
+     "text": "The ball and Earth together: closed.",
+     "claim": "c_closed"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: skaters push apart",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the values are our own.\n• Ask: which way does the heavier skater go? (Opposite, slower.)\n• Simply: total p before = total p after.",
+   "body": [
+    {
+     "text": "Two skaters, 60 kg and 40 kg, stand at rest on smooth ice and push apart."
+    },
+    {
+     "text": "The 40 kg skater moves off at 3.0 m/s to the right."
+    },
+    {
+     "text": "Find the velocity of the 60 kg skater."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the ice pushes up and gravity pulls down, but they cancel: no net external force sideways.\n• Ask: is the total momentum zero after? (Yes.)\n• Simply: 0 = m₁v₁ + m₂v₂.",
+   "body": [
+    {
+     "eq": "0 = m_1 v_1 + m_2 v_2 = (60)v_1 + (40)(3.0)"
+    },
+    {
+     "eq": "v_1 = -\\frac{120}{60} = -2.0\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "2.0 m/s to the left."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: solving collision problems.\n• Ask: two conditions for a closed system? (Fixed mass, no net external force.)\n• Simply: closed: p conserved.",
+   "body": [
+    {
+     "text": "Third law: equal and opposite impulses."
+    },
+    {
+     "text": "Closed system: $\\sum \\vec{p}$ is constant."
+    },
+    {
+     "text": "Closed = fixed mass + no net external force."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the section has no worked examples; the skaters exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_third",
+   "text": "By Newton's third law the forces two objects exert on each other are equal and opposite, so dp1/dt = -dp2/dt.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_law",
+   "text": "For a closed system the total momentum is constant, sum p_j = constant, for any number of objects.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_closed",
+   "text": "A closed system has constant mass and no net external force.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_carts",
+   "kind": "concept:collide",
+   "caption": "Two carts before and after a collision: the total momentum is the same.",
+   "params": {
+    "rows": [
+     [
+      "before",
+      [
+       [
+        "$m_1$",
+        0.2,
+        "$\\vec{v}_1$",
+        1,
+        0.9
+       ],
+       [
+        "$m_2$",
+        0.7,
+        "$\\vec{v}_2$",
+        1,
+        0.75
+       ]
+      ]
+     ],
+     [
+      "after",
+      [
+       [
+        "$m_1$",
+        0.4,
+        "$\\vec{v}_1'$",
+        1,
+        0.9
+       ],
+       [
+        "$m_2$",
+        0.8,
+        "$\\vec{v}_2'$",
+        1,
+        0.75
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 9.5, conservation of linear momentum (part 1)",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.05%3A_Conservation_of_Linear_Momentum_(Part_1)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

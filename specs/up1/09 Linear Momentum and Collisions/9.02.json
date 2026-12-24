@@ -1,0 +1,365 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.2",
+ "title": "Linear Momentum",
+ "minutes": 28,
+ "outcomes": [
+  "Explain what momentum is, physically.",
+  "Calculate the momentum of a moving object."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Linear Momentum",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: momentum is mass times velocity: how hard a moving thing is to stop.\n• Ask: which is harder to stop, a rolling ball or a rolling truck at the same speed? (The truck.)\n• Simply: mass in motion."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one new quantity for the whole chapter.\n• Ask: is momentum a vector? (Yes: it has a direction.)\n• Simply: p = mv.",
+   "body": [
+    {
+     "text": "Explain what momentum means."
+    },
+    {
+     "text": "Calculate the momentum of a moving object."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What momentum is",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: momentum points the same way as the velocity.\n• Ask: a ball moving left: which way is its momentum? (Left.)\n• Simply: mass times velocity.",
+   "body": [
+    {
+     "eq": "\\vec{p} = m\\vec{v}"
+    },
+    {
+     "text": "A vector, in the direction of the velocity.",
+     "claim": "c_def"
+    },
+    {
+     "text": "Unit: kg·m/s.",
+     "claim": "c_def"
+    },
+    {
+     "text": "In one dimension the sign gives the direction.",
+     "claim": "c_def"
+    }
+   ],
+   "diagram": "d_p"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Mass and speed count equally",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: double the mass or double the speed: either doubles p.\n• Ask: a slow truck and a fast bullet: can they have the same p? (Yes.)\n• Simply: p grows with m and with v.",
+   "body": [
+    {
+     "text": "Momentum is proportional to mass and to speed.",
+     "claim": "c_equal"
+    },
+    {
+     "text": "Large momentum: hard to start, stop or turn.",
+     "claim": "c_equal"
+    },
+    {
+     "text": "A supertanker needs kilometres to stop.",
+     "claim": "c_equal"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Momentum and kinetic energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: both use m and v, but in different ways.\n• Ask: double the speed: K grows how much? (Four times.)\n• Simply: p is linear in v; K is squared.",
+   "body": [
+    {
+     "eq": "K = \\tfrac{1}{2}mv^2 = \\frac{p^2}{2m}"
+    },
+    {
+     "text": "Momentum is a vector; kinetic energy is a scalar.",
+     "claim": "c_ke"
+    },
+    {
+     "text": "$p$ grows with $v$; $K$ grows with $v^2$.",
+     "claim": "c_ke"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: an air molecule",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's first estimate.\n• Ask: big or small momentum? (Tiny: the mass is tiny.)\n• Simply: p = mv.",
+   "body": [
+    {
+     "text": "An air molecule has a mass of about $6 \\times 10^{-25}$ kg."
+    },
+    {
+     "text": "It moves at about 500 m/s. Find its momentum."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one multiplication.\n• Ask: why do molecules change direction so easily? (Tiny momentum.)\n• Simply: p = mv.",
+   "body": [
+    {
+     "eq": "p = mv = (6 \\times 10^{-25})(500)"
+    },
+    {
+     "eq": "p = 3 \\times 10^{-22}\\;\\mathrm{kg}\\cdot\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a car",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's second estimate.\n• Ask: guess the ratio of the two momenta. (Huge.)\n• Simply: p = mv, then compare.",
+   "body": [
+    {
+     "text": "A 1400 kg car moves at 15 m/s."
+    },
+    {
+     "text": "Find its momentum and compare it with the molecule's."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book says 27 orders of magnitude; the ratio is about 7 ×10²⁵, which is 25 orders.\n• Ask: which is harder to stop? (The car, by far.)\n• Simply: divide the two.",
+   "body": [
+    {
+     "eq": "p = (1400)(15) = 21000\\;\\mathrm{kg}\\cdot\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "\\frac{p_{\\mathrm{car}}}{p_{\\mathrm{molecule}}} = \\frac{21000}{3 \\times 10^{-22}} \\approx 7 \\times 10^{25}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: twice as fast",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own follow-up to Example 2.\n• Ask: which grows more, p or K? (K.)\n• Simply: compare factors.",
+   "body": [
+    {
+     "text": "The car of Example 2 speeds up to 30 m/s."
+    },
+    {
+     "text": "By what factor do its momentum and its kinetic energy change?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: p is linear in v, K goes with v squared.\n• Ask: what if the speed halves? (p halves, K drops to a quarter.)\n• Simply: ×2 and ×4.",
+   "body": [
+    {
+     "eq": "p = (1400)(30) = 42000\\;\\mathrm{kg}\\cdot\\mathrm{m/s}"
+    },
+    {
+     "eq": "K: 1.58 \\times 10^{5} \\to 6.30 \\times 10^{5}\\;\\mathrm{J}"
+    },
+    {
+     "text": "Momentum: × 2. Kinetic energy: × 4."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: what changes momentum.\n• Ask: unit of momentum? (kg·m/s.)\n• Simply: p = mv.",
+   "body": [
+    {
+     "text": "$\\vec{p} = m\\vec{v}$, a vector along $\\vec{v}$."
+    },
+    {
+     "text": "Mass and speed count equally."
+    },
+    {
+     "text": "$K = p^2/2m$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's air molecule and car estimates; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_def",
+   "text": "Momentum is the product of mass and velocity, p = m v, a vector along the velocity; SI unit kg m/s.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_equal",
+   "text": "Momentum depends equally on mass and velocity; large momentum means motion that is hard to change.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ke",
+   "text": "Kinetic energy is (1/2) m v^2 = p^2/(2m), a scalar, while momentum is a vector.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_p",
+   "kind": "concept:collide",
+   "caption": "A moving block: its momentum points along its velocity.",
+   "params": {
+    "rows": [
+     [
+      "",
+      [
+       [
+        "$m$",
+        0.45,
+        "$\\vec{v}$, $\\vec{p} = m\\vec{v}$",
+        1,
+        1.1
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 9.2, linear momentum",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.02%3A_Linear_Momentum",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

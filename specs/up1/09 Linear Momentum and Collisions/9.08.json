@@ -1,0 +1,439 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.8",
+ "title": "Collisions in Multiple Dimensions",
+ "minutes": 31,
+ "outcomes": [
+  "Express momentum as a two-dimensional vector.",
+  "Write equations for momentum conservation in component form.",
+  "Calculate momentum in two dimensions, as a vector quantity."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 19
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Collisions in Multiple Dimensions",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: momentum is a vector, so it is conserved in each direction separately.\n• Ask: two cars meet at a crossroads and stick: which way does the wreck slide? (Between their two directions.)\n• Simply: x and y separately."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: same law, now with components.\n• Ask: how many conservation equations in 2D? (Two.)\n• Simply: split into x and y.",
+   "body": [
+    {
+     "text": "Write momentum as a 2D vector."
+    },
+    {
+     "text": "Write conservation in components."
+    },
+    {
+     "text": "Find the final momentum as a vector."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Components",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Newton's second law holds in each direction.\n• Ask: a force only in x: can it change p_y? (No.)\n• Simply: x and y do not mix.",
+   "body": [
+    {
+     "eq": "F_x = \\frac{dp_x}{dt}, \\quad F_y = \\frac{dp_y}{dt}"
+    },
+    {
+     "text": "Closed system: $p_x$ and $p_y$ are each conserved.",
+     "claim": "c_comp"
+    },
+    {
+     "eq": "p_{f,x} = p_{1i,x} + p_{2i,x}, \\quad p_{f,y} = p_{1i,y} + p_{2i,y}"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Steps",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: four steps, the last one is Pythagoras.\n• Ask: where does the angle come from? (tan θ = v_y / v_x.)\n• Simply: x, then y, then combine.",
+   "body": [
+    {
+     "text": "1. Choose a closed system and axes.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "2. Conserve momentum in $x$; solve.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "3. Conserve momentum in $y$; solve.",
+     "claim": "c_steps"
+    },
+    {
+     "text": "4. Combine: $v = \\sqrt{v_x^2 + v_y^2}$, $\\tan\\theta = v_y/v_x$.",
+     "claim": "c_steps"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a crash at a crossroads",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's traffic example; east is +x, north is +y.\n• Ask: which way will the wreck go? (North of east, nearer north: the truck's momentum is bigger.)\n• Simply: x and y separately.",
+   "body": [
+    {
+     "text": "A 1200 kg car going east at 60 km/h hits a 3000 kg truck going north at 40 km/h."
+    },
+    {
+     "text": "They lock together. Find the velocity of the wreck just after."
+    }
+   ],
+   "diagram": "d_traffic"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: components",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: convert to m/s, then conserve momentum in x and in y.\n• Ask: is kinetic energy conserved? (No: they stick.)\n• Simply: x and y separately.",
+   "body": [
+    {
+     "eq": "v_c = \\frac{60}{3.6} = 16.67\\;\\mathrm{m/s}, \\quad v_T = \\frac{40}{3.6} = 11.11\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "x:\\;\\; m_c v_c = M v_x \\;\\Rightarrow\\; v_x = \\frac{(1200)(16.67)}{4200} = 4.76\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "y:\\;\\; m_T v_T = M v_y \\;\\Rightarrow\\; v_y = \\frac{(3000)(11.11)}{4200} = 7.94\\;\\mathrm{m/s}"
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: speed and direction",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book writes its angle formula upside down; 59° is measured from east, which is 31° east of north.\n• Ask: in km/h? (About 33.3.)\n• Simply: Pythagoras, then tan.",
+   "body": [
+    {
+     "eq": "v = \\sqrt{4.76^2 + 7.94^2} = 9.26\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "\\theta = \\tan^{-1}\\frac{7.94}{4.76} = 59^\\circ",
+     "answer": true
+    },
+    {
+     "text": "North of east."
+    }
+   ],
+   "diagram": "d_traffic"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a bursting tank",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's scuba-tank example; the tank was at rest, so the total momentum is zero.\n• Ask: which way does the third piece go? (Back and down, opposite the other two.)\n• Simply: zero before, zero after.",
+   "body": [
+    {
+     "text": "A 31.7 lb tank at rest bursts into three pieces, moving in one plane."
+    },
+    {
+     "text": "Piece 1: 10 lb at 235 mi/h along $+x$."
+    },
+    {
+     "text": "Piece 2: 7 lb at 172 mi/h, at 19° above $+x$."
+    },
+    {
+     "text": "Find the mass and velocity of piece 3."
+    }
+   ],
+   "diagram": "d_scuba"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: units and mass",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: convert to SI first: 1 lb is 0.45359 kg, 1 mi/h is 0.44704 m/s.\n• Ask: where does the mass come from? (What is left of the tank.)\n• Simply: SI first.",
+   "body": [
+    {
+     "eq": "M = 14.4, \\quad m_1 = 4.54, \\quad m_2 = 3.18\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "v_1 = 105.1, \\quad v_2 = 76.9\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "m_3 = 14.4 - 4.54 - 3.18 = 6.67\\;\\mathrm{kg}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2c",
+   "section": "example",
+   "title": "Example 2: momentum of piece 3",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book rounds kilograms first and prints 6.7 kg, 106 m/s at 6.49°.\n• Ask: why the minus signs? (Piece 3 cancels the other two.)\n• Simply: zero total in x and in y.",
+   "body": [
+    {
+     "eq": "p_{3x} = -[(4.54)(105.1) + (3.18)(76.9)(0.9455)] = -707"
+    },
+    {
+     "eq": "p_{3y} = -(3.18)(76.9)(0.3256) = -79.5"
+    },
+    {
+     "eq": "p_3 = 712\\;\\mathrm{kg}\\cdot\\mathrm{m/s}, \\quad v_3 = \\frac{712}{6.67} = 107\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "Direction: 6.41° below the $-x$ axis."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: speeds swapped",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own variation of Example 1.\n• Ask: nearer north than before? (Yes.)\n• Simply: same steps.",
+   "body": [
+    {
+     "text": "Repeat Example 1 with the car at 40 km/h and the truck at 60 km/h."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: only the speeds change.\n• Ask: faster or slower wreck than before? (Faster: more momentum.)\n• Simply: x, y, combine.",
+   "body": [
+    {
+     "eq": "v_x = \\frac{(1200)(11.11)}{4200} = 3.17, \\quad v_y = \\frac{(3000)(16.67)}{4200} = 11.9"
+    },
+    {
+     "eq": "v = 12.3\\;\\mathrm{m/s}, \\quad \\theta = 75^\\circ",
+     "answer": true
+    },
+    {
+     "text": "The angle is measured north of east."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: centre of mass.\n• Ask: how many equations in 3D? (Three.)\n• Simply: one law per direction.",
+   "body": [
+    {
+     "text": "Momentum is conserved in each direction separately."
+    },
+    {
+     "text": "Solve $x$ and $y$, then combine."
+    },
+    {
+     "text": "Convert units to SI first."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's crossroads crash and bursting scuba tank; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_comp",
+   "text": "Momentum is conserved independently in each direction for a closed system.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_steps",
+   "text": "Strategy: conserve momentum in x, then in y, then combine with the Pythagorean theorem and find the angle.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_traffic",
+   "kind": "concept:vector_plot",
+   "caption": "The car's momentum (east) plus the truck's (north) gives the wreck's momentum; drawn to scale.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{p}_c$",
+      2.0,
+      0.0,
+      "blue",
+      -1.0
+     ],
+     [
+      "$\\vec{p}_T$",
+      0.0,
+      3.333333333333334,
+      "blue",
+      -1.0
+     ]
+    ],
+    "resultant": [
+     "$\\vec{p}_w$",
+     "red",
+     1.0
+    ],
+    "axes": [
+     "E",
+     "N"
+    ]
+   }
+  },
+  {
+   "id": "d_scuba",
+   "kind": "concept:vector_plot",
+   "caption": "The three pieces' momenta, drawn to scale from the origin; they add to zero.",
+   "params": {
+    "vecs": [
+     [
+      "$\\vec{p}_1$",
+      4.7651625295999995,
+      0.0,
+      "blue",
+      -1.0
+     ],
+     [
+      "$\\vec{p}_2$",
+      2.3083752441420855,
+      0.7948373383923927,
+      "blue",
+      1.0
+     ],
+     [
+      "$\\vec{p}_3$",
+      -7.0735377737420855,
+      -0.7948373383923927,
+      "red",
+      -1.0
+     ]
+    ],
+    "mode": "origin",
+    "axes": [
+     "$x$",
+     "$y$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 9.8, collisions in multiple dimensions",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/09%3A_Linear_Momentum_and_Collisions/9.08%3A_Collisions_in_Multiple_Dimensions",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

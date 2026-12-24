@@ -148,4 +148,6 @@ Started with the 12.02 sample for approval before the other 110.
   none (14.02, 14.04); psi/torr misprints in the book's table not used. lesson-reviewer must-fix items done (givens
   on every problem slide, one meaning for h in 14.08, notes corrected, level pistons, ρ-free title). Chapters 12-13
   and `build_sample.py` rebuilt and pass after the unit-power change in `omml.py`; 82 tests OK.
-Waiting for: Chad's go-ahead for chapter 15.
+Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, reviewed (lesson-reviewer must-fix items done), pushed per chapter. Chapter 9
+  (9.02-9.11) built with new momentum drawers; review next. Chapters 10-11 to follow; 12-14 to be rebuilt for the
+  plain-text notes. Waiting for: Chad's bulk approval of chapters 5-11 at the end.
