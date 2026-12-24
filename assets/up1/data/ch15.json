@@ -1,0 +1,19 @@
+{
+  "source": "University Physics Vol. 1, chapter 15 (LibreTexts copy, CC BY 4.0): worked examples and exercises of 15.2-15.7. Known misprints and errors: 15.2 block-spring example prints v(t) = -(0.8 m/s) sin(4.00 s^-1 t) where its own v_max is 0.08 m/s, and writes the turning-point accelerations the wrong way round (at x = -A, a = +a_max); its heading 'Vertical Motion and a Horizontal Spring' means a vertical spring. 15.5 prints T = 2 pi L g without the square root; says angles below 15 degrees give sin(theta) and theta within 1% (about 1.2% at 15 degrees); the skyscraper example says the building oscillates 'up to 20.00 Hz' and then uses 0.50 Hz, and finds L = 3 g (T / 2 pi)^2 = 2.98 m and a beam 5.96 m long by putting the pivot-to-centre-of-mass distance into I = M L^2 / 3, which belongs to the full length; with the full length H, T = 2 pi sqrt(2 H / 3 g) and H = 1.49 m; the torsion example rounds kappa = 4.737 N m to 4.73. 15.7 gives quality-factor formulas that are not dimensionally right; they are not used here. Examples marked 'ours' in the notes use the assumed values under 'own'.",
+  "g": 9.80,
+  "ultrasound": {"T_us": 0.400},
+  "block": {"m": 2.00, "k": 32.00, "A": 0.02, "book_v": 0.8},
+  "pendulum_g": {"L_cm": 75.000, "T": 1.7357},
+  "beam": {"m_t": 100, "f": 0.50, "book_L": 2.98, "book_H": 5.96},
+  "torsion": {"L": 0.30, "m": 4.00, "deg": 10, "T": 0.50, "book_kappa": 4.73},
+  "two_bobs": {"m1": 10, "m2": 100, "deg": 12},
+  "small_angle_deg": 15,
+  "own": {
+    "energy_x": 0.01,
+    "peg": {"R": 0.10, "rev_s": 2.0, "t": 0.10},
+    "clock_T": 2.00,
+    "damped": {"m": 0.50, "k": 50.0, "b": 1.0},
+    "shock": {"m": 300.0, "k": 3.0e4},
+    "forced": {"F0": 2.0, "w": 5.0, "b2": 2.0}
+  }
+}

@@ -1,0 +1,1259 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 15,
+ "tag": "Section 15.2",
+ "title": "Simple Harmonic Motion",
+ "minutes": 43,
+ "outcomes": [
+  "Define the terms period and frequency.",
+  "List the characteristics of simple harmonic motion.",
+  "Explain the concept of phase shift.",
+  "Write the equations of motion for the system of a mass and spring undergoing simple harmonic motion.",
+  "Describe the motion of a mass oscillating on a vertical spring."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 20
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 17
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Simple Harmonic Motion",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a mass on a spring, a guitar string, a swing: each repeats the same motion again and again.\n• Ask: name something that goes back and forth. (A swing, a clock pendulum.)\n• Simply: repeating motion has a pattern we can write down."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the first goals are words, the rest are equations.\n• Ask: what does 'period' mean in daily life? (How often something repeats.)\n• Simply: words first, then equations.",
+   "body": [
+    {
+     "text": "Define the period and the frequency of an oscillation."
+    },
+    {
+     "text": "List the features of simple harmonic motion."
+    },
+    {
+     "text": "Explain the phase shift."
+    },
+    {
+     "text": "Write the equations of motion of a mass on a spring."
+    },
+    {
+     "text": "Describe the motion of a mass on a vertical spring."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Period and frequency",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: one cycle = one full trip out and back. T counts seconds per cycle; f counts cycles per second.\n• Ask: a heart beats faster: does its period grow or shrink? (Shrink.)\n• Simply: T = time per cycle, f = 1/T.",
+   "body": [
+    {
+     "text": "Period $T$: the time for one full cycle (s).",
+     "claim": "c_period"
+    },
+    {
+     "text": "Frequency $f$: the number of cycles each second (Hz).",
+     "claim": "c_period"
+    },
+    {
+     "eq": "f = \\frac{1}{T}, \\qquad 1\\;\\mathrm{Hz} = 1\\;\\mathrm{s}^{-1}"
+    },
+    {
+     "text": "A shorter period means a higher frequency.",
+     "claim": "c_period"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: ultrasound",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: medical ultrasound vibrates very fast.\n• Ask: is the frequency large or small? (Large: the period is tiny.)\n• Simply: f = 1/T; watch the micro.",
+   "body": [
+    {
+     "text": "An ultrasound device makes sound with a period of 0.400 µs."
+    },
+    {
+     "text": "Find its frequency."
+    },
+    {
+     "text": "1 µs = $10^{-6}$ s."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: change µs to seconds first.\n• Ask: how many megahertz is that? (MHz = 10⁶ Hz.)\n• Simply: f = 1/T.",
+   "body": [
+    {
+     "eq": "T = 0.400\\;\\mu\\mathrm{s} = 4.00 \\times 10^{-7}\\;\\mathrm{s}"
+    },
+    {
+     "eq": "f = \\frac{1}{T} = \\frac{1}{4.00 \\times 10^{-7}} = 2.50 \\times 10^{6}\\;\\mathrm{Hz}",
+     "answer": true
+    },
+    {
+     "text": "That is 2.50 MHz."
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Simple harmonic motion",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: pull the block and let go: the spring pulls it back, it overshoots, and repeats.\n• Ask: where is the block fastest? (At x = 0.)\n• Simply: force ∝ −x ⇒ SHM.",
+   "body": [
+    {
+     "text": "A spring pulls back with $F = -kx$ (no friction).",
+     "claim": "c_shm"
+    },
+    {
+     "text": "Restoring force proportional to $x$: simple harmonic motion (SHM).",
+     "claim": "c_shm"
+    },
+    {
+     "text": "The block swings between $x = +A$ and $x = -A$; $A$ is the amplitude.",
+     "claim": "c_shm"
+    },
+    {
+     "text": "The period does not depend on the amplitude.",
+     "claim": "c_shm"
+    }
+   ],
+   "diagram": "d_spring"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Position against time",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the graph of SHM is a cosine curve.\n• Ask: what is x at t = T/2? (−A.)\n• Simply: x = A cos(ωt + φ).",
+   "body": [
+    {
+     "eq": "x(t) = A\\cos(\\omega t + \\phi)"
+    },
+    {
+     "text": "$A$: amplitude. $\\omega = 2\\pi/T = 2\\pi f$: angular frequency.",
+     "claim": "c_xt"
+    },
+    {
+     "text": "$\\phi$: phase shift, set by where the motion starts.",
+     "claim": "c_xt"
+    }
+   ],
+   "diagram": "d_xt"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The phase shift",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: released from rest at +A: φ = 0. Started at 0 moving right: the curve shifts.\n• Ask: which curve starts at x = 0? (The blue one.)\n• Simply: φ slides the curve along t.",
+   "body": [
+    {
+     "text": "$\\phi$ moves the whole curve left or right.",
+     "claim": "c_xt"
+    },
+    {
+     "text": "Released from rest at $x = +A$: $\\phi = 0$.",
+     "claim": "c_xt"
+    },
+    {
+     "text": "Starts at $x = 0$ moving to $+x$: $\\phi = -\\pi/2$.",
+     "claim": "c_xt"
+    }
+   ],
+   "diagram": "d_shift"
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Velocity and acceleration",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: take the slope of x to get v, and the slope of v to get a.\n• Ask: where is a largest? (At the ends, x = ±A.)\n• Simply: v leads, a is opposite to x.",
+   "body": [
+    {
+     "eq": "v(t) = -A\\omega\\sin(\\omega t + \\phi)"
+    },
+    {
+     "eq": "a(t) = -A\\omega^2\\cos(\\omega t + \\phi)"
+    },
+    {
+     "text": "Largest: $v_{\\max} = A\\omega$, $a_{\\max} = A\\omega^2$.",
+     "claim": "c_va"
+    },
+    {
+     "text": "$v = 0$ at the ends; $|v|$ is largest at $x = 0$.",
+     "claim": "c_va"
+    },
+    {
+     "text": "$a = -\\omega^2 x$: always toward equilibrium.",
+     "claim": "c_va"
+    }
+   ],
+   "diagram": "d_xva"
+  },
+  {
+   "id": "k06",
+   "section": "concepts",
+   "title": "The spring sets ω",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: put a = −ω²x into F = ma = −kx.\n• Ask: heavier block: longer or shorter period? (Longer.)\n• Simply: ω = √(k/m).",
+   "body": [
+    {
+     "eq": "ma = -kx \\;\\Rightarrow\\; -m\\omega^2 x = -kx"
+    },
+    {
+     "eq": "\\omega = \\sqrt{\\frac{k}{m}}, \\quad T = 2\\pi\\sqrt{\\frac{m}{k}}, \\quad f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}"
+    },
+    {
+     "text": "A stiffer spring is faster; a heavier block is slower.",
+     "claim": "c_omega"
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a block on a spring",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example; it starts from rest at +A, so φ = 0.\n• Ask: what is the phase shift? (0.)\n• Simply: ω first; everything else follows.",
+   "body": [
+    {
+     "text": "A 2.00 kg block on a frictionless floor is tied to a spring, $k$ = 32.00 N/m."
+    },
+    {
+     "text": "It is pulled to $x$ = 0.02 m and released from rest."
+    },
+    {
+     "text": "Find ω, $T$, $f$, $v_{\\max}$, $a_{\\max}$ and the equations of motion."
+    }
+   ],
+   "diagram": "d_spring"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: ω, T and f",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: units: √((N/m)/kg) = s⁻¹.\n• Ask: does the amplitude change T? (No.)\n• Simply: ω = √(k/m).",
+   "body": [
+    {
+     "eq": "\\omega = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{32.00}{2.00}} = 4.00\\;\\mathrm{s}^{-1}",
+     "answer": true
+    },
+    {
+     "eq": "T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{4.00} = 1.57\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "eq": "f = \\frac{1}{T} = 0.637\\;\\mathrm{Hz}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2c",
+   "section": "example",
+   "title": "Example 2: speed, acceleration, equations",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book prints 0.8 m/s in v(t); its own v_max is 0.08 m/s, as here.\n• Ask: where is the block when a = +a_max? (At x = −A.)\n• Simply: v_max = Aω, a_max = Aω².",
+   "body": [
+    {
+     "eq": "v_{\\max} = A\\omega = (0.02)(4.00) = 0.08\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "a_{\\max} = A\\omega^2 = (0.02)(4.00)^2 = 0.32\\;\\mathrm{m/s}^2",
+     "answer": true
+    },
+    {
+     "eq": "x = (0.02\\;\\mathrm{m})\\cos(4.00t)"
+    },
+    {
+     "eq": "v = -(0.08\\;\\mathrm{m/s})\\sin(4.00t)"
+    },
+    {
+     "eq": "a = -(0.32\\;\\mathrm{m/s}^2)\\cos(4.00t)"
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "section": "concepts",
+   "title": "A vertical spring",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: hang a block: the spring stretches until kΔL = mg. That is the new equilibrium.\n• Ask: does gravity change the period? (No: it only moves the centre.)\n• Simply: gravity shifts the centre, not T.",
+   "body": [
+    {
+     "text": "At rest: $k\\Delta L = mg$, so $\\Delta L = mg/k$.",
+     "claim": "c_vert"
+    },
+    {
+     "text": "Measure $y$ from this new equilibrium.",
+     "claim": "c_vert"
+    },
+    {
+     "text": "Then $F_{\\mathrm{net}} = -ky$: the same SHM, same $T$.",
+     "claim": "c_vert"
+    }
+   ],
+   "diagram": "d_vert"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: hang the block",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own follow-up to example 2: hang the same block on the same spring.\n• Ask: will it oscillate faster when hung? (No: same m and k.)\n• Simply: ΔL = mg/k; T = 2π√(m/k).",
+   "body": [
+    {
+     "text": "The 2.00 kg block now hangs from the same spring ($k$ = 32.00 N/m)."
+    },
+    {
+     "text": "(a) How far does the spring stretch at rest? Use $g$ = 9.80 m/s²."
+    },
+    {
+     "text": "(b) It is pulled down and let go. What is its period?"
+    }
+   ],
+   "diagram": "d_vert"
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: gravity only moves the centre of the motion.\n• Ask: what if the spring were stiffer? (ΔL and T both shrink.)\n• Simply: ΔL = mg/k; T unchanged.",
+   "body": [
+    {
+     "eq": "\\Delta L = \\frac{mg}{k} = \\frac{(2.00)(9.80)}{32.00} = 0.613\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "T = 2\\pi\\sqrt{\\frac{m}{k}} = 1.57\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "text": "The same period as on the floor."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the energy of an oscillator.\n• Ask: what sets ω for a spring? (k and m.)\n• Simply: F = −kx ⇒ cosine motion.",
+   "body": [
+    {
+     "text": "$f = 1/T$; $\\omega = 2\\pi f$."
+    },
+    {
+     "text": "$x = A\\cos(\\omega t + \\phi)$; $v_{\\max} = A\\omega$, $a_{\\max} = A\\omega^2$."
+    },
+    {
+     "text": "$\\omega = \\sqrt{k/m}$; gravity only shifts the centre."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's ultrasound and block on a spring; the hanging block is our follow-up.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_period",
+   "text": "The period T is the time for one oscillation; the frequency f = 1/T is the number of oscillations per unit time, in hertz (1 Hz = 1 s^-1).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_shm",
+   "text": "Simple harmonic motion is oscillation in which the restoring force is proportional to the displacement, F = -kx; its period does not depend on the amplitude A.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_xt",
+   "text": "In SHM, x(t) = A cos(omega t + phi), with angular frequency omega = 2 pi / T and phase shift phi set by the initial conditions.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_va",
+   "text": "v(t) = -A omega sin(omega t + phi) and a(t) = -A omega^2 cos(omega t + phi); v_max = A omega at equilibrium and a_max = A omega^2 at the turning points.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_omega",
+   "text": "For a mass on a spring, omega = sqrt(k/m), T = 2 pi sqrt(m/k).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_vert",
+   "text": "For a vertical spring, gravity shifts the equilibrium by mg/k; about the new equilibrium the net force is -ky and the motion is SHM with the same period.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_spring",
+   "kind": "concept:spring_amp",
+   "caption": "A block on a spring: equilibrium at 0, turning points at ±A.",
+   "params": {
+    "at": 0.6,
+    "force": "$F = -kx$"
+   }
+  },
+  {
+   "id": "d_xt",
+   "kind": "concept:graph",
+   "caption": "Position against time for SHM released from rest at +A.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       0.03333333333333333,
+       0.06666666666666667,
+       0.1,
+       0.13333333333333333,
+       0.16666666666666666,
+       0.2,
+       0.23333333333333334,
+       0.26666666666666666,
+       0.3,
+       0.3333333333333333,
+       0.36666666666666664,
+       0.4,
+       0.43333333333333335,
+       0.4666666666666667,
+       0.5,
+       0.5333333333333333,
+       0.5666666666666667,
+       0.6,
+       0.6333333333333333,
+       0.6666666666666666,
+       0.7,
+       0.7333333333333333,
+       0.7666666666666667,
+       0.8,
+       0.8333333333333334,
+       0.8666666666666667,
+       0.9,
+       0.9333333333333333,
+       0.9666666666666667,
+       1.0,
+       1.0333333333333334,
+       1.0666666666666667,
+       1.1,
+       1.1333333333333333,
+       1.1666666666666667,
+       1.2,
+       1.2333333333333334,
+       1.2666666666666666,
+       1.3,
+       1.3333333333333333,
+       1.3666666666666667,
+       1.4,
+       1.4333333333333333,
+       1.4666666666666666,
+       1.5,
+       1.5333333333333334,
+       1.5666666666666667,
+       1.6,
+       1.6333333333333333,
+       1.6666666666666667,
+       1.7,
+       1.7333333333333334,
+       1.7666666666666666,
+       1.8,
+       1.8333333333333333,
+       1.8666666666666667,
+       1.9,
+       1.9333333333333333,
+       1.9666666666666666,
+       2.0
+      ],
+      [
+       1.0,
+       0.9781476007338057,
+       0.9135454576426009,
+       0.8090169943749475,
+       0.6691306063588582,
+       0.5000000000000001,
+       0.30901699437494745,
+       0.10452846326765346,
+       -0.10452846326765333,
+       -0.30901699437494734,
+       -0.4999999999999998,
+       -0.6691306063588579,
+       -0.8090169943749473,
+       -0.913545457642601,
+       -0.9781476007338057,
+       -1.0,
+       -0.9781476007338057,
+       -0.9135454576426011,
+       -0.8090169943749475,
+       -0.6691306063588585,
+       -0.5000000000000004,
+       -0.30901699437494756,
+       -0.10452846326765423,
+       0.10452846326765387,
+       0.30901699437494723,
+       0.5000000000000001,
+       0.6691306063588585,
+       0.8090169943749473,
+       0.913545457642601,
+       0.9781476007338056,
+       1.0,
+       0.9781476007338056,
+       0.9135454576426011,
+       0.8090169943749471,
+       0.6691306063588589,
+       0.4999999999999997,
+       0.30901699437494773,
+       0.10452846326765347,
+       -0.10452846326765287,
+       -0.3090169943749471,
+       -0.4999999999999992,
+       -0.6691306063588585,
+       -0.8090169943749472,
+       -0.9135454576426005,
+       -0.9781476007338054,
+       -1.0,
+       -0.9781476007338055,
+       -0.9135454576426009,
+       -0.8090169943749477,
+       -0.6691306063588589,
+       -0.49999999999999983,
+       -0.30901699437494784,
+       -0.10452846326765272,
+       0.10452846326765186,
+       0.309016994374947,
+       0.4999999999999991,
+       0.6691306063588583,
+       0.8090169943749471,
+       0.9135454576426004,
+       0.9781476007338052,
+       1.0
+      ],
+      "red"
+     ]
+    ],
+    "xlabel": "$t$",
+    "ylabel": "$x$",
+    "xticks": [
+     [
+      0.5,
+      "$T/2$"
+     ],
+     [
+      1.0,
+      "$T$"
+     ],
+     [
+      1.5,
+      "$3T/2$"
+     ],
+     [
+      2.0,
+      "$2T$"
+     ]
+    ],
+    "yticks": [
+     [
+      1,
+      "$A$"
+     ],
+     [
+      -1,
+      "$-A$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_shift",
+   "kind": "concept:graph",
+   "caption": "Two SHM curves differing only in phase.",
+   "params": {
+    "curves": [
+     [
+      "$\\phi = 0$",
+      [
+       0.0,
+       0.03333333333333333,
+       0.06666666666666667,
+       0.1,
+       0.13333333333333333,
+       0.16666666666666666,
+       0.2,
+       0.23333333333333334,
+       0.26666666666666666,
+       0.3,
+       0.3333333333333333,
+       0.36666666666666664,
+       0.4,
+       0.43333333333333335,
+       0.4666666666666667,
+       0.5,
+       0.5333333333333333,
+       0.5666666666666667,
+       0.6,
+       0.6333333333333333,
+       0.6666666666666666,
+       0.7,
+       0.7333333333333333,
+       0.7666666666666667,
+       0.8,
+       0.8333333333333334,
+       0.8666666666666667,
+       0.9,
+       0.9333333333333333,
+       0.9666666666666667,
+       1.0,
+       1.0333333333333334,
+       1.0666666666666667,
+       1.1,
+       1.1333333333333333,
+       1.1666666666666667,
+       1.2,
+       1.2333333333333334,
+       1.2666666666666666,
+       1.3,
+       1.3333333333333333,
+       1.3666666666666667,
+       1.4,
+       1.4333333333333333,
+       1.4666666666666666,
+       1.5,
+       1.5333333333333334,
+       1.5666666666666667,
+       1.6,
+       1.6333333333333333,
+       1.6666666666666667,
+       1.7,
+       1.7333333333333334,
+       1.7666666666666666,
+       1.8,
+       1.8333333333333333,
+       1.8666666666666667,
+       1.9,
+       1.9333333333333333,
+       1.9666666666666666,
+       2.0
+      ],
+      [
+       1.0,
+       0.9781476007338057,
+       0.9135454576426009,
+       0.8090169943749475,
+       0.6691306063588582,
+       0.5000000000000001,
+       0.30901699437494745,
+       0.10452846326765346,
+       -0.10452846326765333,
+       -0.30901699437494734,
+       -0.4999999999999998,
+       -0.6691306063588579,
+       -0.8090169943749473,
+       -0.913545457642601,
+       -0.9781476007338057,
+       -1.0,
+       -0.9781476007338057,
+       -0.9135454576426011,
+       -0.8090169943749475,
+       -0.6691306063588585,
+       -0.5000000000000004,
+       -0.30901699437494756,
+       -0.10452846326765423,
+       0.10452846326765387,
+       0.30901699437494723,
+       0.5000000000000001,
+       0.6691306063588585,
+       0.8090169943749473,
+       0.913545457642601,
+       0.9781476007338056,
+       1.0,
+       0.9781476007338056,
+       0.9135454576426011,
+       0.8090169943749471,
+       0.6691306063588589,
+       0.4999999999999997,
+       0.30901699437494773,
+       0.10452846326765347,
+       -0.10452846326765287,
+       -0.3090169943749471,
+       -0.4999999999999992,
+       -0.6691306063588585,
+       -0.8090169943749472,
+       -0.9135454576426005,
+       -0.9781476007338054,
+       -1.0,
+       -0.9781476007338055,
+       -0.9135454576426009,
+       -0.8090169943749477,
+       -0.6691306063588589,
+       -0.49999999999999983,
+       -0.30901699437494784,
+       -0.10452846326765272,
+       0.10452846326765186,
+       0.309016994374947,
+       0.4999999999999991,
+       0.6691306063588583,
+       0.8090169943749471,
+       0.9135454576426004,
+       0.9781476007338052,
+       1.0
+      ],
+      "red",
+      30,
+      "left"
+     ],
+     [
+      "$\\phi = -\\pi/2$",
+      [
+       0.0,
+       0.03333333333333333,
+       0.06666666666666667,
+       0.1,
+       0.13333333333333333,
+       0.16666666666666666,
+       0.2,
+       0.23333333333333334,
+       0.26666666666666666,
+       0.3,
+       0.3333333333333333,
+       0.36666666666666664,
+       0.4,
+       0.43333333333333335,
+       0.4666666666666667,
+       0.5,
+       0.5333333333333333,
+       0.5666666666666667,
+       0.6,
+       0.6333333333333333,
+       0.6666666666666666,
+       0.7,
+       0.7333333333333333,
+       0.7666666666666667,
+       0.8,
+       0.8333333333333334,
+       0.8666666666666667,
+       0.9,
+       0.9333333333333333,
+       0.9666666666666667,
+       1.0,
+       1.0333333333333334,
+       1.0666666666666667,
+       1.1,
+       1.1333333333333333,
+       1.1666666666666667,
+       1.2,
+       1.2333333333333334,
+       1.2666666666666666,
+       1.3,
+       1.3333333333333333,
+       1.3666666666666667,
+       1.4,
+       1.4333333333333333,
+       1.4666666666666666,
+       1.5,
+       1.5333333333333334,
+       1.5666666666666667,
+       1.6,
+       1.6333333333333333,
+       1.6666666666666667,
+       1.7,
+       1.7333333333333334,
+       1.7666666666666666,
+       1.8,
+       1.8333333333333333,
+       1.8666666666666667,
+       1.9,
+       1.9333333333333333,
+       1.9666666666666666,
+       2.0
+      ],
+      [
+       6.123233995736766e-17,
+       0.20791169081775945,
+       0.4067366430758002,
+       0.5877852522924731,
+       0.7431448254773942,
+       0.8660254037844386,
+       0.9510565162951535,
+       0.9945218953682733,
+       0.9945218953682733,
+       0.9510565162951535,
+       0.8660254037844387,
+       0.7431448254773945,
+       0.5877852522924731,
+       0.4067366430758,
+       0.20791169081775923,
+       6.123233995736766e-17,
+       -0.20791169081775912,
+       -0.4067366430757999,
+       -0.587785252292473,
+       -0.7431448254773941,
+       -0.8660254037844385,
+       -0.9510565162951535,
+       -0.9945218953682733,
+       -0.9945218953682733,
+       -0.9510565162951536,
+       -0.8660254037844386,
+       -0.7431448254773939,
+       -0.5877852522924732,
+       -0.4067366430758001,
+       -0.2079116908177598,
+       -1.8369701987210297e-16,
+       0.20791169081775943,
+       0.40673664307579976,
+       0.5877852522924737,
+       0.7431448254773937,
+       0.8660254037844388,
+       0.9510565162951535,
+       0.9945218953682733,
+       0.9945218953682734,
+       0.9510565162951536,
+       0.866025403784439,
+       0.743144825477394,
+       0.5877852522924734,
+       0.40673664307580104,
+       0.20791169081776079,
+       3.061616997868383e-16,
+       -0.20791169081776018,
+       -0.40673664307580043,
+       -0.5877852522924729,
+       -0.7431448254773936,
+       -0.8660254037844388,
+       -0.9510565162951534,
+       -0.9945218953682734,
+       -0.9945218953682735,
+       -0.9510565162951536,
+       -0.8660254037844392,
+       -0.7431448254773941,
+       -0.5877852522924735,
+       -0.40673664307580115,
+       -0.2079116908177609,
+       -4.286263797015736e-16
+      ],
+      "blue",
+      8,
+      "left"
+     ]
+    ],
+    "xlabel": "$t$",
+    "ylabel": "$x$",
+    "xticks": [
+     [
+      0.5,
+      "$T/2$"
+     ],
+     [
+      1.0,
+      "$T$"
+     ],
+     [
+      1.5,
+      "$3T/2$"
+     ],
+     [
+      2.0,
+      "$2T$"
+     ]
+    ],
+    "yticks": [
+     [
+      1,
+      "$A$"
+     ],
+     [
+      -1,
+      "$-A$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_xva",
+   "kind": "concept:graph",
+   "caption": "x, v and a against time, each scaled to its own maximum.",
+   "params": {
+    "curves": [
+     [
+      "$x$",
+      [
+       0.0,
+       0.03333333333333333,
+       0.06666666666666667,
+       0.1,
+       0.13333333333333333,
+       0.16666666666666666,
+       0.2,
+       0.23333333333333334,
+       0.26666666666666666,
+       0.3,
+       0.3333333333333333,
+       0.36666666666666664,
+       0.4,
+       0.43333333333333335,
+       0.4666666666666667,
+       0.5,
+       0.5333333333333333,
+       0.5666666666666667,
+       0.6,
+       0.6333333333333333,
+       0.6666666666666666,
+       0.7,
+       0.7333333333333333,
+       0.7666666666666667,
+       0.8,
+       0.8333333333333334,
+       0.8666666666666667,
+       0.9,
+       0.9333333333333333,
+       0.9666666666666667,
+       1.0
+      ],
+      [
+       1.0,
+       0.9781476007338057,
+       0.9135454576426009,
+       0.8090169943749475,
+       0.6691306063588582,
+       0.5000000000000001,
+       0.30901699437494745,
+       0.10452846326765346,
+       -0.10452846326765333,
+       -0.30901699437494734,
+       -0.4999999999999998,
+       -0.6691306063588579,
+       -0.8090169943749473,
+       -0.913545457642601,
+       -0.9781476007338057,
+       -1.0,
+       -0.9781476007338057,
+       -0.9135454576426011,
+       -0.8090169943749475,
+       -0.6691306063588585,
+       -0.5000000000000004,
+       -0.30901699437494756,
+       -0.10452846326765423,
+       0.10452846326765387,
+       0.30901699437494723,
+       0.5000000000000001,
+       0.6691306063588585,
+       0.8090169943749473,
+       0.913545457642601,
+       0.9781476007338056,
+       1.0
+      ],
+      "red",
+      0,
+      "left"
+     ],
+     [
+      "$v$",
+      [
+       0.0,
+       0.03333333333333333,
+       0.06666666666666667,
+       0.1,
+       0.13333333333333333,
+       0.16666666666666666,
+       0.2,
+       0.23333333333333334,
+       0.26666666666666666,
+       0.3,
+       0.3333333333333333,
+       0.36666666666666664,
+       0.4,
+       0.43333333333333335,
+       0.4666666666666667,
+       0.5,
+       0.5333333333333333,
+       0.5666666666666667,
+       0.6,
+       0.6333333333333333,
+       0.6666666666666666,
+       0.7,
+       0.7333333333333333,
+       0.7666666666666667,
+       0.8,
+       0.8333333333333334,
+       0.8666666666666667,
+       0.9,
+       0.9333333333333333,
+       0.9666666666666667,
+       1.0
+      ],
+      [
+       -0.0,
+       -0.20791169081775931,
+       -0.40673664307580015,
+       -0.5877852522924731,
+       -0.7431448254773941,
+       -0.8660254037844386,
+       -0.9510565162951535,
+       -0.9945218953682733,
+       -0.9945218953682734,
+       -0.9510565162951536,
+       -0.8660254037844387,
+       -0.7431448254773945,
+       -0.5877852522924732,
+       -0.40673664307580004,
+       -0.20791169081775931,
+       -1.2246467991473532e-16,
+       0.20791169081775907,
+       0.4067366430757998,
+       0.587785252292473,
+       0.743144825477394,
+       0.8660254037844385,
+       0.9510565162951535,
+       0.9945218953682733,
+       0.9945218953682733,
+       0.9510565162951536,
+       0.8660254037844386,
+       0.743144825477394,
+       0.5877852522924734,
+       0.40673664307580015,
+       0.20791169081775987,
+       2.4492935982947064e-16
+      ],
+      "blue",
+      22,
+      "left"
+     ],
+     [
+      "$a$",
+      [
+       0.0,
+       0.03333333333333333,
+       0.06666666666666667,
+       0.1,
+       0.13333333333333333,
+       0.16666666666666666,
+       0.2,
+       0.23333333333333334,
+       0.26666666666666666,
+       0.3,
+       0.3333333333333333,
+       0.36666666666666664,
+       0.4,
+       0.43333333333333335,
+       0.4666666666666667,
+       0.5,
+       0.5333333333333333,
+       0.5666666666666667,
+       0.6,
+       0.6333333333333333,
+       0.6666666666666666,
+       0.7,
+       0.7333333333333333,
+       0.7666666666666667,
+       0.8,
+       0.8333333333333334,
+       0.8666666666666667,
+       0.9,
+       0.9333333333333333,
+       0.9666666666666667,
+       1.0
+      ],
+      [
+       -1.0,
+       -0.9781476007338057,
+       -0.9135454576426009,
+       -0.8090169943749475,
+       -0.6691306063588582,
+       -0.5000000000000001,
+       -0.30901699437494745,
+       -0.10452846326765346,
+       0.10452846326765333,
+       0.30901699437494734,
+       0.4999999999999998,
+       0.6691306063588579,
+       0.8090169943749473,
+       0.913545457642601,
+       0.9781476007338057,
+       1.0,
+       0.9781476007338057,
+       0.9135454576426011,
+       0.8090169943749475,
+       0.6691306063588585,
+       0.5000000000000004,
+       0.30901699437494756,
+       0.10452846326765423,
+       -0.10452846326765387,
+       -0.30901699437494723,
+       -0.5000000000000001,
+       -0.6691306063588585,
+       -0.8090169943749473,
+       -0.913545457642601,
+       -0.9781476007338056,
+       -1.0
+      ],
+      "grey",
+      15,
+      "left"
+     ]
+    ],
+    "xlabel": "$t$",
+    "ylabel": "",
+    "xticks": [
+     [
+      0.25,
+      "$T/4$"
+     ],
+     [
+      0.5,
+      "$T/2$"
+     ],
+     [
+      0.75,
+      "$3T/4$"
+     ],
+     [
+      1.0,
+      "$T$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_vert",
+   "kind": "concept:spring_vertical",
+   "caption": "A spring relaxed, at equilibrium with a block, and pulled down further.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 15.2, simple harmonic motion",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations/15.02%3A_Simple_Harmonic_Motion",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

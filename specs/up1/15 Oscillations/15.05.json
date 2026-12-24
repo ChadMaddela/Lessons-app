@@ -1,0 +1,488 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 15,
+ "tag": "Section 15.5",
+ "title": "Pendulums",
+ "minutes": 42,
+ "outcomes": [
+  "State the forces that act on a simple pendulum.",
+  "Determine the angular frequency, frequency, and period of a simple pendulum in terms of the length of the pendulum and the acceleration due to gravity.",
+  "Define the period for a physical pendulum.",
+  "Define the period for a torsional pendulum."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 15
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 21
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Pendulums",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a swing, a clock, a crane's hook: all are pendulums.\n• Ask: what decides how fast a swing goes back and forth? (Its length.)\n• Simply: a pendulum's period depends on L and g."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three kinds: simple, physical and torsional.\n• Ask: which do you think has a longer period, a short or a long swing? (Long.)\n• Simply: every pendulum: restoring torque ⇒ SHM.",
+   "body": [
+    {
+     "text": "State the forces on a simple pendulum."
+    },
+    {
+     "text": "Find its angular frequency, frequency and period from $L$ and $g$."
+    },
+    {
+     "text": "Find the period of a physical pendulum."
+    },
+    {
+     "text": "Find the period of a torsional pendulum."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The simple pendulum",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a small bob on a light string. Tension pulls along the string; only part of the weight pulls along the swing.\n• Ask: which force pulls the bob back to the bottom? (mg sin θ.)\n• Simply: restoring force = −mg sin θ.",
+   "body": [
+    {
+     "text": "A small bob of mass $m$ on a light string of length $L$.",
+     "claim": "c_simple"
+    },
+    {
+     "text": "Tension $T$ and $mg\\cos\\theta$ act along the string.",
+     "claim": "c_simple"
+    },
+    {
+     "text": "Along the arc: $F = -mg\\sin\\theta$, back toward the bottom.",
+     "claim": "c_simple"
+    }
+   ],
+   "diagram": "d_forces"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Small angles",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: at 15°, θ = 0.262 rad and sin θ = 0.259: 1.2 % apart.\n• Ask: is sin θ ≈ θ true for big angles? (No.)\n• Simply: small θ: sin θ ≈ θ ⇒ SHM.",
+   "body": [
+    {
+     "text": "For small angles (θ in radians), $\\sin\\theta \\approx \\theta$.",
+     "claim": "c_small"
+    },
+    {
+     "text": "At 15°: θ = 0.262 rad, $\\sin\\theta$ = 0.259.",
+     "claim": "c_small"
+    },
+    {
+     "eq": "\\frac{d^2\\theta}{dt^2} = -\\frac{g}{L}\\,\\theta"
+    },
+    {
+     "text": "Same form as $a = -\\omega^2 x$: SHM.",
+     "claim": "c_small"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The period of a simple pendulum",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: read ω off the equation.\n• Ask: does a heavier bob swing slower? (No: m is not in T.)\n• Simply: T = 2π√(L/g).",
+   "body": [
+    {
+     "eq": "\\omega = \\sqrt{\\frac{g}{L}}, \\qquad T = 2\\pi\\sqrt{\\frac{L}{g}}"
+    },
+    {
+     "text": "$T$ depends only on $L$ and $g$.",
+     "claim": "c_period"
+    },
+    {
+     "text": "Not on the mass, and not on the amplitude (if small).",
+     "claim": "c_period"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: measuring g",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example: a pendulum is a simple way to measure g.\n• Ask: what do we measure? (L and T.)\n• Simply: solve T = 2π√(L/g) for g.",
+   "body": [
+    {
+     "text": "A pendulum 75.000 cm long has a period of 1.7357 s."
+    },
+    {
+     "text": "Find the acceleration due to gravity."
+    }
+   ],
+   "diagram": "d_forces"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: square both sides, then solve for g.\n• Ask: why keep so many digits? (L and T are measured very precisely.)\n• Simply: g = 4π²L/T².",
+   "body": [
+    {
+     "eq": "T = 2\\pi\\sqrt{\\frac{L}{g}} \\;\\Rightarrow\\; g = \\frac{4\\pi^2 L}{T^2}"
+    },
+    {
+     "eq": "g = \\frac{4\\pi^2(0.75000)}{(1.7357)^2} = 9.8281\\;\\mathrm{m/s}^2",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The physical pendulum",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: any rigid body swinging on a pivot. L is from the pivot to the centre of mass.\n• Ask: what replaces mL² of the simple pendulum? (The body's own I.)\n• Simply: T = 2π√(I/(MgL)).",
+   "body": [
+    {
+     "text": "A rigid body swings about a pivot $O$; $L$ = pivot to CM.",
+     "claim": "c_phys"
+    },
+    {
+     "eq": "\\tau = -MgL\\sin\\theta \\approx -MgL\\,\\theta"
+    },
+    {
+     "eq": "\\omega = \\sqrt{\\frac{MgL}{I}}, \\qquad T = 2\\pi\\sqrt{\\frac{I}{MgL}}"
+    },
+    {
+     "text": "$I$ is about the pivot.",
+     "claim": "c_phys"
+    }
+   ],
+   "diagram": "d_phys"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a swinging beam",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a tall building's sway, modelled as a uniform beam swinging about one end.\n• Ask: do we need the mass? (No: it cancels.)\n• Simply: I about the end, L to the middle.",
+   "body": [
+    {
+     "text": "A uniform beam of mass 100 t swings about one end, at 0.50 Hz."
+    },
+    {
+     "text": "Model it as a physical pendulum."
+    },
+    {
+     "text": "How long is the beam? Use $g$ = 9.80 m/s²."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book gets 5.96 m: it put the pivot-to-CM distance into ⅓ML², which needs the full length. Its answer is 4 times too long.\n• Ask: where is the CM of a uniform beam? (Halfway.)\n• Simply: I = ⅓MH², L = H/2.",
+   "body": [
+    {
+     "eq": "I = \\tfrac{1}{3}MH^2, \\quad L = \\tfrac{H}{2} \\;\\Rightarrow\\; T = 2\\pi\\sqrt{\\frac{2H}{3g}}"
+    },
+    {
+     "eq": "T = \\frac{1}{f} = \\frac{1}{0.50} = 2.0\\;\\mathrm{s}"
+    },
+    {
+     "eq": "H = \\frac{3gT^2}{8\\pi^2} = \\frac{3(9.80)(2.0)^2}{8\\pi^2} = 1.49\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "The torsional pendulum",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a body hung on a wire twists back and forth; the twisted wire pulls back.\n• Ask: a stiffer wire: faster or slower? (Faster.)\n• Simply: τ = −κθ ⇒ T = 2π√(I/κ).",
+   "body": [
+    {
+     "text": "Twist the wire by θ: it pushes back with a torque.",
+     "claim": "c_tors"
+    },
+    {
+     "eq": "\\tau = -\\kappa\\,\\theta"
+    },
+    {
+     "text": "κ: the torsion constant of the wire (N·m/rad).",
+     "claim": "c_tors"
+    },
+    {
+     "eq": "T = 2\\pi\\sqrt{\\frac{I}{\\kappa}}"
+    }
+   ],
+   "diagram": "d_tors"
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a rod on a wire",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example; we add part (b).\n• Ask: I of a rod about its centre? (ML²/12.)\n• Simply: I, then κ.",
+   "body": [
+    {
+     "text": "A 0.30 m, 4.00 kg rod hangs from a wire at its centre."
+    },
+    {
+     "text": "It twists back and forth with a period of 0.50 s."
+    },
+    {
+     "text": "(a) Find the torsion constant κ of the wire."
+    },
+    {
+     "text": "(b) Find the wire's torque when the rod is turned 10°."
+    }
+   ],
+   "diagram": "d_tors"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the book rounds κ to 4.73; to three figures it is 4.74. Part (b) is ours.\n• Ask: why change degrees to radians? (τ = −κθ needs radians.)\n• Simply: κ = I(2π/T)².",
+   "body": [
+    {
+     "eq": "I = \\tfrac{1}{12}ML^2 = \\tfrac{1}{12}(4.00)(0.30)^2 = 0.0300\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
+    },
+    {
+     "eq": "\\kappa = I\\left(\\frac{2\\pi}{T}\\right)^2 = (0.0300)(12.57)^2 = 4.74\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "|\\tau| = \\kappa\\theta = (4.74)(0.175) = 0.827\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: pendulums",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: (a) is ours; (b) is the book's question, which prints no answer.\n• Ask: which letter is missing from T = 2π√(L/g)? (m.)\n• Simply: solve for L; look for m.",
+   "body": [
+    {
+     "text": "(a) A clock pendulum has a period of 2.00 s. How long is it? Use $g$ = 9.80 m/s²."
+    },
+    {
+     "text": "(b) Two pendulums of the same length have bobs of 10 kg and 100 kg."
+    },
+    {
+     "text": "Both start at 12°. Which has the longer period?",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the mass cancels: heavier bobs need more force, and get it.\n• Ask: does the small angle matter? (Yes: it keeps the motion SHM.)\n• Simply: L = g(T/2π)²; T has no m.",
+   "body": [
+    {
+     "eq": "L = g\\left(\\frac{T}{2\\pi}\\right)^2 = (9.80)\\left(\\frac{2.00}{2\\pi}\\right)^2 = 0.993\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "(b) Neither: $T = 2\\pi\\sqrt{L/g}$ has no mass in it. Same period."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: damped oscillations.\n• Ask: which pendulum uses a wire's twist? (Torsional.)\n• Simply: restoring torque ∝ θ ⇒ SHM.",
+   "body": [
+    {
+     "text": "Simple: $T = 2\\pi\\sqrt{L/g}$ (small angles)."
+    },
+    {
+     "text": "Physical: $T = 2\\pi\\sqrt{I/(MgL)}$, $L$ = pivot to CM."
+    },
+    {
+     "text": "Torsional: $T = 2\\pi\\sqrt{I/\\kappa}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's, the beam's length corrected; the clock is ours; (b) is the book's exercise.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_simple",
+   "text": "On a simple pendulum the restoring force along the arc is -mg sin(theta); the tension and mg cos(theta) act along the string.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_small",
+   "text": "For small angles sin(theta) is about theta in radians, so d^2 theta/dt^2 = -(g/L) theta and the motion is SHM.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_period",
+   "text": "The period of a simple pendulum, T = 2 pi sqrt(L/g), depends only on its length and g, not on the mass or (for small angles) the amplitude.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_phys",
+   "text": "A physical pendulum has T = 2 pi sqrt(I/(mgL)), with L the distance from the pivot to the centre of mass and I about the pivot.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_tors",
+   "text": "A torsional pendulum has restoring torque tau = -kappa theta and period T = 2 pi sqrt(I/kappa).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_forces",
+   "kind": "concept:pendulum_forces",
+   "caption": "The forces on the bob of a simple pendulum.",
+   "params": {}
+  },
+  {
+   "id": "d_phys",
+   "kind": "concept:physical_pendulum",
+   "caption": "A physical pendulum: a rigid body swinging about a pivot O.",
+   "params": {}
+  },
+  {
+   "id": "d_tors",
+   "kind": "concept:torsion",
+   "caption": "A torsional pendulum: a rod twisting on a wire.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 15.5, pendulums",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations/15.05%3A_Pendulums",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

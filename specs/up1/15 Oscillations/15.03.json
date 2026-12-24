@@ -1,0 +1,915 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 15,
+ "tag": "Section 15.3",
+ "title": "Energy in Simple Harmonic Motion",
+ "minutes": 32,
+ "outcomes": [
+  "Describe the energy conservation of the system of a mass and a spring.",
+  "Explain the concepts of stable and unstable equilibrium points."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 15
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Energy in Simple Harmonic Motion",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a swing goes high, slows, speeds up at the bottom: energy keeps changing form.\n• Ask: where is a swing fastest? (At the bottom.)\n• Simply: the energy moves between two forms."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: we follow the energy, not the forces.\n• Ask: what kinds of energy does a moving spring have? (Kinetic and stored.)\n• Simply: K + U stays fixed.",
+   "body": [
+    {
+     "text": "Describe the energy conservation of a mass on a spring."
+    },
+    {
+     "text": "Describe stable and unstable equilibrium."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Two kinds of energy",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the stretched spring stores energy; the moving block carries energy.\n• Ask: with no friction, can the total change? (No.)\n• Simply: E = U + K is constant.",
+   "body": [
+    {
+     "eq": "U = \\tfrac{1}{2}kx^2, \\qquad K = \\tfrac{1}{2}mv^2"
+    },
+    {
+     "eq": "E = \\tfrac{1}{2}kx^2 + \\tfrac{1}{2}mv^2 = \\tfrac{1}{2}kA^2"
+    },
+    {
+     "text": "With no friction, $E$ stays the same all the time.",
+     "claim": "c_energy"
+    }
+   ],
+   "diagram": "d_spring"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Energy swaps back and forth",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: at the ends the block stops: all energy is in the spring. At x = 0 the spring is relaxed: all is kinetic.\n• Ask: at x = ±A, what is K? (Zero.)\n• Simply: U up, K down; the sum stays.",
+   "body": [
+    {
+     "text": "At $x = \\pm A$: all potential, $K = 0$.",
+     "claim": "c_swap"
+    },
+    {
+     "text": "At $x = 0$: all kinetic, $U = 0$.",
+     "claim": "c_swap"
+    },
+    {
+     "text": "In between, the gap from the $U$ curve up to $E$ is $K$.",
+     "claim": "c_swap"
+    }
+   ],
+   "diagram": "d_energy"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Speed at any position",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: solve E = U + K for v.\n• Ask: how could you lower the maximum speed? (A smaller amplitude, or a heavier block.)\n• Simply: |v| from the energy.",
+   "body": [
+    {
+     "eq": "\\tfrac{1}{2}mv^2 = \\tfrac{1}{2}kA^2 - \\tfrac{1}{2}kx^2"
+    },
+    {
+     "eq": "|v| = \\sqrt{\\frac{k}{m}\\left(A^2 - x^2\\right)}"
+    },
+    {
+     "eq": "v_{\\max} = \\sqrt{\\frac{k}{m}}\\,A = A\\omega"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: energy of the block",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our example: the block on a spring from 15.2.\n• Ask: where is the block fastest? (At x = 0.)\n• Simply: E first, then split it.",
+   "body": [
+    {
+     "text": "A 2.00 kg block on a spring ($k$ = 32.00 N/m) swings with amplitude 0.02 m."
+    },
+    {
+     "text": "(a) Find its total energy."
+    },
+    {
+     "text": "(b) Find $U$, $K$ and its speed at $x$ = 0.01 m."
+    }
+   ],
+   "diagram": "d_spring"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: check with the formula: same speed. v_max is 0.08 m/s.\n• Ask: is the speed at x below v_max? (Yes.)\n• Simply: E = ½kA²; K = E − U.",
+   "body": [
+    {
+     "eq": "E = \\tfrac{1}{2}kA^2 = \\tfrac{1}{2}(32.00)(0.02)^2 = 6.40 \\times 10^{-3}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "U = \\tfrac{1}{2}(32.00)(0.01)^2 = 1.60 \\times 10^{-3}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "K = E - U = 4.80 \\times 10^{-3}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "|v| = \\sqrt{(16.0)(4.00 \\times 10^{-4} - 1.00 \\times 10^{-4})} = 0.0693\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Force from the energy curve",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the force is minus the slope of U: it pushes downhill.\n• Ask: where is the force zero? (Where the curve is flat.)\n• Simply: F = −dU/dx.",
+   "body": [
+    {
+     "eq": "F = -\\frac{dU}{dx}"
+    },
+    {
+     "text": "Flat point: $F = 0$, an equilibrium.",
+     "claim": "c_stable"
+    },
+    {
+     "text": "At a valley it is stable: a small push brings it back.",
+     "claim": "c_stable"
+    },
+    {
+     "text": "At a hilltop it is unstable: a small push sends it away.",
+     "claim": "c_stable"
+    }
+   ],
+   "diagram": "d_stab"
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Two atoms in a molecule",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the Lennard-Jones curve: atoms repel when close, attract when far.\n• Ask: where do the atoms sit at rest? (At the bottom of the valley.)\n• Simply: near the valley, it acts like a spring.",
+   "body": [
+    {
+     "eq": "U(x) = 4\\epsilon\\left[\\left(\\frac{\\sigma}{x}\\right)^{12} - \\left(\\frac{\\sigma}{x}\\right)^{6}\\right]"
+    },
+    {
+     "text": "Lowest point: $x = 2^{1/6}\\sigma \\approx 1.12\\sigma$, where $U = -\\epsilon$.",
+     "claim": "c_lj"
+    },
+    {
+     "text": "Near the bottom the curve is a parabola: small vibrations are SHM.",
+     "claim": "c_lj"
+    }
+   ],
+   "diagram": "d_lj"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: equal shares",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own question, same block.\n• Ask: is the point nearer the middle or the end? (Nearer the end.)\n• Simply: set U = E/2.",
+   "body": [
+    {
+     "text": "The same block: $A$ = 0.02 m, $v_{\\max}$ = 0.08 m/s."
+    },
+    {
+     "text": "(a) Where is $K$ equal to $U$?"
+    },
+    {
+     "text": "(b) What is the speed there?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each share is half of E.\n• Ask: why is it not at A/2? (U grows as x².)\n• Simply: x = A/√2.",
+   "body": [
+    {
+     "eq": "\\tfrac{1}{2}kx^2 = \\tfrac{1}{2}\\left(\\tfrac{1}{2}kA^2\\right) \\;\\Rightarrow\\; x = \\frac{A}{\\sqrt{2}}"
+    },
+    {
+     "eq": "x = \\frac{0.02}{\\sqrt{2}} = 0.0141\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "\\tfrac{1}{2}mv^2 = \\tfrac{1}{2}E \\;\\Rightarrow\\; v = \\frac{v_{\\max}}{\\sqrt{2}} = 0.0566\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: SHM seen as the shadow of circular motion.\n• Ask: a ruler snaps back harder than a loose spring: why? (Larger k stores more energy.)\n• Simply: E = ½kA².",
+   "body": [
+    {
+     "text": "$E = \\tfrac{1}{2}kx^2 + \\tfrac{1}{2}mv^2 = \\tfrac{1}{2}kA^2$."
+    },
+    {
+     "text": "Energy swaps between $U$ and $K$; the sum stays."
+    },
+    {
+     "text": "$F = -dU/dx$: valleys are stable, hilltops unstable."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the section has no worked example, so ours use the block from 15.2.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_energy",
+   "text": "For a mass on a spring with no friction, the total energy E = kx^2/2 + mv^2/2 = kA^2/2 is constant.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_swap",
+   "text": "At the turning points the energy is all potential; at equilibrium it is all kinetic.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_stable",
+   "text": "The force is F = -dU/dx; equilibrium is stable at a minimum of U and unstable at a maximum.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_lj",
+   "text": "The Lennard-Jones potential U = 4 eps[(sigma/x)^12 - (sigma/x)^6] has its minimum -eps at x = 2^(1/6) sigma; near it, small oscillations are approximately SHM.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_spring",
+   "kind": "concept:spring_amp",
+   "caption": "A block on a spring between its turning points.",
+   "params": {
+    "at": 0.5,
+    "velocity": "$\\vec{v}$"
+   }
+  },
+  {
+   "id": "d_energy",
+   "kind": "concept:graph",
+   "caption": "Potential energy against position; the total energy is constant.",
+   "params": {
+    "curves": [
+     [
+      "$U$",
+      [
+       -1.0,
+       -0.9666666666666667,
+       -0.9333333333333333,
+       -0.9,
+       -0.8666666666666667,
+       -0.8333333333333334,
+       -0.8,
+       -0.7666666666666666,
+       -0.7333333333333334,
+       -0.7,
+       -0.6666666666666667,
+       -0.6333333333333333,
+       -0.6,
+       -0.5666666666666667,
+       -0.5333333333333333,
+       -0.5,
+       -0.4666666666666667,
+       -0.43333333333333335,
+       -0.4,
+       -0.3666666666666667,
+       -0.33333333333333337,
+       -0.30000000000000004,
+       -0.2666666666666667,
+       -0.23333333333333328,
+       -0.19999999999999996,
+       -0.16666666666666663,
+       -0.1333333333333333,
+       -0.09999999999999998,
+       -0.06666666666666665,
+       -0.033333333333333326,
+       0.0,
+       0.03333333333333344,
+       0.06666666666666665,
+       0.10000000000000009,
+       0.1333333333333333,
+       0.16666666666666674,
+       0.19999999999999996,
+       0.2333333333333334,
+       0.2666666666666666,
+       0.30000000000000004,
+       0.33333333333333326,
+       0.3666666666666667,
+       0.3999999999999999,
+       0.43333333333333335,
+       0.46666666666666656,
+       0.5,
+       0.5333333333333334,
+       0.5666666666666667,
+       0.6000000000000001,
+       0.6333333333333333,
+       0.6666666666666667,
+       0.7,
+       0.7333333333333334,
+       0.7666666666666666,
+       0.8,
+       0.8333333333333333,
+       0.8666666666666667,
+       0.8999999999999999,
+       0.9333333333333333,
+       0.9666666666666666,
+       1.0
+      ],
+      [
+       1.0,
+       0.9344444444444444,
+       0.8711111111111112,
+       0.81,
+       0.7511111111111112,
+       0.6944444444444445,
+       0.6400000000000001,
+       0.5877777777777777,
+       0.5377777777777779,
+       0.48999999999999994,
+       0.44444444444444453,
+       0.4011111111111111,
+       0.36,
+       0.32111111111111107,
+       0.28444444444444444,
+       0.25,
+       0.2177777777777778,
+       0.1877777777777778,
+       0.16000000000000003,
+       0.13444444444444448,
+       0.11111111111111113,
+       0.09000000000000002,
+       0.07111111111111114,
+       0.05444444444444442,
+       0.03999999999999998,
+       0.027777777777777766,
+       0.01777777777777777,
+       0.009999999999999995,
+       0.004444444444444443,
+       0.0011111111111111107,
+       0.0,
+       0.001111111111111118,
+       0.004444444444444443,
+       0.010000000000000018,
+       0.01777777777777777,
+       0.027777777777777804,
+       0.03999999999999998,
+       0.05444444444444447,
+       0.07111111111111108,
+       0.09000000000000002,
+       0.11111111111111106,
+       0.13444444444444448,
+       0.15999999999999992,
+       0.1877777777777778,
+       0.21777777777777768,
+       0.25,
+       0.28444444444444456,
+       0.32111111111111107,
+       0.3600000000000001,
+       0.4011111111111111,
+       0.44444444444444453,
+       0.48999999999999994,
+       0.5377777777777779,
+       0.5877777777777777,
+       0.6400000000000001,
+       0.6944444444444443,
+       0.7511111111111112,
+       0.8099999999999998,
+       0.8711111111111112,
+       0.9344444444444442,
+       1.0
+      ],
+      "red",
+      8,
+      "left"
+     ],
+     [
+      "$E$",
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      "blue",
+      1,
+      "left"
+     ]
+    ],
+    "dashed": [
+     [
+      0.5,
+      0,
+      0.5,
+      1.0
+     ]
+    ],
+    "texts": [
+     [
+      0.5,
+      0.125,
+      "$U$",
+      "red",
+      "left"
+     ],
+     [
+      0.5,
+      0.625,
+      "$K$",
+      "grey",
+      "left"
+     ]
+    ],
+    "xlabel": "$x$",
+    "ylabel": "energy",
+    "xticks": [
+     [
+      -1,
+      "$-A$"
+     ],
+     [
+      0.5,
+      "$x$"
+     ],
+     [
+      1,
+      "$A$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_stab",
+   "kind": "concept:graph",
+   "caption": "An energy curve with a hilltop and a valley.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       -2.1,
+       -2.0300000000000002,
+       -1.96,
+       -1.8900000000000001,
+       -1.82,
+       -1.75,
+       -1.6800000000000002,
+       -1.61,
+       -1.54,
+       -1.47,
+       -1.4000000000000001,
+       -1.33,
+       -1.26,
+       -1.19,
+       -1.12,
+       -1.05,
+       -0.98,
+       -0.9099999999999999,
+       -0.8399999999999999,
+       -0.7700000000000002,
+       -0.7000000000000002,
+       -0.6300000000000001,
+       -0.56,
+       -0.49,
+       -0.41999999999999993,
+       -0.3500000000000001,
+       -0.28,
+       -0.20999999999999996,
+       -0.1399999999999999,
+       -0.06999999999999984,
+       0.0,
+       0.07000000000000028,
+       0.14000000000000012,
+       0.20999999999999996,
+       0.28000000000000025,
+       0.3500000000000001,
+       0.4200000000000004,
+       0.4900000000000002,
+       0.5599999999999996,
+       0.6299999999999999,
+       0.6999999999999997,
+       0.77,
+       0.8399999999999999,
+       0.9099999999999997,
+       0.98,
+       1.0499999999999998,
+       1.12,
+       1.19,
+       1.2600000000000002,
+       1.33,
+       1.4,
+       1.4700000000000002,
+       1.54,
+       1.6100000000000003,
+       1.6800000000000002,
+       1.75,
+       1.8200000000000003,
+       1.8900000000000001,
+       1.9600000000000004,
+       2.03,
+       2.1
+      ],
+      [
+       -2.9610000000000003,
+       -2.275427000000003,
+       -1.6495359999999994,
+       -1.0812690000000016,
+       -0.5685680000000009,
+       -0.109375,
+       0.29836799999999997,
+       0.6567189999999989,
+       0.9677359999999999,
+       1.2334770000000002,
+       1.4559999999999995,
+       1.6373629999999997,
+       1.779624,
+       1.884841,
+       1.955072,
+       1.9923750000000002,
+       1.998808,
+       1.9764289999999998,
+       1.927296,
+       1.8534670000000002,
+       1.7570000000000003,
+       1.6399530000000002,
+       1.5043840000000002,
+       1.352351,
+       1.1859119999999999,
+       1.0071250000000003,
+       0.8180480000000001,
+       0.6207389999999999,
+       0.41725599999999974,
+       0.2096569999999995,
+       0.0,
+       -0.20965700000000084,
+       -0.41725600000000035,
+       -0.6207389999999999,
+       -0.8180480000000007,
+       -1.0071250000000003,
+       -1.185912000000001,
+       -1.3523510000000005,
+       -1.5043839999999993,
+       -1.6399529999999998,
+       -1.7569999999999997,
+       -1.853467,
+       -1.927296,
+       -1.976429,
+       -1.998808,
+       -1.992375,
+       -1.955072,
+       -1.884841,
+       -1.7796239999999997,
+       -1.6373629999999997,
+       -1.456,
+       -1.2334769999999988,
+       -0.9677359999999999,
+       -0.656718999999998,
+       -0.29836799999999997,
+       0.109375,
+       0.5685680000000017,
+       1.0812690000000016,
+       1.6495360000000039,
+       2.275426999999997,
+       2.9610000000000003
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      -1,
+      2,
+      "unstable",
+      "blue",
+      "center"
+     ],
+     [
+      1,
+      -2,
+      "",
+      "blue"
+     ]
+    ],
+    "texts": [
+     [
+      1,
+      -2.75,
+      "stable",
+      "blue"
+     ]
+    ],
+    "xlabel": "$x$",
+    "ylabel": "$U$"
+   }
+  },
+  {
+   "id": "d_lj",
+   "kind": "concept:graph",
+   "caption": "The Lennard-Jones potential between two atoms.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.98,
+       1.0133333333333334,
+       1.0466666666666666,
+       1.08,
+       1.1133333333333333,
+       1.1466666666666667,
+       1.18,
+       1.2133333333333334,
+       1.2466666666666666,
+       1.28,
+       1.3133333333333332,
+       1.3466666666666667,
+       1.38,
+       1.4133333333333333,
+       1.4466666666666668,
+       1.48,
+       1.5133333333333332,
+       1.5466666666666666,
+       1.58,
+       1.6133333333333333,
+       1.6466666666666665,
+       1.68,
+       1.7133333333333334,
+       1.7466666666666666,
+       1.78,
+       1.8133333333333335,
+       1.8466666666666667,
+       1.88,
+       1.9133333333333333,
+       1.9466666666666668,
+       1.98,
+       2.0133333333333336,
+       2.046666666666667,
+       2.08,
+       2.1133333333333333,
+       2.1466666666666665,
+       2.1799999999999997,
+       2.2133333333333334,
+       2.2466666666666666,
+       2.2800000000000002,
+       2.3133333333333335,
+       2.3466666666666667,
+       2.38,
+       2.413333333333333,
+       2.4466666666666663,
+       2.48,
+       2.5133333333333336,
+       2.546666666666667,
+       2.58,
+       2.6133333333333333,
+       2.6466666666666665,
+       2.6799999999999997,
+       2.7133333333333334,
+       2.7466666666666666,
+       2.7800000000000002,
+       2.8133333333333335,
+       2.8466666666666667,
+       2.88,
+       2.913333333333333,
+       2.9466666666666663,
+       2.98
+      ],
+      [
+       0.5819048616304521,
+       -0.28223700805313845,
+       -0.7283749536948645,
+       -0.9322234729484533,
+       -0.9974783308420503,
+       -0.985563115886393,
+       -0.9328480558412392,
+       -0.8607435570351539,
+       -0.7816825415111675,
+       -0.7026995486346712,
+       -0.6275884413779798,
+       -0.558210634236612,
+       -0.4952910256544514,
+       -0.4389026162232166,
+       -0.3887607943268543,
+       -0.34440075139180537,
+       -0.3052829708057071,
+       -0.2708544594910848,
+       -0.24058283875059883,
+       -0.21397391754772743,
+       -0.19057935036277085,
+       -0.1699984789201042,
+       -0.15187689317663589,
+       -0.13590326740827635,
+       -0.12180541329053383,
+       -0.10934610765859311,
+       -0.09831901321555982,
+       -0.08854486245758794,
+       -0.07986798480517397,
+       -0.07215320302393671,
+       -0.06528309392908328,
+       -0.05915559147638597,
+       -0.05368190217113036,
+       -0.04878469980190358,
+       -0.04439656663651769,
+       -0.04045865003084218,
+       -0.03691950604996696,
+       -0.03373410467116475,
+       -0.030862974127799783,
+       -0.028271464794285578,
+       -0.025929115619004812,
+       -0.023809108449912988,
+       -0.02188779766145506,
+       -0.0201443042934155,
+       -0.01856016547314039,
+       -0.017119031236694365,
+       -0.015806402017188515,
+       -0.014609401054040549,
+       -0.013516576817769391,
+       -0.012517731261312271,
+       -0.01160377031867265,
+       -0.010766573590586444,
+       -0.009998880598349207,
+       -0.009294191362597317,
+       -0.0086466793836169,
+       -0.008051115372132172,
+       -0.007502800311692539,
+       -0.006997506631838761,
+       -0.006531426440349343,
+       -0.006101125907424977,
+       -0.0057035050183607845
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      1.122462048309373,
+      -1,
+      "",
+      "blue"
+     ]
+    ],
+    "texts": [
+     [
+      1.122462048309373,
+      -1,
+      "lowest point",
+      "blue",
+      "left"
+     ]
+    ],
+    "xlabel": "$x$",
+    "ylabel": "$U$",
+    "xticks": [
+     [
+      2,
+      "$2\\sigma$"
+     ]
+    ],
+    "yticks": [
+     [
+      -1,
+      "$-\\epsilon$"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 15.3, energy in simple harmonic motion",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations/15.03%3A_Energy_in_Simple_Harmonic_Motion",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

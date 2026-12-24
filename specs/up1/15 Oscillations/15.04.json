@@ -1,0 +1,360 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 15,
+ "tag": "Section 15.4",
+ "title": "Comparing Simple Harmonic Motion and Circular Motion",
+ "minutes": 26,
+ "outcomes": [
+  "Describe how the sine and cosine functions relate to the concepts of circular motion.",
+  "Describe the connection between simple harmonic motion and circular motion."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Comparing Simple Harmonic Motion and Circular Motion",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: shine a light on a turning wheel: the shadow of a point on the rim moves back and forth.\n• Ask: what does the shadow of a merry-go-round rider do? (Goes back and forth.)\n• Simply: circular motion, seen edge-on, is SHM."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one picture explains where the cosine comes from.\n• Ask: where have we seen cos ωt before? (x(t) in SHM.)\n• Simply: a shadow makes SHM visible.",
+   "body": [
+    {
+     "text": "Describe how the sine and cosine functions relate to circular motion."
+    },
+    {
+     "text": "Describe the connection between simple harmonic motion and circular motion."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "A peg and its shadow",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the peg goes round at a steady ω; light from above throws its shadow on the x axis.\n• Ask: where is the shadow when the peg is at the top? (At x = 0.)\n• Simply: shadow position = A cos ωt.",
+   "body": [
+    {
+     "text": "A peg on the rim of a disk, radius $A$, turns at a steady ω.",
+     "claim": "c_peg"
+    },
+    {
+     "text": "Its angle grows as θ = ω$t$.",
+     "claim": "c_peg"
+    },
+    {
+     "text": "Its shadow on the $x$ axis:",
+     "claim": "c_peg"
+    },
+    {
+     "eq": "x(t) = A\\cos\\omega t"
+    }
+   ],
+   "diagram": "d_x"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The shadow's velocity",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the peg's velocity is tangent to the circle, size Aω. The shadow keeps only its x part.\n• Ask: where is the shadow fastest? (At x = 0, when the peg is at the top or bottom.)\n• Simply: v = −Aω sin ωt.",
+   "body": [
+    {
+     "text": "The peg moves at $v_{\\max} = A\\omega$, along the tangent.",
+     "claim": "c_vel"
+    },
+    {
+     "text": "The shadow moves with the $x$ part of that velocity:",
+     "claim": "c_vel"
+    },
+    {
+     "eq": "v(t) = -v_{\\max}\\sin\\omega t = -A\\omega\\sin\\omega t"
+    }
+   ],
+   "diagram": "d_v"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The shadow's acceleration",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the peg's acceleration is centripetal: toward the centre, size Aω².\n• Ask: which way does the shadow accelerate when x > 0? (Toward −x.)\n• Simply: a = −ω²x: the SHM rule.",
+   "body": [
+    {
+     "text": "The peg accelerates toward the centre: $a_{\\max} = A\\omega^2$.",
+     "claim": "c_acc"
+    },
+    {
+     "eq": "a(t) = -A\\omega^2\\cos\\omega t = -\\omega^2 x"
+    },
+    {
+     "text": "This is SHM: the disk's ω is the oscillator's ω.",
+     "claim": "c_acc"
+    }
+   ],
+   "diagram": "d_a"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: a peg on a disk",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our example; the peg starts on the +x axis.\n• Ask: how many radians in one turn? (2π.)\n• Simply: ω from the turns per second.",
+   "body": [
+    {
+     "text": "A peg is 0.10 m from the centre of a disk turning at 2.0 rev/s."
+    },
+    {
+     "text": "It starts on the $+x$ axis."
+    },
+    {
+     "text": "Find ω, the shadow's $v_{\\max}$ and $a_{\\max}$,"
+    },
+    {
+     "text": "and the shadow's position at $t$ = 0.10 s."
+    }
+   ],
+   "diagram": "d_x"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: solution",
+   "minutes": 4,
+   "layout": "content",
+   "notes": "• Discuss: the angle ωt is in radians: set the calculator to radians.\n• Ask: is x at that time positive? (Yes: the peg is still in the first quarter turn.)\n• Simply: ω = 2πf, then A, Aω, Aω².",
+   "body": [
+    {
+     "eq": "\\omega = 2\\pi f = 2\\pi(2.0) = 12.6\\;\\mathrm{rad/s}",
+     "answer": true
+    },
+    {
+     "eq": "v_{\\max} = A\\omega = (0.10)(12.6) = 1.26\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "a_{\\max} = A\\omega^2 = (0.10)(12.6)^2 = 15.8\\;\\mathrm{m/s}^2",
+     "answer": true
+    },
+    {
+     "eq": "x = (0.10)\\cos(1.26) = (0.10)(0.309) = 0.0309\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: crossing the middle",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own question, same disk.\n• Ask: where is the peg when the shadow is at x = 0? (At the top.)\n• Simply: a quarter of a turn.",
+   "body": [
+    {
+     "text": "The same disk: $A$ = 0.10 m, 2.0 rev/s, peg starting on the $+x$ axis."
+    },
+    {
+     "text": "(a) When does the shadow first reach $x = 0$?"
+    },
+    {
+     "text": "(b) How fast, and which way, is it moving then?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: at the top, the peg's velocity is all along −x, so the shadow has the full speed.\n• Ask: what is the shadow's acceleration then? (Zero: x = 0.)\n• Simply: t = T/4; speed = v_max.",
+   "body": [
+    {
+     "eq": "T = \\frac{1}{f} = 0.50\\;\\mathrm{s}, \\quad t = \\frac{T}{4} = 0.125\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "eq": "v = -A\\omega\\sin\\frac{\\pi}{2} = -1.26\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "It moves toward $-x$ at 1.26 m/s, its top speed."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: pendulums.\n• Ask: what plays the part of ω for the shadow? (The disk's angular velocity.)\n• Simply: SHM = shadow of steady circular motion.",
+   "body": [
+    {
+     "text": "The shadow of a peg in steady circular motion moves in SHM."
+    },
+    {
+     "text": "$x = A\\cos\\omega t$, $v = -A\\omega\\sin\\omega t$, $a = -A\\omega^2\\cos\\omega t$."
+    },
+    {
+     "text": "The disk's angular velocity is the oscillator's ω."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the section has no worked example, so the peg values are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_peg",
+   "text": "The projection (shadow) of a point moving in a circle of radius A at constant angular velocity omega has position x = A cos(omega t).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_vel",
+   "text": "The shadow's velocity is the x component of the point's tangential velocity, v = -A omega sin(omega t), with v_max = A omega.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_acc",
+   "text": "The shadow's acceleration is the x component of the centripetal acceleration, a = -A omega^2 cos(omega t) = -omega^2 x, so the shadow moves in SHM.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_x",
+   "kind": "concept:peg_shadow",
+   "caption": "A peg on a turning disk and its shadow on the x axis.",
+   "params": {
+    "comp": "$x = A\\cos\\omega t$"
+   }
+  },
+  {
+   "id": "d_v",
+   "kind": "concept:peg_shadow",
+   "caption": "The peg's velocity and the shadow's velocity.",
+   "params": {
+    "show": "v",
+    "vec": "$v_{\\max}$",
+    "comp": "$v$"
+   }
+  },
+  {
+   "id": "d_a",
+   "kind": "concept:peg_shadow",
+   "caption": "The peg's centripetal acceleration and the shadow's acceleration.",
+   "params": {
+    "show": "a",
+    "vec": "$a_{\\max}$",
+    "comp": "$a$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 15.4, comparing simple harmonic motion and circular motion",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/15%3A_Oscillations/15.04%3A_Comparing_Simple_Harmonic_Motion_and_Circular_Motion",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
