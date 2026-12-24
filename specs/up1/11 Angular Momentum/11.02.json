@@ -1,0 +1,455 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 11,
+ "tag": "Section 11.2",
+ "title": "Rolling Motion",
+ "minutes": 37,
+ "outcomes": [
+  "Describe rolling without slipping and how its moving and turning quantities are linked.",
+  "Find the linear and angular accelerations in rolling with and without slipping.",
+  "Find the static friction needed for rolling without slipping.",
+  "Use conservation of energy for rolling motion."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 18
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Rolling Motion",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: wheels, balls and cans: they spin and move at once.\n• Ask: a car tyre: which point touches the road? (The bottom one.)\n• Simply: rolling = turning + moving."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three tools: the link v = Rω, Newton's laws, and energy.\n• Ask: which tool needs no forces? (Energy.)\n• Simply: roll without slipping, or slip.",
+   "body": [
+    {
+     "text": "Link the moving and turning quantities of a rolling body."
+    },
+    {
+     "text": "Find a and α when a body rolls or slips down a slope."
+    },
+    {
+     "text": "Find the friction a body needs to roll without slipping."
+    },
+    {
+     "text": "Use energy to find the speed of a rolling body."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Rolling without slipping",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the contact point does not slide on the ground: for an instant it is at rest.\n• Ask: how fast does the top of the wheel move? (Twice the centre's speed.)\n• Simply: one turn moves the wheel one circumference.",
+   "body": [
+    {
+     "eq": "v_{\\mathrm{CM}} = R\\omega, \\quad a_{\\mathrm{CM}} = R\\alpha"
+    },
+    {
+     "eq": "d_{\\mathrm{CM}} = R\\theta"
+    },
+    {
+     "text": "The contact point $P$ is at rest; the top moves at $2v_{\\mathrm{CM}}$.",
+     "claim": "c_link"
+    }
+   ],
+   "diagram": "d_wheel"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Rolling down a slope",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: friction acts up the slope at the contact point; it makes the body turn.\n• Ask: which force gives a torque about the centre? (Friction only.)\n• Simply: three equations, three unknowns.",
+   "body": [
+    {
+     "eq": "mg\\sin\\theta - f_s = ma_{\\mathrm{CM}}"
+    },
+    {
+     "eq": "f_s R = I_{\\mathrm{CM}}\\,\\alpha, \\quad a_{\\mathrm{CM}} = R\\alpha"
+    },
+    {
+     "eq": "a_{\\mathrm{CM}} = \\frac{mg\\sin\\theta}{m + I_{\\mathrm{CM}}/R^2}"
+    }
+   ],
+   "diagram": "d_slope"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The friction it needs",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: static friction has a top limit, μ_s N; if it needs more, the body slips.\n• Ask: steeper slope: more or less friction needed? (More.)\n• Simply: enough friction, or it slips.",
+   "body": [
+    {
+     "eq": "f_s \\le \\mu_s N = \\mu_s mg\\cos\\theta"
+    },
+    {
+     "eq": "\\mu_s \\ge \\frac{\\tan\\theta}{1 + mR^2/I_{\\mathrm{CM}}}"
+    },
+    {
+     "text": "Static friction does no work: $P$ does not move.",
+     "claim": "c_nowork"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Rolling with slipping",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: now kinetic friction, μ_k N, acts; v and Rω are no longer equal.\n• Ask: is the link v = Rω still true? (No.)\n• Simply: kinetic friction, two separate equations.",
+   "body": [
+    {
+     "eq": "ma_{\\mathrm{CM}} = mg\\sin\\theta - \\mu_k mg\\cos\\theta"
+    },
+    {
+     "eq": "I_{\\mathrm{CM}}\\,\\alpha = (\\mu_k mg\\cos\\theta)R"
+    },
+    {
+     "text": "Kinetic friction does work: some energy becomes heat.",
+     "claim": "c_slip"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Energy of a rolling body",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: moving energy plus turning energy; no energy is lost if it does not slip.\n• Ask: a ball rolls down: where does mgh go? (Into both kinds of kinetic energy.)\n• Simply: mgh = ½mv² + ½Iω².",
+   "body": [
+    {
+     "eq": "K = \\tfrac{1}{2}mv_{\\mathrm{CM}}^2 + \\tfrac{1}{2}I_{\\mathrm{CM}}\\,\\omega^2"
+    },
+    {
+     "eq": "mgh = \\tfrac{1}{2}mv_{\\mathrm{CM}}^2 + \\tfrac{1}{2}I_{\\mathrm{CM}}\\,\\omega^2, \\quad \\omega = \\frac{v_{\\mathrm{CM}}}{R}"
+    },
+    {
+     "text": "Use it when the body rolls without slipping.",
+     "claim": "c_energy"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a solid cylinder",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example; everything stays in symbols.\n• Ask: what is I for a solid cylinder? (½mR².)\n• Simply: put I = ½mR² into the slope result.",
+   "body": [
+    {
+     "text": "A solid cylinder rolls without slipping down a slope at angle θ."
+    },
+    {
+     "text": "Find $a_{\\mathrm{CM}}$, $\\alpha$ and the smallest $\\mu_s$ that lets it roll."
+    }
+   ],
+   "diagram": "d_slope"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the mass and the radius cancel out of a: every solid cylinder gets the same a.\n• Ask: is a smaller than g sin θ? (Yes, two thirds of it.)\n• Simply: some of the energy goes into turning.",
+   "body": [
+    {
+     "eq": "I_{\\mathrm{CM}} = \\tfrac{1}{2}mR^2"
+    },
+    {
+     "eq": "a_{\\mathrm{CM}} = \\frac{2 g \\sin\\theta}{3}, \\quad \\alpha = \\frac{2 g \\sin\\theta}{3 R}",
+     "answer": true
+    },
+    {
+     "eq": "f_s = \\frac{g m \\sin\\theta}{3} \\;\\Rightarrow\\; \\mu_s \\ge \\frac{\\tan\\theta}{3}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "section": "example",
+   "title": "Example 2: it slips",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the same cylinder on a slope too steep or too slick: it slips.\n• Ask: does α depend on the slope through sin θ or cos θ? (cos θ, through N.)\n• Simply: kinetic friction: a and α found separately.",
+   "body": [
+    {
+     "text": "The solid cylinder now slips; the coefficient is $\\mu_k$."
+    },
+    {
+     "eq": "a_{\\mathrm{CM}} = g(\\sin\\theta - \\mu_k\\cos\\theta)",
+     "answer": true
+    },
+    {
+     "eq": "\\alpha = \\frac{2 g \\mu_{k} \\cos\\theta}{R}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a Mars rover wheel",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example; treat the wheel as a thin-walled hollow cylinder.\n• Ask: what is I for a thin hollow cylinder? (mR².)\n• Simply: energy: no forces needed.",
+   "body": [
+    {
+     "text": "A rover wheel, radius 0.25 m and mass 5.0 kg, rolls without slipping from rest."
+    },
+    {
+     "text": "It goes down a hill 25.0 m high on Mars, $g = 3.71\\;\\mathrm{m/s}^2$."
+    },
+    {
+     "text": "Find its speed at the bottom."
+    }
+   ],
+   "diagram": "d_hill"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the mass and the radius cancel; the book gets 9.63 m/s too.\n• Ask: why does it matter that it rolls? (Half the energy goes into turning.)\n• Simply: mgh = mv² for a hoop.",
+   "body": [
+    {
+     "eq": "mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}(mR^2)\\left(\\frac{v}{R}\\right)^2 = mv^2"
+    },
+    {
+     "eq": "v = \\sqrt{gh} = \\sqrt{(3.71)(25.0)} = \\sqrt{92.75} = 9.63\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: roll or slip?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise; it prints no answer.\n• Ask: what do you compare? (The μ_s needed with 0.6.)\n• Simply: need ≤ have: it rolls.",
+   "body": [
+    {
+     "text": "A hollow (thin-walled) cylinder is on a 60° slope with $\\mu_s = 0.6$."
+    },
+    {
+     "text": "Does it roll without slipping? What about a solid cylinder?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the hollow one slips; the solid one rolls.\n• Ask: why does the solid one need less friction? (Smaller I, so less torque is needed.)\n• Simply: compare the needed μ_s with the real one.",
+   "body": [
+    {
+     "eq": "\\tan 60^\\circ = 1.732"
+    },
+    {
+     "eq": "\\mathrm{hollow}:\\; \\mu_s \\ge \\tfrac{1}{2}\\tan\\theta = 0.866",
+     "answer": true
+    },
+    {
+     "eq": "\\mathrm{solid}:\\; \\mu_s \\ge \\tfrac{1}{3}\\tan\\theta = 0.577",
+     "answer": true
+    },
+    {
+     "text": "With $\\mu_s = 0.6$: the hollow cylinder slips, the solid one rolls."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: angular momentum.\n• Ask: what links v and ω? (v = Rω.)\n• Simply: rolling = turning + moving.",
+   "body": [
+    {
+     "text": "No slipping: $v_{\\mathrm{CM}} = R\\omega$, $a_{\\mathrm{CM}} = R\\alpha$."
+    },
+    {
+     "text": "Slope: $a_{\\mathrm{CM}} = mg\\sin\\theta / (m + I_{\\mathrm{CM}}/R^2)$."
+    },
+    {
+     "text": "No slipping: energy is kept; slipping: kinetic friction."
+    },
+    {
+     "text": "$mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}I\\omega^2$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's cylinder and rover; the exercise is the book's hollow cylinder.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_link",
+   "text": "In rolling without slipping the contact point is instantaneously at rest, v_CM = R omega, a_CM = R alpha and d_CM = R theta; the top moves at 2 v_CM.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_nowork",
+   "text": "Rolling without slipping needs f_s <= mu_s N; static friction does no work because the contact point does not move.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_slip",
+   "text": "When a body slips, kinetic friction mu_k N acts and v_CM is not R omega; kinetic friction turns some energy into heat.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_energy",
+   "text": "For rolling without slipping, mechanical energy is conserved: the drop in potential energy goes into translational and rotational kinetic energy.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_wheel",
+   "kind": "concept:rolling_wheel",
+   "caption": "A wheel rolling without slipping: the contact point P is at rest.",
+   "params": {}
+  },
+  {
+   "id": "d_slope",
+   "kind": "concept:incline_roll",
+   "caption": "A body rolling down a slope: weight, normal force and static friction.",
+   "params": {
+    "theta": 30,
+    "angle_text": "$\\theta$"
+   }
+  },
+  {
+   "id": "d_hill",
+   "kind": "concept:incline_roll",
+   "caption": "The wheel starts from rest at height h.",
+   "params": {
+    "theta": 30,
+    "forces": false,
+    "height": "$h$",
+    "angle_text": " "
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 11.2, rolling motion",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/11%3A__Angular_Momentum/11.02%3A_Rolling_Motion",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

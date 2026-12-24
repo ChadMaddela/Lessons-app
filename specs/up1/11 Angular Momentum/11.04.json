@@ -1,0 +1,413 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 11,
+ "tag": "Section 11.4",
+ "title": "Conservation of Angular Momentum",
+ "minutes": 37,
+ "outcomes": [
+  "Use conservation of angular momentum to find the angular velocity of a system whose moment of inertia changes.",
+  "Explain how the rotational kinetic energy changes when both the moment of inertia and the angular velocity change."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 22
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Conservation of\nAngular Momentum",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a skater spins faster with the arms pulled in.\n• Ask: what is pushing her to spin faster? (Nothing: L stays the same, I gets smaller.)\n• Simply: no torque, L stays the same."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one rule: no outside torque, L does not change.\n• Ask: what is L for a rigid body? (Iω.)\n• Simply: I_i ω_i = I_f ω_f.",
+   "body": [
+    {
+     "text": "Use conservation of $L$ to find ω when $I$ changes."
+    },
+    {
+     "text": "Explain why the kinetic energy can change while $L$ stays the same."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "When L is conserved",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: like momentum: no outside force, p stays; no outside torque, L stays.\n• Ask: do the forces between parts of the system count? (No: their torques cancel.)\n• Simply: Στ_ext = 0 ⇒ L constant.",
+   "body": [
+    {
+     "eq": "\\frac{d\\vec{L}}{dt} = \\sum\\vec{\\tau}_{\\mathrm{ext}} = 0 \\;\\Rightarrow\\; \\vec{L} = \\mathrm{constant}"
+    },
+    {
+     "eq": "I_i\\,\\omega_i = I_f\\,\\omega_f"
+    },
+    {
+     "text": "Holds whatever happens inside the system.",
+     "claim": "c_cons"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Changing I",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: pull mass in: I falls, so ω rises.\n• Ask: the skater stretches her arms out again: what happens? (She slows down.)\n• Simply: smaller I, faster spin.",
+   "body": [
+    {
+     "eq": "\\omega_f = \\frac{I_i}{I_f}\\,\\omega_i"
+    },
+    {
+     "text": "Mass moved toward the axis: $I$ smaller, ω larger.",
+     "claim": "c_change"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Kinetic energy can change",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: L is kept but K is not: pulling the arms in takes work by her muscles.\n• Ask: when two wheels lock together, where does K go? (Heat, sound.)\n• Simply: L kept; K need not be.",
+   "body": [
+    {
+     "eq": "K = \\frac{L^2}{2I} \\;\\Rightarrow\\; \\frac{K_f}{K_i} = \\frac{I_i}{I_f}"
+    },
+    {
+     "text": "Smaller $I$: more $K$ (inside work adds it).",
+     "claim": "c_energy"
+    },
+    {
+     "text": "Bodies that lock together: $K$ is lost.",
+     "claim": "c_energy"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: two flywheels",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's coupled flywheels; the coupling force is inside the system.\n• Ask: will the pair turn faster or slower than 600 rpm? (Slower.)\n• Simply: L before = L after.",
+   "body": [
+    {
+     "text": "A flywheel turns at 600 rpm. A second flywheel, at rest, has 3 times its $I$."
+    },
+    {
+     "text": "They are coupled and turn together. Find ω, and the share of $K$ lost."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: in rad/s: 15.7.\n• Ask: why is energy lost? (The two wheels rub until they turn together.)\n• Simply: L kept; K is not.",
+   "body": [
+    {
+     "eq": "I\\omega_0 = (4I)\\,\\omega \\;\\Rightarrow\\; \\omega = \\frac{600}{4} = 150\\;\\mathrm{rpm}",
+     "answer": true
+    },
+    {
+     "eq": "\\frac{K_f}{K_i} = \\frac{(4I)\\,\\omega^2}{I\\omega_0^2} = \\tfrac{1}{4}"
+    },
+    {
+     "text": "So 75% of the kinetic energy is lost."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a gymnast's dismount",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's gymnast, treated as a thin rod turning about its centre.\n• Ask: what is I for a rod about its centre? (mL²/12.)\n• Simply: I_i ω_i = I_f ω_f, then time of fall.",
+   "body": [
+    {
+     "text": "A 80.0 kg gymnast, a 1.8 m rod, turns at 1.0 rev/s."
+    },
+    {
+     "text": "She tucks into a 0.9 m rod. (a) Find her new ω."
+    },
+    {
+     "text": "(b) Her centre of mass falls from 3.0 m to 1.8 m. How many turns can she make?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: tucking in",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: half the length: a quarter of the I, four times the spin.\n• Ask: why can we keep rev/s here? (Both sides use the same unit.)\n• Simply: ω_f = (I_i/I_f)ω_i.",
+   "body": [
+    {
+     "eq": "I_i = \\tfrac{1}{12}(80.0)(1.8)^2 = 21.6\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
+    },
+    {
+     "eq": "I_f = \\tfrac{1}{12}(80.0)(0.9)^2 = 5.4\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
+    },
+    {
+     "eq": "(a)\\;\\; \\omega_f = \\frac{21.6}{5.4}(1.0) = 4.0\\;\\mathrm{rev/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2c",
+   "section": "example",
+   "title": "Example 2: the fall",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book rounds the time to 0.5 s.\n• Ask: does the spin change the fall? (No: the fall is free fall of the centre of mass.)\n• Simply: time of fall × spin rate.",
+   "body": [
+    {
+     "eq": "\\Delta h = 3.0 - 1.8 = 1.2\\;\\mathrm{m}"
+    },
+    {
+     "eq": "t = \\sqrt{\\frac{2\\Delta h}{g}} = \\sqrt{\\frac{2(1.2)}{9.8}} = 0.495\\;\\mathrm{s}"
+    },
+    {
+     "eq": "(b)\\;\\; (4.0)(0.495) = 1.98\\;\\mathrm{turns}",
+     "answer": true
+    },
+    {
+     "text": "About 2 full turns before she lands."
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a bullet hits a disk",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example; the axle force gives no torque about the axle.\n• Ask: is momentum p kept? (No: the axle pushes. L about the axle is.)\n• Simply: L of the bullet = L of bullet + disk.",
+   "body": [
+    {
+     "text": "A 2.0 g bullet at 500.0 m/s hits the rim of a disk along a tangent and stays in it."
+    },
+    {
+     "text": "The disk (3.2 kg, radius 0.5 m) was at rest on a fixed axle."
+    },
+    {
+     "text": "Find the disk's angular velocity."
+    }
+   ],
+   "diagram": "d_bullet"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book prints 1.2 rad/s; K drops from 250 J to 0.31 J.\n• Ask: where is the bullet at the end? (At the rim, at distance R.)\n• Simply: mvR = Iω.",
+   "body": [
+    {
+     "eq": "L_i = mvR = (0.0020)(500.0)(0.5) = 0.50\\;\\mathrm{kg}\\cdot\\mathrm{m}^2\\mathrm{/s}"
+    },
+    {
+     "eq": "I_f = \\left(m + \\tfrac{1}{2}M\\right)R^2 = (1.602)(0.5)^2 = 0.4005\\;\\mathrm{kg}\\cdot\\mathrm{m}^2"
+    },
+    {
+     "eq": "\\omega = \\frac{L_i}{I_f} = \\frac{0.50}{0.4005} = 1.25\\;\\mathrm{rad/s}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_bullet"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a merry-go-round",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise; it prints no answer.\n• Ask: more I: faster or slower? (Slower.)\n• Simply: I_i ω_i = I_f ω_f.",
+   "body": [
+    {
+     "text": "A merry-go-round turns freely at 4.0 rev/min."
+    },
+    {
+     "text": "Children climb on and its $I$ grows by 25%. Find the new rate."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: no outside torque: L is kept.\n• Ask: what is I_f/I_i? (1.25.)\n• Simply: ω_f = ω_i I_i/I_f.",
+   "body": [
+    {
+     "eq": "I_f = 1.25\\,I_i"
+    },
+    {
+     "eq": "\\omega_f = \\frac{4.0}{1.25} = 3.2\\;\\mathrm{rev/min}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: spinning tops and gyroscopes.\n• Ask: when is L kept? (No outside torque.)\n• Simply: I_i ω_i = I_f ω_f.",
+   "body": [
+    {
+     "text": "No outside torque: $\\vec{L}$ is constant."
+    },
+    {
+     "text": "$I_i\\omega_i = I_f\\omega_f$."
+    },
+    {
+     "text": "$K$ can rise (inside work) or fall (locking together)."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's flywheels, gymnast and bullet; the exercise is the book's merry-go-round.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_cons",
+   "text": "When the net external torque on a system is zero, its angular momentum is constant: I_i omega_i = I_f omega_f.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_change",
+   "text": "If the mass moves toward the axis, I decreases and omega increases so that I omega stays constant.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_energy",
+   "text": "With L constant, K = L^2 / (2I): K grows when I shrinks (internal work) and is lost when bodies lock together.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_bullet",
+   "kind": "concept:bullet_disk",
+   "caption": "The bullet strikes the rim along a tangent.",
+   "params": {
+    "bullet": "$m,\\ v$",
+    "disk": "$M$",
+    "radius": "$R$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 11.4, conservation of angular momentum",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/11%3A__Angular_Momentum/11.04%3A_Conservation_of_Angular_Momentum",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

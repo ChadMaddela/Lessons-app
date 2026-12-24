@@ -20,8 +20,8 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
 from engine import design as d
-from engine import (concepts, dynamics, elastic, figures, fluids, gravity, kinematics, measure, momentum, omml, rigid,
-                    rotation, vectors)
+from engine import (angular, concepts, dynamics, elastic, figures, fluids, gravity, kinematics, measure, momentum,
+                    omml, rigid, rotation, vectors)
 from engine.citations import apa7, sort_key
 from engine.particle import Force, Model, answer_latex, equation_latex, numeric_x_check
 from engine.spec import Item, Lesson, Slide
@@ -395,7 +395,7 @@ def draw_figure(fig: Figure, models: dict, solved: dict, box: d.Box, stem: Path)
                   or gravity.DRAWERS.get(name) or fluids.DRAWERS.get(name) or measure.DRAWERS.get(name)
                   or vectors.DRAWERS.get(name)
                   or kinematics.DRAWERS.get(name) or dynamics.DRAWERS.get(name) or momentum.DRAWERS.get(name)
-                  or rotation.DRAWERS.get(name)
+                  or rotation.DRAWERS.get(name) or angular.DRAWERS.get(name)
                   or concepts.CONCEPT_DRAWERS[name])
         return drawer(box, stem, **fig.params) if fig.params else drawer(box, stem)
     raise KeyError(f"unknown diagram kind {fig.kind}")

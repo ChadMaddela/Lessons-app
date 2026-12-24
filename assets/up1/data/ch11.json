@@ -1,0 +1,19 @@
+{
+  "source": "University Physics Vol. 1, chapter 11 (LibreTexts copy, CC BY 4.0): worked examples and exercises of 11.2-11.5. Known misprints and rounding: 11.3 three-particle example prints p3 along j for i, F2 along i for j and r3-perp along j; its sums use the correct directions, as here. 11.3 robot arm rounds L to 0.17 pi and 0.32 pi. 11.4 gymnast prints g = 9.8 m/s for m/s^2 and rounds the fall time 0.495 s to 0.5 s; bullet into disk prints R where R^2 belongs in I and rounds omega 1.25 rad/s to 1.2 rad/s. 11.5 rounds the precession period 2.01 s to 2.0 s. Exercise answers the book does not print are computed here; the Moon's g is computed from the chapter 13 Moon data.",
+  "g": 9.8,
+  "rover": {"r": 0.25, "m": 5.0, "h": 25.0, "g_mars": 3.71, "book_v": 9.63},
+  "roll_check": {"deg": 60, "mu_s": 0.6},
+  "meteor": {"x_km": 25, "y_km": 25, "m": 15.0, "vy_kms": -2.0, "ay": -2.0},
+  "three": [
+    {"x": -2, "y": 1, "m": 2, "vx": 0, "vy": 4, "Fx": -6, "Fy": 0},
+    {"x": 4, "y": 1, "m": 4, "vx": 5, "vy": 0, "Fx": 0, "Fy": 10},
+    {"x": 2, "y": -2, "m": 1, "vx": 3, "vy": 0, "Fx": 0, "Fy": -8}
+  ],
+  "robot_arm": {"L": 1.0, "m_arm": 2.0, "m_tool": 1.0, "m_rock": 1.5, "w_over_pi": 0.1, "t": 0.1},
+  "flywheels": {"rpm": 600, "ratio": 3},
+  "gymnast": {"m": 80.0, "L0": 1.8, "Lf": 0.9, "rev_s": 1.0, "h0": 3.0, "hf": 1.8, "book_t": 0.5},
+  "bullet": {"m_g": 2.0, "v": 500.0, "M": 3.2, "R": 0.5, "book_w": 1.2},
+  "merry_change": {"rpm": 4.0, "I_up": 0.25},
+  "gyro": {"m": 0.3, "rev_s": 20, "r_cm_cm": 5.0, "R_cm": 5.0, "book_T": 2.0},
+  "gyro_moon": {"w_earth": 5.0}
+}
