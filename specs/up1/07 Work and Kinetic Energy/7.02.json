@@ -147,7 +147,7 @@
    "title": "Work by a spring",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: the spring force changes as it stretches, so we integrate.\n• Ask: stretch twice as far: how much more work? (Four times.)\n• Simply: half k x squared.",
+   "notes": "• Discuss: the spring force changes as it stretches, so we integrate.\n• Ask: stretch twice as far: how much work in total? (Four times; the extra is three times.)\n• Simply: half k x squared.",
    "body": [
     {
      "eq": "F_x = -kx"
@@ -198,7 +198,7 @@
      "eq": "W = Fd\\cos\\theta"
     },
     {
-     "eq": "W = (75.0)(25.0)(0.819)"
+     "eq": "W = (75.0)(25.0)\\cos 35.0^\\circ = (75.0)(25.0)(0.819)"
     },
     {
      "eq": "W = 1.54 \\times 10^{3}\\;\\mathrm{J}",
@@ -245,10 +245,13 @@
      "answer": true
     },
     {
-     "text": "The straight way back is $\\sqrt{10} = 3.16$ m."
+     "text": "The straight way back is $\\sqrt{3^2 + 1^2} = 3.16$ m."
     },
     {
-     "eq": "(b)\\;\\; W = (0.6)(7.16) = 4.3\\;\\mathrm{kJ}",
+     "eq": "(b)\\;\\; W_{against} = +f_k\\,\\ell"
+    },
+    {
+     "eq": "W_{against} = (0.6)(3 + 1 + 3.16) = 4.3\\;\\mathrm{kJ}",
      "answer": true
     }
    ]
@@ -414,7 +417,7 @@
   {
    "id": "d_mower",
    "kind": "concept:fbd",
-   "caption": "The push on the mower, 35° below the horizontal; the mower moves to the right.",
+   "caption": "The push on the mower (blue), 35.0° below the horizontal; the mower moves to the right (grey: the displacement).",
    "params": {
     "forces": [
      [
@@ -422,11 +425,22 @@
       -35.0,
       1.0,
       "blue"
+     ],
+     [
+      "$\\vec{d}$",
+      0,
+      0.75,
+      "grey"
      ]
     ],
-    "accel": [
+    "axes": [
+     "",
+     ""
+    ],
+    "arc": [
+     -35.0,
      0,
-     "$\\vec{d}$"
+     "$35.0^\\circ$"
     ]
    }
   },

@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from matplotlib.patches import FancyArrowPatch, Polygon, Rectangle, Circle
+from matplotlib.patches import Arc, FancyArrowPatch, Polygon, Rectangle, Circle
 
 from engine import design as d
 from engine.diagrams import ANGLE_PT, LABEL_PT, Canvas, c
@@ -58,11 +58,12 @@ def _force_set(cv: Canvas, origin, forces: list, unit: float, start: float = 0.0
 
 
 def fbd(box: d.Box, stem: Path, forces: list | None = None, axes: list | None = None, axis_angle: float = 0.0,
-        accel: list | None = None, body: str = "dot") -> tuple[Path, Path]:
+        accel: list | None = None, body: str = "dot", arc: list | None = None) -> tuple[Path, Path]:
     """A free-body diagram: the body as a dot (or a small block) with each force drawn from it.
     forces = [[label, angle_deg, length, colour], ...], length 0.3 to 1.0 of the longest arrow;
     axes = [x name, y name] thin axes through the body, turned by `axis_angle` (for an incline);
-    accel = [angle_deg, label] a thin acceleration arrow drawn beside the diagram, not on the body."""
+    accel = [angle_deg, label] a thin acceleration arrow drawn beside the diagram, not on the body;
+    arc = [from_deg, to_deg, text] an angle mark at the body."""
     forces = forces or []
     unit = min(box.width, box.height) / 2 - 0.75
     cv = Canvas(box.width, box.height, origin=(box.width / 2 - (0.5 if accel else 0.0), box.height / 2))
@@ -78,6 +79,10 @@ def fbd(box: d.Box, stem: Path, forces: list | None = None, axes: list | None = 
         start = 0.0
     _force_set(cv, (0, 0), forces, unit, start)
     cv.ax.plot([0], [0], "o", color=c(d.INK), ms=7, zorder=6)
+    if arc:
+        cv.angle((0, 0), arc[0], arc[1], "")
+        mid = _u((arc[0] + arc[1]) / 2)
+        cv.label((0.75 * mid[0] + 0.15, 0.75 * mid[1]), arc[2], SMALL, d.GRAPHITE, ha="left")
     if accel:
         u = _u(accel[0])
         x0 = box.width / 2 - 0.15
@@ -272,5 +277,31 @@ def atwood(box: d.Box, stem: Path, left: str = "$m_1$", right: str = "$m_2$",
     return cv.save(stem)
 
 
-DRAWERS = {"fbd": fbd, "incline": incline, "contact": contact, "table_pulley": table_pulley,
+def pendulum(box: d.Box, stem: Path, theta: float = 30.0, angle_text: str = "", length: str = "$L$",
+             height: str = "$h$") -> tuple[Path, Path]:
+    """A pendulum hung from a ceiling: the string at `theta` from the vertical (dashed), the bob there and at the
+    lowest point, the swing arc, and the height `height` of the release point above the lowest point."""
+    w, h = box.width, box.height
+    L = h - 1.1
+    cv = Canvas(w, h, origin=(w / 2 - 0.4, h - 0.45))
+    hatch(cv, (-1.0, 0), (1.0, 0), (0, 1))
+    th = math.radians(theta)
+    bob = (-L * math.sin(th), -L * math.cos(th))
+    low = (0, -L)
+    cv.line((0, 0), low, d.GRAPHITE, 0.8, dashed=True)
+    cv.line((0, 0), bob, d.INK, 1.4, z=3)
+    cv.ax.add_patch(Arc((0, 0), 2 * L, 2 * L, theta1=-90 - theta - 4, theta2=-90 + 4, color=c(d.GRAPHITE), lw=0.8,
+                        ls="--", zorder=2))
+    for p, fill in ((bob, d.CARDINAL), (low, d.MIST)):
+        cv.ax.add_patch(Circle(p, 0.16, facecolor=c(fill), edgecolor=c(d.INK), lw=1.2, zorder=5))
+    cv.angle((0, 0), -90 - theta, -90, angle_text or f"${theta:g}^\\circ$")
+    cv.label((bob[0] / 2 - 0.25, bob[1] / 2), length, LABEL_PT, d.INK, ha="right")
+    cv.line((bob[0], bob[1]), (0.9, bob[1]), d.GRAPHITE, 0.8, dashed=True)
+    cv.line((0.2, low[1]), (0.9, low[1]), d.GRAPHITE, 0.8, dashed=True)
+    _arrow(cv, (0.75, low[1]), (0.75, bob[1]), d.GRAPHITE, lw=1.1, style="<|-|>,head_length=7,head_width=2.5")
+    cv.label((0.95, (low[1] + bob[1]) / 2), height, LABEL_PT, d.GRAPHITE, ha="left")
+    return cv.save(stem)
+
+
+DRAWERS = {"pendulum": pendulum, "fbd": fbd, "incline": incline, "contact": contact, "table_pulley": table_pulley,
            "tightrope": tightrope, "spring_block": spring_block, "fbd_pair": fbd_pair, "atwood": atwood}

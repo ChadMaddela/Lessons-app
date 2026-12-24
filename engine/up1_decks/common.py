@@ -32,7 +32,8 @@ def sf(v: float, digits: int = 3) -> str:
         return "0"
     exp = math.floor(math.log10(abs(v)))
     step = Decimal(1).scaleb(exp - digits + 1)
-    r = Decimal(repr(v)).quantize(step, rounding=ROUND_HALF_UP)
+    # 12 significant figures first, so float noise (17.55 stored as 17.549999...) does not decide the rounding
+    r = Decimal(f"{v:.12g}").quantize(step, rounding=ROUND_HALF_UP)
     return f"{r:.{max(0, digits - 1 - exp)}f}"
 
 

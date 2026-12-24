@@ -176,10 +176,16 @@
    "notes": "• Discuss: convert km/h to m/s by dividing by 3.6.\n• Ask: is that a lot for a car? (Normal for a small car.)\n• Simply: lift power, then divide by the useful share.",
    "body": [
     {
-     "eq": "\\theta = \\tan^{-1}(0.15) = 8.53^\\circ, \\quad v = 25\\;\\mathrm{m/s}"
+     "eq": "\\theta = \\tan^{-1}(0.15) = 8.53^\\circ"
+    },
+    {
+     "eq": "v = \\frac{90}{3.6} = 25\\;\\mathrm{m/s}"
     },
     {
      "eq": "mgv\\sin\\theta = (1200)(9.8)(25)(0.1483) = 43.6\\;\\mathrm{kW}"
+    },
+    {
+     "text": "Useful share: 1 − 0.25 = 0.75."
     },
     {
      "eq": "P = \\frac{43.6}{0.75} = 58\\;\\mathrm{kW}",
@@ -286,7 +292,7 @@
    "kind": "concept:incline",
    "caption": "The car on the grade (angle exaggerated): weight, normal force and the drive force up the slope.",
    "params": {
-    "theta": 15.0,
+    "theta": 25.0,
     "angle_text": "$\\theta$",
     "forces": [
      [
@@ -298,13 +304,13 @@
      [
       "$\\vec{N}$",
       "normal",
-      0.85,
+      0.9,
       "blue"
      ],
      [
       "$\\vec{F}$",
       "up",
-      0.5,
+      0.6,
       "blue"
      ]
     ]

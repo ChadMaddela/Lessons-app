@@ -61,7 +61,7 @@ def spec() -> dict:
                T("2. Decide which forces do work, with signs.", "c_steps"),
                T("3. Add the works.", "c_steps"),
                T("4. Set the total equal to $\\Delta K$ and solve.", "c_steps"),
-               T("5. Check: steady speed means zero total work.", "c_steps")]),
+               T("5. Check signs, units and whether the answer is reasonable.", "c_steps")]),
         slide("k03", "concepts", "Sliding down a smooth slope", 3,
               ("the normal force does no work, so only gravity counts.", "does the shape of the slope matter? (No, "
                "only the drop.)", "drop in height sets the speed."),
@@ -72,14 +72,14 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: a loop-the-loop", 2,
               ("the book's first example: a toy car on a smooth track.", "what must be true at the top? (The track "
                "still pushes: N > 0.)", "energy plus circular motion."),
-              [T("A toy car starts from rest at height $h$ and runs down into a loop of radius $R$."),
+              [T("A toy car starts from rest at height $h$ above the bottom of a loop of radius $R$."),
                T("The track is smooth. How high must $h$ be for the car to go all the way round?")]),
         slide("e1b", "example", "Example 1: solution", 4,
               ("at the top both N and mg point down, toward the centre. The book's energy line has the sign "
-               "reversed; gravity does positive work going down.", "what if h is exactly 5R/2? (N is zero at the "
-               "top: it just makes it.)", "speed from energy, then N > 0."),
+               "reversed; gravity does positive work going down.", "what if h is exactly 5R/2? (N would be zero at "
+               "the top: the very limit.)", "speed from energy, then N > 0."),
               [EQ("mg\\,(h - 2R) = \\tfrac{1}{2}mv^2"),
-               EQ("N + mg = \\frac{mv^2}{R}, \\quad N > 0"),
+               EQ("N + mg = \\frac{mv^2}{R} = \\frac{2mg(h - 2R)}{R}, \\quad N > 0"),
                EQ("\\frac{2mg(h - 2R)}{R} > mg"),
                EQ("h > \\tfrac{5}{2}R", answer=True)]),
 
@@ -91,7 +91,8 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: solution", 3,
               (f"{bt['in']} in is {bt['d']} m. The book substitutes {bt['bm']} g by mistake; {bt['mg']} g gives its "
                "answer.", f"is {bt['F']} N big? (About the weight of a {bt['kg']} kg person.)", "F = K/d."),
-              [EQ(f"K = \\tfrac{{1}}{{2}}mv^2 = \\tfrac{{1}}{{2}}({bt['m']})({bt['v']})^2 = {bt['K']}\\;\\mathrm{{J}}"),
+              [EQ(f"d = {bt['n']}({bt['t']}\\;\\mathrm{{in}}) = {bt['in']}\\;\\mathrm{{in}} = {bt['d']}\\;\\mathrm{{m}}"),
+               EQ(f"K = \\tfrac{{1}}{{2}}mv^2 =\\tfrac{{1}}{{2}}({bt['m']})({bt['v']})^2 = {bt['K']}\\;\\mathrm{{J}}"),
                EQ(f"-F\\,d = 0 - K \\;\\Rightarrow\\; F = \\frac{{K}}{{d}}"),
                EQ(f"F = \\frac{{{bt['K']}}}{{{bt['d']}}} = {bt['F']}\\;\\mathrm{{N}}", answer=True)]),
 
@@ -104,7 +105,7 @@ def spec() -> dict:
               ("the top is 2R above the bottom.", "why only the drop to the top? (Gravity's work depends on height "
                "change.)", "v² = 2g × drop."),
               [EQ(f"h - 2R = {lp['hm']} - {lp['top']} = {lp['drop']}\\;\\mathrm{{m}}"),
-               EQ(f"v^2 = 2({lp['g']})({lp['drop']}) = {lp['v2']}\\;\\mathrm{{m^2/s^2}}"),
+               EQ(f"v^2 = 2({lp['g']})({lp['drop']}) = {lp['v2']}\\;\\mathrm{{m}}^2/\\mathrm{{s}}^2"),
                EQ(f"v = {lp['v']}\\;\\mathrm{{m/s}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
@@ -112,7 +113,8 @@ def spec() -> dict:
                "net work = ΔK."),
               [T("$W_{net} = \\Delta K$."),
                T("Add the work of every force, with signs."),
-               T("Normal forces on smooth surfaces do no work.")], layout="summary"),
+               T("The normal force from a fixed surface does no work: it is at right angles to the motion.")],
+              layout="summary"),
         slide("z02", "close", "References", 1,
               ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's "
                "loop-the-loop and bullet, and its loop exercise.",

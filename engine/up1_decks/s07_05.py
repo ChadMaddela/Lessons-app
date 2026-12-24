@@ -33,7 +33,7 @@ def car() -> dict:
     Pg = c["m"] * c["g"] * v * math.sin(th)
     P = Pg / c["useful"]
     return {"m": g(c["m"]), "pc": g(round(c["grade"] * 100)), "kmh": g(c["v_kmh"]), "v": g(v), "deg": sf(math.degrees(th), 3),
-            "sin": sf(math.sin(th), 4), "g": g(c["g"]), "use": g(c["useful"]), "lost": g(round((1 - c["useful"]) * 100)),
+            "sin": sf(math.sin(th), 4), "g": g(c["g"]), "use": g(c["useful"]), "lost": g(round((1 - c["useful"]) * 100)), "lostf": g(round(1 - c["useful"], 6)),
             "Pg": sf(Pg / 1000, 3), "P": sf(P / 1000, 2), "hp": sf(P / HP, 2), "tan": g(c["grade"])}
 
 
@@ -89,8 +89,10 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: solution", 4,
               ("convert km/h to m/s by dividing by 3.6.", "is that a lot for a car? (Normal for a small car.)",
                "lift power, then divide by the useful share."),
-              [EQ(f"\\theta = \\tan^{{-1}}({cr['tan']}) = {cr['deg']}^\\circ, \\quad v = {cr['v']}\\;\\mathrm{{m/s}}"),
+              [EQ(f"\\theta = \\tan^{{-1}}({cr['tan']}) = {cr['deg']}^\\circ"),
+               EQ(f"v = \\frac{{{cr['kmh']}}}{{3.6}} = {cr['v']}\\;\\mathrm{{m/s}}"),
                EQ(f"mgv\\sin\\theta = ({cr['m']})({cr['g']})({cr['v']})({cr['sin']}) = {cr['Pg']}\\;\\mathrm{{kW}}"),
+               T(f"Useful share: 1 − {cr['lostf']} = {cr['use']}."),
                EQ(f"P = \\frac{{{cr['Pg']}}}{{{cr['use']}}} = {cr['P']}\\;\\mathrm{{kW}}", answer=True),
                T(f"About {cr['hp']} hp.")]),
 

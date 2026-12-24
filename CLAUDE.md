@@ -7,7 +7,7 @@ The full approved design is in `PROMPT.md`. Follow it; if it has a serious probl
 - One phase at a time (PROMPT.md section 9). Show a task list at the start of a phase. At the end, run the acceptance test,
   show the evidence, then STOP for approval. Never start the next phase without approval.
 - Never report a test as passed unless it was run. Say plainly what failed or is untested.
-- Commit at each working step. Never push or add a remote.
+- Commit at each working step. Push to `origin` only after each finished chapter (user's instruction); never add remotes.
 - Check current official docs before using a library, model name or API.
 - Keep current: `CLAUDE.md` (<150 lines), `docs/PROGRESS.md`, `docs/DECISIONS.md` (one short entry per choice).
 - Ask only when a wrong guess would be costly; otherwise use PROMPT.md section 2 defaults and say which.

@@ -112,7 +112,7 @@
      "claim": "c_steps"
     },
     {
-     "text": "5. Check: steady speed means zero total work.",
+     "text": "5. Check signs, units and whether the answer is reasonable.",
      "claim": "c_steps"
     }
    ]
@@ -148,7 +148,7 @@
    "notes": "• Discuss: the book's first example: a toy car on a smooth track.\n• Ask: what must be true at the top? (The track still pushes: N > 0.)\n• Simply: energy plus circular motion.",
    "body": [
     {
-     "text": "A toy car starts from rest at height $h$ and runs down into a loop of radius $R$."
+     "text": "A toy car starts from rest at height $h$ above the bottom of a loop of radius $R$."
     },
     {
      "text": "The track is smooth. How high must $h$ be for the car to go all the way round?"
@@ -161,13 +161,13 @@
    "title": "Example 1: solution",
    "minutes": 4,
    "layout": "content",
-   "notes": "• Discuss: at the top both N and mg point down, toward the centre. The book's energy line has the sign reversed; gravity does positive work going down.\n• Ask: what if h is exactly 5R/2? (N is zero at the top: it just makes it.)\n• Simply: speed from energy, then N > 0.",
+   "notes": "• Discuss: at the top both N and mg point down, toward the centre. The book's energy line has the sign reversed; gravity does positive work going down.\n• Ask: what if h is exactly 5R/2? (N would be zero at the top: the very limit.)\n• Simply: speed from energy, then N > 0.",
    "body": [
     {
      "eq": "mg\\,(h - 2R) = \\tfrac{1}{2}mv^2"
     },
     {
-     "eq": "N + mg = \\frac{mv^2}{R}, \\quad N > 0"
+     "eq": "N + mg = \\frac{mv^2}{R} = \\frac{2mg(h - 2R)}{R}, \\quad N > 0"
     },
     {
      "eq": "\\frac{2mg(h - 2R)}{R} > mg"
@@ -203,7 +203,10 @@
    "notes": "• Discuss: 6 in is 0.152 m. The book substitutes 2.66 g by mistake; 2.60 g gives its answer.\n• Ask: is 960 N big? (About the weight of a 98 kg person.)\n• Simply: F = K/d.",
    "body": [
     {
-     "eq": "K = \\tfrac{1}{2}mv^2 = \\tfrac{1}{2}(2.60 \\times 10^{-3})(335)^2 = 146\\;\\mathrm{J}"
+     "eq": "d = 8(0.75\\;\\mathrm{in}) = 6\\;\\mathrm{in} = 0.152\\;\\mathrm{m}"
+    },
+    {
+     "eq": "K = \\tfrac{1}{2}mv^2 =\\tfrac{1}{2}(2.60 \\times 10^{-3})(335)^2 = 146\\;\\mathrm{J}"
     },
     {
      "eq": "-F\\,d = 0 - K \\;\\Rightarrow\\; F = \\frac{K}{d}"
@@ -242,7 +245,7 @@
      "eq": "h - 2R = 0.45 - 0.3 = 0.15\\;\\mathrm{m}"
     },
     {
-     "eq": "v^2 = 2(9.8)(0.15) = 2.94\\;\\mathrm{m^2/s^2}"
+     "eq": "v^2 = 2(9.8)(0.15) = 2.94\\;\\mathrm{m}^2/\\mathrm{s}^2"
     },
     {
      "eq": "v = 1.7\\;\\mathrm{m/s}",
@@ -265,7 +268,7 @@
      "text": "Add the work of every force, with signs."
     },
     {
-     "text": "Normal forces on smooth surfaces do no work."
+     "text": "The normal force from a fixed surface does no work: it is at right angles to the motion."
     }
    ]
   },

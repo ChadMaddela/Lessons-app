@@ -82,8 +82,8 @@ def spec() -> dict:
                T("Gravity's work depends only on the start and end heights.", "c_grav"),
                T("Friction's work grows with every metre of the path.", "c_fric")]),
         slide("k04", "concepts", "Work by a spring", 3,
-              ("the spring force changes as it stretches, so we integrate.", "stretch twice as far: how much more "
-               "work? (Four times.)", "half k x squared."),
+              ("the spring force changes as it stretches, so we integrate.", "stretch twice as far: how much work "
+               "in total? (Four times; the extra is three times.)", "half k x squared."),
               [EQ("F_x = -kx"),
                EQ("W_{spring} = -\\tfrac{1}{2}k\\left(x_B^2 - x_A^2\\right)"),
                T("$x$ is measured from the relaxed length.", "c_spring"),
@@ -100,7 +100,7 @@ def spec() -> dict:
               ("the push and the motion are 35° apart.", "who does the work against the downward part? (The "
                "ground pushes back; no work.)", "F d cos θ."),
               [EQ("W = Fd\\cos\\theta"),
-               EQ(f"W = ({mw['F']})({mw['d']})({mw['cos']})"),
+               EQ(f"W = ({mw['F']})({mw['d']})\\cos {mw['deg']}^\\circ = ({mw['F']})({mw['d']})({mw['cos']})"),
                EQ(f"W = {mw['W']}\\;\\mathrm{{J}}", answer=True)], diagram="d_mower"),
 
         slide("e2a", "example", "Example 2: moving a couch", 2,
@@ -116,8 +116,10 @@ def spec() -> dict:
               [EQ(f"f_k = \\mu_k N = ({cc['mu']})({cc['N']}\\;\\mathrm{{kN}}) = {cc['f']}\\;\\mathrm{{kN}}"),
                EQ(f"(a)\\;\\; W_{{fr}} = -({cc['f']})({cc['a']} + {cc['b']}) = -{cc['W1']}\\;\\mathrm{{kJ}}",
                   answer=True),
-               T(f"The straight way back is $\\sqrt{{{cc['sq']}}} = {cc['back']}$ m."),
-               EQ(f"(b)\\;\\; W = ({cc['f']})({cc['loop']}) = {cc['W2']}\\;\\mathrm{{kJ}}", answer=True)]),
+               T(f"The straight way back is $\\sqrt{{{cc['a']}^2 + {cc['b']}^2}} = {cc['back']}$ m."),
+               EQ("(b)\\;\\; W_{against} = +f_k\\,\\ell"),
+               EQ(f"W_{{against}} = ({cc['f']})({cc['a']} + {cc['b']} + {cc['back']}) = {cc['W2']}\\;\\mathrm{{kJ}}",
+                  answer=True)]),
 
         slide("e3a", "example", "Example 3: stretching a spring", 2,
               ("the book's spring example.", "will the second 6 cm need the same work as the first? (No: more.)",
@@ -172,8 +174,10 @@ def spec() -> dict:
                    claim("c_grav", "Near Earth's surface W_grav = -m g (y_B - y_A), independent of the path."),
                    claim("c_fric", "Kinetic friction does work -f_k times the path length."),
                    claim("c_spring", "A spring does work -(1/2) k (x_B^2 - x_A^2), with x measured from equilibrium.")],
-                  [drawing("d_mower", "fbd", "The push on the mower, 35° below the horizontal; the mower moves to the "
-                           "right.", forces=[["$\\vec{F}$", -float(data(7)["mower"]["deg"]), 1.0, "blue"]],
-                           accel=[0, "$\\vec{d}$"]),
+                  [drawing("d_mower", "fbd", f"The push on the mower (blue), {mw['deg']}° below the horizontal; the "
+                           "mower moves to the right (grey: the displacement).",
+                           forces=[["$\\vec{F}$", -float(data(7)["mower"]["deg"]), 1.0, "blue"],
+                                   ["$\\vec{d}$", 0, 0.75, "grey"]],
+                           axes=["", ""], arc=[-float(data(7)["mower"]["deg"]), 0, f"${mw['deg']}^\\circ$"]),
                    drawing("d_spring", "spring_block", "A stretched spring: x is measured from the relaxed length.",
                            stretch=0.8)])

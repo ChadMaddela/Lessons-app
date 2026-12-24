@@ -104,6 +104,12 @@
     {
      "text": "Useful when the momentum is known.",
      "claim": "c_p"
+    },
+    {
+     "text": "Check: the 80 kg athlete at 10 m/s has $p$ = 800 kg·m/s;"
+    },
+    {
+     "eq": "\\frac{p^2}{2m} = \\frac{800^2}{2(80)} = 4.0\\;\\mathrm{kJ}"
     }
    ]
   },
@@ -238,7 +244,7 @@
      "eq": "v = \\frac{15}{2} = 7.5\\;\\mathrm{m/s}"
     },
     {
-     "eq": "K = \\tfrac{1}{2}(0.624)(7.5)^2 = 17.5\\;\\mathrm{J}",
+     "eq": "K = \\tfrac{1}{2}(0.624)(7.5)^2 = 17.6\\;\\mathrm{J}",
      "answer": true
     }
    ]

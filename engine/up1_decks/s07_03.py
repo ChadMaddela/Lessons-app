@@ -16,7 +16,8 @@ def objects() -> dict:
     a, s, n = data(7)["athlete"], data(7)["asteroid"], data(7)["neutron"]
     va, vn = s["v_kms"] * 1000, n["v_kms"] * 1000
     Ka = 0.5 * a["m"] * a["v"] ** 2
-    return {"am": g(a["m"]), "av": g(a["v"]), "Ka": sf(Ka / 1000, 2), "K": sci(s["K"], 2), "vk": g(s["v_kms"]),
+    p = a["m"] * a["v"]
+    return {"p": g(p), "Kp": sf(p * p / (2 * a["m"]) / 1000, 2), "am": g(a["m"]), "av": g(a["v"]), "Ka": sf(Ka / 1000, 2), "K": sci(s["K"], 2), "vk": g(s["v_kms"]),
             "vm": sci(va, 2), "M": sci(2 * s["K"] / va ** 2, 2), "nm": sci(n["m"], 3), "nvk": g(n["v_kms"]),
             "nv": sci(vn, 2), "Kn": sci(0.5 * n["m"] * vn ** 2, 2)}
 
@@ -61,7 +62,9 @@ def spec() -> dict:
               ("momentum p = mv, so K can be written with p.", "same momentum, which has more K: light or heavy? "
                "(Light.)", "p²/2m."),
               [EQ("p = mv \\;\\Rightarrow\\; K = \\frac{p^2}{2m}"),
-               T("Useful when the momentum is known.", "c_p")]),
+               T("Useful when the momentum is known.", "c_p"),
+               T(f"Check: the {o['am']} kg athlete at {o['av']} m/s has $p$ = {o['p']} kg·m/s;"),
+               EQ(f"\\frac{{p^2}}{{2m}} = \\frac{{{o['p']}^2}}{{2({o['am']})}} = {o['Kp']}\\;\\mathrm{{kJ}}")]),
         slide("k03", "concepts", "It depends on the frame", 3,
               ("speed depends on who measures it, so K does too.", "your K sitting in a moving bus, seen by the "
                "driver? (Zero.)", "measure speed first, then K."),
