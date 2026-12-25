@@ -1,0 +1,358 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 17,
+ "tag": "Section 17.4",
+ "title": "Sound Intensity",
+ "minutes": 28,
+ "outcomes": [
+  "Define the term intensity.",
+  "Explain the concept of sound intensity level.",
+  "Describe how the human ear translates sound."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Sound Intensity",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a whisper and a jet engine: the same kind of wave, carrying very different power.\n• Ask: does sound get quieter as you walk away? Why? (Its power spreads out.)\n• Simply: loudness = power per area."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: intensity, how it falls with distance, and the decibel scale.\n• Ask: why do we need a special scale for loudness? (The range is huge.)\n• Simply: I and β.",
+   "body": [
+    {
+     "text": "Define the intensity of a sound."
+    },
+    {
+     "text": "Find how intensity falls with distance from a source."
+    },
+    {
+     "text": "Find the sound level in decibels."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Intensity",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: intensity is the power falling on each square metre.\n• Ask: a bigger window, same sound outside: more power through it, or more intensity? (More power; same intensity.)\n• Simply: I = P/A.",
+   "body": [
+    {
+     "eq": "I = \\frac{P}{S}\\quad(\\mathrm{W/m^2})"
+    },
+    {
+     "text": "$P$: power of the sound (W); $S$: area it crosses (m²).",
+     "claim": "c_int"
+    },
+    {
+     "text": "Larger pressure swing: larger intensity.",
+     "claim": "c_int"
+    },
+    {
+     "eq": "I = \\frac{(\\Delta p_{\\max})^2}{2\\rho v}"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Spreading from a point",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the same power crosses every sphere around the source, but bigger spheres have more area.\n• Ask: you walk twice as far away; what happens to I? (It drops to a quarter.)\n• Simply: I ∝ 1/r².",
+   "body": [
+    {
+     "eq": "I = \\frac{P}{4\\pi r^2}"
+    },
+    {
+     "text": "Same power on a bigger sphere: less per square metre.",
+     "claim": "c_sphere"
+    },
+    {
+     "eq": "I_2 = I_1\\left(\\frac{r_1}{r_2}\\right)^2"
+    }
+   ],
+   "diagram": "d_sphere"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Sound level in decibels",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the ear hears ratios, not differences: so we use a logarithm.\n• Ask: what is β at the threshold of hearing, I = I₀? (Zero: log of 1.)\n• Simply: β compares I with the faintest sound.",
+   "body": [
+    {
+     "eq": "\\beta = 10\\log_{10}\\frac{I}{I_0}\\quad(\\mathrm{dB})"
+    },
+    {
+     "text": "$I_0 = 1 \\times 10^{-12}$ W/m²: the faintest sound we hear.",
+     "claim": "c_db"
+    },
+    {
+     "text": "Each ×10 in intensity adds 10 dB.",
+     "claim": "c_db"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: from pressure to decibels",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: which do we find first: I or β? (I: β needs it.)\n• Simply: I from Δp, then β.",
+   "body": [
+    {
+     "text": "A sound in air has a pressure amplitude of 0.656 Pa."
+    },
+    {
+     "text": "Air: ρ = 1.29 kg/m³, $v$ = 331 m/s."
+    },
+    {
+     "text": "Find its intensity and its sound level."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: about 87.0 dB: as loud as heavy traffic.\n• Ask: how many times more intense than the faintest sound? (The ratio in the log.)\n• Simply: I = Δp²/(2ρv); β = 10 log(I/I₀).",
+   "body": [
+    {
+     "eq": "I = \\frac{(0.656)^2}{2(1.29)(331)} = 5.04 \\times 10^{-4}\\;\\mathrm{W/m^2}",
+     "answer": true
+    },
+    {
+     "eq": "\\beta = 10\\log_{10}\\frac{5.04 \\times 10^{-4}}{1 \\times 10^{-12}}"
+    },
+    {
+     "eq": "\\beta = 10\\log_{10}(5.04 \\times 10^{8}) = 87.0\\;\\mathrm{dB}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: double the intensity",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's follow-up.\n• Ask: does doubling I double β? (No.)\n• Simply: a ratio becomes a difference.",
+   "body": [
+    {
+     "text": "One sound has 2 times the intensity of another."
+    },
+    {
+     "text": "How many decibels louder is it?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: subtracting logs is the log of the ratio; I₀ cancels.\n• Ask: and ten times the intensity? (10 dB more.)\n• Simply: Δβ = 10 log(I₂/I₁).",
+   "body": [
+    {
+     "eq": "\\beta_2 - \\beta_1 = 10\\log_{10}\\frac{I_2}{I_1}"
+    },
+    {
+     "eq": "\\beta_2 - \\beta_1 = 10\\log_{10}(2.00) = 3.01\\;\\mathrm{dB}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a siren",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise. Treat the siren as a point that sends sound evenly in all directions.\n• Ask: which area do we use? (A sphere of radius d.)\n• Simply: I = P/(4πr²), then β.",
+   "body": [
+    {
+     "text": "A siren gives out 1.0 W of sound evenly in all directions."
+    },
+    {
+     "text": "Find the intensity and the sound level 10.0 m away."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a small power, but very loud up close.\n• Ask: and at twice the distance? (A quarter of I; 6.02 dB less.)\n• Simply: sphere area, then the log.",
+   "body": [
+    {
+     "eq": "I = \\frac{1.0}{4\\pi(10.0)^2} = 7.96 \\times 10^{-4}\\;\\mathrm{W/m^2}",
+     "answer": true
+    },
+    {
+     "eq": "\\beta = 10\\log_{10}\\frac{7.96 \\times 10^{-4}}{1 \\times 10^{-12}} = 89.0\\;\\mathrm{dB}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: standing sound waves in tubes.\n• Ask: what does +10 dB mean? (Ten times the intensity.)\n• Simply: I = P/A; β = 10 log(I/I₀).",
+   "body": [
+    {
+     "text": "$I = P/S$; from a point, $I = P/(4\\pi r^2)$."
+    },
+    {
+     "text": "$I = (\\Delta p_{\\max})^2/(2\\rho v)$."
+    },
+    {
+     "text": "$\\beta = 10\\log_{10}(I/I_0)$ dB."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's; the exercise is ours. The book prints the dB formula without the factor 10 once; its example uses it, and so do we.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_int",
+   "text": "Intensity is power per unit area, I = P/A; for sound, I = (Delta p_max)^2 / (2 rho v).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sphere",
+   "text": "Sound spreading evenly from a point source has I = P / (4 pi r^2), so I2 = I1 (r1/r2)^2.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_db",
+   "text": "The sound intensity level is beta = 10 log10(I / I0) in decibels, with I0 the threshold of hearing.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_sphere",
+   "kind": "concept:point_source",
+   "caption": "The same power crosses both spheres; the bigger one has more area, so less intensity.",
+   "params": {
+    "source": ""
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 17.4, sound intensity",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.04%3A_Sound_Intensity",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

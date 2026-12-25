@@ -1,0 +1,382 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 17,
+ "tag": "Section 17.3",
+ "title": "Speed of Sound",
+ "minutes": 31,
+ "outcomes": [
+  "Explain the relationship between wavelength and frequency of sound.",
+  "Determine the speed of sound in different media.",
+  "Derive the equation for the speed of sound in air.",
+  "Determine the speed of sound in air for a given temperature."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Speed of Sound",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: you see lightning before you hear the thunder: light is fast, sound is slow.\n• Ask: does sound go faster in air or in steel? (Steel.)\n• Simply: the medium sets the speed."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one relation, v = fλ, and what sets v.\n• Ask: if you shout higher, does the sound reach the wall sooner? (No: same speed.)\n• Simply: v depends on the medium.",
+   "body": [
+    {
+     "text": "Relate the speed, frequency and wavelength of sound."
+    },
+    {
+     "text": "Find the speed of sound in a fluid, a solid and a gas."
+    },
+    {
+     "text": "Describe how the speed in air changes with temperature."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Speed, frequency and wavelength",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the source sets f; the medium sets v; the wavelength follows.\n• Ask: two notes in the same room: which has the longer wavelength, the high one or the low one? (The low one.)\n• Simply: v = fλ.",
+   "body": [
+    {
+     "eq": "v = f\\lambda"
+    },
+    {
+     "text": "All sounds in one medium travel at the same speed.",
+     "claim": "c_vfl"
+    },
+    {
+     "text": "So a lower note has a longer wavelength.",
+     "claim": "c_vfl"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "What sets the speed",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same pattern as a string: stiffness over inertia.\n• Ask: steel is dense; why is sound fast in it? (It is far stiffer still.)\n• Simply: v = √(stiffness/density).",
+   "body": [
+    {
+     "text": "In a fluid:",
+     "claim": "c_media"
+    },
+    {
+     "eq": "v = \\sqrt{\\frac{\\beta}{\\rho}}"
+    },
+    {
+     "text": "In a solid rod:",
+     "claim": "c_media"
+    },
+    {
+     "eq": "v = \\sqrt{\\frac{Y}{\\rho}}"
+    },
+    {
+     "text": "β: bulk modulus; $Y$: Young's modulus; ρ: density.",
+     "claim": "c_media"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Speeds in some media",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's table; values in m/s.\n• Ask: why is helium faster than air? (Its molecules are lighter.)\n• Simply: stiffer and lighter: faster.",
+   "body": [
+    {
+     "text": "Air at the freezing point: 331 m/s. Helium: 965 m/s.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Water: 1480 m/s. Steel: 5960 m/s.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Gases are slowest, solids fastest.",
+     "claim": "c_table"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Sound in a gas",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: in a gas the speed depends on temperature: hotter molecules move faster.\n• Ask: is sound faster on a hot day or a cold one? (Hot.)\n• Simply: v grows with √T.",
+   "body": [
+    {
+     "eq": "v = \\sqrt{\\frac{\\gamma R T}{M}}"
+    },
+    {
+     "text": "γ: a property of the gas; $R$: gas constant; $T$ in kelvin; $M$: molar mass (kg/mol).",
+     "claim": "c_gas"
+    },
+    {
+     "text": "For air:",
+     "claim": "c_gas"
+    },
+    {
+     "eq": "v = (331\\;\\mathrm{m/s})\\sqrt{\\frac{T}{273\\;\\mathrm{K}}}"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: room air",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own check that the gas formula and the rule for air agree.\n• Ask: what is 20 °C in kelvin? (Add 273: 293 K.)\n• Simply: T in kelvin.",
+   "body": [
+    {
+     "text": "Air: γ = 1.4, $M$ = 0.02897 kg/mol, $R$ = 8.31 J/(mol·K)."
+    },
+    {
+     "text": "Find the speed of sound at 20 °C both ways."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: both routes give the same speed, to the digits shown.\n• Ask: why kelvin and not °C? (The formula needs absolute temperature.)\n• Simply: two routes, one answer.",
+   "body": [
+    {
+     "eq": "v = \\sqrt{\\frac{(1.4)(8.31)(293)}{0.02897}} = 343\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "v = 331\\sqrt{\\frac{293}{273}} = 343\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: the range of hearing",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: the longest and shortest wavelengths we hear.\n• Ask: which wavelength is longer: 20 Hz or 20000 Hz? (The 20 Hz one.)\n• Simply: speed first, then λ = v/f.",
+   "body": [
+    {
+     "text": "The air is at 30.0 °C."
+    },
+    {
+     "text": "Find the speed of sound, and the wavelengths of 20 Hz and 20000 Hz sounds."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: from the height of a building to the width of a fingernail.\n• Ask: why can a small speaker not make deep bass well? (The wavelength is far bigger than the speaker.)\n• Simply: λ = v/f.",
+   "body": [
+    {
+     "eq": "v = 331\\sqrt{\\frac{303}{273}} = 348.7\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "\\lambda = \\frac{348.7}{20} = 17.4\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "\\lambda = \\frac{348.7}{20000} = 1.74\\;\\mathrm{cm}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: how far is the storm?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise. Light arrives almost at once; only the sound takes time.\n• Ask: if the delay doubles, what happens to the distance? (It doubles.)\n• Simply: d = vt.",
+   "body": [
+    {
+     "text": "You hear thunder 3.00 s after the flash."
+    },
+    {
+     "text": "The air is at 20 °C. How far away is the lightning?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a handy rule: about a kilometre every few seconds.\n• Ask: would the answer change in winter? (Slightly: sound is slower in cold air.)\n• Simply: d = vt.",
+   "body": [
+    {
+     "eq": "d = vt = (343)(3.00) = 1030\\;\\mathrm{m} = 1.03\\;\\mathrm{km}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: how loud a sound is.\n• Ask: does a higher note travel faster? (No.)\n• Simply: v = fλ; the medium sets v.",
+   "body": [
+    {
+     "text": "$v = f\\lambda$; the medium sets $v$."
+    },
+    {
+     "text": "Fluid: $\\sqrt{\\beta/\\rho}$; solid: $\\sqrt{Y/\\rho}$; gas: $\\sqrt{\\gamma RT/M}$."
+    },
+    {
+     "text": "Air: $v = 331\\sqrt{T/273}$ m/s, $T$ in kelvin."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 2 and the table are the book's; example 1 and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_vfl",
+   "text": "The speed of sound is v = f lambda; in a given medium all frequencies travel at the same speed.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_media",
+   "text": "In a fluid v = sqrt(beta / rho); in a solid rod v = sqrt(Y / rho).",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_table",
+   "text": "The book's table lists the speed of sound in air, helium, water and steel.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_gas",
+   "text": "In an ideal gas v = sqrt(gamma R T / M); for air v = 331 sqrt(T / 273 K) m/s.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 17.3, speed of sound",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.03%3A_Speed_of_Sound",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

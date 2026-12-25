@@ -1,0 +1,332 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 17,
+ "tag": "Section 17.9",
+ "title": "Shock Waves",
+ "minutes": 24,
+ "outcomes": [
+  "Explain the mechanism behind sonic booms.",
+  "Describe the difference between sonic booms and shock waves.",
+  "Describe a bow wake."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Shock Waves",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a fast jet passes overhead in silence, then a sudden boom.\n• Ask: is the boom heard only when the jet breaks the sound barrier? (No: all the time it flies that fast.)\n• Simply: faster than sound = a shock cone."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one picture, one angle formula.\n• Ask: can a source outrun its own sound? (Yes.)\n• Simply: M = v_s/v.",
+   "body": [
+    {
+     "text": "Explain the Mach number and the shock wave of a fast source."
+    },
+    {
+     "text": "Find the angle of the shock cone."
+    },
+    {
+     "text": "Describe the sonic boom."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Faster than sound",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: each circle is a crest sent out earlier; the source is now ahead of all of them.\n• Ask: where do the circles pile up? (Along a cone behind the source.)\n• Simply: crests pile up on a cone.",
+   "body": [
+    {
+     "text": "The source moves faster than its own crests.",
+     "claim": "c_shock"
+    },
+    {
+     "text": "The crests pile up on a cone: a shock wave.",
+     "claim": "c_shock"
+    },
+    {
+     "text": "Mach number:",
+     "claim": "c_mach"
+    },
+    {
+     "eq": "M = \\frac{v_s}{v}"
+    }
+   ],
+   "diagram": "d_cone"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The cone angle",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: in time t the sound goes vt, the source goes v_s t; these make a right triangle.\n• Ask: a faster source: wider or narrower cone? (Narrower.)\n• Simply: sin θ = v/v_s = 1/M.",
+   "body": [
+    {
+     "eq": "\\sin\\theta = \\frac{v}{v_s} = \\frac{1}{M}"
+    },
+    {
+     "text": "θ: the half-angle of the cone.",
+     "claim": "c_mach"
+    },
+    {
+     "text": "Larger $M$: narrower cone.",
+     "claim": "c_mach"
+    }
+   ],
+   "diagram": "d_cone"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The sonic boom",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the cone drags along the ground behind the plane; everyone it sweeps past hears a boom.\n• Ask: do the pilots hear the boom? (No: the cone trails behind them.)\n• Simply: the cone sweeps the ground.",
+   "body": [
+    {
+     "text": "The cone moves with the source and sweeps over the ground.",
+     "claim": "c_boom"
+    },
+    {
+     "text": "Each listener hears one boom as it passes.",
+     "claim": "c_boom"
+    },
+    {
+     "text": "Boats make the same pattern on water: a bow wake.",
+     "claim": "c_boom"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: a fast spy plane",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: what does Mach 2.85 mean? (2.85 times the speed of sound.)\n• Simply: θ from M.",
+   "body": [
+    {
+     "text": "A plane flies at 3529.60 km/h, which is Mach 2.85."
+    },
+    {
+     "text": "(a) Find the speed of sound where it flies."
+    },
+    {
+     "text": "(b) Find the half-angle of its shock cone."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: divide km/h by 3.6 to get m/s.\n• Ask: is this sound speed lower than at the ground? (A little: the air up high is cold.)\n• Simply: v = v_s/M; θ = sin⁻¹(1/M).",
+   "body": [
+    {
+     "eq": "v_s = \\frac{3529.60}{3.6} = 980.4\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "v = \\frac{v_s}{M} = \\frac{980.4}{2.85} = 344\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "\\theta = \\sin^{-1}\\frac{1}{2.85} = 20.5^\\circ",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: when is the boom?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise. Draw the cone touching you, with the jet ahead of you.\n• Ask: is the jet overhead when you hear the boom? (No: it is already past.)\n• Simply: x = h/tan θ, t = x/v_s.",
+   "body": [
+    {
+     "text": "A jet at Mach 2.00 flies level 10 km up, straight over you. Use $v$ = 343 m/s."
+    },
+    {
+     "text": "How far past you is it when you hear the boom, and how long after it was overhead?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the cone's edge meets the ground behind the jet.\n• Ask: would a faster jet be farther past? (Yes: a narrower cone.)\n• Simply: θ, then x, then t.",
+   "body": [
+    {
+     "eq": "\\theta = \\sin^{-1}\\frac{1}{2.00} = 30.0^\\circ, \\quad v_s = Mv = (2.00)(343) = 686\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "x = \\frac{h}{\\tan\\theta} = \\frac{10000}{0.577} = 17300\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "t = \\frac{x}{v_s} = \\frac{17300}{686} = 25.2\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: this ends sound and waves.\n• Ask: what is the cone angle at Mach 1? (90°: a flat wall.)\n• Simply: sin θ = 1/M.",
+   "body": [
+    {
+     "text": "Faster than sound: the crests pile up on a cone."
+    },
+    {
+     "text": "$M = v_s/v$; $\\sin\\theta = 1/M$."
+    },
+    {
+     "text": "The cone sweeps the ground: a sonic boom."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's; the exercise is ours. The book's angle formula has a typo (w for v).\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_shock",
+   "text": "When a source moves faster than the wave speed, the wave crests pile up into a cone-shaped shock wave.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mach",
+   "text": "The Mach number is M = v_s / v, and the half-angle of the shock cone satisfies sin(theta) = v / v_s = 1/M.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_boom",
+   "text": "A sonic boom is heard as the shock cone sweeps past the listener; a bow wake is the same effect on water.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_cone",
+   "kind": "concept:doppler",
+   "caption": "A source faster than sound: the crests pile up on a cone of half-angle θ.",
+   "params": {
+    "ratio": 2.85
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 17.9, shock waves",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.09%3A_Shock_Waves",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

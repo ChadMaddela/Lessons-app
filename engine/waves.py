@@ -221,7 +221,7 @@ def two_speakers(box: d.Box, stem: Path, out: float = 6.0, y1: float = 2.0, y2: 
     """Two loudspeakers on a vertical line, a listener `out` to the right, `y1` below speaker 1 and `y2` above
     speaker 2 (drawn to scale). The paths r1 and r2 are drawn; dims = [out label, y1 label, y2 label]."""
     w, h = box.width, box.height
-    k = min((w - 1.8) / out, (h - 1.0) / (y1 + y2))
+    k = min((w - 2.6) / out, (h - 1.0) / (y1 + y2))
     cv = Canvas(w, h, origin=(0.8, 0.5))
     s1, s2 = (0, (y1 + y2) * k), (0, 0)
     p = (out * k, y2 * k)

@@ -1,0 +1,321 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 1",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 17,
+ "tag": "Section 17.8",
+ "title": "The Doppler Effect",
+ "minutes": 23,
+ "outcomes": [
+  "Explain the change in observed frequency as a moving source of sound approaches or departs from a stationary observer.",
+  "Explain the change in observed frequency as an observer moves toward or away from a stationary source of sound."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "The Doppler Effect",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: an ambulance passes: its siren drops in pitch the moment it goes by.\n• Ask: does the siren itself change its note? (No: only what you hear.)\n• Simply: motion changes the heard pitch."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: why the pitch shifts, and one formula for every case.\n• Ask: toward you: higher or lower? (Higher.)\n• Simply: toward = higher, away = lower.",
+   "body": [
+    {
+     "text": "Explain why a moving source or listener changes the heard frequency."
+    },
+    {
+     "text": "Find the observed frequency for a moving source and a moving observer."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "A moving source",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: each crest starts from where the source was when it sent it; the source chases its own crests.\n• Ask: in front of the source, are crests closer or farther apart? (Closer.)\n• Simply: bunched ahead, spread behind.",
+   "body": [
+    {
+     "text": "Crests bunch up ahead of a moving source: shorter λ, higher $f$.",
+     "claim": "c_source"
+    },
+    {
+     "text": "Behind it they spread out: longer λ, lower $f$.",
+     "claim": "c_source"
+    },
+    {
+     "text": "The sound still moves at $v$ through the air.",
+     "claim": "c_source"
+    }
+   ],
+   "diagram": "d_dop"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "A moving observer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a listener moving toward the source meets the crests more often.\n• Ask: running away from a speaker: do you meet crests more or less often? (Less.)\n• Simply: meet crests faster = higher f.",
+   "body": [
+    {
+     "text": "Toward the source: crests arrive more often, higher $f$.",
+     "claim": "c_observer"
+    },
+    {
+     "text": "Away from it: less often, lower $f$.",
+     "claim": "c_observer"
+    },
+    {
+     "text": "Here λ is unchanged; only the rate of meeting crests changes.",
+     "claim": "c_observer"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "One formula",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: pick each sign so that moving toward each other raises the frequency.\n• Ask: source moving toward you: which sign in the bottom? (Minus: a smaller bottom, a bigger f.)\n• Simply: toward: top +, bottom −.",
+   "body": [
+    {
+     "eq": "f_o = f_s\\,\\frac{v \\pm v_o}{v \\mp v_s}"
+    },
+    {
+     "text": "$v$: speed of sound; $v_o$: observer; $v_s$: source.",
+     "claim": "c_formula"
+    },
+    {
+     "text": "Top sign: moving toward each other. Bottom sign: moving apart.",
+     "claim": "c_formula"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: a train horn",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: who hears the horn's own frequency? (The engineer, who moves with it.)\n• Simply: source moves, observer at rest.",
+   "body": [
+    {
+     "text": "A train sounds a 150 Hz horn while moving at 35.0 m/s."
+    },
+    {
+     "text": "Sound travels at 340 m/s."
+    },
+    {
+     "text": "What does a listener at rest hear as the train comes, and as it goes?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a rise of 17.2 Hz and a drop of 14.0 Hz: not symmetric. The book rounds the rise a little.\n• Ask: what does the engineer hear? (The horn's own frequency.)\n• Simply: minus coming, plus going.",
+   "body": [
+    {
+     "eq": "f_{\\mathrm{in}} = 150\\,\\frac{340}{340 - 35.0} = 167\\;\\mathrm{Hz}",
+     "answer": true
+    },
+    {
+     "eq": "f_{\\mathrm{out}} = 150\\,\\frac{340}{340 + 35.0} = 136\\;\\mathrm{Hz}",
+     "answer": true
+    },
+    {
+     "text": "The engineer, riding with the horn, hears 150 Hz.",
+     "claim": "c_formula"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: driving to the siren",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise: now the observer moves and the source is still.\n• Ask: which sign on top? (Plus: moving toward.)\n• Simply: v_s = 0.",
+   "body": [
+    {
+     "text": "A siren at rest sounds at 800 Hz."
+    },
+    {
+     "text": "You drive toward it at 30.0 m/s; sound travels at 343 m/s."
+    },
+    {
+     "text": "What frequency do you hear?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the bottom is just v, since the source is still.\n• Ask: and after you pass it? (v − v_o on top: lower.)\n• Simply: f = f_s(v + v_o)/v.",
+   "body": [
+    {
+     "eq": "f_o = 800\\,\\frac{343 + 30.0}{343} = 870\\;\\mathrm{Hz}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: sources faster than sound.\n• Ask: both still: any shift? (No.)\n• Simply: toward = higher.",
+   "body": [
+    {
+     "text": "Toward each other: higher $f$. Apart: lower $f$."
+    },
+    {
+     "text": "$f_o = f_s(v \\pm v_o)/(v \\mp v_s)$; top signs for toward."
+    },
+    {
+     "text": "A moving source changes λ; a moving observer changes the rate of meeting crests."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's; the exercise is ours. The book rounds the rise to a slightly smaller value; we give 17.2 Hz.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_source",
+   "text": "A source moving through the medium bunches its wave crests ahead of it and spreads them behind, so observers ahead hear a higher frequency.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_observer",
+   "text": "An observer moving toward a source meets crests more often and hears a higher frequency; moving away, a lower one.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_formula",
+   "text": "The observed frequency is f_o = f_s (v +- v_o)/(v -+ v_s), with the top signs for motion toward each other.",
+   "sources": [
+    "up1_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_dop",
+   "kind": "concept:doppler",
+   "caption": "Crests from a source moving right: bunched ahead, spread behind.",
+   "params": {
+    "ratio": 0.5
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up1",
+   "kind": "book",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1",
+   "publisher": "OpenStax (via LibreTexts)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up1_section",
+   "kind": "web",
+   "authors": [
+    {
+     "family": "Ling",
+     "given": "S. J."
+    },
+    {
+     "family": "Sanny",
+     "given": "J."
+    },
+    {
+     "family": "Moebs",
+     "given": "W."
+    }
+   ],
+   "year": 2016,
+   "title": "University physics: Volume 1, section 17.8, the Doppler effect",
+   "publisher": "OpenStax (via LibreTexts, CC BY 4.0)",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/17%3A_Sound/17.08%3A_The_Doppler_Effect",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

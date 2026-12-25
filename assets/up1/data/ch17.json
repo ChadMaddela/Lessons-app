@@ -1,13 +1,75 @@
 {
   "source": "University Physics Vol. 1, chapter 17 (LibreTexts copy, CC BY 4.0): worked examples and exercises of 17.2-17.9. Known misprints and errors: 17.3 a firework exercise says 'several milliseconds' (seconds are meant). 17.4 prints the level as beta(dB) = log10(I/I0) without the factor 10 (its example uses 10 log10). 17.5 two-speaker example rounds r1, r2 to 6.32 m and 6.71 m before subtracting and gets 439.74 Hz; unrounded it is 447 Hz. 17.7 tuning-fork example has a 256 Hz beat, far above the rate the ear hears as beats; its figure calls amplitude 2A 'double intensity' (intensity is four times). 17.8 rounds the approaching shift to 17.0 Hz (17.2 Hz). 17.9 prints sin(theta) = v / w_s for v / v_s. Exercise answers the book does not print are computed here; values under 'own' are our assumed examples.",
-  "air": {"v0": 331, "T0": 273, "gamma": 1.40, "M": 0.02897, "R": 8.31, "T_room_C": 20},
-  "speeds": {"air": 331, "helium": 965, "water": 1480, "steel": 5960},
-  "wavelengths": {"f_lo": 20, "f_hi": 20000, "T_C": 30.0},
-  "level": {"dp": 0.656, "rho": 1.29, "v": 331, "I0": 1e-12, "ratio": 2.00},
-  "speakers": {"d_out": 6.00, "y1": 2.00, "y2": 3.00, "v": 343.00, "book_f": 439.74},
-  "pipe": {"f1": 128, "T_C": 22.0, "T_K": 295, "overtone": 4},
-  "forks": {"f1": 256, "f2": 512},
-  "doppler": {"fs": 150, "vs": 35.0, "v": 340, "book_up": 167, "book_down": 136},
-  "sr71": {"kmh": 3529.60, "mach": 2.85},
-  "own": {"tune_f1": 440, "tune_f2": 444, "flute_L": 0.60, "flute_v": 343, "siren_d": 10.0, "siren_P": 1.0, "mach_v": 343, "boom_h": 10000}
+  "air": {
+    "v0": 331,
+    "T0": 273,
+    "gamma": 1.4,
+    "M": 0.02897,
+    "R": 8.31,
+    "T_room_C": 20
+  },
+  "speeds": {
+    "air": 331,
+    "helium": 965,
+    "water": 1480,
+    "steel": 5960
+  },
+  "wavelengths": {
+    "f_lo": 20,
+    "f_hi": 20000,
+    "T_C": 30.0
+  },
+  "level": {
+    "dp": 0.656,
+    "rho": 1.29,
+    "v": 331,
+    "I0": 1e-12,
+    "ratio": 2.0
+  },
+  "speakers": {
+    "d_out": 6.0,
+    "y1": 2.0,
+    "y2": 3.0,
+    "v": 343.0,
+    "book_f": 439.74
+  },
+  "pipe": {
+    "f1": 128,
+    "T_C": 22.0,
+    "T_K": 295,
+    "overtone": 4
+  },
+  "forks": {
+    "f1": 256,
+    "f2": 512
+  },
+  "doppler": {
+    "fs": 150,
+    "vs": 35.0,
+    "v": 340,
+    "book_up": 167,
+    "book_down": 136
+  },
+  "sr71": {
+    "kmh": 3529.6,
+    "mach": 2.85
+  },
+  "own": {
+    "tune_f1": 440,
+    "tune_f2": 444,
+    "flute_L": 0.6,
+    "flute_v": 343,
+    "siren_d": 10.0,
+    "siren_P": 1.0,
+    "mach_v": 343,
+    "boom_h": 10000,
+    "wave_f": 500,
+    "wave_v": 343,
+    "wave_k": 18.3,
+    "wave_w": 6280,
+    "thunder_t": 3.0,
+    "amb_fs": 800,
+    "amb_vo": 30.0,
+    "jet_mach": 2.0
+  }
 }
