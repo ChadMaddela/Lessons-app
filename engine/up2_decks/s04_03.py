@@ -16,7 +16,7 @@ def mower() -> dict:
     m = data(4)["mower"]
     w = m["P_kW"] * 1000 * m["t_s"]
     return {"e": sf(m["e"], 2), "pc": g(100 * m["e"]), "P": sci(m["P_kW"] * 1000, 3), "t": g(m["t_s"]),
-            "W": sci(w, 3), "Wk": g(w / 1000), "inv": g(1 / m["e"]), "Qc": sci(w * (1 / m["e"] - 1), 3),
+            "W": sci(w, 3), "Wk": g(w / 1000), "inv": g(1 / m["e"]), "Qh": sci(w / m["e"], 3), "Qc": sci(w * (1 / m["e"] - 1), 3),
             "Qck": g(w * (1 / m["e"] - 1) / 1000)}
 
 
@@ -68,6 +68,7 @@ def spec() -> dict:
               ("Q_h = W/e, then Q_c = Q_h − W, which is W(1/e − 1).", "where does all that heat go? (Into the air "
                "around the mower.)", f"e = {mo['e']}: Q_c is {g(1 / data(4)['mower']['e'] - 1)} times W."),
               [EQ(f"W = Pt = ({mo['P']})({mo['t']}) = {mo['W']}\\;\\mathrm{{J}}", answer=True),
+               EQ(f"Q_h = \\frac{{W}}{{e}} = \\frac{{{mo['W']}}}{{{mo['e']}}} = {mo['Qh']}\\;\\mathrm{{J}}"),
                EQ("Q_c = Q_h - W = W\\left(\\frac{1}{e} - 1\\right)"),
                EQ(f"Q_c = ({mo['W']})({mo['inv']} - 1) = {mo['Qc']}\\;\\mathrm{{J}}", answer=True)]),
 

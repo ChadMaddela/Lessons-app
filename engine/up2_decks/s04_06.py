@@ -15,9 +15,9 @@ TITLE = "The Carnot Cycle"
 def cycle() -> dict:
     """A Carnot cycle on a pV diagram (arbitrary units, nR = 1, monatomic gamma = 5/3): isotherm at T_h = 1 from
     V = 1 to 2, adiabat to T_c = 0.6, isotherm back, adiabat up. Shape only; nothing on it is a printed value."""
-    th, tc, gm1 = 1.0, 0.6, 2 / 3
+    th, tc, gm1 = 1.0, 0.5, 2 / 3
     k = (th / tc) ** (1 / gm1)
-    vm, vn = 1.0, 2.0
+    vm, vn = 1.0, 2.5
     vo, vp = vn * k, vm * k
 
     def iso(t, a, b):
@@ -31,10 +31,10 @@ def cycle() -> dict:
     c1, c2, c3, c4 = iso(th, vm, vn), adi(th, vn, vo), iso(tc, vo, vp), adi(tc, vp, vm)
     mid = lambda cu: [cu[0][13], cu[1][13], cu[0][17], cu[1][17]]
     return {"curves": [["", *c1, "red"], ["", *c2, "grey"], ["", *c3, "blue"], ["", *c4, "grey"]],
-            "points": [[vm, th / vm, "1", "ink", "right"], [vn, th / vn, "2", "ink", "left"],
-                       [vo, tc / vo, "3", "ink", "left"], [vp, tc / vp, "4", "ink", "left"]],
+            "points": [[vm, th / vm, "1", "ink", "left"], [vn, th / vn, "2", "ink", "left"],
+                       [vo, tc / vo, "3", "ink", "left"], [vp, tc / vp, "", "ink"]],
             "arrows": [[*mid(c1), "red"], [*mid(c2), "grey"], [*mid(c3), "blue"], [*mid(c4), "grey"]],
-            "texts": [[1.5, th / 1.5 + 0.06, "$T_h$", "red", "left"], [(vo + vp) / 2, tc / ((vo + vp) / 2) - 0.12,
+            "texts": [[vp - 0.35, tc / vp - 0.12, "4", "ink"], [1.5, th / 1.5 + 0.06, "$T_h$", "red", "left"], [(vo + vp) / 2, tc / ((vo + vp) / 2) - 0.05,
                                                                         "$T_c$", "blue", "left"]]}
 
 
@@ -130,10 +130,11 @@ def spec() -> dict:
               [T(f"A Carnot heat pump keeps a house at {hp['ThC']} °C when it is {hp['TcC']} °C outside."),
                T(f"How much work is needed to deliver {hp['Qh']} kJ of heat?")], diagram="d_pump"),
         slide("e2b", "example", "Example 2: solution", 3,
-              (f"the book rounds this to {hp['book']} kJ.", f"what is K_P here? ({hp['K']}.)", "W = Q_h/K_P."),
+              (f"the book rounds this to {hp['book']} kJ.", "is K_P big or small here? (Big: small ΔT.)", "W = Q_h/K_P."),
               [EQ(f"T_h = {hp['Th']}\\;\\mathrm{{K}},\\quad T_c = {hp['Tc']}\\;\\mathrm{{K}}"),
-               EQ(f"W = \\frac{{Q_h}}{{K_P}} = Q_h\\,\\frac{{T_h - T_c}}{{T_h}} = ({hp['Qh']})\\frac{{{hp['dT']}}}"
-                  f"{{{hp['Th']}}} = {hp['W']}\\;\\mathrm{{kJ}}", answer=True)]),
+               EQ(f"W = \\frac{{Q_h}}{{K_P}} = Q_h\\,\\frac{{T_h - T_c}}{{T_h}} = ({hp['Qh']})\\frac{{{hp['dT']}\\;\\mathrm{{K}}}}"
+                  f"{{{hp['Th']}\\;\\mathrm{{K}}}} = {hp['W']}\\;\\mathrm{{kJ}}", answer=True),
+               T(f"The book rounds this to {hp['book']} kJ.")]),
         slide("e3a", "example", "Example 3: engine between two temperatures", 2,
               ("the book's in-text exercise.", "high or low efficiency? (Guess.)", "kelvins, then e."),
               [T(f"A Carnot engine works between {en['ThC']} °C and {en['TcC']} °C and does {en['W']} J of work per "

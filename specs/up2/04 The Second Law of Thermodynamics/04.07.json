@@ -78,7 +78,7 @@
      "claim": "c_def"
     },
     {
-     "text": "Heat in: $\\Delta S > 0$. Heat out: $\\Delta S < 0$.",
+     "text": "Here $Q$ has a sign: + for heat in, − for heat out (engines used sizes).",
      "claim": "c_def"
     }
    ]
@@ -133,7 +133,7 @@
    "notes": "• Discuss: this is the most general form of the second law.\n• Ask: the ice in your drink melts: does the universe's entropy go up? (Yes.)\n• Simply: ΔS of the universe ≥ 0.",
    "body": [
     {
-     "text": "The entropy of a closed system and of the universe never decreases.",
+     "text": "The entropy of an isolated system, and of the universe, never decreases.",
      "claim": "c_law"
     },
     {
@@ -170,11 +170,14 @@
    "notes": "• Discuss: the book gets 61.5 J/K because it rounds Q first.\n• Ask: what if the water froze again? (Same size, negative.)\n• Simply: kelvins in Q/T.",
    "body": [
     {
-     "eq": "Q = mL_f = (50)(335) = 1.68 \\times 10^{4}\\;\\mathrm{J}"
+     "eq": "Q = mL_f = (50)(335) = 1.675 \\times 10^{4}\\;\\mathrm{J}"
     },
     {
-     "eq": "\\Delta S = \\frac{Q}{T} = \\frac{1.68 \\times 10^{4}}{273} = 61.4\\;\\mathrm{J/K}",
+     "eq": "\\Delta S = \\frac{Q}{T} = \\frac{1.675 \\times 10^{4}}{273} = 61.4\\;\\mathrm{J/K}",
      "answer": true
+    },
+    {
+     "text": "The book gets 61.5 J/K: it rounds $Q$ to 3 figures first."
     }
    ]
   },
@@ -236,14 +239,14 @@
    "title": "Your turn: answer",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: heat out means Q is negative.\n• Ask: which is bigger in size? (b.)\n• Simply: sign of Q = sign of ΔS.",
+   "notes": "• Discuss: heat out means Q is negative.\n• Ask: which is bigger in size? (a.)\n• Simply: sign of Q = sign of ΔS.",
    "body": [
     {
-     "eq": "\\Delta S_a = \\frac{10}{300} = 0.0333\\;\\mathrm{J/K}",
+     "eq": "\\Delta S_a = \\frac{10\\;\\mathrm{J}}{300\\;\\mathrm{K}} = 0.0333\\;\\mathrm{J/K}",
      "answer": true
     },
     {
-     "eq": "\\Delta S_b = \\frac{-5.0}{200} = -0.025\\;\\mathrm{J/K}",
+     "eq": "\\Delta S_b = \\frac{-5.0\\;\\mathrm{J}}{200\\;\\mathrm{K}} = -0.025\\;\\mathrm{J/K}",
      "answer": true
     }
    ]
@@ -303,7 +306,7 @@
   },
   {
    "id": "c_law",
-   "text": "The entropy of a closed system and of the universe never decreases; it stays constant only for reversible processes.",
+   "text": "The entropy of an isolated system and of the universe never decreases; it stays constant only for reversible processes.",
    "sources": [
     "up2_section"
    ],

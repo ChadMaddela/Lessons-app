@@ -171,7 +171,7 @@
    "notes": "• Discuss: our own exercise.\n• Ask: where does Q_c come from? (The cold outdoors.)\n• Simply: K_P = Q_h/W.",
    "body": [
     {
-     "text": "Each cycle, a heat pump delivers 1200 J to a house using 400 J of work."
+     "text": "Each cycle, a heat pump delivers 1200 J to a house using 300 J of work."
     },
     {
      "text": "Find $K_P$ and the heat taken from outside."
@@ -188,11 +188,11 @@
    "notes": "• Discuss: most of the heat comes from outside for free; you pay only for W.\n• Ask: why is this better than an electric heater? (A heater gives only W as heat.)\n• Simply: Q_c = Q_h − W.",
    "body": [
     {
-     "eq": "K_P = \\frac{Q_h}{W} = \\frac{1200}{400} = 3.00",
+     "eq": "K_P = \\frac{Q_h}{W} = \\frac{1200}{300} = 4.00",
      "answer": true
     },
     {
-     "eq": "Q_c = Q_h - W = 1200 - 400 = 800\\;\\mathrm{J}",
+     "eq": "Q_c = Q_h - W = 1200 - 300 = 900\\;\\mathrm{J}",
      "answer": true
     }
    ]

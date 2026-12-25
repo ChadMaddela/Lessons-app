@@ -19,7 +19,7 @@ def melt() -> dict:
     """The book's example: ice melting at 0 C; Delta S = m L_f / T."""
     m = data(4)["melt"]
     q = m["m_g"] * m["Lf"]
-    return {"m": g(m["m_g"]), "Lf": g(m["Lf"]), "T": g(m["T"]), "Q": sci(q, 3), "dS": sf(q / m["T"], 3),
+    return {"m": g(m["m_g"]), "Lf": g(m["Lf"]), "T": g(m["T"]), "Q": sci(q, 4), "dS": sf(q / m["T"], 3),
             "book": g(m["book"])}
 
 
@@ -56,7 +56,7 @@ def spec() -> dict:
                "lower T: bigger or smaller ΔS? (Bigger.)", "ΔS = Q/T."),
               [EQ("\\Delta S = \\frac{Q}{T}"),
                T("Reversible heat flow at constant $T$ (in kelvins). Unit: J/K.", "c_def"),
-               T("Heat in: $\\Delta S > 0$. Heat out: $\\Delta S < 0$.", "c_def")]),
+               T("Here $Q$ has a sign: + for heat in, − for heat out (engines used sizes).", "c_def")]),
         slide("k02", "concepts", "When T changes", 3,
               ("add up small pieces dQ/T along a reversible path.", "what is dQ for heating a mass m? (mc dT.)",
                "integrate dQ/T."),
@@ -73,7 +73,7 @@ def spec() -> dict:
         slide("k04", "concepts", "The second law: entropy", 3,
               ("this is the most general form of the second law.", "the ice in your drink melts: does the universe's "
                "entropy go up? (Yes.)", "ΔS of the universe ≥ 0."),
-              [T("The entropy of a closed system and of the universe never decreases.", "c_law"),
+              [T("The entropy of an isolated system, and of the universe, never decreases.", "c_law"),
                EQ("\\Delta S_{\\mathrm{universe}} \\geq 0"),
                T("Equal to zero only for reversible processes.", "c_law")]),
 
@@ -86,7 +86,8 @@ def spec() -> dict:
                "(Same size, negative.)", "kelvins in Q/T."),
               [EQ(f"Q = mL_f = ({me['m']})({me['Lf']}) = {me['Q']}\\;\\mathrm{{J}}"),
                EQ(f"\\Delta S = \\frac{{Q}}{{T}} = \\frac{{{me['Q']}}}{{{me['T']}}} = {me['dS']}\\;\\mathrm{{J/K}}",
-                  answer=True)]),
+                  answer=True),
+               T(f"The book gets {me['book']} J/K: it rounds $Q$ to 3 figures first.")]),
         slide("e2a", "example", "Example 2: heating water", 2,
               ("our own example; the temperature changes, so use the integral.", "bigger or smaller than Q/T₁? "
                "(Smaller.)", "mc ln(T₂/T₁)."),
@@ -103,9 +104,9 @@ def spec() -> dict:
                T(f"(b) {sm['Q2'].lstrip('-')} J of heat flows out of a system at {sm['T2']} K."),
                T("Find $\\Delta S$ in each case (reversible, constant $T$).")]),
         slide("y02", "example", "Your turn: answer", 2,
-              ("heat out means Q is negative.", "which is bigger in size? (b.)", "sign of Q = sign of ΔS."),
-              [EQ(f"\\Delta S_a = \\frac{{{sm['Q1']}}}{{{sm['T1']}}} = {sm['S1']}\\;\\mathrm{{J/K}}", answer=True),
-               EQ(f"\\Delta S_b = \\frac{{{sm['Q2']}}}{{{sm['T2']}}} = {sm['S2']}\\;\\mathrm{{J/K}}", answer=True)]),
+              ("heat out means Q is negative.", "which is bigger in size? (a.)", "sign of Q = sign of ΔS."),
+              [EQ(f"\\Delta S_a = \\frac{{{sm['Q1']}\\;\\mathrm{{J}}}}{{{sm['T1']}\\;\\mathrm{{K}}}} = {sm['S1']}\\;\\mathrm{{J/K}}", answer=True),
+               EQ(f"\\Delta S_b = \\frac{{{sm['Q2']}\\;\\mathrm{{J}}}}{{{sm['T2']}\\;\\mathrm{{K}}}} = {sm['S2']}\\;\\mathrm{{J/K}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: what entropy means for molecules.", "what does the second law say about S? (It never decreases "
@@ -128,6 +129,6 @@ def spec() -> dict:
                                   "gives m c ln(T2/T1)."),
                    claim("c_state", "The integral of dQ/T around a reversible cycle is zero, so entropy is a state "
                                     "function."),
-                   claim("c_law", "The entropy of a closed system and of the universe never decreases; it stays "
+                   claim("c_law", "The entropy of an isolated system and of the universe never decreases; it stays "
                                   "constant only for reversible processes.")],
                   [])

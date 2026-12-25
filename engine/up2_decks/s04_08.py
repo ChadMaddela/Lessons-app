@@ -23,9 +23,9 @@ def universe() -> dict:
     q = melt + mc * (u["TB"] - u["TA"])
     s_res = -q / u["TB"]
     return {"m": g(u["m_g"]), "Lf": g(u["Lf"]), "c": sf(u["c"], 3), "TA": g(u["TA"]), "TB": g(u["TB"]),
-            "TAC": g(u["TA"] - data(4)["const"]["K_add"]), "TBC": g(u["TB"] - data(4)["const"]["K_add"]), "melt": sci(melt, 3), "mc": sf(mc, 4),
+            "TAC": g(u["TA"] - data(4)["const"]["K_add"]), "TBC": g(u["TB"] - data(4)["const"]["K_add"]), "melt": sci(melt, 4), "mc": sf(mc, 4),
             "s1": sf(melt / u["TA"], 3), "s2": sf(mc * math.log(u["TB"] / u["TA"]), 3), "sice": sf(s_ice, 3),
-            "Q": sci(q, 3), "sres": sf(s_res, 3), "suni": sf(round(s_ice, 6) + round(s_res, 6), 2),
+            "Q": sci(q, 4), "sres": sf(s_res, 3), "suni": sf(round(s_ice, 6) + round(s_res, 6), 2),
             "b1": g(u["book_ice"]), "b2": g(u["book_res"]), "b3": g(u["book_uni"])}
 
 
@@ -84,8 +84,8 @@ def spec() -> dict:
                T("As $T \\to 0$, entropy changes go to zero.", "c_third")]),
 
         slide("e1a", "example", "Example 1: ice in a warm room", 2,
-              ("the book's example. The ice melts, then the water warms to the room's temperature.", "which gains "
-               "more entropy, the ice or the room? (The ice.)", "two steps for the ice."),
+              ("the book's example. The ice melts, then the water warms to the room's temperature.", "whose entropy "
+               "changes more in size, the ice or the room? (The ice.)", "two steps for the ice."),
               [T(f"{un['m']} g of ice at {un['TAC']} °C sits in a large room (a reservoir) at {un['TBC']} °C."),
                T(f"$L_f$ = {un['Lf']} J/g, $c$ = {un['c']} J/(g·K)."),
                T("Find the entropy change of the ice and of the universe.")]),
@@ -102,7 +102,8 @@ def spec() -> dict:
               [EQ(f"Q = mL_f + mc(T_B - T_A) = {un['Q']}\\;\\mathrm{{J}}"),
                EQ(f"\\Delta S_{{\\mathrm{{room}}}} = -\\frac{{Q}}{{T_B}} = {un['sres']}\\;\\mathrm{{J/K}}"),
                EQ(f"\\Delta S_{{\\mathrm{{universe}}}} = {un['sice']} + ({un['sres']}) = {un['suni']}\\;\\mathrm{{J/K}}",
-                  answer=True)]),
+                  answer=True),
+               T(f"The book rounds $Q$ first and gets {un['b1']}, {un['b2']} and {un['b3']} J/K.")]),
         slide("e2a", "example", "Example 2: two steel blocks", 2,
               ("the book's example.", "which block's entropy goes down? (The hot one.)", "mc ln(T_f/T) for each."),
               [T(f"Two {st['m']} kg steel blocks ($c$ = {st['c']} J/(kg·K)), at {st['Th']} K and {st['Tc']} K,"),
@@ -115,10 +116,14 @@ def spec() -> dict:
                EQ(f"\\Delta S_c = ({st['m']})({st['c']})\\ln\\frac{{{st['Tf']}}}{{{st['Tc']}}} = {st['sc']}"
                   "\\;\\mathrm{J/K}"),
                EQ(f"\\Delta S = {st['sh']} + {st['sc']} = {st['net']}\\;\\mathrm{{J/K}}", answer=True)]),
-        slide("e3", "example", "Example 3: free expansion", 2,
-              ("our numbers for the book's result.", "does it depend on the temperature? (No.)", "nR ln 2."),
+        slide("e3a", "example", "Example 3: free expansion", 1,
+              ("our numbers for the book's result.", "positive or negative? (Positive.)", "nR ln(V₂/V₁)."),
               [T(f"{fr['n']} mol of an ideal gas expands freely to {fr['k']} times its volume."),
-               EQ(f"\\Delta S = nR\\ln{fr['k']} = ({fr['n']})({fr['R']})({fr['ln']}) = {fr['dS']}\\;\\mathrm{{J/K}}",
+               T("Find its entropy change.")]),
+        slide("e3b", "example", "Example 3: solution", 1,
+              ("same as a slow isothermal expansion between the same states.", "does it depend on the temperature? "
+               "(No.)", "nR ln 2."),
+              [EQ(f"\\Delta S = nR\\ln{fr['k']} = ({fr['n']})({fr['R']})({fr['ln']}) = {fr['dS']}\\;\\mathrm{{J/K}}",
                   answer=True)]),
 
         slide("y01", "example", "Your turn: heat between reservoirs", 2,

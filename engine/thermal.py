@@ -253,7 +253,7 @@ def wall_hit(box: d.Box, stem: Path, before: str = "$v$ (in)", after: str = "$v'
     return cv.save(stem)
 
 
-def system_box(box: d.Box, stem: Path, system: str = "system", boundary: str = "boundary",
+def system_box(box: d.Box, stem: Path, name: str = "system", boundary: str = "boundary",
                surroundings: str = "surroundings", heat: str = "$Q$", work: str = "$W$") -> tuple[Path, Path]:
     """A thermodynamic system (gas under a piston) inside a dashed boundary, with the surroundings outside;
     heat Q enters through the bottom and the gas does work W on the piston."""
@@ -266,7 +266,7 @@ def system_box(box: d.Box, stem: Path, system: str = "system", boundary: str = "
     cv.ax.add_patch(Rectangle((x0, y0), bw, bh, facecolor=c(d.WATER), edgecolor=c(d.INK), lw=1.8, zorder=3))
     cv.ax.add_patch(Rectangle((x0, y0 + bh - 0.25), bw, 0.25, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.4,
                               zorder=4))
-    cv.label((w / 2, y0 + bh / 2 - 0.1), system, LABEL_PT)
+    cv.label((w / 2, y0 + bh / 2 - 0.1), name, LABEL_PT)
     cv.label((x0 + bw + 0.4, y0 + bh + 0.45), boundary, SMALL, d.GRAPHITE, ha="left")
     cv.label((0.3, h - 0.35), surroundings, SMALL, d.GRAPHITE, ha="left")
     _arrow(cv, (w / 2, y0 - 0.9), (w / 2, y0 - 0.05), d.CARDINAL)

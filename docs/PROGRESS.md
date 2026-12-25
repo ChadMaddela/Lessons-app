@@ -181,3 +181,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   confirmed). Fixes: book misprints shown on the slides, zeroth law stated with equilibrium, Q = 0 stated, SI units
   for L_v, van der Waals example split, states lettered A-D in the cycle, direction arrows on pV paths. Pushed;
   awaits approval.
+- 2026-12-25: Vol. 2 chapter 4 (4.02-4.08) built; all checks pass; renders viewed; lesson-reviewer run. Fixes:
+  book misprints shown on the slides, Q = W/e step in 4.3, sign rule for Q in entropy, enough figures to reproduce
+  answers, Carnot graph relabelled with direction arrows. Privacy test failure from ch 3 (`system` parameter name)
+  fixed. Pushed; awaits approval.

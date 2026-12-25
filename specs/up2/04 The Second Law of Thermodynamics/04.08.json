@@ -129,7 +129,7 @@
    "title": "Example 1: ice in a warm room",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the book's example. The ice melts, then the water warms to the room's temperature.\n• Ask: which gains more entropy, the ice or the room? (The ice.)\n• Simply: two steps for the ice.",
+   "notes": "• Discuss: the book's example. The ice melts, then the water warms to the room's temperature.\n• Ask: whose entropy changes more in size, the ice or the room? (The ice.)\n• Simply: two steps for the ice.",
    "body": [
     {
      "text": "50 g of ice at 0 °C sits in a large room (a reservoir) at 20 °C."
@@ -154,7 +154,7 @@
      "eq": "\\Delta S_{\\mathrm{ice}} = \\frac{mL_f}{T_A} + mc\\ln\\frac{T_B}{T_A}"
     },
     {
-     "eq": "= \\frac{1.68 \\times 10^{4}}{273} + (209.5)\\ln\\frac{293}{273} = 61.4 + 14.8"
+     "eq": "= \\frac{1.675 \\times 10^{4}}{273} + (209.5)\\ln\\frac{293}{273} = 61.4 + 14.8"
     },
     {
      "eq": "\\Delta S_{\\mathrm{ice}} = 76.2\\;\\mathrm{J/K}",
@@ -171,7 +171,7 @@
    "notes": "• Discuss: the book rounds Q and gets 76.3, -71.7 and 4.6 J/K.\n• Ask: is the total positive? (Yes: irreversible.)\n• Simply: the room loses less than the ice gains.",
    "body": [
     {
-     "eq": "Q = mL_f + mc(T_B - T_A) = 2.09 \\times 10^{4}\\;\\mathrm{J}"
+     "eq": "Q = mL_f + mc(T_B - T_A) = 2.094 \\times 10^{4}\\;\\mathrm{J}"
     },
     {
      "eq": "\\Delta S_{\\mathrm{room}} = -\\frac{Q}{T_B} = -71.5\\;\\mathrm{J/K}"
@@ -179,6 +179,9 @@
     {
      "eq": "\\Delta S_{\\mathrm{universe}} = 76.2 + (-71.5) = 4.7\\;\\mathrm{J/K}",
      "answer": true
+    },
+    {
+     "text": "The book rounds $Q$ first and gets 76.3, -71.7 and 4.6 J/K."
     }
    ]
   },
@@ -219,16 +222,29 @@
    ]
   },
   {
-   "id": "e3",
+   "id": "e3a",
    "section": "example",
    "title": "Example 3: free expansion",
-   "minutes": 2,
+   "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: our numbers for the book's result.\n• Ask: does it depend on the temperature? (No.)\n• Simply: nR ln 2.",
+   "notes": "• Discuss: our numbers for the book's result.\n• Ask: positive or negative? (Positive.)\n• Simply: nR ln(V₂/V₁).",
    "body": [
     {
      "text": "1.00 mol of an ideal gas expands freely to 2 times its volume."
     },
+    {
+     "text": "Find its entropy change."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: same as a slow isothermal expansion between the same states.\n• Ask: does it depend on the temperature? (No.)\n• Simply: nR ln 2.",
+   "body": [
     {
      "eq": "\\Delta S = nR\\ln2 = (1.00)(8.31)(0.693) = 5.76\\;\\mathrm{J/K}",
      "answer": true

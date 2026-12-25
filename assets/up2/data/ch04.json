@@ -76,7 +76,7 @@
   "fridge_Qc": 300,
   "fridge_W": 100,
   "pump_Qh": 1200,
-  "pump_W": 400,
+  "pump_W": 300,
   "water_m": 1.0,
   "water_c": 4186,
   "water_T1": 293,

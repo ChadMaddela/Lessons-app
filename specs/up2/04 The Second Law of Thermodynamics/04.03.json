@@ -153,6 +153,9 @@
      "answer": true
     },
     {
+     "eq": "Q_h = \\frac{W}{e} = \\frac{1.80 \\times 10^{5}}{0.25} = 7.20 \\times 10^{5}\\;\\mathrm{J}"
+    },
+    {
      "eq": "Q_c = Q_h - W = W\\left(\\frac{1}{e} - 1\\right)"
     },
     {

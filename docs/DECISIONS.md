@@ -291,3 +291,7 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - Ch 3: book misprints corrected and noted on the slide itself (3.4 W_ABC 472.5 J and Q_ADC 279 J, book 373/278;
   3.6 polyatomic C_V = 3R = 24.9, book 24.04; 3.7 600 K = 327 C, book 328). 3.4 isothermal example keeps the book's
   R = 8.314. kinematics.graph takes optional `arrows` (direction heads on paths).
+- Ch 4: book misprints corrected and noted on the slide (4.6 heat pump 2.05 kJ, book 2 kJ; 4.7 melt 61.4 J/K,
+  book 61.5; 4.8 universe 4.7 J/K, book 4.6). The 4.7 Stirling example is skipped (book values inconsistent).
+  New drawer `reservoirs`; gas_box takes `half`. system_box's parameter is `name`, not `system` (privacy AST test
+  bans the word). Own heat-pump example uses W = 300 J so K_P = 4.00.
