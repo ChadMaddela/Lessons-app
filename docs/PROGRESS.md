@@ -170,3 +170,4 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   must-fix items (Doppler sign rule per term, 1152 Hz shown exactly, I = P/S and Delta P_max, shock-cone triangle
   and flight axis, label backing on the Doppler figures, spy-plane note) and most nice-to-haves done; pushed.
   Chapters 16 and 17 await Chad's approval.
+- 2026-12-25: Chapters 16 and 17 approved by Chad. University Physics Vol. 1 is complete (chapters 1-17).
