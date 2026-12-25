@@ -150,7 +150,10 @@
      "text": "The air is at 22.0 °C."
     },
     {
-     "text": "(a) Find the length of the pipe. (b) Find the frequency of its overtone number 4."
+     "text": "(a) Find the length of the pipe."
+    },
+    {
+     "text": "(b) Find the frequency of overtone number 4."
     }
    ]
   },
@@ -184,7 +187,7 @@
      "claim": "c_pipes"
     },
     {
-     "eq": "f_{9} = 9f_1 = 9(128) = 1150\\;\\mathrm{Hz} = 1.15\\;\\mathrm{kHz}",
+     "eq": "f_{9} = 9f_1 = 9(128) = 1152\\;\\mathrm{Hz} \\approx 1.15\\;\\mathrm{kHz}",
      "answer": true
     }
    ]

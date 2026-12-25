@@ -273,3 +273,7 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - 16.5 uses omega = 2 pi (60) = 377.0 rad/s (book 376.80) and P = 202 W; intensity uses I = P/S so A stays the
   amplitude.
 - 16.6 figure case phi = 3 pi/2 gives A_R = 14.1 m (the book's caption says 15 m).
+- 17.4 uses beta = 10 log10(I/I0) (the book once drops the 10); 17.5 speaker example gives 447 Hz (the book's
+  rounded paths give 439.74 Hz); 17.7 keeps the book's 256 Hz "beat" but says it is too fast to hear and adds a
+  440/444 Hz example; 17.8 rise is 17.2 Hz (book 17.0).
+- Doppler formula is taught with the sign of each term chosen separately (observer on top, source below).

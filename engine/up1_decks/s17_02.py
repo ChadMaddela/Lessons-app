@@ -54,7 +54,7 @@ def spec() -> dict:
                "travel from the speaker to your ear? (No: each one only jiggles.)", "squeeze, spread, repeat."),
               [T("A vibrating object pushes the air back and forth.", "c_sound"),
                T("Compressions (air bunched) and rarefactions (air spread) move away.", "c_sound"),
-               T("The air moves along the wave: sound is longitudinal.", "c_sound")], diagram="d_tube"),
+               T("Each layer of air moves back and forth along the wave's direction: longitudinal.", "c_sound")], diagram="d_tube"),
         slide("k02", "concepts", "Sound as a displacement wave", 3,
               ("s is how far a layer of air has moved from its rest position.", "what is the largest value of s? "
                "(s_max.)", "same form as a wave on a string."),

@@ -54,11 +54,12 @@ def spec() -> dict:
                T("Away from it: less often, lower $f$.", "c_observer"),
                T("Here λ is unchanged; only the rate of meeting crests changes.", "c_observer")]),
         slide("k03", "concepts", "One formula", 3,
-              ("pick each sign so that moving toward each other raises the frequency.", "source moving toward you: "
-               "which sign in the bottom? (Minus: a smaller bottom, a bigger f.)", "toward: top +, bottom −."),
+              ("pick the top and bottom signs separately: each motion toward the other raises the frequency.", "source moving toward you: "
+               "which sign in the bottom? (Minus: a smaller bottom, a bigger f.)", "observer toward: + on top; source toward: − below."),
               [EQ("f_o = f_s\\,\\frac{v \\pm v_o}{v \\mp v_s}"),
                T("$v$: speed of sound; $v_o$: observer; $v_s$: source.", "c_formula"),
-               T("Top sign: moving toward each other. Bottom sign: moving apart.", "c_formula")]),
+               T("On top: + if the observer moves toward the source, − if away.", "c_formula"),
+               T("Below: − if the source moves toward the observer, + if away.", "c_formula")]),
 
         slide("e1a", "example", "Example: a train horn", 2,
               ("the book's example.", "who hears the horn's own frequency? (The engineer, who moves with it.)",
@@ -88,9 +89,9 @@ def spec() -> dict:
                   answer=True)]),
 
         slide("z01", "close", "Summary", 2,
-              ("next: sources faster than sound.", "both still: any shift? (No.)", "toward = higher."),
-              [T("Toward each other: higher $f$. Apart: lower $f$."),
-               T("$f_o = f_s(v \\pm v_o)/(v \\mp v_s)$; top signs for toward."),
+              ("next: sources faster than sound.", "both still: any shift? (No.)", "each motion toward the other raises f."),
+              [T("Motion toward the other: higher $f$. Away: lower $f$."),
+               T("$f_o = f_s(v \\pm v_o)/(v \\mp v_s)$; upper signs for motion toward."),
                T("A moving source changes λ; a moving observer changes the rate of meeting crests.")],
               layout="summary"),
         slide("z02", "close", "References", 1,
@@ -109,7 +110,7 @@ def spec() -> dict:
                                      "spreads them behind, so observers ahead hear a higher frequency."),
                    claim("c_observer", "An observer moving toward a source meets crests more often and hears a "
                                        "higher frequency; moving away, a lower one."),
-                   claim("c_formula", "The observed frequency is f_o = f_s (v +- v_o)/(v -+ v_s), with the top signs "
+                   claim("c_formula", "The observed frequency is f_o = f_s (v +- v_o)/(v -+ v_s), with the upper sign "
                                       "for motion toward each other.")],
                   [drawing("d_dop", "doppler", "Crests from a source moving right: bunched ahead, spread behind.",
                            ratio=0.5)])

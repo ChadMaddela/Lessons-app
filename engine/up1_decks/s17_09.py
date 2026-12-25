@@ -59,7 +59,7 @@ def spec() -> dict:
                "wider or narrower cone? (Narrower.)", "sin θ = v/v_s = 1/M."),
               [EQ("\\sin\\theta = \\frac{v}{v_s} = \\frac{1}{M}"),
                T("θ: the half-angle of the cone.", "c_mach"),
-               T("Larger $M$: narrower cone.", "c_mach")], diagram="d_cone"),
+               T("Larger $M$: narrower cone.", "c_mach")], diagram="d_tri"),
         slide("k03", "concepts", "The sonic boom", 2,
               ("the cone drags along the ground behind the plane; everyone it sweeps past hears a boom.", "do the "
                "pilots hear the boom? (No: the cone trails behind them.)", "the cone sweeps the ground."),
@@ -74,8 +74,8 @@ def spec() -> dict:
                T("(a) Find the speed of sound where it flies."),
                T("(b) Find the half-angle of its shock cone.")]),
         slide("e1b", "example", "Example: solution", 3,
-              ("divide km/h by 3.6 to get m/s.", "is this sound speed lower than at the ground? (A little: the air "
-               "up high is cold.)", "v = v_s/M; θ = sin⁻¹(1/M)."),
+              ("divide km/h by 3.6 to get m/s.", "is this sound speed the same everywhere? (No: it depends on the air "
+               "temperature where the plane flies.)", "v = v_s/M; θ = sin⁻¹(1/M)."),
               [EQ(f"v_s = \\frac{{{sr['kmh']}}}{{3.6}} = {sr['vs']}\\;\\mathrm{{m/s}}"),
                EQ(f"v = \\frac{{v_s}}{{M}} = \\frac{{{sr['vs']}}}{{{sr['M']}}} = {sr['v']}\\;\\mathrm{{m/s}}",
                   answer=True),
@@ -89,8 +89,8 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 3,
               ("the cone's edge meets the ground behind the jet.", "would a faster jet be farther past? (Yes: "
                "a narrower cone.)", "θ, then x, then t."),
-              [EQ(f"\\theta = \\sin^{{-1}}\\frac{{1}}{{{bm['M']}}} = {bm['th']}^\\circ, \\quad "
-                  f"v_s = Mv = ({bm['M']})({bm['v']}) = {bm['vs']}\\;\\mathrm{{m/s}}"),
+              [EQ(f"\\theta = \\sin^{{-1}}\\frac{{1}}{{{bm['M']}}} = {bm['th']}^\\circ"),
+               EQ(f"v_s = Mv = ({bm['M']})({bm['v']}) = {bm['vs']}\\;\\mathrm{{m/s}}"),
                EQ(f"x = \\frac{{h}}{{\\tan\\theta}} = \\frac{{{bm['h']}}}{{{bm['tan']}}} = {bm['x']}\\;\\mathrm{{m}}",
                   answer=True),
                EQ(f"t = \\frac{{x}}{{v_s}} = \\frac{{{bm['x']}}}{{{bm['vs']}}} = {bm['t']}\\;\\mathrm{{s}}",
@@ -120,4 +120,7 @@ def spec() -> dict:
                    claim("c_boom", "A sonic boom is heard as the shock cone sweeps past the listener; a bow wake is "
                                    "the same effect on water.")],
                   [drawing("d_cone", "doppler", "A source faster than sound: the crests pile up on a cone of "
-                                                "half-angle θ.", ratio=sr["Mraw"])])
+                                                "half-angle θ.", ratio=sr["Mraw"]),
+                   drawing("d_tri", "doppler", "In time t the source moves v_s t and the oldest crest grows to "
+                                               "radius v t: a right triangle with sin θ = v / v_s.",
+                           ratio=sr["Mraw"], hyp="$v_s t$", leg="$vt$")])

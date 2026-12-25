@@ -20,7 +20,7 @@ def closed_pipe() -> dict:
     n = 2 * p["overtone"] + 1
     return {"f1": g(p["f1"]), "TC": sf(p["T_C"], 3), "TK": g(p["T_K"]), "v0": g(a["v0"]), "T0": g(a["T0"]),
             "v": sf(v, 3), "L": sf(v / (4 * p["f1"]), 3), "m": g(p["overtone"]), "n": g(n),
-            "fn": sf(n * p["f1"], 3), "fk": sf(n * p["f1"] / 1000, 3)}
+            "fn": g(n * p["f1"]), "fk": sf(n * p["f1"] / 1000, 3)}
 
 
 def flute() -> dict:
@@ -69,7 +69,8 @@ def spec() -> dict:
                "v first, then L from f₁."),
               [T(f"A pipe closed at one end has a fundamental of {cp['f1']} Hz."),
                T(f"The air is at {cp['TC']} °C."),
-               T(f"(a) Find the length of the pipe. (b) Find the frequency of its overtone number {cp['m']}.")]),
+               T("(a) Find the length of the pipe."),
+               T(f"(b) Find the frequency of overtone number {cp['m']}.")]),
         slide("e1b", "example", "Example: the length", 3,
               (f"{cp['TC']} °C is {cp['TK']} K.", "is the pipe longer or shorter than a metre? (Shorter.)",
                "f₁ = v/(4L) ⇒ L = v/(4f₁)."),
@@ -81,7 +82,7 @@ def spec() -> dict:
                f"why is overtone {cp['m']} not harmonic {cp['m']}? (Even harmonics are missing.)",
                "overtone m ⇒ n = 2m + 1."),
               [T(f"Overtone number $m$ is harmonic $n = 2m + 1 = {cp['n']}$.", "c_pipes"),
-               EQ(f"f_{{{cp['n']}}} = {cp['n']}f_1 = {cp['n']}({cp['f1']}) = {cp['fn']}\\;\\mathrm{{Hz}} = "
+               EQ(f"f_{{{cp['n']}}} = {cp['n']}f_1 = {cp['n']}({cp['f1']}) = {cp['fn']}\\;\\mathrm{{Hz}} \\approx "
                   f"{cp['fk']}\\;\\mathrm{{kHz}}", answer=True)]),
 
         slide("y01", "example", "Your turn: a flute", 2,

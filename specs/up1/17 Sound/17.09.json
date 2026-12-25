@@ -112,7 +112,7 @@
      "claim": "c_mach"
     }
    ],
-   "diagram": "d_cone"
+   "diagram": "d_tri"
   },
   {
    "id": "k03",
@@ -161,7 +161,7 @@
    "title": "Example: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: divide km/h by 3.6 to get m/s.\n• Ask: is this sound speed lower than at the ground? (A little: the air up high is cold.)\n• Simply: v = v_s/M; θ = sin⁻¹(1/M).",
+   "notes": "• Discuss: divide km/h by 3.6 to get m/s.\n• Ask: is this sound speed the same everywhere? (No: it depends on the air temperature where the plane flies.)\n• Simply: v = v_s/M; θ = sin⁻¹(1/M).",
    "body": [
     {
      "eq": "v_s = \\frac{3529.60}{3.6} = 980.4\\;\\mathrm{m/s}"
@@ -201,7 +201,10 @@
    "notes": "• Discuss: the cone's edge meets the ground behind the jet.\n• Ask: would a faster jet be farther past? (Yes: a narrower cone.)\n• Simply: θ, then x, then t.",
    "body": [
     {
-     "eq": "\\theta = \\sin^{-1}\\frac{1}{2.00} = 30.0^\\circ, \\quad v_s = Mv = (2.00)(343) = 686\\;\\mathrm{m/s}"
+     "eq": "\\theta = \\sin^{-1}\\frac{1}{2.00} = 30.0^\\circ"
+    },
+    {
+     "eq": "v_s = Mv = (2.00)(343) = 686\\;\\mathrm{m/s}"
     },
     {
      "eq": "x = \\frac{h}{\\tan\\theta} = \\frac{10000}{0.577} = 17300\\;\\mathrm{m}",
@@ -274,6 +277,16 @@
    "caption": "A source faster than sound: the crests pile up on a cone of half-angle θ.",
    "params": {
     "ratio": 2.85
+   }
+  },
+  {
+   "id": "d_tri",
+   "kind": "concept:doppler",
+   "caption": "In time t the source moves v_s t and the oldest crest grows to radius v t: a right triangle with sin θ = v / v_s.",
+   "params": {
+    "ratio": 2.85,
+    "hyp": "$v_s t$",
+    "leg": "$vt$"
    }
   }
  ],

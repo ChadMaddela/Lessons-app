@@ -113,7 +113,7 @@
    "title": "One formula",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: pick each sign so that moving toward each other raises the frequency.\n• Ask: source moving toward you: which sign in the bottom? (Minus: a smaller bottom, a bigger f.)\n• Simply: toward: top +, bottom −.",
+   "notes": "• Discuss: pick the top and bottom signs separately: each motion toward the other raises the frequency.\n• Ask: source moving toward you: which sign in the bottom? (Minus: a smaller bottom, a bigger f.)\n• Simply: observer toward: + on top; source toward: − below.",
    "body": [
     {
      "eq": "f_o = f_s\\,\\frac{v \\pm v_o}{v \\mp v_s}"
@@ -123,7 +123,11 @@
      "claim": "c_formula"
     },
     {
-     "text": "Top sign: moving toward each other. Bottom sign: moving apart.",
+     "text": "On top: + if the observer moves toward the source, − if away.",
+     "claim": "c_formula"
+    },
+    {
+     "text": "Below: − if the source moves toward the observer, + if away.",
      "claim": "c_formula"
     }
    ]
@@ -208,13 +212,13 @@
    "title": "Summary",
    "minutes": 2,
    "layout": "summary",
-   "notes": "• Discuss: next: sources faster than sound.\n• Ask: both still: any shift? (No.)\n• Simply: toward = higher.",
+   "notes": "• Discuss: next: sources faster than sound.\n• Ask: both still: any shift? (No.)\n• Simply: each motion toward the other raises f.",
    "body": [
     {
-     "text": "Toward each other: higher $f$. Apart: lower $f$."
+     "text": "Motion toward the other: higher $f$. Away: lower $f$."
     },
     {
-     "text": "$f_o = f_s(v \\pm v_o)/(v \\mp v_s)$; top signs for toward."
+     "text": "$f_o = f_s(v \\pm v_o)/(v \\mp v_s)$; upper signs for motion toward."
     },
     {
      "text": "A moving source changes λ; a moving observer changes the rate of meeting crests."
@@ -249,7 +253,7 @@
   },
   {
    "id": "c_formula",
-   "text": "The observed frequency is f_o = f_s (v +- v_o)/(v -+ v_s), with the top signs for motion toward each other.",
+   "text": "The observed frequency is f_o = f_s (v +- v_o)/(v -+ v_s), with the upper sign for motion toward each other.",
    "sources": [
     "up1_section"
    ],

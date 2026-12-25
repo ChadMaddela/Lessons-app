@@ -50,11 +50,11 @@ def spec() -> dict:
 
         slide("k01", "concepts", "Intensity", 3,
               ("intensity is the power falling on each square metre.", "a bigger window, same sound outside: more "
-               "power through it, or more intensity? (More power; same intensity.)", "I = P/A."),
+               "power through it, or more intensity? (More power; same intensity.)", "I = P/S."),
               [EQ("I = \\frac{P}{S}\\quad(\\mathrm{W/m^2})"),
                T("$P$: power of the sound (W); $S$: area it crosses (m²).", "c_int"),
-               T("Larger pressure swing: larger intensity.", "c_int"),
-               EQ("I = \\frac{(\\Delta p_{\\max})^2}{2\\rho v}")]),
+               T("From the pressure swing (ρ: density, $v$: speed of sound):", "c_int"),
+               EQ("I = \\frac{(\\Delta P_{\\max})^2}{2\\rho v}")]),
         slide("k02", "concepts", "Spreading from a point", 3,
               ("the same power crosses every sphere around the source, but bigger spheres have more area.",
                "you walk twice as far away; what happens to I? (It drops to a quarter.)", "I ∝ 1/r²."),
@@ -74,7 +74,7 @@ def spec() -> dict:
                T(f"Air: ρ = {pl['rho']} kg/m³, $v$ = {pl['v']} m/s."),
                T("Find its intensity and its sound level.")]),
         slide("e1b", "example", "Example 1: solution", 3,
-              (f"about {pl['beta']} dB: as loud as heavy traffic.", "how many times more intense than the faintest "
+              (f"about {pl['beta']} dB: a loud sound.", "how many times more intense than the faintest "
                "sound? (The ratio in the log.)", "I = Δp²/(2ρv); β = 10 log(I/I₀)."),
               [EQ(f"I = \\frac{{({pl['dp']})^2}}{{2({pl['rho']})({pl['v']})}} = {pl['I']}{WM2}", answer=True),
                EQ(f"\\beta = 10\\log_{{10}}\\frac{{{pl['I']}}}{{{pl['I0']}}}"),
@@ -103,9 +103,9 @@ def spec() -> dict:
 
         slide("z01", "close", "Summary", 2,
               ("next: standing sound waves in tubes.", "what does +10 dB mean? (Ten times the intensity.)",
-               "I = P/A; β = 10 log(I/I₀)."),
+               "I = P/S; β = 10 log(I/I₀)."),
               [T("$I = P/S$; from a point, $I = P/(4\\pi r^2)$."),
-               T("$I = (\\Delta p_{\\max})^2/(2\\rho v)$."),
+               T("$I = (\\Delta P_{\\max})^2/(2\\rho v)$."),
                T("$\\beta = 10\\log_{10}(I/I_0)$ dB.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's; "
@@ -119,7 +119,7 @@ def spec() -> dict:
                    "Explain the concept of sound intensity level.",
                    "Describe how the human ear translates sound."],
                   slides,
-                  [claim("c_int", "Intensity is power per unit area, I = P/A; for sound, I = (Delta p_max)^2 / "
+                  [claim("c_int", "Intensity is power per unit area, I = P/S; for sound, I = (Delta P_max)^2 / "
                                   "(2 rho v)."),
                    claim("c_sphere", "Sound spreading evenly from a point source has I = P / (4 pi r^2), so "
                                      "I2 = I1 (r1/r2)^2."),

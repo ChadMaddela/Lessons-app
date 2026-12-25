@@ -94,7 +94,7 @@
    "title": "A tube closed at one end",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: air cannot move at the closed end (a node); it moves freely at the open end (an antinode).\n• Ask: how much of a wave fits in the shortest mode? (A quarter.)\n• Simply: node at the closed end.",
+   "notes": "• Discuss: air cannot move at the closed end (a displacement node); it moves freely at the open end (an antinode).\n• Ask: how much of a wave fits in the shortest mode? (A quarter.)\n• Simply: node at the closed end.",
    "body": [
     {
      "eq": "\\lambda_n = \\frac{4L}{n},\\qquad f_n = \\frac{nv}{4L}"
@@ -141,7 +141,7 @@
    "notes": "• Discuss: the book's example: a pair of speakers driven by the same signal.\n• Ask: is the listener nearer one speaker? (Yes: nearer S₁.)\n• Simply: find Δr first.",
    "body": [
     {
-     "text": "A listener is 6.00 m in front of a pair of speakers, 2.00 m below $S_1$ and 3.00 m above $S_2$."
+     "text": "A listener is 6.00 m in front of a pair of speakers driven in phase, 2.00 m below $S_1$ and 3.00 m above $S_2$."
     },
     {
      "text": "Sound travels at 343 m/s."

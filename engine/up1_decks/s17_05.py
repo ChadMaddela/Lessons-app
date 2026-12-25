@@ -47,7 +47,7 @@ def spec() -> dict:
                T("Constructive (loud): $\\Delta r = n\\lambda$, $n = 0, 1, 2, \\dots$", "c_path"),
                T("Destructive (quiet): $\\Delta r = n\\lambda/2$, $n = 1, 3, 5, \\dots$", "c_path")]),
         slide("k02", "concepts", "A tube closed at one end", 3,
-              ("air cannot move at the closed end (a node); it moves freely at the open end (an antinode).",
+              ("air cannot move at the closed end (a displacement node); it moves freely at the open end (an antinode).",
                "how much of a wave fits in the shortest mode? (A quarter.)", "node at the closed end."),
               [EQ("\\lambda_n = \\frac{4L}{n},\\qquad f_n = \\frac{nv}{4L}"),
                T("$n = 1, 3, 5, \\dots$: odd harmonics only.", "c_closed"),
@@ -62,7 +62,7 @@ def spec() -> dict:
         slide("e1a", "example", "Example: a quiet spot", 2,
               ("the book's example: a pair of speakers driven by the same signal.", "is the listener nearer one "
                "speaker? (Yes: nearer S₁.)", "find Δr first."),
-              [T(f"A listener is {sp['out']} m in front of a pair of speakers, {sp['y1']} m below $S_1$ and "
+              [T(f"A listener is {sp['out']} m in front of a pair of speakers driven in phase, {sp['y1']} m below $S_1$ and "
                  f"{sp['y2']} m above $S_2$."),
                T(f"Sound travels at {sp['v']} m/s."),
                T("Find the lowest frequency that is quiet at the listener.")], diagram="d_spk"),

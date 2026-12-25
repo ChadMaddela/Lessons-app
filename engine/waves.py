@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from matplotlib.patches import Circle, FancyArrowPatch, Polygon, Rectangle
+from matplotlib.patches import Arc, Circle, FancyArrowPatch, Polygon, Rectangle
 
 from engine import design as d
 from engine.diagrams import ANGLE_PT, LABEL_PT, Canvas, c
@@ -246,11 +246,20 @@ def two_speakers(box: d.Box, stem: Path, out: float = 6.0, y1: float = 2.0, y2: 
     return cv.save(stem)
 
 
+def _boxed(cv: Canvas, xy, text: str, colour: str, ha: str = "center") -> None:
+    """A label on a white patch, so lines behind it do not cut through the text."""
+    cv.ax.text(xy[0], xy[1], text, fontsize=SMALL, color=c(colour), ha=ha, va="center", zorder=8,
+               bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5})
+
+
 def doppler(box: d.Box, stem: Path, ratio: float = 0.5, ahead: str = "higher $f$", behind: str = "lower $f$",
-            source: str = "$\\vec{v}_s$", angle: str = "$\\theta$") -> tuple[Path, Path]:
+            source: str = "$\\vec{v}_s$", angle: str = "$\\theta$", hyp: str = "", leg: str = ""
+            ) -> tuple[Path, Path]:
     """Wave crests sent out by a source moving right at `ratio` times the wave speed, each circle centred where
     the source was when it sent it. ratio < 1: crests bunch ahead (`ahead`) and spread behind (`behind`).
-    ratio > 1: the circles pile up on a cone (a shock wave) with half-angle `angle`, sin(theta) = 1/ratio."""
+    ratio > 1: the circles pile up on a cone (a shock wave) with half-angle `angle`, sin(theta) = 1/ratio; a
+    dashed flight line runs behind the source. With `hyp` and `leg` set, the right triangle is drawn: the source's
+    path `hyp` (v_s t) along the axis and the oldest crest's radius `leg` (v t) to its tangent point."""
     w, h = box.width, box.height
     n = 5
     step = 1.0
@@ -264,17 +273,29 @@ def doppler(box: d.Box, stem: Path, ratio: float = 0.5, ahead: str = "higher $f$
         cv.ax.add_patch(Circle((cx, 0), i * step * k, fill=False, edgecolor=c(d.BLUE), lw=1.2, zorder=3))
     cv.ax.plot([xs_now], [0], "o", color=c(d.CARDINAL), ms=8, zorder=6)
     _arrow(cv, (xs_now, 0), (xs_now + 0.8, 0), d.CARDINAL, 2.0)
-    cv.label((xs_now + 0.5, 0.25), source, SMALL, d.CARDINAL)
     if ratio < 1:
-        cv.label((xs_now + 0.9, -0.5), ahead, SMALL, d.INK, ha="left")
-        cv.label((-R * k + 0.1, -0.5), behind, SMALL, d.INK, ha="left")
+        _boxed(cv, (xs_now + 0.5, 0.3), source, d.CARDINAL)
+        _boxed(cv, (R * k - 0.05, -0.75 * R * k), ahead, d.INK, ha="left")
+        _boxed(cv, (-R * k + 0.05, -0.75 * R * k), behind, d.INK, ha="right")
     else:
+        _boxed(cv, (xs_now + 0.5, 0.3), source, d.CARDINAL)
         th = math.asin(1 / ratio)
         L = 1.15 * xs_now * math.cos(th)
         for sgn in (1, -1):
             tip = (xs_now - L * math.cos(th), sgn * L * math.sin(th))
             cv.line((xs_now, 0), tip, d.CARDINAL, 1.6, z=4)
-        cv.angle((xs_now, 0), 180 - math.degrees(th), 180, angle)
+        cv.line((-R * k, 0), (xs_now, 0), d.GRAPHITE, 0.9, dashed=True, z=4)
+        ra = 0.45 * xs_now
+        cv.ax.add_patch(Arc((xs_now, 0), 2 * ra, 2 * ra, theta1=180 - math.degrees(th), theta2=180,
+                            color=c(d.GRAPHITE), lw=1.2, zorder=5))
+        mid = math.pi - th / 2
+        _boxed(cv, (xs_now + 1.18 * ra * math.cos(mid), 1.18 * ra * math.sin(mid)), angle, d.GRAPHITE)
+        if hyp:
+            tx, ty = xs_now - xs_now * math.cos(th) ** 2, xs_now * math.cos(th) * math.sin(th)
+            cv.line((0, 0), (tx, ty), d.INK, 1.8, z=6)
+            cv.ax.plot([0], [0], "o", color=c(d.INK), ms=5, zorder=6)
+            _boxed(cv, (tx / 2 - 0.15, ty / 2 + 0.05), leg, d.INK, ha="right")
+            _boxed(cv, (xs_now / 2, -0.25), hyp, d.INK)
     return cv.save(stem)
 
 

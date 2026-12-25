@@ -150,7 +150,7 @@
      "eq": "v = \\sqrt{\\frac{\\gamma R T}{M}}"
     },
     {
-     "text": "γ: a property of the gas; $R$: gas constant; $T$ in kelvin; $M$: molar mass (kg/mol).",
+     "text": "γ: ratio of specific heats (1.4 for air); $R$: gas constant; $T$ in kelvin; $M$: molar mass (kg/mol).",
      "claim": "c_gas"
     },
     {
@@ -256,7 +256,7 @@
    "title": "Your turn: answer",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: a handy rule: about a kilometre every few seconds.\n• Ask: would the answer change in winter? (Slightly: sound is slower in cold air.)\n• Simply: d = vt.",
+   "notes": "• Discuss: a handy rule: about 2.9 s of delay per kilometre.\n• Ask: would the answer change in winter? (Slightly: sound is slower in cold air.)\n• Simply: d = vt.",
    "body": [
     {
      "eq": "d = vt = (343)(3.00) = 1030\\;\\mathrm{m} = 1.03\\;\\mathrm{km}",

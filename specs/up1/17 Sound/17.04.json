@@ -72,7 +72,7 @@
    "title": "Intensity",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: intensity is the power falling on each square metre.\n• Ask: a bigger window, same sound outside: more power through it, or more intensity? (More power; same intensity.)\n• Simply: I = P/A.",
+   "notes": "• Discuss: intensity is the power falling on each square metre.\n• Ask: a bigger window, same sound outside: more power through it, or more intensity? (More power; same intensity.)\n• Simply: I = P/S.",
    "body": [
     {
      "eq": "I = \\frac{P}{S}\\quad(\\mathrm{W/m^2})"
@@ -82,11 +82,11 @@
      "claim": "c_int"
     },
     {
-     "text": "Larger pressure swing: larger intensity.",
+     "text": "From the pressure swing (ρ: density, $v$: speed of sound):",
      "claim": "c_int"
     },
     {
-     "eq": "I = \\frac{(\\Delta p_{\\max})^2}{2\\rho v}"
+     "eq": "I = \\frac{(\\Delta P_{\\max})^2}{2\\rho v}"
     }
    ]
   },
@@ -157,7 +157,7 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: about 87.0 dB: as loud as heavy traffic.\n• Ask: how many times more intense than the faintest sound? (The ratio in the log.)\n• Simply: I = Δp²/(2ρv); β = 10 log(I/I₀).",
+   "notes": "• Discuss: about 87.0 dB: a loud sound.\n• Ask: how many times more intense than the faintest sound? (The ratio in the log.)\n• Simply: I = Δp²/(2ρv); β = 10 log(I/I₀).",
    "body": [
     {
      "eq": "I = \\frac{(0.656)^2}{2(1.29)(331)} = 5.04 \\times 10^{-4}\\;\\mathrm{W/m^2}",
@@ -245,13 +245,13 @@
    "title": "Summary",
    "minutes": 2,
    "layout": "summary",
-   "notes": "• Discuss: next: standing sound waves in tubes.\n• Ask: what does +10 dB mean? (Ten times the intensity.)\n• Simply: I = P/A; β = 10 log(I/I₀).",
+   "notes": "• Discuss: next: standing sound waves in tubes.\n• Ask: what does +10 dB mean? (Ten times the intensity.)\n• Simply: I = P/S; β = 10 log(I/I₀).",
    "body": [
     {
      "text": "$I = P/S$; from a point, $I = P/(4\\pi r^2)$."
     },
     {
-     "text": "$I = (\\Delta p_{\\max})^2/(2\\rho v)$."
+     "text": "$I = (\\Delta P_{\\max})^2/(2\\rho v)$."
     },
     {
      "text": "$\\beta = 10\\log_{10}(I/I_0)$ dB."
@@ -270,7 +270,7 @@
  "claims": [
   {
    "id": "c_int",
-   "text": "Intensity is power per unit area, I = P/A; for sound, I = (Delta p_max)^2 / (2 rho v).",
+   "text": "Intensity is power per unit area, I = P/S; for sound, I = (Delta P_max)^2 / (2 rho v).",
    "sources": [
     "up1_section"
    ],

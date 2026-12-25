@@ -166,3 +166,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
 - 2026-12-24: Chapter 16 (16.02-16.07) built with `engine/waves.py` drawers; all checks pass; renders viewed;
   lesson-reviewer: all answers right; must-fix items (shown 1055 N working, I = P/S, A_R defined, the two waves
   of a standing wave named, partial-derivative line, misprint notes, label overlaps, pulley post) done; pushed.
+- 2026-12-25: Chapter 17 (17.02-17.09) built; all checks pass; renders viewed; lesson-reviewer: all answers right;
+  must-fix items (Doppler sign rule per term, 1152 Hz shown exactly, I = P/S and Delta P_max, shock-cone triangle
+  and flight axis, label backing on the Doppler figures, spy-plane note) and most nice-to-haves done; pushed.
+  Chapters 16 and 17 await Chad's approval.

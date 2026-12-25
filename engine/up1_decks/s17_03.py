@@ -76,7 +76,7 @@ def spec() -> dict:
               ("in a gas the speed depends on temperature: hotter molecules move faster.", "is sound faster on a hot "
                "day or a cold one? (Hot.)", "v grows with √T."),
               [EQ("v = \\sqrt{\\frac{\\gamma R T}{M}}"),
-               T("γ: a property of the gas; $R$: gas constant; $T$ in kelvin; $M$: molar mass (kg/mol).", "c_gas"),
+               T(f"γ: ratio of specific heats ({ac['g']} for air); $R$: gas constant; $T$ in kelvin; $M$: molar mass (kg/mol).", "c_gas"),
                T("For air:", "c_gas"),
                EQ(f"v = ({ac['v0']}\\;\\mathrm{{m/s}})\\sqrt{{\\frac{{T}}{{{ac['T0']}\\;\\mathrm{{K}}}}}}")]),
 
@@ -111,7 +111,7 @@ def spec() -> dict:
               [T(f"You hear thunder {th['t']} s after the flash."),
                T(f"The air is at {ac['TC']} °C. How far away is the lightning?")]),
         slide("y02", "example", "Your turn: answer", 2,
-              ("a handy rule: about a kilometre every few seconds.", "would the answer change in winter? (Slightly: "
+              (f"a handy rule: about {sf(1000 / float(th['v']), 2)} s of delay per kilometre.", "would the answer change in winter? (Slightly: "
                "sound is slower in cold air.)", "d = vt."),
               [EQ(f"d = vt = ({th['v']})({th['t']}) = {th['d']}\\;\\mathrm{{m}} = {th['dk']}\\;\\mathrm{{km}}",
                   answer=True)]),
