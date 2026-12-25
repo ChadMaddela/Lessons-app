@@ -1,0 +1,339 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.7",
+ "title": "Superconductors",
+ "minutes": 22,
+ "outcomes": [
+  "Describe the phenomenon of superconductivity.",
+  "List applications of superconductivity."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 7
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Superconductors",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: cool some materials enough and their resistance vanishes completely.\n• Ask: what would zero resistance mean for power lines? (No heating loss.)\n• Simply: zero resistance when cold."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: what superconductors do, and where we use them.\n• Ask: name one use. (MRI scanners.)\n• Simply: zero R, and uses.",
+   "body": [
+    {
+     "text": "Describe superconductivity."
+    },
+    {
+     "text": "List applications of superconductivity."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Zero resistance",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: below a critical temperature the resistance drops suddenly to zero.\n• Ask: will a current keep flowing with no battery? (Yes, in a loop.)\n• Simply: below T_c, R is zero.",
+   "body": [
+    {
+     "text": "Below its critical temperature $T_c$, a superconductor has zero resistance.",
+     "claim": "zero"
+    },
+    {
+     "text": "Mercury was the first found: $T_c$ ≈ 4.15 K.",
+     "claim": "zero"
+    }
+   ],
+   "diagram": "d_rt"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Meissner effect",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a superconductor pushes magnetic field out of itself, so a magnet floats above it.\n• Ask: what do you see in the demo? (A floating magnet.)\n• Simply: field pushed out.",
+   "body": [
+    {
+     "text": "Below $T_c$ a superconductor expels magnetic field from its inside.",
+     "claim": "meissner"
+    },
+    {
+     "text": "A small magnet floats above it.",
+     "claim": "meissner"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "How it works",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: electrons pair up through the vibrating lattice and move without scattering.\n• Ask: who explained it? (Bardeen, Cooper and Schrieffer.)\n• Simply: electron pairs.",
+   "body": [
+    {
+     "text": "BCS theory: electrons form Cooper pairs that move without losing energy.",
+     "claim": "bcs"
+    },
+    {
+     "text": "Type I: pure metals. Type II: alloys and ceramics, with higher $T_c$.",
+     "claim": "bcs"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Uses",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: strong magnets with no heating loss.\n• Ask: where have you seen one? (Hospital MRI.)\n• Simply: strong magnets.",
+   "body": [
+    {
+     "text": "MRI scanners: strong superconducting magnets.",
+     "claim": "uses"
+    },
+    {
+     "text": "Maglev trains: magnetic levitation.",
+     "claim": "uses"
+    },
+    {
+     "text": "SQUIDs: very sensitive magnetic-field detectors.",
+     "claim": "uses"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: liquid nitrogen",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: liquid nitrogen is cheap; can it cool these below their T_c?\n• Ask: what must be true? (T_c above nitrogen's boiling point.)\n• Simply: compare with the boiling point.",
+   "body": [
+    {
+     "text": "Book $T_c$ (K): mercury 4.15, lead 7.19, niobium-titanium 10.0, niobium-tin 18.3."
+    },
+    {
+     "text": "YBa₂Cu₃O₇ 92.0, HgBa₂CaCu₂O₈ 134."
+    },
+    {
+     "text": "Liquid nitrogen boils at 77 K. Which become superconducting in it?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: only the ceramics have T_c above it.\n• Ask: why does that matter? (Cheap cooling.)\n• Simply: T_c must be higher.",
+   "body": [
+    {
+     "text": "Only YBa₂Cu₃O₇ and HgBa₂CaCu₂O₈ have $T_c$ above 77 K.",
+     "claim": "bcs"
+    },
+    {
+     "text": "The metals need liquid helium, which is far colder and costly.",
+     "claim": "bcs"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: in Celsius",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: how do you turn kelvin into Celsius? (Subtract the offset.)\n• Simply: kelvin minus offset.",
+   "body": [
+    {
+     "text": "YBa₂Cu₃O₇: $T_c$ = 92 K. HgBa₂CaCu₂O₈: $T_c$ = 134 K."
+    },
+    {
+     "text": "Give each in °C, and how far each is above 77 K."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: still very cold, but warmer than liquid nitrogen.\n• Ask: which gives more room? (The mercury compound.)\n• Simply: T minus offset.",
+   "body": [
+    {
+     "eq": "T_C = T - 273.15: \\quad {-181}\\;^\\circ\\mathrm{C}, \\quad {-139}\\;^\\circ\\mathrm{C}",
+     "answer": true
+    },
+    {
+     "eq": "\\text{Margin: } 15\\;\\mathrm{K} \\text{ and } 57\\;\\mathrm{K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 9; next: direct-current circuits.\n• Ask: what happens below T_c? (R is zero, field is pushed out.)\n• Simply: zero R when cold.",
+   "body": [
+    {
+     "text": "Below $T_c$: zero resistance and the Meissner effect."
+    },
+    {
+     "text": "Cooper pairs (BCS); ceramics have the highest $T_c$."
+    },
+    {
+     "text": "Uses: MRI, maglev, SQUIDs."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the critical temperatures are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "zero",
+   "text": "Below its critical temperature a superconductor has zero resistance; mercury was the first known.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "meissner",
+   "text": "Below the critical temperature a superconductor expels magnetic field from its interior (Meissner effect), so a magnet can levitate above it.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "bcs",
+   "text": "BCS theory explains type I superconductors by Cooper pairs; type II ceramics have the highest critical temperatures, some above that of liquid nitrogen.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "uses",
+   "text": "Superconducting magnets are used in MRI, maglev trains and SQUID magnetometers.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_rt",
+   "kind": "concept:graph",
+   "caption": "Resistance of mercury against temperature (schematic).",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       4.15,
+       4.15,
+       4.75,
+       6.15
+      ],
+      [
+       0.0,
+       0.0,
+       0.4,
+       0.44,
+       0.52
+      ],
+      "red"
+     ]
+    ],
+    "xlabel": "$T$",
+    "ylabel": "$R$",
+    "xticks": [
+     [
+      4.15,
+      "$T_c$"
+     ]
+    ],
+    "yticks": []
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 9.7, superconductors",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.07%3A_Superconductors",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

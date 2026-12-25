@@ -1,0 +1,41 @@
+{
+ "source": "University Physics Vol. 2, chapter 9 (LibreTexts copy, CC BY 4.0): values from sections 9.2-9.7 and their worked examples. Misprints and slips: 9.2's exercise compares with 5.55 ms (its example gives 5.56 ms); 9.3's drift example uses 2.05 mm for the 2.053 mm diameter (so -4.54e-4 m/s; with 2.053 mm it is -4.53e-4 m/s), says 'charge density' for current density, and its exercise 2 answer writes v_d = nqA/I and 'decrease' (v_d = I/(nqA), so v_d increases with J); 9.4's copper example gives E = 5.07e-5 V/m from its rounded J (unrounded 5.08e-5); 9.4's table prints the glass conductivity as 19^-14 and a carbon range with a minus sign; 9.4's resistor caption gives grey for 10% tolerance; 9.6's LED example says $0.69/$0.44 per year and about $8.50 saved (its own figures give $8.76) and 1.08 years for 1200 h at 3 h/day (1.10). Values under 'own' are our assumed examples.",
+ "const": {
+  "e": 1.6e-19,
+  "NA": 6.02e23,
+  "K0": 273.15
+ },
+ "truck": {"Q": 720.0, "t": 4.0, "q1": 1.0, "book": {"I": 180.0, "t1_ms": 5.56}},
+ "solar": {"I_mA": 0.3, "q1": 1.0, "book_t": 3330.0},
+ "copper": {"rho_kg": 8800.0, "M_g": 63.54, "per_atom": 1, "book_n": 8.34e28},
+ "drift": {"d_mm": 2.053, "I": 20.0, "book_vd": -4.54e-4},
+ "lamp": {"I": 0.87, "d_mm": 2.588, "book_J": 1.65e5},
+ "gauges_mm": {"10": 2.588, "12": 2.053, "14": 1.628},
+ "table": {
+  "silver": [1.59e-8, 0.0038],
+  "copper": [1.68e-8, 0.0039],
+  "gold": [2.44e-8, 0.0034],
+  "aluminum": [2.65e-8, 0.0039],
+  "tungsten": [5.6e-8, 0.0045],
+  "iron": [9.71e-8, 0.0065],
+  "platinum": [1.06e-7, 0.0039],
+  "nichrome": [1.0e-6, 0.0004],
+  "carbon": [3.5e-5, -0.0005]
+ },
+ "cuwire": {"L": 5.0, "d_mm": 2.053, "I_mA": 10.0, "book": {"J": 3020.0, "R": 0.025, "E": 5.07e-5}},
+ "filament": {"R0": 0.35, "T0": 20.0, "T": 2850.0, "book_R": 4.8},
+ "carbon_res": {"V": 9.0, "I_mA": 3.0, "T0": 20.0, "T": 60.0, "book": {"R_k": 3.0, "R2_k": 2.94, "I2_mA": 3.06}},
+ "winch": {"I": 20.0, "V": 115.0, "F": 4900.0, "h": 10.0, "t": 30.0, "book": {"P": 2300.0, "P_lift": 1633.33, "R": 1.67}},
+ "led": {"P_led": 20.0, "P_inc": 100.0, "h_day": 3.0, "days": 365, "rate": 0.1, "book": {"E_inc": 109.5, "E_led": 21.9, "save": 8.76}},
+ "diode_V": 0.7,
+ "tc_K": {"mercury": 4.15, "lead": 7.19, "niobium-titanium": 10.0, "niobium-tin": 18.3, "YBa2Cu3O7": 92.0, "HgBa2CaCu2O8": 134.0},
+ "own": {
+  "chg_I": 2.0, "chg_min": 30.0,
+  "dr_gauge": "14", "dr_I": 10.0,
+  "al_L": 100.0, "al_d_mm": 2.0,
+  "al_T": 120.0,
+  "ohm_V": 12.0, "ohm_R": 4.0, "ohm_V2": 1.5, "ohm_I2": 0.25,
+  "heat_P": 1500.0, "heat_V": 220.0, "heat_h": 2.0, "heat_rate": 12.0,
+  "LN2_K": 77.0
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.4",
+ "title": "Resistivity and Resistance",
+ "minutes": 28,
+ "outcomes": [
+  "Differentiate between resistance and resistivity.",
+  "Define the term conductivity.",
+  "State the relationship between resistance of a resistor and its length, cross-sectional area, and resistivity.",
+  "State the relationship between resistivity and temperature."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Resistivity and Resistance",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: some materials let current through easily; others fight it.\n• Ask: why are wires made of copper? (Low resistivity.)\n• Simply: how hard current is pushed."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: resistivity belongs to the material; resistance belongs to the object.\n• Ask: a long thin wire: more or less resistance? (More.)\n• Simply: material vs object.",
+   "body": [
+    {
+     "text": "Tell resistivity from resistance."
+    },
+    {
+     "text": "Find the resistance of a wire from its length, area and material."
+    },
+    {
+     "text": "Find how resistance changes with temperature."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Resistivity",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a field drives a current density; the material decides how much.\n• Ask: good conductor: big or small rho? (Small.)\n• Simply: rho: the material's opposition.",
+   "body": [
+    {
+     "text": "In a conductor the current density follows the field:",
+     "claim": "resist"
+    },
+    {
+     "eq": "E = \\rho J, \\qquad \\sigma = \\frac{1}{\\rho}"
+    },
+    {
+     "text": "$\\rho$: resistivity (Ω·m); $\\sigma$: conductivity.",
+     "claim": "resist"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Resistance",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: longer wire: more opposition; thicker wire: less.\n• Ask: double the length? (Double R.)\n• Simply: R = rho L over A.",
+   "body": [
+    {
+     "text": "Resistance of a wire of length $L$ and area $A$:",
+     "claim": "res"
+    },
+    {
+     "eq": "R = \\frac{\\rho L}{A}, \\qquad R = \\frac{V}{I}"
+    },
+    {
+     "text": "Unit: ohm, $1\\ \\Omega = 1\\ \\mathrm{V/A}$.",
+     "claim": "res"
+    }
+   ],
+   "diagram": "d_wire"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Some resistivities",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's table at room temperature; metals are tiny, carbon far larger.\n• Ask: which is the best conductor here? (Silver.)\n• Simply: small rho conducts well.",
+   "body": [
+    {
+     "text": "Silver $1.59 \\times 10^{-8}$, copper $1.68 \\times 10^{-8}$, aluminum $2.65 \\times 10^{-8}$ Ω·m.",
+     "claim": "table"
+    },
+    {
+     "text": "Nichrome $1.00 \\times 10^{-6}$, carbon $3.50 \\times 10^{-5}$ Ω·m.",
+     "claim": "table"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Temperature",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: hot metal atoms shake more and get in the electrons' way.\n• Ask: carbon's alpha is negative: what does that mean? (R drops as it warms.)\n• Simply: hotter metal, more R.",
+   "body": [
+    {
+     "text": "Resistance changes with temperature (α: temperature coefficient):",
+     "claim": "temp"
+    },
+    {
+     "eq": "R = R_0(1 + \\alpha\\,\\Delta T)"
+    },
+    {
+     "text": "Copper α = 0.0039 /°C; carbon α = -0.00050 /°C.",
+     "claim": "temp"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a copper wire",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: guess: is the resistance big or small? (Small.)\n• Simply: J, R, then E.",
+   "body": [
+    {
+     "text": "A copper wire is 5.00 m long, 2.053 mm across, and carries 10 mA."
+    },
+    {
+     "text": "$\\rho = 1.68 \\times 10^{-8}$ Ω·m. Find $J$, $R$ and $E$."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: area first; then three short formulas.\n• Ask: why is E so small? (Copper conducts very well.)\n• Simply: area first.",
+   "body": [
+    {
+     "eq": "A = \\pi r^2 = 3.31 \\times 10^{-6}\\;\\mathrm{m^2}, \\qquad J = \\frac{I}{A} = 3.02 \\times 10^{3}\\;\\mathrm{A/m^2}",
+     "answer": true
+    },
+    {
+     "eq": "R = \\frac{\\rho L}{A} = \\frac{(1.68 \\times 10^{-8})(5.00)}{3.31 \\times 10^{-6}} = 0.0254\\;\\Omega",
+     "answer": true
+    },
+    {
+     "eq": "E = \\rho J = 5.08 \\times 10^{-5}\\;\\mathrm{V/m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a hot filament",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a lamp filament glows white hot.\n• Ask: will R go up or down? (Up, a lot.)\n• Simply: R0 times one plus alpha delta T.",
+   "body": [
+    {
+     "text": "A tungsten filament has $R_0$ = 0.350 Ω at 20 °C."
+    },
+    {
+     "text": "It is heated to 2850 °C; $\\alpha = 4.5 \\times 10^{-3}$ /°C. Find $R$."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: temperature change first.\n• Ask: why does a bulb draw more current when first switched on? (Cold filament, low R.)\n• Simply: delta T first.",
+   "body": [
+    {
+     "eq": "\\Delta T = 2850 - 20 = 2830\\;^\\circ\\mathrm{C}"
+    },
+    {
+     "eq": "R = 0.350\\,[1 + (4.5 \\times 10^{-3})(2830)] = 4.8\\;\\Omega",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: aluminum wire",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise; table values for aluminum.\n• Ask: what do you find first? (The area.)\n• Simply: same two formulas.",
+   "body": [
+    {
+     "text": "An aluminum wire is 100 m long and 2.00 mm across ($\\rho = 2.65 \\times 10^{-8}$ Ω·m, α = 0.0039 /°C)."
+    },
+    {
+     "text": "Find $R$ at 20 °C, then at 120 °C."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: warmer wire, more resistance.\n• Ask: is the rise big? (Noticeable.)\n• Simply: area, R, then heat it.",
+   "body": [
+    {
+     "eq": "A = 3.14 \\times 10^{-6}\\;\\mathrm{m^2}, \\qquad R_0 = \\frac{\\rho L}{A} = 0.844\\;\\Omega",
+     "answer": true
+    },
+    {
+     "eq": "R = 0.844\\,[1 + (0.0039)(100)] = 1.17\\;\\Omega",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: Ohm's law, the link between V, I and R.\n• Ask: material or object: which is rho? (Material.)\n• Simply: R = rho L over A.",
+   "body": [
+    {
+     "text": "$E = \\rho J$; $\\sigma = 1/\\rho$."
+    },
+    {
+     "text": "$R = \\rho L/A$; $1\\ \\Omega = 1\\ \\mathrm{V/A}$."
+    },
+    {
+     "text": "$R = R_0(1 + \\alpha\\,\\Delta T)$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 and the table are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "resist",
+   "text": "In a conductor E = rho J; the resistivity rho is a property of the material and the conductivity is sigma = 1/rho.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "res",
+   "text": "The resistance of a uniform wire is R = rho L / A, and R = V/I; one ohm is one volt per ampere.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "table",
+   "text": "At 20 degrees C silver, copper and aluminum have resistivities near 1e-8 ohm m; nichrome and carbon are much higher.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "temp",
+   "text": "Resistance varies with temperature as R = R0(1 + alpha delta T); carbon has a negative alpha.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_wire",
+   "kind": "concept:e_circuit",
+   "caption": "A wire of length L and cross-sectional area A carrying current I.",
+   "params": {
+    "mode": "wire",
+    "labels": [
+     "$L$",
+     "$A$",
+     "$I$",
+     ""
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 9.4, resistivity and resistance",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.04%3A_Resistivity_and_Resistance",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,399 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.5",
+ "title": "Ohm's Law",
+ "minutes": 20,
+ "outcomes": [
+  "Describe Ohm's law.",
+  "Recognize when Ohm's law applies and when it does not."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Ohm's Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: push harder (more voltage) and more current flows.\n• Ask: double the voltage across a resistor: what happens to I? (Doubles.)\n• Simply: V = IR."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one simple rule, and where it fails.\n• Ask: does every device obey it? (No: diodes do not.)\n• Simply: V = IR, and its limits.",
+   "body": [
+    {
+     "text": "Use Ohm's law, $V = IR$."
+    },
+    {
+     "text": "Recognize when Ohm's law applies and when it does not."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Ohm's law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: for many materials the current is proportional to the voltage; the constant is R.\n• Ask: what does the graph look like? (A straight line through zero.)\n• Simply: straight-line I against V.",
+   "body": [
+    {
+     "text": "For an ohmic device, $I$ is proportional to $V$:",
+     "claim": "ohm"
+    },
+    {
+     "eq": "V = IR"
+    },
+    {
+     "text": "Its $I$–$V$ graph is a straight line through the origin.",
+     "claim": "ohm"
+    }
+   ],
+   "diagram": "d_ohmic"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Non-ohmic devices",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a diode lets current through one way only, and only beyond a small voltage.\n• Ask: is R constant for a diode? (No.)\n• Simply: not a straight line.",
+   "body": [
+    {
+     "text": "A diode conducts only one way (forward bias).",
+     "claim": "diode"
+    },
+    {
+     "text": "Forward current rises steeply past about 0.7 V.",
+     "claim": "diode"
+    },
+    {
+     "text": "Its $I$–$V$ graph is curved: Ohm's law does not apply.",
+     "claim": "diode"
+    }
+   ],
+   "diagram": "d_diode"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a carbon resistor",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example.\n• Ask: carbon's alpha is negative: current up or down when warm? (Up.)\n• Simply: R = V over I.",
+   "body": [
+    {
+     "text": "A carbon resistor at 20 °C on a 9.00 V battery carries 3.00 mA."
+    },
+    {
+     "text": "Find $R$; then the current at 60 °C ($\\alpha = -0.0005$ /°C)."
+    }
+   ],
+   "diagram": "d_loop"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Ohm's law, then the temperature rule, then Ohm's law again.\n• Ask: is the change big? (Small.)\n• Simply: R, new R, new I.",
+   "body": [
+    {
+     "eq": "R = \\frac{V}{I} = \\frac{9.00}{3.00\\times 10^{-3}} = 3.00\\;\\mathrm{k}\\Omega",
+     "answer": true
+    },
+    {
+     "eq": "R' = 3.00\\,[1 + (-0.0005)(40)] = 2.94\\;\\mathrm{k}\\Omega"
+    },
+    {
+     "eq": "I' = \\frac{V}{R'} = 3.06\\;\\mathrm{mA}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: V = IR",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which form do you need each time? (I = V/R; R = V/I.)\n• Simply: rearrange V = IR.",
+   "body": [
+    {
+     "text": "(a) 12.0 V across 4.00 Ω: find $I$."
+    },
+    {
+     "text": "(b) A lamp draws 0.250 A at 1.50 V: find $R$."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: same law, rearranged.\n• Ask: units check: volts over ohms? (Amperes.)\n• Simply: I = V/R; R = V/I.",
+   "body": [
+    {
+     "eq": "I = \\frac{V}{R} = \\frac{12.0}{4.00} = 3.00\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "R = \\frac{V}{I} = \\frac{1.50}{0.250} = 6.00\\;\\Omega",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the power used in a resistor.\n• Ask: what makes a device ohmic? (I proportional to V.)\n• Simply: V = IR.",
+   "body": [
+    {
+     "text": "Ohm's law: $V = IR$ for ohmic devices."
+    },
+    {
+     "text": "Ohmic: straight-line $I$–$V$ graph; a diode is non-ohmic."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 is the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "ohm",
+   "text": "For an ohmic material the current is proportional to the voltage, V = IR, and the I-V graph is a straight line through the origin.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "diode",
+   "text": "A diode conducts in one direction only, with current rising steeply beyond a small forward voltage; it does not obey Ohm's law.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_ohmic",
+   "kind": "concept:graph",
+   "caption": "Current against voltage for an ohmic resistor (schematic).",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       -0.8,
+       0.8
+      ],
+      "red"
+     ]
+    ],
+    "xlabel": "$V$",
+    "ylabel": "$I$",
+    "xticks": [],
+    "yticks": []
+   }
+  },
+  {
+   "id": "d_diode",
+   "kind": "concept:graph",
+   "caption": "Current against voltage for a diode (schematic).",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       -1.0,
+       -0.95,
+       -0.9,
+       -0.85,
+       -0.8,
+       -0.75,
+       -0.7,
+       -0.6499999999999999,
+       -0.6,
+       -0.55,
+       -0.5,
+       -0.44999999999999996,
+       -0.3999999999999999,
+       -0.35,
+       -0.29999999999999993,
+       -0.25,
+       -0.19999999999999996,
+       -0.1499999999999999,
+       -0.09999999999999998,
+       -0.04999999999999993,
+       0.0,
+       0.050000000000000044,
+       0.10000000000000009,
+       0.15000000000000013,
+       0.20000000000000018,
+       0.25,
+       0.30000000000000004,
+       0.3500000000000001,
+       0.40000000000000013,
+       0.4500000000000002,
+       0.5,
+       0.55,
+       0.6000000000000001,
+       0.6500000000000001,
+       0.7000000000000002,
+       0.75,
+       0.8,
+       0.8500000000000001,
+       0.9000000000000001,
+       0.9500000000000002,
+       1.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       3.996802888650564e-18,
+       0.0016442376007810174,
+       0.004640233845473098,
+       0.010099294928825903,
+       0.02004635276128323,
+       0.03817107384637541,
+       0.07119646888735595,
+       0.1313726620818503,
+       0.24102083503746993,
+       0.44081283240837477,
+       0.8048575869854724,
+       1.0
+      ],
+      "red"
+     ]
+    ],
+    "xlabel": "$V$",
+    "ylabel": "$I$",
+    "xticks": [
+     [
+      0.7,
+      "0.7 V"
+     ]
+    ],
+    "yticks": []
+   }
+  },
+  {
+   "id": "d_loop",
+   "kind": "concept:e_circuit",
+   "caption": "A battery and one resistor.",
+   "params": {
+    "mode": "resistor",
+    "labels": [
+     "$R$",
+     "$I$"
+    ],
+    "battery": "$V$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 9.5, ohm's law",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.05%3A_Ohm's_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

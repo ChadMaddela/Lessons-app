@@ -1,0 +1,295 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.2",
+ "title": "Electrical Current",
+ "minutes": 22,
+ "outcomes": [
+  "Describe an electrical current.",
+  "Define the unit of electrical current.",
+  "Explain the direction of current flow."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Electrical Current",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: so far charges sat still; now they move through wires.\n• Ask: what moves in a wire when a lamp is on? (Electrons.)\n• Simply: charge on the move."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: current is how much charge passes per second.\n• Ask: what is the unit? (The ampere.)\n• Simply: charge per second.",
+   "body": [
+    {
+     "text": "Describe an electrical current."
+    },
+    {
+     "text": "Define the ampere."
+    },
+    {
+     "text": "Explain which way current flows."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Current",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: count the charge crossing a cut through the wire each second.\n• Ask: if twice the charge passes in the same time? (Twice the current.)\n• Simply: charge over time.",
+   "body": [
+    {
+     "text": "Current $I$ is the rate at which charge passes through an area.",
+     "claim": "current"
+    },
+    {
+     "eq": "I_{\\text{ave}} = \\frac{\\Delta Q}{\\Delta t}, \\qquad I = \\frac{dQ}{dt}"
+    },
+    {
+     "text": "Unit: ampere, $1\\ \\mathrm{A} = 1\\ \\mathrm{C/s}$.",
+     "claim": "current"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Direction of current",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: by habit we follow positive charge; in metals the electrons really go the other way.\n• Ask: which way do the electrons move in the wire? (From minus to plus.)\n• Simply: current: plus to minus.",
+   "body": [
+    {
+     "text": "A circuit is a closed path from the + terminal back to the − terminal.",
+     "claim": "direction"
+    },
+    {
+     "text": "Conventional current: the way positive charge would move, + to − outside the battery.",
+     "claim": "direction"
+    },
+    {
+     "text": "In a metal, electrons move the opposite way.",
+     "claim": "direction"
+    }
+   ],
+   "diagram": "d_loop"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: truck battery",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: starting an engine needs a big current.\n• Ask: guess: more or less than one hundred amperes? (More.)\n• Simply: Q over t.",
+   "body": [
+    {
+     "text": "A truck battery moves 720 C in 4.00 s while starting the engine."
+    },
+    {
+     "text": "Find the average current, and the time for 1.00 C to flow."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: divide; then turn the formula round for time.\n• Ask: is one coulomb a lot of charge? (Yes, but this current moves it fast.)\n• Simply: t is Q over I.",
+   "body": [
+    {
+     "eq": "I = \\frac{\\Delta Q}{\\Delta t} = \\frac{720}{4.00} = 180\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta t = \\frac{\\Delta Q}{I} = \\frac{1.00}{180} = 5.56\\;\\mathrm{ms}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a solar cell",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise: a tiny current for comparison.\n• Ask: longer or shorter than the truck? (Far longer.)\n• Simply: same formula.",
+   "body": [
+    {
+     "text": "A calculator's solar cell gives 0.300 mA."
+    },
+    {
+     "text": "How long does 1.00 C take to flow?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: turn milliamperes into amperes first.\n• Ask: could this start a car? (No: far too small.)\n• Simply: mA to A first.",
+   "body": [
+    {
+     "eq": "\\Delta t = \\frac{1.00}{0.300\\times 10^{-3}} = 3.33 \\times 10^{3}\\;\\mathrm{s} \\approx 55.6\\;\\mathrm{min}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: phone charger",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: what do you do with the minutes first? (Turn them into seconds.)\n• Simply: Q is I t; N is Q over e.",
+   "body": [
+    {
+     "text": "A charger gives 2.00 A for 30.0 min."
+    },
+    {
+     "text": "Find the charge delivered, and the number of electrons ($e = 1.60 \\times 10^{-19}$ C)."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: an enormous number of electrons, each with a tiny charge.\n• Ask: why so many? (Each carries very little charge.)\n• Simply: I t, then divide by e.",
+   "body": [
+    {
+     "eq": "Q = I\\,\\Delta t = (2.00)(1800) = 3.60 \\times 10^{3}\\;\\mathrm{C}",
+     "answer": true
+    },
+    {
+     "eq": "N = \\frac{Q}{e} = 2.25 \\times 10^{22}\\ \\text{electrons}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: how the electrons actually move inside a metal.\n• Ask: what is one ampere? (One coulomb per second.)\n• Simply: current is charge per time.",
+   "body": [
+    {
+     "text": "$I = \\Delta Q/\\Delta t$; $1\\ \\mathrm{A} = 1\\ \\mathrm{C/s}$."
+    },
+    {
+     "text": "Conventional current flows + to −; electrons move the other way."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "current",
+   "text": "Electrical current is the rate of flow of charge, I = dQ/dt; one ampere is one coulomb per second.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "direction",
+   "text": "Conventional current is the direction positive charge would flow, from the positive to the negative terminal outside the source; electrons in a metal move the opposite way.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_loop",
+   "kind": "concept:e_circuit",
+   "caption": "A battery driving current I clockwise through a resistor R.",
+   "params": {
+    "mode": "resistor",
+    "labels": [
+     "$R$",
+     "$I$"
+    ],
+    "battery": "$V$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 9.2, electrical current",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.02%3A_Electrical_Current",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

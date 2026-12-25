@@ -1,0 +1,317 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.6",
+ "title": "Electrical Energy and Power",
+ "minutes": 26,
+ "outcomes": [
+  "Express electrical power in terms of the voltage and the current.",
+  "Describe the power dissipated by a resistor in an electric circuit.",
+  "Calculate the energy efficiency and cost effectiveness of appliances and equipment."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Electrical Energy and Power",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: devices turn electrical energy into light, heat and motion.\n• Ask: what does the power rating on a kettle tell you? (Energy used per second.)\n• Simply: energy per second."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: power from V and I; the bill counts energy in kilowatt-hours.\n• Ask: what do you pay for? (Energy.)\n• Simply: P = IV.",
+   "body": [
+    {
+     "text": "Find electrical power from voltage and current."
+    },
+    {
+     "text": "Find the power used by a resistor."
+    },
+    {
+     "text": "Find the energy used and its cost."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Electric power",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each coulomb dropping through V gives up V joules; I coulombs pass each second.\n• Ask: double I at the same V? (Double P.)\n• Simply: P = IV.",
+   "body": [
+    {
+     "text": "Charge moving through a potential difference $V$ gives up energy; per second:",
+     "claim": "power"
+    },
+    {
+     "eq": "P = IV"
+    },
+    {
+     "text": "Unit: watt, $1\\ \\mathrm{W} = 1\\ \\mathrm{J/s}$.",
+     "claim": "power"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Power in a resistor",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: put V = IR into P = IV; the energy becomes heat.\n• Ask: same V, smaller R: more or less power? (More.)\n• Simply: I squared R.",
+   "body": [
+    {
+     "text": "With $V = IR$, a resistor turns electrical energy into heat at the rate",
+     "claim": "pres"
+    },
+    {
+     "eq": "P = I^2R = \\frac{V^2}{R}"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Energy and the kilowatt-hour",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: energy is power times time; the bill uses kilowatt-hours.\n• Ask: a one-kilowatt heater for one hour? (One kilowatt-hour.)\n• Simply: E = P t.",
+   "body": [
+    {
+     "text": "Energy used at constant power:",
+     "claim": "kwh"
+    },
+    {
+     "eq": "E = Pt, \\qquad 1\\ \\mathrm{kW}\\cdot\\mathrm{h} = 3.6 \\times 10^{6}\\;\\mathrm{J}"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a winch motor",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: not all the power lifts the load.\n• Ask: where does the rest go? (Heat in the motor.)\n• Simply: power in, power out.",
+   "body": [
+    {
+     "text": "A motor draws 20.00 A at 115 V."
+    },
+    {
+     "text": "It lifts 4900 N by 10.00 m in 30.00 s at steady speed."
+    },
+    {
+     "text": "Find the power in, the lifting power, and the motor's resistance."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: P in from IV; P out from force times speed; the difference is heat.\n• Ask: is the motor efficient? (About two thirds.)\n• Simply: difference is I squared R.",
+   "body": [
+    {
+     "eq": "P_{\\mathrm{in}} = IV = (20.00)(115) = 2.30 \\times 10^{3}\\;\\mathrm{W}",
+     "answer": true
+    },
+    {
+     "eq": "P_{\\mathrm{out}} = Fv = (4900)\\left(\\frac{10.00}{30.00}\\right) = 1.63 \\times 10^{3}\\;\\mathrm{W}",
+     "answer": true
+    },
+    {
+     "eq": "R = \\frac{P_{\\mathrm{in}} - P_{\\mathrm{out}}}{I^2} = \\frac{667}{(20.00)^2} = 1.67\\;\\Omega",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: LED or incandescent",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: same light, less power.\n• Ask: guess the yearly saving.\n• Simply: E = P t for each.",
+   "body": [
+    {
+     "text": "A 20 W LED replaces a 100 W bulb; each is on 3 h a day for 365 days."
+    },
+    {
+     "text": "Energy costs 0.10 dollars per kW·h. Find the yearly saving."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: watts to kilowatts, times hours, times the rate.\n• Ask: what else matters when buying a bulb? (Price and lifetime.)\n• Simply: kW times hours.",
+   "body": [
+    {
+     "eq": "E_{\\mathrm{bulb}} = (100\\times 10^{-3})(3)(365) = 109.5\\;\\mathrm{kW}\\cdot\\mathrm{h}"
+    },
+    {
+     "eq": "E_{\\mathrm{LED}} = (20\\times 10^{-3})(3)(365) = 21.9\\;\\mathrm{kW}\\cdot\\mathrm{h}"
+    },
+    {
+     "text": "Costs: 10.95 and 2.19 dollars; saving 8.76 dollars a year.",
+     "claim": "kwh"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a heater",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise, with the rate in pesos.\n• Ask: which formula gives R from P and V? (V squared over P.)\n• Simply: I, R, energy, cost.",
+   "body": [
+    {
+     "text": "A 1500 W heater runs on 220 V for 2.00 h."
+    },
+    {
+     "text": "Find $I$, $R$, the energy in kW·h, and the cost at 12.0 pesos per kW·h."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: four short steps.\n• Ask: check: does I squared R give the power back? (Yes.)\n• Simply: P over V, V squared over P.",
+   "body": [
+    {
+     "eq": "I = \\frac{P}{V} = 6.82\\;\\mathrm{A}, \\qquad R = \\frac{V^2}{P} = 32.3\\;\\Omega",
+     "answer": true
+    },
+    {
+     "eq": "E = Pt = (1.50)(2.00) = 3.00\\;\\mathrm{kW}\\cdot\\mathrm{h}",
+     "answer": true
+    },
+    {
+     "text": "Cost: 3.00 × 12.0 = 36.0 pesos.",
+     "claim": "kwh"
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: superconductors, with no resistance at all.\n• Ask: three forms of power in a resistor? (IV, I squared R, V squared over R.)\n• Simply: P = IV.",
+   "body": [
+    {
+     "text": "$P = IV$; for a resistor $P = I^2R = V^2/R$."
+    },
+    {
+     "text": "Energy $E = Pt$; bills count kW·h."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "power",
+   "text": "The electric power delivered to a device is P = IV; one watt is one joule per second.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "pres",
+   "text": "A resistor dissipates power P = I^2 R = V^2 / R as heat.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "kwh",
+   "text": "Energy used at constant power is E = P t; electric bills count kilowatt-hours.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 9.6, electrical energy and power",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.06%3A_Electrical_Energy_and_Power",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

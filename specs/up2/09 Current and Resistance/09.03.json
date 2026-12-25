@@ -1,0 +1,329 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 9,
+ "tag": "Section 9.3",
+ "title": "Model of Conduction in Metals",
+ "minutes": 24,
+ "outcomes": [
+  "Define the drift velocity of charges moving through a metal.",
+  "Define the vector current density.",
+  "Describe the operation of an incandescent lamp."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 7
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Model of Conduction in Metals",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: inside a metal, free electrons drift slowly along the wire.\n• Ask: if the electrons are slow, why does the lamp light at once? (The push travels fast.)\n• Simply: slow drift, fast signal."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: two new quantities: drift velocity and current density.\n• Ask: what makes some materials conduct? (Free electrons.)\n• Simply: how electrons carry current.",
+   "body": [
+    {
+     "text": "Define the drift velocity of charges in a metal."
+    },
+    {
+     "text": "Define the current density."
+    },
+    {
+     "text": "Find the drift velocity in a copper wire."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Drift velocity",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: electrons bounce around fast at random; the field adds a slow average drift.\n• Ask: is the drift fast or slow? (Very slow: fractions of a millimetre per second.)\n• Simply: slow average motion.",
+   "body": [
+    {
+     "text": "Free electrons move at random; a field gives them a small average velocity $v_d$.",
+     "claim": "drift"
+    },
+    {
+     "eq": "I = nqAv_d"
+    },
+    {
+     "text": "$n$: free charges per m³; $q$: charge of each; $A$: cross-sectional area.",
+     "claim": "drift"
+    }
+   ],
+   "diagram": "d_wire"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Free electrons in copper",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: count the atoms in a cubic metre; copper gives one free electron each.\n• Ask: what do you need? (Density, molar mass, Avogadro's number.)\n• Simply: atoms per volume.",
+   "body": [
+    {
+     "text": "One free electron per copper atom, so $n$ = atoms per m³:",
+     "claim": "ncu"
+    },
+    {
+     "eq": "n = \\frac{\\rho_m}{M}N_A = \\frac{8.80 \\times 10^{3}}{63.54\\times 10^{-3}}(6.02 \\times 10^{23}) = 8.34 \\times 10^{28}\\;\\mathrm{m^{-3}}"
+    },
+    {
+     "text": "$\\rho_m$ is the mass density; $M$ is the molar mass.",
+     "claim": "ncu"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Current density",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: current per square metre of cross-section.\n• Ask: same current in a thinner wire: J bigger or smaller? (Bigger.)\n• Simply: current per area.",
+   "body": [
+    {
+     "text": "Current density $J$ is current per unit area:",
+     "claim": "jdens"
+    },
+    {
+     "eq": "J = \\frac{I}{A} = n|q|v_d"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: drift velocity",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: ordinary house wire.\n• Ask: guess the drift speed: fast or slow? (Slow.)\n• Simply: v_d is I over nqA.",
+   "body": [
+    {
+     "text": "A copper wire of diameter 2.053 mm carries 20.0 A."
+    },
+    {
+     "text": "Use the copper $n$ from before. Find the drift speed."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: find the area from the radius, then divide.\n• Ask: why do electrons move opposite to I? (They are negative.)\n• Simply: area, then divide.",
+   "body": [
+    {
+     "eq": "A = \\pi r^2 = 3.31 \\times 10^{-6}\\;\\mathrm{m^2}"
+    },
+    {
+     "eq": "v_d = \\frac{I}{n|q|A} = \\frac{20.0}{(8.34 \\times 10^{28})(1.60 \\times 10^{-19})(3.31 \\times 10^{-6})} = 4.53 \\times 10^{-4}\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "text": "The electrons drift opposite to the current.",
+     "claim": "drift"
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: current density",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a lamp on thicker wire.\n• Ask: what do you need besides I? (The area.)\n• Simply: J is I over A.",
+   "body": [
+    {
+     "text": "A lamp draws 0.87 A through copper wire of diameter 2.588 mm."
+    },
+    {
+     "text": "Find the current density."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: area first, then divide.\n• Ask: thicker wire, same current: J up or down? (Down.)\n• Simply: I over A.",
+   "body": [
+    {
+     "eq": "A = \\pi r^2 = 5.26 \\times 10^{-6}\\;\\mathrm{m^2}"
+    },
+    {
+     "eq": "J = \\frac{I}{A} = 1.7 \\times 10^{5}\\;\\mathrm{A/m^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: thinner wire",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: thinner wire: does v_d go up? (Yes, for the same current.)\n• Simply: same steps.",
+   "body": [
+    {
+     "text": "A 14-gauge copper wire (diameter 1.628 mm) carries 10.0 A."
+    },
+    {
+     "text": "Find its area and the drift speed."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: still very slow.\n• Ask: compare with Example 1: smaller area, smaller current; which wins? (Check the numbers.)\n• Simply: area, then v_d.",
+   "body": [
+    {
+     "eq": "A = 2.08 \\times 10^{-6}\\;\\mathrm{m^2}",
+     "answer": true
+    },
+    {
+     "eq": "v_d = \\frac{I}{n|q|A} = 3.60 \\times 10^{-4}\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: why some materials resist current more than others.\n• Ask: what is v_d? (The slow average drift.)\n• Simply: I = nqAv_d.",
+   "body": [
+    {
+     "text": "$I = nqAv_d$: drift velocity is slow, the signal is fast."
+    },
+    {
+     "text": "Copper: one free electron per atom."
+    },
+    {
+     "text": "Current density $J = I/A = n|q|v_d$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "drift",
+   "text": "Free charges in a conductor drift with average velocity v_d; the current is I = nqAv_d, and electrons drift opposite to the conventional current.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "ncu",
+   "text": "Copper has one free electron per atom, so n equals the number of atoms per cubic metre, (mass density / molar mass) N_A.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "jdens",
+   "text": "Current density is the current per unit area, J = I/A = n|q|v_d.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_wire",
+   "kind": "concept:e_circuit",
+   "caption": "A wire carrying current I; electrons drift the other way.",
+   "params": {
+    "mode": "wire",
+    "labels": [
+     "",
+     "$A$",
+     "$I$",
+     "$v_d$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 9.3, model of conduction in metals",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.03%3A_Model_of_Conduction_in_Metals",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

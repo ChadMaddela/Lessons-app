@@ -53,6 +53,11 @@
    "number": 8,
    "title": "Capacitance",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance"
+  },
+  {
+   "number": 9,
+   "title": "Current and Resistance",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance"
   }
  ],
  "sections": [
@@ -325,6 +330,42 @@
    "chapter": 8,
    "title": "Molecular Model of a Dielectric",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance/8.06%3A_Molecular_Model_of_a_Dielectric"
+  },
+  {
+   "id": "09.02",
+   "chapter": 9,
+   "title": "Electrical Current",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.02%3A_Electrical_Current"
+  },
+  {
+   "id": "09.03",
+   "chapter": 9,
+   "title": "Model of Conduction in Metals",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.03%3A_Model_of_Conduction_in_Metals"
+  },
+  {
+   "id": "09.04",
+   "chapter": 9,
+   "title": "Resistivity and Resistance",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.04%3A_Resistivity_and_Resistance"
+  },
+  {
+   "id": "09.05",
+   "chapter": 9,
+   "title": "Ohm's Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.05%3A_Ohm's_Law"
+  },
+  {
+   "id": "09.06",
+   "chapter": 9,
+   "title": "Electrical Energy and Power",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.06%3A_Electrical_Energy_and_Power"
+  },
+  {
+   "id": "09.07",
+   "chapter": 9,
+   "title": "Superconductors",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.07%3A_Superconductors"
   }
  ]
 }
