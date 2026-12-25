@@ -1,0 +1,84 @@
+{
+ "source": "University Physics Vol. 2, chapter 6 (LibreTexts copy, CC BY 4.0): values from sections 6.2, 6.3 and 6.5 and their worked examples. No numerical misprints found; notation slips: 6.4 writes rho for rho_0 in the uniform sphere and says the cylindrical shell acts like a wire of charge R sigma (the line density is 2 pi R sigma); 6.5 uses delta for the surface charge density in the text. Values under 'own' are our assumed examples.",
+ "const": {
+  "k": 8990000000.0,
+  "eps0": 8.85e-12
+ },
+ "tilted": {
+  "E": 10,
+  "theta": 30,
+  "A": 6.0,
+  "book": 52
+ },
+ "gauss_cases": {
+  "a": [
+   2.0
+  ],
+  "b": [
+   -2.0
+  ],
+  "c": [
+   2.0
+  ],
+  "c_out": [
+   4,
+   -2.0
+  ],
+  "d": [
+   -1.0,
+   -4.0,
+   6.0
+  ],
+  "d_out": [
+   -5.0,
+   4.0
+  ],
+  "e": [
+   4.0,
+   6.0,
+   -10.0
+  ],
+  "e_out": [
+   5.0,
+   3.0
+  ],
+  "book": {
+   "a": 230000.0,
+   "b": -230000.0,
+   "c": 230000.0,
+   "d": 110000.0,
+   "e": 0
+  }
+ },
+ "plates": {
+  "sigma": 6.81e-07,
+  "l_mm": 6.5,
+  "book": 76900.0
+ },
+ "own": {
+  "fl_E": 2000.0,
+  "fl_A": 0.1,
+  "fl_theta": 60,
+  "y_E": 500,
+  "y_A": 0.2,
+  "y_theta": 45,
+  "g_in_uC": [
+   3.0,
+   -5.0
+  ],
+  "g_out_uC": [
+   7.0
+  ],
+  "sph_Q_nC": 5.0,
+  "sph_R": 0.1,
+  "sph_r_out": 0.2,
+  "sph_r_in": 0.05,
+  "line_lam_uC": 3.0,
+  "line_r": 0.05,
+  "plane_sigma_uC": 4.0,
+  "cs_q_nC": 6.0,
+  "cs_R": 0.15,
+  "plate_sigma_uC": 1.5,
+  "cav_q_nC": 3.0
+ }
+}

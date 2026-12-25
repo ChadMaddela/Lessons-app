@@ -1,0 +1,357 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 6,
+ "tag": "Section 6.3",
+ "title": "Explaining Gauss's Law",
+ "minutes": 27,
+ "outcomes": [
+  "State Gauss's law.",
+  "Explain the conditions under which Gauss's law may be used.",
+  "Apply Gauss's law in appropriate systems."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Explaining Gauss's Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: put a charge inside any closed bag: the field lines poking out tell you how much charge is inside.\n• Ask: does the bag's shape matter? (No.)\n• Simply: flux out = charge in / ε₀."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: Gauss's law is one of the four basic laws of electricity and magnetism.\n• Ask: what is a closed surface? (One with no holes, like a balloon.)\n• Simply: only the charge inside counts.",
+   "body": [
+    {
+     "text": "State Gauss's law."
+    },
+    {
+     "text": "Explain which charges count."
+    },
+    {
+     "text": "Find the flux through a closed surface from the charge inside."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Flux from a point charge",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: on a sphere around q the field has the same size everywhere and points straight out.\n• Ask: does a bigger sphere catch more flux? (No: same lines.)\n• Simply: the R² cancels.",
+   "body": [
+    {
+     "text": "Sphere of radius $R$ around $q$: $E = kq/R^2$ everywhere on it.",
+     "claim": "c_point"
+    },
+    {
+     "eq": "\\Phi = \\frac{kq}{R^2}(4\\pi R^2) = \\frac{q}{\\varepsilon_0}"
+    },
+    {
+     "text": "The same for any radius.",
+     "claim": "c_point"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Gauss's law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: any closed surface we imagine works: a Gaussian surface.\n• Ask: which charges count in the picture? (Only q₁ and q₂.)\n• Simply: flux out = charge inside over ε₀.",
+   "body": [
+    {
+     "eq": "\\Phi = \\oint_S \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\mathrm{enc}}}{\\varepsilon_0}"
+    },
+    {
+     "text": "$q_{\\mathrm{enc}}$: total charge inside the closed surface $S$.",
+     "claim": "c_gauss"
+    },
+    {
+     "text": "Any closed surface works.",
+     "claim": "c_gauss"
+    }
+   ],
+   "diagram": "d_surface"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "What counts",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: charges outside change E on the surface, but their lines go in and come out again.\n• Ask: + and − of equal size inside: net flux? (Zero.)\n• Simply: outside charges give zero net flux.",
+   "body": [
+    {
+     "text": "Charges outside add zero net flux.",
+     "claim": "c_count"
+    },
+    {
+     "text": "+ inside: flux out (+). − inside: flux in (−).",
+     "claim": "c_count"
+    },
+    {
+     "text": "$E$ on the surface comes from all charges, inside and out.",
+     "claim": "c_count"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: five surfaces",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example; charges in μC.\n• Ask: which charges do we ignore? (Those outside.)\n• Simply: add the charges inside.",
+   "body": [
+    {
+     "text": "(a) inside +2.0. (b) inside −2.0."
+    },
+    {
+     "text": "(c) inside +2.0; outside +4.0, −2.0."
+    },
+    {
+     "text": "(d) inside −1.0, −4.0, +6.0; outside −5.0, +4.0."
+    },
+    {
+     "text": "(e) inside +4.0, +6.0, −10; outside +5.0, +3.0."
+    },
+    {
+     "text": "Find the flux through each surface."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: divide the enclosed charge by ε₀ each time.\n• Ask: why is (e) zero when charges are inside? (They add to zero.)\n• Simply: q_enc / ε₀.",
+   "body": [
+    {
+     "text": "(a) $\\Phi = 2.3 \\times 10^{5}$ N·m²/C. (b) $\\Phi = -2.3 \\times 10^{5}$ N·m²/C."
+    },
+    {
+     "text": "(c) only 2.0 μC counts: $\\Phi = 2.3 \\times 10^{5}$ N·m²/C."
+    },
+    {
+     "text": "(d) $q_{\\mathrm{enc}}$ = 1.0 μC: $\\Phi = 1.1 \\times 10^{5}$ N·m²/C."
+    },
+    {
+     "text": "(e) $q_{\\mathrm{enc}}$ = 0: $\\Phi = 0$."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a cube",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: do the charges outside matter? (No.)\n• Simply: only the inside charge.",
+   "body": [
+    {
+     "text": "A cube encloses +3.0 μC; other charges sit outside it."
+    },
+    {
+     "text": "Find the flux through the cube."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: convert μC to C.\n• Ask: what if the inside charge were negative? (Same size, negative.)\n• Simply: q_enc / ε₀.",
+   "body": [
+    {
+     "eq": "\\Phi = \\frac{q_{\\mathrm{enc}}}{\\varepsilon_0} = \\frac{3.0\\times 10^{-6}}{8.85 \\times 10^{-12}}"
+    },
+    {
+     "eq": "\\Phi = 3.4 \\times 10^{5}\\;\\mathrm{N}\\cdot\\mathrm{m^2/C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a closed bag",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise; charges in μC.\n• Ask: which charge do you ignore? (The one outside.)\n• Simply: add the inside charges first.",
+   "body": [
+    {
+     "text": "Inside a closed surface: +3.0, −5.0 μC. Outside: +7.0 μC."
+    },
+    {
+     "text": "Find the net flux."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the net inside charge is negative, so the flux is inward.\n• Ask: does the outside charge change the field on the surface? (Yes, but not the net flux.)\n• Simply: negative flux = inward.",
+   "body": [
+    {
+     "eq": "q_{\\mathrm{enc}} = -2.0\\;\\mu\\mathrm{C}"
+    },
+    {
+     "eq": "\\Phi = \\frac{-2.0\\times 10^{-6}}{8.85 \\times 10^{-12}} = -2.3 \\times 10^{5}\\;\\mathrm{N}\\cdot\\mathrm{m^2/C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: using Gauss's law to find E.\n• Ask: what counts in q_enc? (Charge inside only.)\n• Simply: flux out = q_enc / ε₀.",
+   "body": [
+    {
+     "text": "Gauss's law: $\\Phi = q_{\\mathrm{enc}}/\\varepsilon_0$ for any closed surface."
+    },
+    {
+     "text": "Charges outside give zero net flux."
+    },
+    {
+     "text": "+ inside: flux out; − inside: flux in."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_point",
+   "text": "The flux of a point charge through any sphere centred on it is q/eps0, independent of the radius.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_gauss",
+   "text": "Gauss's law: the flux through any closed surface equals the enclosed charge divided by eps0.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_count",
+   "text": "Charges outside the surface contribute zero net flux; the field on the surface is the total field of all charges.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_surface",
+   "kind": "concept:e_gauss",
+   "caption": "A closed surface S: q1 and q2 are inside, q3 is outside.",
+   "params": {
+    "mode": "charges",
+    "items": [
+     [
+      -0.5,
+      0.3,
+      "+",
+      "$q_1$"
+     ],
+     [
+      0.55,
+      -0.45,
+      "-",
+      "$q_2$"
+     ],
+     [
+      2.1,
+      1.3,
+      "+",
+      "$q_3$"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 6.3, explaining gauss's law",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/06%3A_Gauss's_Law/6.03%3A_Explaining_Gausss_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

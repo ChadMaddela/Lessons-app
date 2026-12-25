@@ -1,0 +1,375 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 6,
+ "tag": "Section 6.2",
+ "title": "Electric Flux",
+ "minutes": 27,
+ "outcomes": [
+  "Define the concept of flux.",
+  "Describe electric flux.",
+  "Calculate electric flux for a given situation."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Electric Flux",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: hold a hoop in the wind: face it into the wind and lots of air goes through; turn it sideways and none does.\n• Ask: when does the most air pass? (Facing the wind.)\n• Simply: flux = how much field goes through."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: flux is the first step to Gauss's law.\n• Ask: what two things decide the flow through a hoop? (Wind speed and how the hoop faces.)\n• Simply: field, area and angle.",
+   "body": [
+    {
+     "text": "Explain what electric flux means."
+    },
+    {
+     "text": "Find the flux of a uniform field through a flat surface."
+    },
+    {
+     "text": "Tell when the net flux through a closed surface is zero."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What is electric flux?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: think of flux as the number of field lines crossing a surface.\n• Ask: more lines through the hoop: more or less flux? (More.)\n• Simply: count the lines that go through.",
+   "body": [
+    {
+     "text": "Electric flux $\\Phi$ measures how much field passes through a surface.",
+     "claim": "c_flux"
+    },
+    {
+     "text": "Stronger field, or more area facing it: more flux.",
+     "claim": "c_flux"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Flux through a flat surface",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: only the part of E along the normal goes through.\n• Ask: at what angle is the flux zero? (Ninety degrees: surface parallel to E.)\n• Simply: E A cos θ.",
+   "body": [
+    {
+     "eq": "\\Phi = \\vec{E}\\cdot\\vec{A} = EA\\cos\\theta"
+    },
+    {
+     "text": "$\\theta$: angle between $\\vec{E}$ and the normal $\\hat{n}$.",
+     "claim": "c_flat"
+    },
+    {
+     "text": "Units: N·m²/C.",
+     "claim": "c_flat"
+    }
+   ],
+   "diagram": "d_flux"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Which way is the normal?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: for a closed surface we always choose outward.\n• Ask: field lines going into a closed box: + or −? (Negative.)\n• Simply: out is +, in is −.",
+   "body": [
+    {
+     "text": "Open surface: choose one side for $\\hat{n}$.",
+     "claim": "c_sign"
+    },
+    {
+     "text": "Closed surface: $\\hat{n}$ points outward.",
+     "claim": "c_sign"
+    },
+    {
+     "text": "Field going out counts +; field coming in counts −.",
+     "claim": "c_sign"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "A closed box in a uniform field",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's cube: the same field enters the bottom and leaves the top.\n• Ask: what about the four sides? (Zero: E runs along them.)\n• Simply: in = out, so net zero.",
+   "body": [
+    {
+     "text": "Top face: $+E_0A$. Bottom face: $-E_0A$. Sides: $0$.",
+     "claim": "c_cube"
+    },
+    {
+     "eq": "\\Phi_{\\mathrm{net}} = E_0A - E_0A + 0 = 0"
+    },
+    {
+     "text": "No charge inside: what goes in comes out.",
+     "claim": "c_cube"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Curved surfaces",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: split the surface into tiny flat patches and add their fluxes.\n• Ask: why tiny patches? (Each is nearly flat.)\n• Simply: add up E·dA.",
+   "body": [
+    {
+     "text": "Split the surface into small patches $d\\vec{A}$ and add:",
+     "claim": "c_int"
+    },
+    {
+     "eq": "\\Phi = \\int_S \\vec{E}\\cdot d\\vec{A}, \\qquad \\Phi_{\\mathrm{closed}} = \\oint_S \\vec{E}\\cdot d\\vec{A}"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a tilted plane",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example.\n• Ask: is the flux less than EA? (Yes: cos θ < 1.)\n• Simply: E A cos θ.",
+   "body": [
+    {
+     "text": "A uniform field of 10 N/C makes 30° with the normal of a plane."
+    },
+    {
+     "text": "The plane's area is 6.0 m². Find the flux."
+    }
+   ],
+   "diagram": "d_flux"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: multiply, then take the cosine part.\n• Ask: what if the field were along the normal? (Just EA.)\n• Simply: plug in.",
+   "body": [
+    {
+     "eq": "\\Phi = EA\\cos\\theta = (10)(6.0)\\cos 30^\\circ"
+    },
+    {
+     "eq": "\\Phi = 52\\;\\mathrm{N}\\cdot\\mathrm{m^2/C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a steeper tilt",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: more tilt: more or less flux? (Less.)\n• Simply: same formula.",
+   "body": [
+    {
+     "text": "$E = 2.00 \\times 10^{3}$ N/C makes 60° with the normal of a 0.100 m² surface."
+    },
+    {
+     "text": "Find the flux."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: cos of this angle is one half.\n• Ask: at what angle would it vanish? (Ninety degrees.)\n• Simply: E A cos θ.",
+   "body": [
+    {
+     "eq": "\\Phi = (2.00 \\times 10^{3})(0.100)(0.500)"
+    },
+    {
+     "eq": "\\Phi = 100\\;\\mathrm{N}\\cdot\\mathrm{m^2/C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: flux through a frame",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which way should you turn the frame for the most flux? (Face the field.)\n• Simply: E A cos θ.",
+   "body": [
+    {
+     "text": "$E = 500$ N/C makes 45° with the normal of a 0.200 m² frame."
+    },
+    {
+     "text": "Find the flux."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: same steps.\n• Ask: what is the most flux possible here? (EA.)\n• Simply: multiply by cos θ.",
+   "body": [
+    {
+     "eq": "\\Phi = (500)(0.200)(0.707)"
+    },
+    {
+     "eq": "\\Phi = 70.7\\;\\mathrm{N}\\cdot\\mathrm{m^2/C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: Gauss's law links flux to charge.\n• Ask: flux through a closed box with no charge? (Zero.)\n• Simply: E A cos θ; out +, in −.",
+   "body": [
+    {
+     "text": "Flat surface, uniform field: $\\Phi = EA\\cos\\theta$ (N·m²/C)."
+    },
+    {
+     "text": "Closed surface: normal outward; out counts +, in counts −."
+    },
+    {
+     "text": "Uniform field through a closed surface: net flux zero."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 and the cube are the book's; example 2 and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_flux",
+   "text": "Electric flux measures the amount of field passing through a surface.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_flat",
+   "text": "For a uniform field and a flat surface Phi = E . A = EA cos(theta), with theta between the field and the normal; units N m^2/C.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sign",
+   "text": "For an open surface either normal may be chosen; for a closed surface the normal points outward.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cube",
+   "text": "A uniform field through a closed cube gives +E0A on one face, -E0A on the opposite face and zero on the others: net flux zero.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_int",
+   "text": "In general Phi = integral of E . dA over the surface; for a closed surface the integral is taken over the whole surface.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_flux",
+   "kind": "concept:e_flux",
+   "caption": "A flat surface (edge on) in a uniform field; its normal makes the angle theta with the field.",
+   "params": {
+    "angle": 30.0
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 6.2, electric flux",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/06%3A_Gauss's_Law/6.02%3A_Electric_Flux",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

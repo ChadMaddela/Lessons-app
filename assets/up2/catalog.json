@@ -38,6 +38,11 @@
    "number": 5,
    "title": "Electric Charges and Fields",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields"
+  },
+  {
+   "number": 6,
+   "title": "Gauss's Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/06%3A_Gauss's_Law"
   }
  ],
  "sections": [
@@ -220,6 +225,30 @@
    "chapter": 5,
    "title": "Electric Dipoles",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.08%3A_Electric_Dipoles"
+  },
+  {
+   "id": "06.02",
+   "chapter": 6,
+   "title": "Electric Flux",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/06%3A_Gauss's_Law/6.02%3A_Electric_Flux"
+  },
+  {
+   "id": "06.03",
+   "chapter": 6,
+   "title": "Explaining Gauss's Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/06%3A_Gauss's_Law/6.03%3A_Explaining_Gausss_Law"
+  },
+  {
+   "id": "06.04",
+   "chapter": 6,
+   "title": "Applying Gauss's Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/06%3A_Gauss's_Law/6.04%3A_Applying_Gausss_Law"
+  },
+  {
+   "id": "06.05",
+   "chapter": 6,
+   "title": "Conductors in Electrostatic Equilibrium",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/06%3A_Gauss's_Law/6.05%3A_Conductors_in_Electrostatic_Equilibrium"
   }
  ]
 }

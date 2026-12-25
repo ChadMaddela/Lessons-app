@@ -1,0 +1,366 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 6,
+ "tag": "Section 6.5",
+ "title": "Conductors in Electrostatic Equilibrium",
+ "minutes": 28,
+ "outcomes": [
+  "Describe the electric field within a conductor at equilibrium.",
+  "Describe the electric field immediately outside the surface of a charged conductor at equilibrium.",
+  "Explain why if the field is not as described in the first two objectives, the conductor is not at equilibrium."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Conductors in Electrostatic Equilibrium",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: in a metal the free electrons move until they stop pushing each other around; then the charge is still.\n• Ask: why would charge stop moving? (The field inside becomes zero.)\n• Simply: no field inside a conductor."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: a car in a lightning storm keeps you safe for this reason.\n• Ask: where does extra charge on a metal go? (To the outside surface.)\n• Simply: inside zero, outside at right angles.",
+   "body": [
+    {
+     "text": "Describe the field inside a conductor at rest."
+    },
+    {
+     "text": "Find the field just outside a charged conductor."
+    },
+    {
+     "text": "Explain where charge sits on a conductor."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "No field inside",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: if there were a field inside, free electrons would move, so the charge would not be at rest.\n• Ask: is the field zero inside the metal itself? (Yes.)\n• Simply: E = 0 inside.",
+   "body": [
+    {
+     "text": "In electrostatic equilibrium, $\\vec{E} = 0$ inside a conductor.",
+     "claim": "c_zero"
+    },
+    {
+     "text": "Any extra charge sits on the outer surface.",
+     "claim": "c_zero"
+    },
+    {
+     "text": "Gauss's law: a surface just inside has $q_{\\mathrm{enc}} = 0$.",
+     "claim": "c_zero"
+    }
+   ],
+   "diagram": "d_cond"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Field just outside",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a field along the surface would push charge along it, so the field must be at right angles.\n• Ask: why σ/ε₀ and not σ/(2ε₀)? (No flux through the inside face.)\n• Simply: only one face has flux.",
+   "body": [
+    {
+     "text": "Just outside, $\\vec{E}$ is at right angles to the surface.",
+     "claim": "c_out"
+    },
+    {
+     "eq": "E = \\frac{\\sigma}{\\varepsilon_0}"
+    },
+    {
+     "text": "$\\sigma$: surface charge density there (C/m²).",
+     "claim": "c_out"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "A charged conducting sphere",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: all the charge spreads evenly over the outside.\n• Ask: what is E at the centre? (Zero.)\n• Simply: outside like a point charge.",
+   "body": [
+    {
+     "text": "Inside ($r < R$): $E = 0$.",
+     "claim": "c_ball"
+    },
+    {
+     "text": "Outside ($r \\ge R$): $E = kq/r^2$, like a point charge at the centre.",
+     "claim": "c_ball"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Charge inside a hollow",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the charge in the hollow pulls an equal and opposite charge onto the hollow's wall.\n• Ask: where does the matching + go? (To the outer surface.)\n• Simply: −q on the wall, +q outside.",
+   "body": [
+    {
+     "text": "A charge $+q$ in a hollow of a neutral conductor:",
+     "claim": "c_cavity"
+    },
+    {
+     "text": "$-q$ gathers on the hollow's wall; $+q$ appears on the outer surface.",
+     "claim": "c_cavity"
+    },
+    {
+     "text": "The conductor stays neutral overall.",
+     "claim": "c_cavity"
+    }
+   ],
+   "diagram": "d_cavity"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: parallel plates",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: does the gap matter? (No.)\n• Simply: σ/ε₀ between the plates.",
+   "body": [
+    {
+     "text": "Two large plates carry $\\pm6.81 \\times 10^{-7}$ C/m² and are 6.50 mm apart."
+    },
+    {
+     "text": "Find the field between them."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the field points from the + plate to the − plate.\n• Ask: what is E outside the plates? (Zero.)\n• Simply: σ/ε₀.",
+   "body": [
+    {
+     "eq": "E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{6.81 \\times 10^{-7}}{8.85 \\times 10^{-12}}"
+    },
+    {
+     "eq": "E = 7.69 \\times 10^{4}\\;\\mathrm{N/C}\\;\\text{(from + to −)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a charged metal ball",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: where does the charge sit? (On the surface.)\n• Simply: two ways, same answer.",
+   "body": [
+    {
+     "text": "A metal ball of radius 0.150 m carries 6.00 nC."
+    },
+    {
+     "text": "Find $\\sigma$ and the field just outside, two ways."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: σ/ε₀ and kq/R² agree, as they must.\n• Ask: what is E inside the ball? (Zero.)\n• Simply: check one way with the other.",
+   "body": [
+    {
+     "eq": "\\sigma = \\frac{q}{4\\pi R^2} = \\frac{6.00 \\times 10^{-9}}{4\\pi(0.150)^2} = 2.122 \\times 10^{-8}\\;\\mathrm{C/m^2}"
+    },
+    {
+     "eq": "E = \\frac{\\sigma}{\\varepsilon_0} = 2.40 \\times 10^{3}\\;\\mathrm{N/C}",
+     "answer": true
+    },
+    {
+     "eq": "\\text{Check: } k\\frac{q}{R^2} = \\frac{(8.99 \\times 10^{9})(6.00 \\times 10^{-9})}{(0.150)^2} = 2.40 \\times 10^{3}\\;\\mathrm{N/C}"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: hollow and plate",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise, two short parts.\n• Ask: does the charge in the hollow show outside? (Yes, as +q on the surface.)\n• Simply: induced charges; σ/ε₀.",
+   "body": [
+    {
+     "text": "(a) +3.00 nC sits in a hollow of a neutral metal block."
+    },
+    {
+     "text": "What charge is on the hollow's wall, and on the outer surface?"
+    },
+    {
+     "text": "(b) A metal plate has $\\sigma = 1.50$ μC/m². Find $E$ just outside."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the wall gets the opposite charge; the outside gets the rest.\n• Ask: is the block still neutral? (Yes.)\n• Simply: −q wall, +q outside; σ/ε₀.",
+   "body": [
+    {
+     "text": "(a) Wall: −3.00 nC. Outer surface: +3.00 nC."
+    },
+    {
+     "eq": "\\text{(b)}\\; E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{1.50 \\times 10^{-6}}{8.85 \\times 10^{-12}} = 1.69 \\times 10^{5}\\;\\mathrm{N/C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 6.\n• Ask: E inside a metal at rest? (Zero.)\n• Simply: inside zero, outside σ/ε₀.",
+   "body": [
+    {
+     "text": "Inside a conductor at rest, $E = 0$; extra charge sits on the surface."
+    },
+    {
+     "text": "Just outside: $E = \\sigma/\\varepsilon_0$, at right angles to the surface."
+    },
+    {
+     "text": "A charge in a hollow induces $-q$ on the wall and $+q$ outside."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 is the book's; example 2 and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_zero",
+   "text": "In electrostatic equilibrium the field inside a conductor is zero and any excess charge resides on its surface.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_out",
+   "text": "Just outside a conductor the field is perpendicular to the surface with magnitude sigma / eps0.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ball",
+   "text": "For an isolated conducting sphere E = 0 inside and E = q / (4 pi eps0 r^2) outside.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cavity",
+   "text": "A charge +q in a cavity of a neutral conductor induces -q on the cavity wall and +q on the outer surface.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_cond",
+   "kind": "concept:e_gauss",
+   "caption": "A charged conductor: charge on the surface, no field inside, field at right angles outside.",
+   "params": {
+    "mode": "conductor"
+   }
+  },
+  {
+   "id": "d_cavity",
+   "kind": "concept:e_gauss",
+   "caption": "A charge in a hollow: −q on the hollow's wall, +q on the outer surface.",
+   "params": {
+    "mode": "cavity",
+    "charge": "$+q$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 6.5, conductors in electrostatic equilibrium",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/06%3A_Gauss's_Law/6.05%3A_Conductors_in_Electrostatic_Equilibrium",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

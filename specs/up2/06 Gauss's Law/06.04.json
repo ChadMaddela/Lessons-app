@@ -1,0 +1,533 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 6,
+ "tag": "Section 6.4",
+ "title": "Applying Gauss's Law",
+ "minutes": 32,
+ "outcomes": [
+  "Explain what spherical, cylindrical, and planar symmetry are.",
+  "Recognize whether or not a given system possesses one of these symmetries.",
+  "Apply Gauss's law to determine the electric field of a system with one of these symmetries."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 14
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Applying Gauss's Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: Gauss's law gives E in one line when the charge is arranged symmetrically.\n• Ask: what shapes are symmetric? (Ball, long rod, flat sheet.)\n• Simply: pick a surface that matches the shape."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: with symmetry, E is the same size all over the Gaussian surface and the integral becomes E × area.\n• Ask: why does symmetry help? (E is constant on the surface.)\n• Simply: flux = E × area.",
+   "body": [
+    {
+     "text": "Recognize spherical, cylindrical and planar symmetry."
+    },
+    {
+     "text": "Choose a Gaussian surface that matches the symmetry."
+    },
+    {
+     "text": "Find $E$ for a ball, a long line and a flat sheet."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Using symmetry",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: choose the surface so E is the same size everywhere on it and points straight through it.\n• Ask: what if the charge were lopsided? (Gauss's law is true but does not give E easily.)\n• Simply: E × area = q_enc / ε₀.",
+   "body": [
+    {
+     "text": "Choose a closed surface where $E$ has one size and crosses at right angles.",
+     "claim": "c_sym"
+    },
+    {
+     "eq": "EA = \\frac{q_{\\mathrm{enc}}}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{q_{\\mathrm{enc}}}{\\varepsilon_0 A}"
+    },
+    {
+     "text": "Three cases: sphere, cylinder, plane.",
+     "claim": "c_sym"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Spherical symmetry",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a Gaussian sphere of radius r around the centre.\n• Ask: outside the ball, does its size matter? (No: only its total charge.)\n• Simply: acts like a point charge.",
+   "body": [
+    {
+     "eq": "E(4\\pi r^2) = \\frac{q_{\\mathrm{enc}}}{\\varepsilon_0} \\;\\Rightarrow\\; E = k\\frac{q_{\\mathrm{enc}}}{r^2}"
+    },
+    {
+     "text": "Outside ($r \\ge R$): $q_{\\mathrm{enc}} = Q$, like a point charge at the centre.",
+     "claim": "c_sphere"
+    },
+    {
+     "text": "Inside: only the charge within $r$ counts.",
+     "claim": "c_sphere"
+    }
+   ],
+   "diagram": "d_sphere"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Inside a uniform ball",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: inside, the enclosed charge grows as r³ while the area grows as r².\n• Ask: where is E largest? (At the surface, r = R.)\n• Simply: up inside, down outside.",
+   "body": [
+    {
+     "text": "Uniform ball: $q_{\\mathrm{enc}} = Q\\,r^3/R^3$ for $r < R$.",
+     "claim": "c_ball"
+    },
+    {
+     "eq": "E_{\\mathrm{in}} = k\\frac{Qr}{R^3} = \\frac{\\rho_0 r}{3\\varepsilon_0}"
+    },
+    {
+     "text": "$E$ rises inside, peaks at $R$, then falls as $1/r^2$.",
+     "claim": "c_ball"
+    }
+   ],
+   "diagram": "d_profile"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Cylindrical symmetry",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a Gaussian cylinder around a long line: E crosses the curved side; the flat ends get no flux.\n• Ask: why no flux through the ends? (E runs along them.)\n• Simply: same answer as the long line, quicker.",
+   "body": [
+    {
+     "eq": "E(2\\pi rL) = \\frac{\\lambda L}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}"
+    },
+    {
+     "text": "$\\lambda$: charge per length; $r$: distance from the line.",
+     "claim": "c_cyl"
+    },
+    {
+     "text": "Charged tube of radius $R$: $E = 0$ inside; outside, $\\lambda = 2\\pi R\\sigma_0$.",
+     "claim": "c_cyl"
+    }
+   ],
+   "diagram": "d_cyl"
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Planar symmetry",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a Gaussian box through the sheet: flux leaves both faces.\n• Ask: does E depend on distance? (No.)\n• Simply: two faces, so 2EA.",
+   "body": [
+    {
+     "eq": "E(2A) = \\frac{\\sigma A}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{\\sigma}{2\\varepsilon_0}"
+    },
+    {
+     "text": "Points away from a + sheet on both sides.",
+     "claim": "c_plane"
+    }
+   ],
+   "diagram": "d_plane"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a charged ball",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our numbers for the book's sphere results.\n• Ask: which formula for each point? (Outside: point charge; inside: kQr/R³.)\n• Simply: check r against R first.",
+   "body": [
+    {
+     "text": "A ball of radius 0.100 m holds 5.00 nC spread evenly."
+    },
+    {
+     "text": "Find $E$ at 0.200 m and at 0.0500 m from the centre."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: outside",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the point is outside, so all the charge counts.\n• Ask: would a point charge give the same? (Yes.)\n• Simply: kQ/r².",
+   "body": [
+    {
+     "eq": "E = k\\frac{Q}{r^2} = \\frac{(8.99 \\times 10^{9})(5.00 \\times 10^{-9})}{(0.200)^2}"
+    },
+    {
+     "eq": "E = 1.12 \\times 10^{3}\\;\\mathrm{N/C}\\;\\text{(outward)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: inside",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the point is inside, so only part of the charge counts.\n• Ask: what is E at the centre? (Zero.)\n• Simply: kQr/R³.",
+   "body": [
+    {
+     "eq": "E = k\\frac{Qr}{R^3} = \\frac{(8.99 \\times 10^{9})(5.00 \\times 10^{-9})(0.0500)}{(0.100)^3}"
+    },
+    {
+     "eq": "E = 2.25 \\times 10^{3}\\;\\mathrm{N/C}\\;\\text{(outward)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a long charged rod",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our numbers for the book's cylinder result.\n• Ask: which Gaussian surface? (A cylinder.)\n• Simply: λ/(2πε₀r).",
+   "body": [
+    {
+     "text": "A long thin rod carries $\\lambda = 3.00$ μC/m."
+    },
+    {
+     "text": "Find $E$ at 0.0500 m from it."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: same answer as 2kλ/r from the last chapter.\n• Ask: at twice the distance? (Half.)\n• Simply: 1/r fall-off.",
+   "body": [
+    {
+     "eq": "E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} = \\frac{3.00 \\times 10^{-6}}{2\\pi(8.85 \\times 10^{-12})(0.0500)}"
+    },
+    {
+     "eq": "E = 1.08 \\times 10^{6}\\;\\mathrm{N/C}\\;\\text{(away from the rod)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a charged sheet",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which Gaussian surface? (A box through the sheet.)\n• Simply: σ/(2ε₀).",
+   "body": [
+    {
+     "text": "A large flat sheet carries $\\sigma = 4.00$ μC/m²."
+    },
+    {
+     "text": "Use Gauss's law to find $E$ near it."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: flux leaves through both faces of the box.\n• Ask: would E change farther away? (No.)\n• Simply: 2EA = σA/ε₀.",
+   "body": [
+    {
+     "eq": "E(2A) = \\frac{\\sigma A}{\\varepsilon_0}"
+    },
+    {
+     "eq": "E = \\frac{\\sigma}{2\\varepsilon_0} = \\frac{4.00 \\times 10^{-6}}{2(8.85 \\times 10^{-12})} = 2.26 \\times 10^{5}\\;\\mathrm{N/C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: conductors.\n• Ask: which surface for a long rod? (A cylinder.)\n• Simply: match the surface to the shape.",
+   "body": [
+    {
+     "text": "Sphere: $E = kq_{\\mathrm{enc}}/r^2$; uniform ball inside: $E = kQr/R^3$."
+    },
+    {
+     "text": "Long line: $E = \\lambda/(2\\pi\\varepsilon_0 r)$."
+    },
+    {
+     "text": "Sheet: $E = \\sigma/(2\\varepsilon_0)$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the field results are the book's; the numbers in the examples and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_sym",
+   "text": "With symmetry, E has constant magnitude on a suitable Gaussian surface and is normal to it, so EA = q_enc / eps0.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sphere",
+   "text": "For spherical symmetry E = q_enc / (4 pi eps0 r^2); outside, q_enc is the total charge, as for a point charge at the centre.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ball",
+   "text": "Inside a uniformly charged sphere E = rho0 r / (3 eps0); E grows linearly to r = R and falls as 1/r^2 outside.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cyl",
+   "text": "For cylindrical symmetry E = lambda_enc / (2 pi eps0 r); a charged cylindrical shell has E = 0 inside and lambda = 2 pi R sigma0 outside.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_plane",
+   "text": "For an infinite plane E = sigma0 / (2 eps0), pointing away on both sides for positive charge.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_sphere",
+   "kind": "concept:e_gauss",
+   "caption": "A charged ball inside a Gaussian sphere of radius r.",
+   "params": {
+    "mode": "sphere"
+   }
+  },
+  {
+   "id": "d_profile",
+   "kind": "concept:graph",
+   "caption": "E against r for a uniformly charged ball (shape only).",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       0.1,
+       0.2,
+       0.3,
+       0.4,
+       0.5,
+       0.6,
+       0.7,
+       0.8,
+       0.9,
+       1.0
+      ],
+      [
+       0.0,
+       0.1,
+       0.2,
+       0.3,
+       0.4,
+       0.5,
+       0.6,
+       0.7,
+       0.8,
+       0.9,
+       1.0
+      ],
+      "red"
+     ],
+     [
+      "",
+      [
+       1.0,
+       1.1,
+       1.2,
+       1.3,
+       1.4,
+       1.5,
+       1.6,
+       1.7,
+       1.8,
+       1.9,
+       2.0,
+       2.1,
+       2.2,
+       2.3,
+       2.4,
+       2.5,
+       2.6,
+       2.7,
+       2.8,
+       2.9,
+       3.0
+      ],
+      [
+       1.0,
+       0.8264462809917354,
+       0.6944444444444444,
+       0.5917159763313609,
+       0.5102040816326532,
+       0.4444444444444444,
+       0.39062499999999994,
+       0.34602076124567477,
+       0.30864197530864196,
+       0.2770083102493075,
+       0.25,
+       0.22675736961451246,
+       0.20661157024793386,
+       0.18903591682419663,
+       0.1736111111111111,
+       0.16,
+       0.14792899408284022,
+       0.1371742112482853,
+       0.1275510204081633,
+       0.11890606420927467,
+       0.1111111111111111
+      ],
+      "red"
+     ]
+    ],
+    "xticks": [
+     [
+      1,
+      "$R$"
+     ]
+    ],
+    "dashed": [
+     [
+      1,
+      0,
+      1,
+      1
+     ]
+    ],
+    "texts": [
+     [
+      0.45,
+      0.62,
+      "$\\propto r$",
+      "red",
+      "left"
+     ],
+     [
+      2.0,
+      0.42,
+      "$\\propto 1/r^2$",
+      "red",
+      "left"
+     ]
+    ],
+    "xlabel": "$r$",
+    "ylabel": "$E$"
+   }
+  },
+  {
+   "id": "d_cyl",
+   "kind": "concept:e_gauss",
+   "caption": "A Gaussian cylinder of radius r and length L around a line charge.",
+   "params": {
+    "mode": "cylinder"
+   }
+  },
+  {
+   "id": "d_plane",
+   "kind": "concept:e_gauss",
+   "caption": "A Gaussian box through a charged sheet (edge on).",
+   "params": {
+    "mode": "plane"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 6.4, applying gauss's law",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/06%3A_Gauss's_Law/6.04%3A_Applying_Gausss_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
