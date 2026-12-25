@@ -276,9 +276,11 @@ def induction(box: d.Box, stem: Path, stage: str = "polarize", rod: str = "+", l
 
 
 def distribution(box: d.Box, stem: Path, kind: str = "line", size: str = "$L$", height: str = "$z$",
-                 element: str = "$dq$", field: str = "$d\\vec{E}$") -> tuple[Path, Path]:
+                 element: str = "$dq$", field: str = "$d\\vec{E}$", arrows: bool = True,
+                 distance: str = "") -> tuple[Path, Path]:
     """A charge distribution and a point P on its axis at height z. kind "line": a rod with two matching elements
-    whose sideways field parts cancel; "ring": a ring of radius R seen at an angle; "disk": a disk made of rings."""
+    whose sideways field parts cancel; "ring": a ring of radius R seen at an angle; "disk": a disk made of rings.
+    arrows False leaves out the field arrows (for potential); distance labels the line from an element to P."""
     w, h = box.width, box.height
     cv = Canvas(w, h, origin=(0, 0))
     cx, base = w / 2, 1.1
@@ -312,10 +314,16 @@ def distribution(box: d.Box, stem: Path, kind: str = "line", size: str = "$L$", 
         cv.line((ex, ey), (cx, pz), d.GRAPHITE, 0.9, dashed=True)
         ux, uy = cx - ex, pz - ey
         n = math.hypot(ux, uy)
-        _arrow(cv, (cx, pz), (cx + 0.9 * ux / n, pz + 0.9 * uy / n), d.BLUE, 2.2)
+        if arrows:
+            _arrow(cv, (cx, pz), (cx + 0.9 * ux / n, pz + 0.9 * uy / n), d.BLUE, 2.2)
+    if distance:
+        ex, ey = els[1]
+        cv.label(((ex + cx) / 2 + 0.2, (ey + pz) / 2 + 0.1), distance, SMALL, d.GRAPHITE, ha="left")
+    cv.label((els[0][0], els[0][1] + 0.35), element, SMALL)
+    if not arrows:
+        return cv.save(stem)
     _arrow(cv, (cx, pz), (cx, pz + 1.2), d.CARDINAL, 2.6)
     cv.label((cx - 0.15, pz + 1.15), "$\\vec{E}$", SMALL, d.CARDINAL, ha="right")
-    cv.label((els[0][0], els[0][1] + 0.35), element, SMALL)
     cv.label((cx + 0.9 * (cx - els[0][0]) / math.hypot(cx - els[0][0], pz - base) + 0.15, pz + 0.75), field,
              SMALL, d.BLUE, ha="left")
     return cv.save(stem)
@@ -508,6 +516,60 @@ def gauss(box: d.Box, stem: Path, mode: str = "charges", items: list | None = No
     return cv.save(stem)
 
 
+def equip(box: d.Box, stem: Path, mode: str = "point", labels: list | None = None, left: str = "",
+          right: str = "") -> tuple[Path, Path]:
+    """Equipotentials (dashed, blue) and field lines (grey). mode "point": a + charge with radial field lines and
+    equipotential circles labelled labels (not to scale); "plates": a + plate (left) and a - plate (right) with
+    vertical equipotential lines between, labelled labels, left and right naming the plates' potentials;
+    "spheres": a large and a small charged metal sphere joined by a wire, charge crowded on the small one."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    cx, cy = w / 2, h / 2
+    labels = labels or []
+    if mode == "point":
+        n = max(len(labels), 3)
+        rmax = min(w, h) / 2 - 0.25
+        radii = [0.55 + (rmax - 0.55) * i / (n - 1) for i in range(n)]
+        for k in range(8):
+            a = 2 * math.pi * (k + 0.5) / 8
+            _arrow(cv, (cx + 0.3 * math.cos(a), cy + 0.3 * math.sin(a)),
+                   (cx + rmax * math.cos(a), cy + rmax * math.sin(a)), d.GRAPHITE, 1.3)
+        for i, r in enumerate(radii):
+            cv.ax.add_patch(Circle((cx, cy), r, facecolor="none", edgecolor=c(d.BLUE), lw=1.4,
+                                   linestyle=(0, (5, 3)), zorder=3))
+            if i < len(labels):
+                cv.ax.text(cx, cy + r, labels[i], fontsize=SMALL, color=c(d.BLUE), ha="center", va="center",
+                           zorder=8, bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
+        _charge(cv, (cx, cy), "+", 0.24)
+    elif mode == "plates":
+        xl, xr, y0, y1 = cx - 1.8, cx + 1.8, 0.7, h - 0.9
+        for x, sign in ((xl, "+"), (xr, "-")):
+            cv.ax.add_patch(Rectangle((x - 0.08, y0), 0.16, y1 - y0, facecolor=c(_sign_colour(sign)),
+                                      edgecolor="none", zorder=3))
+        for i in range(4):
+            y = y0 + 0.35 + i * (y1 - y0 - 0.7) / 3
+            _arrow(cv, (xl + 0.15, y), (xr - 0.15, y), d.GRAPHITE, 1.2)
+        n = len(labels)
+        for i, text in enumerate(labels):
+            x = xl + (xr - xl) * (i + 1) / (n + 1)
+            cv.line((x, y0), (x, y1), d.BLUE, 1.4, dashed=True)
+            cv.label((x, y1 + 0.3), text, SMALL, d.BLUE)
+        cv.label((xl, y1 + 0.3), left, SMALL, d.CARDINAL)
+        cv.label((xr, y1 + 0.3), right, SMALL, d.BLUE)
+    elif mode == "spheres":
+        x1, r1, x2, r2 = cx - 1.3, 1.0, cx + 1.7, 0.35
+        cv.line((x1 + r1, cy), (x2 - r2, cy), d.INK, 1.6)
+        _sphere(cv, (x1, cy), r1)
+        _sphere(cv, (x2, cy), r2)
+        _signs(cv, [(x1 + (r1 - 0.17) * math.cos(a), cy + (r1 - 0.17) * math.sin(a))
+                    for a in np.linspace(0.6, 2 * math.pi - 0.6, 6)], "+")
+        _signs(cv, [(x2 + (r2 + 0.14) * math.cos(a), cy + (r2 + 0.14) * math.sin(a))
+                    for a in np.linspace(0, 2 * math.pi, 9, endpoint=False) + 0.35], "+")
+        cv.label((x1, cy - r1 - 0.3), left or "$R_1$", LABEL_PT)
+        cv.label((x2, cy - r2 - 0.5), right or "$R_2$", LABEL_PT)
+    return cv.save(stem)
+
+
 DRAWERS = {"e_charges": charges, "e_field_lines": field_lines, "e_induction": induction,
            "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole, "e_flux": flux,
-           "e_gauss": gauss}
+           "e_gauss": gauss, "e_equip": equip}

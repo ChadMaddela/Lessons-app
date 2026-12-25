@@ -1,0 +1,394 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 7,
+ "tag": "Section 7.6",
+ "title": "Equipotential Surfaces and Conductors",
+ "minutes": 30,
+ "outcomes": [
+  "Define equipotential surfaces and equipotential lines.",
+  "Explain the relationship between equipotential lines and electric field lines.",
+  "Map equipotential lines for one or two point charges.",
+  "Describe the potential of a conductor.",
+  "Compare and contrast equipotential lines and elevation lines on topographic maps."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 12
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Equipotential Surfaces and Conductors",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a contour map joins points of equal height; an equipotential joins points of equal potential.\n• Ask: on a contour map, where is the hill steepest? (Where lines are close.)\n• Simply: lines of equal V, like contour lines."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: equipotentials and field lines always cross at right angles.\n• Ask: does moving along a contour line change your height? (No.)\n• Simply: same V, no work.",
+   "body": [
+    {
+     "text": "Describe equipotential surfaces and lines."
+    },
+    {
+     "text": "Relate them to field lines."
+    },
+    {
+     "text": "Explain why a conductor is an equipotential."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Equipotential surfaces",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: every point on the surface has the same potential.\n• Ask: how much work to move a charge along one? (None.)\n• Simply: same V everywhere on it.",
+   "body": [
+    {
+     "text": "An equipotential surface has the same $V$ at every point.",
+     "claim": "c_eq"
+    },
+    {
+     "text": "Moving a charge along it takes no work: $W = -q\\,\\Delta V = 0$.",
+     "claim": "c_eq"
+    },
+    {
+     "text": "Point charge: spheres of radius $r = kq/V$.",
+     "claim": "c_eq"
+    }
+   ],
+   "diagram": "d_point"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Field lines cross at right angles",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: if E had a part along the surface, moving along it would take work.\n• Ask: close equipotentials mean strong or weak E? (Strong.)\n• Simply: E ⟂ equipotentials.",
+   "body": [
+    {
+     "text": "$\\vec{E}$ is always at right angles to equipotentials.",
+     "claim": "c_perp"
+    },
+    {
+     "text": "$\\vec{E}$ points from high $V$ to low $V$.",
+     "claim": "c_perp"
+    },
+    {
+     "text": "Equipotentials close together: strong field.",
+     "claim": "c_perp"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Conductors are equipotentials",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: E = 0 inside a conductor at rest, so V does not change anywhere in it.\n• Ask: what is V of a grounded conductor? (Zero.)\n• Simply: whole conductor, one V.",
+   "body": [
+    {
+     "text": "A conductor at rest has the same $V$ throughout and on its surface.",
+     "claim": "c_cond"
+    },
+    {
+     "text": "Charged sphere: $V = kq/R$ inside and on it; $kq/r$ outside.",
+     "claim": "c_cond"
+    },
+    {
+     "text": "Grounding a conductor fixes its potential at zero.",
+     "claim": "c_cond"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Sharp points",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: two joined spheres reach the same V; the small one has a much higher charge density.\n• Ask: why do lightning rods have sharp tips? (Strong field there.)\n• Simply: sharp = crowded charge = strong field.",
+   "body": [
+    {
+     "text": "Joined by a wire: same $V$, so $q_1/R_1 = q_2/R_2$.",
+     "claim": "c_points"
+    },
+    {
+     "text": "Smaller radius: more charge per area, stronger field.",
+     "claim": "c_points"
+    },
+    {
+     "text": "Charge crowds at sharp points of a conductor.",
+     "claim": "c_points"
+    }
+   ],
+   "diagram": "d_spheres"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: equipotentials of a point charge",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: lower V: closer or farther? (Farther.)\n• Simply: r = kq/V.",
+   "body": [
+    {
+     "text": "A +10 nC charge sits at the origin."
+    },
+    {
+     "text": "Find the radii of the 100, 50, 20 and 10 V equipotentials."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: halving V doubles r.\n• Ask: why are the lines farther apart further out? (E is weaker there.)\n• Simply: r = kq/V.",
+   "body": [
+    {
+     "eq": "r = \\frac{kq}{V} = \\frac{(8.99 \\times 10^{9})(1.0 \\times 10^{-8})}{100} = 0.90\\;\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "50 V: 1.8 m. 20 V: 4.5 m. 10 V: 9.0 m."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: parallel plates",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example.\n• Ask: where are the equipotentials? (Flat planes parallel to the plates.)\n• Simply: E first, then ΔV.",
+   "body": [
+    {
+     "text": "Two plates carry $\\pm6.81 \\times 10^{-7}$ C/m² and are 6.50 mm apart."
+    },
+    {
+     "text": "Find $E$, the voltage, and how far apart planes 100 V apart are."
+    }
+   ],
+   "diagram": "d_plates"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a uniform field: equal steps in V are equal distances.\n• Ask: how many equal steps fit? (Five.)\n• Simply: σ/ε₀, then El.",
+   "body": [
+    {
+     "eq": "E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{6.81 \\times 10^{-7}}{8.85 \\times 10^{-12}} = 7.69 \\times 10^{4}\\;\\mathrm{V/m}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta V = El = (7.69 \\times 10^{4})(6.50 \\times 10^{-3}) = 500\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "text": "Planes 100 V apart: $\\Delta V/E$ = 1.3 mm."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: two joined spheres",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which sphere gets more charge? (The big one.)\n• Simply: same V: q/R equal.",
+   "body": [
+    {
+     "text": "Metal spheres of radius 0.100 m and 0.0200 m are far apart, joined by a thin wire."
+    },
+    {
+     "text": "They share 6.00 nC. Find each charge. Which has more charge per area?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: charge splits in proportion to radius.\n• Ask: how many times bigger is σ on the small one? (Ratio of the radii.)\n• Simply: q ∝ R, σ ∝ 1/R.",
+   "body": [
+    {
+     "eq": "\\frac{q_1}{R_1} = \\frac{q_2}{R_2} \\;\\Rightarrow\\; q_1 = Q\\frac{R_1}{R_1 + R_2}"
+    },
+    {
+     "text": "$q_1$ = 5.00 nC, $q_2$ = 1.00 nC."
+    },
+    {
+     "text": "The small sphere has 5.00 times the charge per area."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: uses of electrostatics.\n• Ask: angle between E and an equipotential? (Ninety degrees.)\n• Simply: equal V, right angles, conductors one V.",
+   "body": [
+    {
+     "text": "Equipotentials: same $V$; no work to move along them."
+    },
+    {
+     "text": "$\\vec{E}$ is at right angles to them, pointing to lower $V$."
+    },
+    {
+     "text": "A conductor at rest is one equipotential; charge crowds at sharp points."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_eq",
+   "text": "An equipotential surface has the same potential everywhere; no work is done moving a charge along it; for a point charge they are spheres r = kq/V.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_perp",
+   "text": "Field lines are perpendicular to equipotentials and point toward lower potential; close spacing means a strong field.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cond",
+   "text": "A conductor in electrostatic equilibrium is an equipotential; a charged sphere has V = kq/R inside and kq/r outside; grounding sets V = 0.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_points",
+   "text": "Conductors joined by a wire reach equal potential, q1/R1 = q2/R2, so charge density and field are largest where the radius of curvature is smallest.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_point",
+   "kind": "concept:e_equip",
+   "caption": "A + charge: field lines (grey) and equipotentials (dashed); not to scale.",
+   "params": {
+    "mode": "point",
+    "labels": [
+     "100 V",
+     "50 V",
+     "20 V"
+    ]
+   }
+  },
+  {
+   "id": "d_spheres",
+   "kind": "concept:e_equip",
+   "caption": "Two metal spheres joined by a wire: same V, charge crowded on the small one.",
+   "params": {
+    "mode": "spheres"
+   }
+  },
+  {
+   "id": "d_plates",
+   "kind": "concept:e_equip",
+   "caption": "Example 2: equipotential planes every 100 V between the plates.",
+   "params": {
+    "mode": "plates",
+    "labels": [
+     "400 V",
+     "300 V",
+     "200 V",
+     "100 V"
+    ],
+    "left": "500 V",
+    "right": "0 V"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 7.6, equipotential surfaces and conductors",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/07%3A_Electric_Potential/7.06%3A_Equipotential_Surfaces_and_Conductors",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

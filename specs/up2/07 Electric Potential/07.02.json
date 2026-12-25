@@ -1,0 +1,477 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 7,
+ "tag": "Section 7.2",
+ "title": "Electric Potential Energy",
+ "minutes": 29,
+ "outcomes": [
+  "Define the work done by an electric force.",
+  "Define electric potential energy.",
+  "Apply work and potential energy in systems with electric charges."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 15
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Electric Potential Energy",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a ball held up high has stored energy; a charge held near another charge has stored energy too.\n• Ask: what happens when you let go of two like charges? (They fly apart.)\n• Simply: stored energy from position."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: this links forces from chapter 5 to energy.\n• Ask: why use energy instead of force? (Energy is a number, not a vector.)\n• Simply: work in, energy stored.",
+   "body": [
+    {
+     "text": "Find the work done by the electric force."
+    },
+    {
+     "text": "Find the electric potential energy of two charges."
+    },
+    {
+     "text": "Find the energy needed to assemble several charges."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Work and potential energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the electric force is like gravity: the work it does depends only on the start and end.\n• Ask: if the field does positive work, does U go up or down? (Down.)\n• Simply: work by the field = − change in U.",
+   "body": [
+    {
+     "eq": "W = -\\Delta U"
+    },
+    {
+     "text": "$W$: work done by the electric force; $U$: electric potential energy (J).",
+     "claim": "c_work"
+    },
+    {
+     "text": "The work depends only on where the charge starts and ends, not the path.",
+     "claim": "c_work"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Potential energy of two charges",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: we set U = 0 when the charges are very far apart.\n• Ask: two unlike charges: is U + or −? (Negative.)\n• Simply: like charges +, unlike −.",
+   "body": [
+    {
+     "eq": "U = k\\frac{qQ}{r}"
+    },
+    {
+     "text": "$r$: distance between the charges; $U = 0$ when they are very far apart.",
+     "claim": "c_pair"
+    },
+    {
+     "text": "Like charges: $U > 0$. Unlike charges: $U < 0$.",
+     "claim": "c_pair"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Several charges",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: bring the charges in one at a time and add the work for each new pair.\n• Ask: how many pairs do four charges make? (Six.)\n• Simply: add over every pair once.",
+   "body": [
+    {
+     "text": "Bring the charges in one at a time from far away.",
+     "claim": "c_many"
+    },
+    {
+     "text": "Each new charge adds $kq_iq_j/r_{ij}$ for every charge already there.",
+     "claim": "c_many"
+    },
+    {
+     "text": "Total energy: the sum over every pair, counted once.",
+     "claim": "c_many"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a charge pushed away",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example.\n• Ask: does Q speed up or slow down? (Speeds up: they repel.)\n• Simply: work done = kinetic energy gained.",
+   "body": [
+    {
+     "text": "$q = +5.0$ nC is fixed. $Q = +3.0$ nC starts at rest 10 cm away."
+    },
+    {
+     "text": "How much work does $q$ do on $Q$ as $Q$ moves to 15 cm?"
+    }
+   ],
+   "diagram": "d_geo"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the work done by the field becomes kinetic energy of Q.\n• Ask: where did the energy come from? (The stored potential energy.)\n• Simply: work = drop in U.",
+   "body": [
+    {
+     "eq": "W = kqQ\\left(\\frac{1}{r_1} - \\frac{1}{r_2}\\right) = (8.99 \\times 10^{9})(5.0 \\times 10^{-9})(3.0 \\times 10^{-9})\\left(\\frac{1}{0.10} - \\frac{1}{0.15}\\right)"
+    },
+    {
+     "eq": "W = 4.5 \\times 10^{-7}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta U = -W = -4.5 \\times 10^{-7}\\;\\mathrm{J}"
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: how fast?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's follow-up.\n• Ask: would a heavier Q go faster? (No, slower.)\n• Simply: ½mv² = W.",
+   "body": [
+    {
+     "text": "If $Q$ has mass 4.00 μg, how fast is it moving at 15 cm?"
+    },
+    {
+     "eq": "v = \\sqrt{\\frac{2W}{m}} = \\sqrt{\\frac{2(4.5 \\times 10^{-7})}{4.00 \\times 10^{-9}}}"
+    },
+    {
+     "eq": "v = 15\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: four charges on a square",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example; it rounds k to two figures.\n• Ask: is the total + or −? (Positive: all like charges.)\n• Simply: one charge at a time.",
+   "body": [
+    {
+     "text": "Charges of 2.0, 3.0, 4.0 and 5.0 μC go on the corners of a 1.0 cm square."
+    },
+    {
+     "text": "How much work does it take to bring them in from far away?"
+    }
+   ],
+   "diagram": "d_square"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the first charge is free: nothing is there yet.\n• Ask: which pair is farthest apart? (The diagonal ones.)\n• Simply: add the steps.",
+   "body": [
+    {
+     "text": "First charge: no work. Diagonal distance: $\\sqrt{2}$ times the side."
+    },
+    {
+     "text": "Second: 5.4 J. Third: 15.9 J. Fourth: 36.5 J."
+    },
+    {
+     "eq": "W_{\\mathrm{total}} = 5.4 + 15.9 + 36.5 = 57.8\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: an unlike pair",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: will the sign be + or −? (Negative: unlike charges.)\n• Simply: kqQ/r with signs.",
+   "body": [
+    {
+     "text": "Charges of +4.00 μC and −2.00 μC are 0.300 m apart."
+    },
+    {
+     "text": "Find their potential energy. What does the sign mean?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: negative U means you must add energy to pull them apart.\n• Ask: what would it be if both were +? (The same size, positive.)\n• Simply: negative = bound together.",
+   "body": [
+    {
+     "eq": "U = k\\frac{q_1q_2}{r} = \\frac{(8.99 \\times 10^{9})(4.00 \\times 10^{-6})(-2.00 \\times 10^{-6})}{0.300}"
+    },
+    {
+     "eq": "U = -0.240\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "text": "Negative: work must be done to pull them apart."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: potential, energy per charge.\n• Ask: unlike charges: sign of U? (Negative.)\n• Simply: U = kqQ/r.",
+   "body": [
+    {
+     "text": "Work by the electric force: $W = -\\Delta U$, any path."
+    },
+    {
+     "text": "Two charges: $U = kqQ/r$, zero when far apart."
+    },
+    {
+     "text": "Many charges: add $kq_iq_j/r_{ij}$ over every pair once."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_work",
+   "text": "The work done by the electric force equals minus the change in electric potential energy and is independent of path.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_pair",
+   "text": "Two point charges have U = kqQ/r, taking U = 0 at infinite separation; U is positive for like charges and negative for unlike charges.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_many",
+   "text": "The energy to assemble point charges is the sum of k qi qj / rij over all pairs.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_geo",
+   "kind": "concept:e_charges",
+   "caption": "Example 1 (not to scale): q fixed; Q pushed from r1 to r2.",
+   "params": {
+    "items": [
+     [
+      0,
+      0,
+      "+",
+      "$q$",
+      "below"
+     ],
+     [
+      1.0,
+      0,
+      "+",
+      "$Q$ at $r_1$",
+      "below"
+     ],
+     [
+      1.5,
+      0,
+      "",
+      "$r_2$",
+      "below"
+     ]
+    ],
+    "arrows": [
+     [
+      1.12,
+      0.35,
+      1.5,
+      0.35,
+      "red",
+      "",
+      "above"
+     ]
+    ],
+    "texts": [
+     [
+      0.5,
+      -0.5,
+      "10 cm",
+      "grey"
+     ]
+    ],
+    "bounds": [
+     -0.4,
+     2.0,
+     -0.8,
+     0.8
+    ]
+   }
+  },
+  {
+   "id": "d_square",
+   "kind": "concept:e_charges",
+   "caption": "Example 2: four charges on the corners of a square.",
+   "params": {
+    "items": [
+     [
+      0,
+      1,
+      "+",
+      "$q_1 = 2.0$ μC",
+      "above"
+     ],
+     [
+      1,
+      1,
+      "+",
+      "$q_2 = 3.0$ μC",
+      "above"
+     ],
+     [
+      1,
+      0,
+      "+",
+      "$q_3 = 4.0$ μC",
+      "below"
+     ],
+     [
+      0,
+      0,
+      "+",
+      "$q_4 = 5.0$ μC",
+      "below"
+     ]
+    ],
+    "dashed": [
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ]
+    ],
+    "texts": [
+     [
+      1.35,
+      0.5,
+      "1.0 cm",
+      "grey"
+     ]
+    ],
+    "bounds": [
+     -0.9,
+     1.9,
+     -0.75,
+     1.75
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 7.2, electric potential energy",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/07%3A_Electric_Potential/7.02%3A_Electric_Potential_Energy",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,496 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 7,
+ "tag": "Section 7.4",
+ "title": "Calculations of Electric Potential",
+ "minutes": 36,
+ "outcomes": [
+  "Calculate the potential due to a point charge.",
+  "Calculate the potential of a system of multiple point charges.",
+  "Describe an electric dipole.",
+  "Define dipole moment.",
+  "Calculate the potential of a continuous charge distribution."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 12
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 18
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Calculations of Electric Potential",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: potential is a plain number, not an arrow, so adding potentials is easy.\n• Ask: which is easier to add, numbers or arrows? (Numbers.)\n• Simply: add potentials like money."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: same steps as fields in chapter 5, but no directions.\n• Ask: what sign does V have near a − charge? (Negative.)\n• Simply: V = kq/r, then add.",
+   "body": [
+    {
+     "text": "Find the potential of a point charge."
+    },
+    {
+     "text": "Add the potentials of several charges."
+    },
+    {
+     "text": "Find the potential of a dipole and of a ring of charge."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Potential of a point charge",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: V falls off as 1/r, slower than E, which falls as 1/r².\n• Ask: is V negative near a − charge? (Yes.)\n• Simply: V = kq/r, sign from q.",
+   "body": [
+    {
+     "eq": "V = k\\frac{q}{r}"
+    },
+    {
+     "text": "$V = 0$ very far away; the sign of $V$ is the sign of $q$.",
+     "claim": "c_point"
+    },
+    {
+     "text": "A charged metal sphere acts like a point charge at its centre (outside it).",
+     "claim": "c_point"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Several charges",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each charge adds its own kq/r; no directions to worry about.\n• Ask: +q and −q at equal distances: V? (Zero.)\n• Simply: add the numbers, with signs.",
+   "body": [
+    {
+     "eq": "V_P = k\\sum_i \\frac{q_i}{r_i}"
+    },
+    {
+     "text": "$r_i$: distance from charge $q_i$ to the point $P$.",
+     "claim": "c_sum"
+    },
+    {
+     "text": "Add with signs; no vector parts.",
+     "claim": "c_sum"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "A dipole",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: +q and −q a distance d apart; p = qd points from − to +.\n• Ask: where is V zero? (Everywhere halfway between: the middle plane.)\n• Simply: + side positive, − side negative.",
+   "body": [
+    {
+     "eq": "V_P = k\\left(\\frac{q}{r_+} - \\frac{q}{r_-}\\right)"
+    },
+    {
+     "text": "Far away ($r \\gg d$): $V = kp\\cos\\theta/r^2$, with $p = qd$.",
+     "claim": "c_dip"
+    },
+    {
+     "text": "$\\theta$: angle from $\\vec{p}$ to the point.",
+     "claim": "c_dip"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Spread-out charge",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: cut the charge into small pieces, each like a point charge, and add.\n• Ask: on a ring's axis, is every piece the same distance from P? (Yes.)\n• Simply: add kdq/r.",
+   "body": [
+    {
+     "eq": "V_P = k\\int\\frac{dq}{r}"
+    },
+    {
+     "text": "Ring of charge $Q$, radius $R$: every piece is $r = \\sqrt{z^2 + R^2}$ from $P$.",
+     "claim": "c_ring"
+    },
+    {
+     "eq": "V = \\frac{kQ}{\\sqrt{z^2 + R^2}}"
+    }
+   ],
+   "diagram": "d_ring"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a small charged sphere",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: will V be negative? (Yes: negative charge.)\n• Simply: like a point charge.",
+   "body": [
+    {
+     "text": "A small metal sphere carries −3.00 nC."
+    },
+    {
+     "text": "Find the potential 5.00 cm from its centre."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: treat the sphere as a point charge at its centre.\n• Ask: at the surface, ten times closer, more or less? (Ten times more negative.)\n• Simply: kq/r.",
+   "body": [
+    {
+     "eq": "V = k\\frac{q}{r} = \\frac{(8.99 \\times 10^{9})(-3.00 \\times 10^{-9})}{0.0500}"
+    },
+    {
+     "eq": "V = -539\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "text": "At its surface ($r = 5.00 \\times 10^{-3}$ m): $V = -5390$ V."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a Van de Graaff",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a classroom charge machine.\n• Ask: is the charge large or small? (Small: microcoulombs.)\n• Simply: solve kq/r for q.",
+   "body": [
+    {
+     "text": "A Van de Graaff sphere is 25.0 cm across and sits at 100 kV."
+    },
+    {
+     "text": "How much charge does it hold?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: rearrange V = kq/r.\n• Ask: why so little charge for so many volts? (k is huge.)\n• Simply: q = rV/k.",
+   "body": [
+    {
+     "eq": "q = \\frac{rV}{k} = \\frac{(0.125)(1.00 \\times 10^{5})}{8.99 \\times 10^{9}}"
+    },
+    {
+     "eq": "q = 1.39 \\times 10^{-6}\\;\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a dipole",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example.\n• Ask: which point is nearer −q? (b.)\n• Simply: distances first.",
+   "body": [
+    {
+     "text": "$+3.0$ nC and $-3.0$ nC sit 4.0 cm apart on the $z$-axis."
+    },
+    {
+     "text": "Find $V$ at $a$ (0, 1.0) cm, $b$ (0, -5.0) cm and $c$ (3.0, 2.0) cm (x, z)."
+    }
+   ],
+   "diagram": "d_dipole"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same formula three times; only the distances change.\n• Ask: why is b negative? (Nearer −q.)\n• Simply: kq(1/r₊ − 1/r₋).",
+   "body": [
+    {
+     "eq": "V_a = (8.99 \\times 10^{9})(3.0 \\times 10^{-9})\\left(\\frac{1}{0.010} - \\frac{1}{0.030}\\right) = 1.8 \\times 10^{3}\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "V_b = (8.99 \\times 10^{9})(3.0 \\times 10^{-9})\\left(\\frac{1}{0.070} - \\frac{1}{0.030}\\right) = -5.1 \\times 10^{2}\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "V_c = (8.99 \\times 10^{9})(3.0 \\times 10^{-9})\\left(\\frac{1}{0.030} - \\frac{1}{0.050}\\right) = 3.6 \\times 10^{2}\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e4a",
+   "section": "example",
+   "title": "Example 4: a ring",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: does every piece of the ring sit at the same distance from P? (Yes.)\n• Simply: kQ/√(z² + R²).",
+   "body": [
+    {
+     "text": "A ring of radius 0.100 m carries 5.00 nC."
+    },
+    {
+     "text": "Find $V$ on its axis, 0.200 m from its centre."
+    }
+   ]
+  },
+  {
+   "id": "e4b",
+   "section": "example",
+   "title": "Example 4: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: every piece is the same distance away, so it is just kQ over that distance.\n• Ask: at the centre (z = 0)? (kQ/R.)\n• Simply: one distance for all.",
+   "body": [
+    {
+     "eq": "V = \\frac{kQ}{\\sqrt{z^2 + R^2}} = \\frac{(8.99 \\times 10^{9})(5.00 \\times 10^{-9})}{\\sqrt{(0.200)^2 + (0.100)^2}}"
+    },
+    {
+     "eq": "V = 201\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: halfway between",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: will V be + or −? (Negative: the − charge is bigger.)\n• Simply: add with signs.",
+   "body": [
+    {
+     "text": "+2.00 nC and −3.00 nC are 0.400 m apart."
+    },
+    {
+     "text": "Find the potential at the point halfway between them."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: each charge is half the distance away.\n• Ask: is E zero there too? (No: E is a vector and both parts point the same way.)\n• Simply: add numbers, with signs.",
+   "body": [
+    {
+     "eq": "V = k\\frac{q_1 + q_2}{r} = \\frac{(8.99 \\times 10^{9})(2.00 \\times 10^{-9} + (-3.00 \\times 10^{-9}))}{0.200}"
+    },
+    {
+     "eq": "V = 89.9 + (-135) = -45.0\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: getting E back from V.\n• Ask: how do potentials add? (As numbers, with signs.)\n• Simply: V = kq/r, then add.",
+   "body": [
+    {
+     "text": "Point charge: $V = kq/r$; several: add with signs."
+    },
+    {
+     "text": "Dipole far away: $V = kp\\cos\\theta/r^2$."
+    },
+    {
+     "text": "Spread-out charge: $V = k\\int dq/r$; ring: $kQ/\\sqrt{z^2 + R^2}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 to 3 are the book's; example 4 and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_point",
+   "text": "The potential of a point charge is V = kq/r, zero at infinity; outside a charged sphere it is as if the charge were at the centre.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_sum",
+   "text": "The potential of several charges is the scalar sum of k qi / ri.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_dip",
+   "text": "A dipole has V = k(q/r+ - q/r-); far away V = k p cos(theta) / r^2 with p = qd.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ring",
+   "text": "For a continuous distribution V = k integral of dq / r; on the axis of a ring V = kQ / sqrt(z^2 + R^2).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_ring",
+   "kind": "concept:e_distribution",
+   "caption": "A ring of charge: every piece is the same distance from P.",
+   "params": {
+    "kind": "ring",
+    "size": "$R$",
+    "arrows": false,
+    "distance": "$r$"
+   }
+  },
+  {
+   "id": "d_dipole",
+   "kind": "concept:e_charges",
+   "caption": "Example 3: the dipole on the z-axis and the points a, b, c.",
+   "params": {
+    "items": [
+     [
+      0,
+      2,
+      "+",
+      "$+q$",
+      "right"
+     ],
+     [
+      0,
+      -2,
+      "-",
+      "$-q$",
+      "right"
+     ],
+     [
+      0,
+      1,
+      "",
+      "$a$",
+      "left"
+     ],
+     [
+      0,
+      -5,
+      "",
+      "$b$",
+      "left"
+     ],
+     [
+      3,
+      2,
+      "",
+      "$c$",
+      "right"
+     ]
+    ],
+    "dashed": [
+     [
+      0,
+      -5.8,
+      0,
+      3.4
+     ]
+    ],
+    "texts": [
+     [
+      -0.9,
+      3.2,
+      "$z$",
+      "grey"
+     ]
+    ],
+    "bounds": [
+     -2.6,
+     4.6,
+     -6.0,
+     3.6
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 7.4, calculations of electric potential",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/07%3A_Electric_Potential/7.04%3A_Calculations_of_Electric_Potential",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

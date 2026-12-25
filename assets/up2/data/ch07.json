@@ -1,0 +1,146 @@
+{
+ "source": "University Physics Vol. 2, chapter 7 (LibreTexts copy, CC BY 4.0): values from sections 7.2-7.6 and their worked examples. Misprints and slips: 7.4 example 3 states q = 3.0 uC but its figure and solution use 3.0 nC (we use nC); 7.4 example 1 writes k = 9.00e9 but prints -539 V, which needs 8.99e9; 7.2 example 3 uses k = 9.0e9 (kept here for that example); 7.3 example 4C prints +300 V for V_B - V_A, whose sign is negative (not used); 7.2 example 2's strategy repeats a sentence from example 1. Values under 'own' are our assumed examples.",
+ "const": {
+  "k": 8990000000.0,
+  "eps0": 8.85e-12,
+  "e": 1.6e-19,
+  "me": 9.11e-31
+ },
+ "ke": {
+  "q_nC": 5.0,
+  "Q_nC": 3.0,
+  "r1": 0.1,
+  "r2": 0.15,
+  "m_ug": 4.0,
+  "book_W": 4.5e-07,
+  "book_v": 15,
+  "book_U2": 9e-07
+ },
+ "square": {
+  "q_uC": [
+   2.0,
+   3.0,
+   4.0,
+   5.0
+  ],
+  "a_cm": 1.0,
+  "k": 9000000000.0,
+  "book": [
+   5.4,
+   15.9,
+   36.5,
+   57.8
+  ]
+ },
+ "battery": {
+  "V": 12.0,
+  "q_moto": 5000,
+  "q_car": 60000,
+  "book": [
+   60000.0,
+   720000.0
+  ]
+ },
+ "electron": {
+  "V": 100,
+  "book_v": 5930000.0
+ },
+ "gap": {
+  "Emax": 3000000.0,
+  "d_cm": 2.5,
+  "book_V": 75000.0
+ },
+ "gun": {
+  "d_cm": 4.0,
+  "V_kV": 25.0,
+  "q_uC": 0.5,
+  "book_E": 625000.0,
+  "book_F": 0.313
+ },
+ "small_sphere": {
+  "q_nC": -3.0,
+  "r": 0.05,
+  "R": 0.005,
+  "book": [
+   -539,
+   -5390
+  ]
+ },
+ "vdg": {
+  "r": 0.125,
+  "V": 100000.0,
+  "book_q": 1.39e-06
+ },
+ "dipole": {
+  "q_nC": 3.0,
+  "d": 0.04,
+  "points": [
+   [
+    0,
+    0.01
+   ],
+   [
+    0,
+    -0.05
+   ],
+   [
+    0.03,
+    0.02
+   ]
+  ],
+  "book": [
+   1800.0,
+   -510.0,
+   360.0
+  ]
+ },
+ "equip": {
+  "q_nC": 10,
+  "V": [
+   100,
+   50,
+   20,
+   10
+  ],
+  "book_r": [
+   0.9,
+   1.8,
+   4.5,
+   9.0
+  ]
+ },
+ "plates": {
+  "sigma": 6.81e-07,
+  "l_mm": 6.5,
+  "step_V": 100,
+  "book": [
+   76900.0,
+   500,
+   1.3
+  ]
+ },
+ "own": {
+  "pair_q1_uC": 4.0,
+  "pair_q2_uC": -2.0,
+  "pair_r": 0.3,
+  "y_V_kV": 2.0,
+  "mid_q1_nC": 2.0,
+  "mid_q2_nC": -3.0,
+  "mid_d": 0.4,
+  "ring_Q_nC": 5.0,
+  "ring_R": 0.1,
+  "ring_z": 0.2,
+  "unif_V": 12.0,
+  "unif_d_mm": 4.0,
+  "vx_a": 400,
+  "vx_x": 0.5,
+  "sph_R1": 0.1,
+  "sph_R2": 0.02,
+  "sph_Q_nC": 6.0,
+  "ink_m": 1e-10,
+  "ink_q": -1.5e-13,
+  "ink_E": 1200000.0,
+  "dust_n": 5,
+  "dust_E": 500000.0
+ }
+}

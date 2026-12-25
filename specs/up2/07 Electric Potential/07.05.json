@@ -1,0 +1,379 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 7,
+ "tag": "Section 7.5",
+ "title": "Determining Field from Potential",
+ "minutes": 25,
+ "outcomes": [
+  "Explain how to calculate the electric field in a system from the given potential.",
+  "Calculate the electric field in a given direction from a given potential.",
+  "Calculate the electric field throughout space from a given potential."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Determining Field from Potential",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: on a hill, the steeper the slope, the harder a ball is pushed downhill; E is the slope of V.\n• Ask: which way does a ball roll? (Downhill.)\n• Simply: E points downhill in V."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: going from V to E is often easier than finding E directly.\n• Ask: why is V easier? (It is a number, not an arrow.)\n• Simply: find V, then take the slope.",
+   "body": [
+    {
+     "text": "Find the field from how fast $V$ changes."
+    },
+    {
+     "text": "Find the field part in one direction."
+    },
+    {
+     "text": "Get the field of a point charge and a ring from $V$."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Field is the slope of potential",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: E points from high V to low V, and is bigger where V changes faster.\n• Ask: where V is flat, what is E? (Zero.)\n• Simply: E = − slope of V.",
+   "body": [
+    {
+     "eq": "E = -\\frac{\\Delta V}{\\Delta s}"
+    },
+    {
+     "text": "$\\Delta s$: a small step; $\\Delta V$: the change in $V$ over it.",
+     "claim": "c_slope"
+    },
+    {
+     "text": "$\\vec{E}$ points the way $V$ falls fastest.",
+     "claim": "c_slope"
+    }
+   ],
+   "diagram": "d_slope"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "One direction at a time",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: take the slope along x, along y and along z separately.\n• Ask: if V depends only on x, which parts of E are zero? (y and z.)\n• Simply: slope in each direction.",
+   "body": [
+    {
+     "eq": "E_x = -\\frac{\\partial V}{\\partial x}, \\quad E_y = -\\frac{\\partial V}{\\partial y}, \\quad E_z = -\\frac{\\partial V}{\\partial z}"
+    },
+    {
+     "text": "$\\partial V/\\partial x$: how fast $V$ changes along $x$, with $y$, $z$ held fixed.",
+     "claim": "c_grad"
+    },
+    {
+     "eq": "\\vec{E} = -\\vec{\\nabla} V"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Point charge and ring",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the slope of kq/r gives back kq/r²: a good check.\n• Ask: at the ring's centre (z = 0), E? (Zero.)\n• Simply: take the slope of V.",
+   "body": [
+    {
+     "eq": "V = \\frac{kq}{r} \\;\\Rightarrow\\; E = -\\frac{dV}{dr} = \\frac{kq}{r^2}"
+    },
+    {
+     "eq": "V = \\frac{kQ}{\\sqrt{z^2 + R^2}} \\;\\Rightarrow\\; E_z = -\\frac{dV}{dz} = \\frac{kQz}{(z^2 + R^2)^{3/2}}"
+    },
+    {
+     "text": "The same results as adding the fields directly.",
+     "claim": "c_ring"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: between two plates",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: uniform field: does the slope change? (No.)\n• Simply: voltage over distance.",
+   "body": [
+    {
+     "text": "Two plates 4.00 mm apart have 12.0 V across them."
+    },
+    {
+     "text": "Find the field between them."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: convert mm to m.\n• Ask: which way does E point? (From the high-V plate to the low-V plate.)\n• Simply: ΔV/Δs.",
+   "body": [
+    {
+     "eq": "E = \\frac{\\Delta V}{\\Delta s} = \\frac{12.0}{4.00 \\times 10^{-3}}"
+    },
+    {
+     "eq": "E = 3.00 \\times 10^{3}\\;\\mathrm{V/m}\\;\\text{(high to low }V\\text{)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a ring",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our numbers for the book's ring result.\n• Ask: is E along the axis? (Yes: sideways parts cancel.)\n• Simply: use the formula from the slope.",
+   "body": [
+    {
+     "text": "A ring of radius 0.100 m carries 5.00 nC."
+    },
+    {
+     "text": "Find $E$ on its axis, 0.200 m from its centre."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the same answer as adding the field directly in chapter 5.\n• Ask: which way does E point? (Away from the ring, along the axis.)\n• Simply: kQz/(z² + R²)^(3/2).",
+   "body": [
+    {
+     "eq": "E_z = \\frac{kQz}{(z^2 + R^2)^{3/2}} = \\frac{(8.99 \\times 10^{9})(5.00 \\times 10^{-9})(0.200)}{((0.200)^2 + (0.100)^2)^{3/2}}"
+    },
+    {
+     "eq": "E_z = 804\\;\\mathrm{V/m}\\;\\text{(away from the ring)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: from V to E",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: what is the slope of ax²? (2ax.)\n• Simply: E = − slope.",
+   "body": [
+    {
+     "text": "Along the $x$-axis, $V = 400x^2$ (V, with $x$ in m)."
+    },
+    {
+     "text": "Find $E_x$ at $x = 0.500$ m. Which way does it point?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: V rises with x here, so E points back toward smaller x.\n• Ask: at x = 0, E? (Zero.)\n• Simply: minus the slope.",
+   "body": [
+    {
+     "eq": "E_x = -\\frac{dV}{dx} = -2(400)x = -2(400)(0.500)"
+    },
+    {
+     "eq": "E_x = -400\\;\\mathrm{V/m}",
+     "answer": true
+    },
+    {
+     "text": "Negative: it points in the $-x$ direction."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: surfaces of equal potential.\n• Ask: which way does E point? (Toward lower V.)\n• Simply: E = − slope of V.",
+   "body": [
+    {
+     "text": "$E = -\\Delta V/\\Delta s$: field points the way $V$ falls."
+    },
+    {
+     "text": "$E_x = -\\partial V/\\partial x$, and so on: $\\vec{E} = -\\vec{\\nabla} V$."
+    },
+    {
+     "text": "Units: V/m, the same as N/C."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the point-charge and ring results are the book's; the numbers in the examples and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_slope",
+   "text": "The field component in a direction is minus the rate of change of potential in that direction; E points toward decreasing V.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_grad",
+   "text": "In Cartesian coordinates E = -grad V, with E_x = -dV/dx and so on (partial derivatives).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ring",
+   "text": "From V = kq/r one gets E = kq/r^2; from the ring potential, E_z = kQz / (z^2 + R^2)^(3/2).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_slope",
+   "kind": "concept:graph",
+   "caption": "V falling steadily along s: the field points downhill (shape only).",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0,
+       1
+      ],
+      [
+       0.9,
+       0.2
+      ],
+      "red"
+     ],
+     [
+      "",
+      [
+       0.3,
+       0.7
+      ],
+      [
+       0.3,
+       0.3
+      ],
+      "blue"
+     ]
+    ],
+    "texts": [
+     [
+      0.16,
+      0.86,
+      "high $V$",
+      "red"
+     ],
+     [
+      0.88,
+      0.1,
+      "low $V$",
+      "red"
+     ],
+     [
+      0.5,
+      0.32,
+      "$\\vec{E}$",
+      "blue"
+     ]
+    ],
+    "arrows": [
+     [
+      0.66,
+      0.3,
+      0.7,
+      0.3,
+      "blue"
+     ]
+    ],
+    "xlabel": "$s$",
+    "ylabel": "$V$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 7.5, determining field from potential",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/07%3A_Electric_Potential/7.05%3A_Determining_Field_from_Potential",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 7,
+ "tag": "Section 7.7",
+ "title": "Applications of Electrostatics",
+ "minutes": 23,
+ "outcomes": [
+  "Name several real-world applications of the study of electrostatics.",
+  "Relate Newton's second law to the electric force on charged particles."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 7
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Applications of Electrostatics",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: photocopiers, printers and smokestack cleaners all push charges around with electric fields.\n• Ask: what machine near you uses static electricity? (A printer or copier.)\n• Simply: fields steer charged things."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: each machine is F = qE and Newton's second law.\n• Ask: what does a field do to a charge? (Pushes it.)\n• Simply: charge it, then push it.",
+   "body": [
+    {
+     "text": "Describe how a few machines use electrostatics."
+    },
+    {
+     "text": "Find the force and acceleration on a charged particle in a field."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Van de Graaff generator",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a moving belt carries charge up into a metal dome, which collects it on its outside.\n• Ask: why does the charge go to the outside of the dome? (Conductors keep charge on the outer surface.)\n• Simply: belt carries charge up; dome stores it.",
+   "body": [
+    {
+     "text": "A belt carries charge into a hollow metal dome.",
+     "claim": "c_vdg"
+    },
+    {
+     "text": "The charge moves to the dome's outer surface, so more can be added.",
+     "claim": "c_vdg"
+    },
+    {
+     "text": "Very high voltages; used in physics research and classrooms.",
+     "claim": "c_vdg"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Photocopiers and laser printers",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a drum holds charge only where the image is; toner sticks there.\n• Ask: why does toner stick? (It is attracted to the charged parts.)\n• Simply: charge the image, dust with toner, press on paper.",
+   "body": [
+    {
+     "text": "A light-sensitive drum is charged; light removes charge where the page is white.",
+     "claim": "c_copy"
+    },
+    {
+     "text": "Toner sticks to the charged parts and is pressed onto paper.",
+     "claim": "c_copy"
+    },
+    {
+     "text": "A laser printer writes the image on the drum with a laser.",
+     "claim": "c_copy"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Ink-jet printers",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: tiny ink drops are charged, then steered by plates.\n• Ask: what decides where a drop lands? (Its charge and the field.)\n• Simply: charge each drop, then steer it.",
+   "body": [
+    {
+     "text": "Each ink drop gets a charge.",
+     "claim": "c_ink"
+    },
+    {
+     "text": "Charged plates steer the drop: $F = qE$.",
+     "claim": "c_ink"
+    }
+   ],
+   "diagram": "d_jet"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Smokestack precipitators",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: smoke particles are charged, then pulled onto collecting plates.\n• Ask: why charge the smoke first? (A field only pushes charged things.)\n• Simply: charge the dust, collect it.",
+   "body": [
+    {
+     "text": "Particles in smoke are given a charge.",
+     "claim": "c_prec"
+    },
+    {
+     "text": "Charged plates pull them out of the gas; most of the dust is removed.",
+     "claim": "c_prec"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: steering an ink drop",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: is the acceleration large? (Very.)\n• Simply: F = qE, then a = F/m.",
+   "body": [
+    {
+     "text": "An ink drop of mass $1.00 \\times 10^{-10}$ kg carries $1.50 \\times 10^{-13}$ C of charge (size)."
+    },
+    {
+     "text": "Between the plates $E = 1.20 \\times 10^{6}$ N/C. Find the force and the acceleration."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the drop is tiny, so even a small force gives a large acceleration.\n• Ask: which way is the force on a − drop? (Toward the + plate.)\n• Simply: F = qE, a = F/m.",
+   "body": [
+    {
+     "eq": "F = |q|E = (1.50 \\times 10^{-13})(1.20 \\times 10^{6}) = 1.80 \\times 10^{-7}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "a = \\frac{F}{m} = \\frac{1.80 \\times 10^{-7}}{1.00 \\times 10^{-10}} = 1.80 \\times 10^{3}\\;\\mathrm{m/s^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a dust grain",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: charge of one electron? (e, the elementary charge.)\n• Simply: n e, then times E.",
+   "body": [
+    {
+     "text": "A dust grain in a precipitator carries 5 extra electrons."
+    },
+    {
+     "text": "The field is $E = 5.00 \\times 10^{5}$ N/C. Find the force on the grain."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: count the charge first.\n• Ask: toward which plate? (The + plate.)\n• Simply: q = ne, F = qE.",
+   "body": [
+    {
+     "eq": "q = ne = (5)(1.60 \\times 10^{-19}) = 8.00 \\times 10^{-19}\\;\\mathrm{C}"
+    },
+    {
+     "eq": "F = qE = (8.00 \\times 10^{-19})(5.00 \\times 10^{5}) = 4.00 \\times 10^{-13}\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 7.\n• Ask: first step in every machine? (Give the particles a charge.)\n• Simply: charge, then push with a field.",
+   "body": [
+    {
+     "text": "Van de Graaff: charge piles up on the outside of a metal dome."
+    },
+    {
+     "text": "Copiers, printers, precipitators: charge particles, then move them with $F = qE$."
+    },
+    {
+     "text": "Acceleration: $a = qE/m$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_vdg",
+   "text": "A Van de Graaff generator carries charge on a belt into a hollow conducting sphere, where it moves to the outer surface, giving very high voltages.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_copy",
+   "text": "Xerography and laser printing charge a photoconducting drum, remove charge with light, and transfer attracted toner to paper.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ink",
+   "text": "Ink-jet printers charge ink drops and deflect them with charged plates.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_prec",
+   "text": "Electrostatic precipitators charge smoke particles and collect them on charged plates, removing most of them.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_jet",
+   "kind": "concept:e_charges",
+   "caption": "A charged ink drop falling between two plates is pulled toward the + plate.",
+   "params": {
+    "items": [
+     [
+      0,
+      0,
+      "-",
+      "drop",
+      "right"
+     ]
+    ],
+    "arrows": [
+     [
+      0,
+      0.3,
+      0,
+      -1.2,
+      "grey",
+      "$\\vec{v}$",
+      "right"
+     ],
+     [
+      -0.3,
+      0,
+      -1.3,
+      0,
+      "red",
+      "$\\vec{F}$",
+      "above"
+     ]
+    ],
+    "dashed": [
+     [
+      -2,
+      -1.6,
+      -2,
+      1.6
+     ],
+     [
+      2,
+      -1.6,
+      2,
+      1.6
+     ]
+    ],
+    "texts": [
+     [
+      -2,
+      1.95,
+      "+ plate",
+      "red"
+     ],
+     [
+      2,
+      1.95,
+      "− plate",
+      "blue"
+     ]
+    ],
+    "bounds": [
+     -2.8,
+     2.8,
+     -1.9,
+     2.3
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 7.7, applications of electrostatics",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/07%3A_Electric_Potential/7.07%3A_Applications_of_Electrostatics",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
