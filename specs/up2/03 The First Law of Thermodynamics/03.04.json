@@ -1,0 +1,536 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.4",
+ "title": "First Law of Thermodynamics",
+ "minutes": 41,
+ "outcomes": [
+  "State the first law of thermodynamics and explain how it is applied.",
+  "Explain how heat transfer, work done, and internal energy change are related in any thermodynamic process."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 29
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "First Law of Thermodynamics",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: energy is never lost: heat in either raises the internal energy or comes out as work.\n• Ask: where does the energy from a stove go into a pot of water? (It warms the water.)\n• Simply: energy in = energy stored + energy out."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the first law is energy conservation with heat included.\n• Ask: which of Q, W, ΔE_int depends only on the state? (ΔE_int.)\n• Simply: ΔE = Q − W.",
+   "body": [
+    {
+     "text": "State the first law of thermodynamics."
+    },
+    {
+     "text": "Use the sign rules for heat and work."
+    },
+    {
+     "text": "Solve problems with the first law."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The first law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: heat added goes into internal energy, or out as work done by the system.\n• Ask: if Q = 0 and the gas does work, what happens to E_int? (It drops.)\n• Simply: ΔE = Q − W.",
+   "body": [
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = Q - W"
+    },
+    {
+     "text": "$Q$: heat into the system; $W$: work done by the system.",
+     "claim": "c_first"
+    },
+    {
+     "text": "$\\Delta E_{\\mathrm{int}}$ depends only on the start and end states.",
+     "claim": "c_first"
+    }
+   ],
+   "diagram": "d_system"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Sign rules",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the signs follow the system: energy coming in is positive for Q; energy going out as work is positive for W.\n• Ask: a gas is compressed: sign of W? (Negative.)\n• Simply: Q in +, W out +.",
+   "body": [
+    {
+     "text": "$Q > 0$: heat into the system; $Q < 0$: heat out.",
+     "claim": "c_signs"
+    },
+    {
+     "text": "$W > 0$: the system does work (expands).",
+     "claim": "c_signs"
+    },
+    {
+     "text": "$W < 0$: work is done on the system (compressed).",
+     "claim": "c_signs"
+    },
+    {
+     "text": "Round trip to the same state: $\\Delta E_{\\mathrm{int}} = 0$.",
+     "claim": "c_signs"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: changes of state",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: is the second-path heat in or out? (Guess.)\n• Simply: ΔE = Q − W each time.",
+   "body": [
+    {
+     "text": "A gas goes from A to B: 400 J of heat in, 100 J of work done by it."
+    },
+    {
+     "text": "Find $\\Delta E_{\\mathrm{int}}$ from A to B, and from B back to A."
+    },
+    {
+     "text": "On another path from A to B, 400 J of work is done on the gas. Find $Q'$."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: E_int depends only on the state, so every path from A to B has the same ΔE.\n• Ask: what does Q′ < 0 mean? (Heat leaves the gas.)\n• Simply: same states, same ΔE.",
+   "body": [
+    {
+     "eq": "\\Delta E_{AB} = Q - W = 400 - 100 = 300\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta E_{BA} = -300\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "Q' = \\Delta E_{AB} + W' = 300 + (-400) = -100\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: polishing a fitting",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: friction does work on the metal; no heat is added.\n• Ask: does it get warm? (Yes.)\n• Simply: W on the fitting raises E_int.",
+   "body": [
+    {
+     "text": "A 0.50 kg brass fitting is polished for 2.0 min."
+    },
+    {
+     "text": "The cloth moves at 1.0 m/s against a friction force of 20 N."
+    },
+    {
+     "text": "Brass: $c$ = 390 J/(kg·°C). Find $\\Delta E_{\\mathrm{int}}$ and the rise in temperature."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: work is done on the fitting, so W is negative; Q = 0.\n• Ask: where did the energy come from? (Your arm.)\n• Simply: W = −Fvt.",
+   "body": [
+    {
+     "eq": "W = -Fvt = -(20)(1.0)(120) = -2.4 \\times 10^{3}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = Q - W = 0 - (-2.4 \\times 10^{3}) = 2.4 \\times 10^{3}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta T = \\frac{\\Delta E_{\\mathrm{int}}}{mc} = \\frac{2.4 \\times 10^{3}}{(0.50)(390)} \\approx 12\\;^\\circ\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: two paths",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example. Its text prints W = 373 J and Q = 278 J; the numbers give 472.5 J and 279 J.\n• Ask: which path needs more heat? (ABC.)\n• Simply: work = area under the path.",
+   "body": [
+    {
+     "text": "Along ABC, 515 J of heat goes into an ideal gas."
+    },
+    {
+     "text": "$p_1 = 2.10 \\times 10^{5}$ Pa, $p_2 = 1.05 \\times 10^{5}$ Pa, $V_1 = 2.25 \\times 10^{-3}$ m³, $V_2 = 4.50 \\times 10^{-3}$ m³."
+    },
+    {
+     "text": "Find $\\Delta E_{\\mathrm{int}}$ from A to C, and the heat along ADC."
+    }
+   ],
+   "diagram": "d_paths"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: only the horizontal parts do work; the vertical parts have no volume change.\n• Ask: is ΔE the same on ADC? (Yes: same end states.)\n• Simply: W, then ΔE, then Q.",
+   "body": [
+    {
+     "eq": "W_{ABC} = p_1(V_2 - V_1) = (2.10 \\times 10^{5})(2.25 \\times 10^{-3}) = 472.5\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = 515 - 472.5 = 42.5\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "W_{ADC} = p_2(V_2 - V_1) = (1.05 \\times 10^{5})(2.25 \\times 10^{-3}) = 236.3\\;\\mathrm{J}"
+    },
+    {
+     "eq": "Q_{ADC} = 42.5 + 236.3 = 279\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e4a",
+   "section": "example",
+   "title": "Example 4: isothermal expansion",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: an ideal gas at constant T has constant E_int.\n• Ask: Q bigger, smaller or equal to W? (Equal.)\n• Simply: ΔE = 0.",
+   "body": [
+    {
+     "text": "1.00 mol of an ideal gas at 300 K expands slowly to 3 times its volume."
+    },
+    {
+     "text": "The temperature stays constant. How much heat goes in?"
+    }
+   ]
+  },
+  {
+   "id": "e4b",
+   "section": "example",
+   "title": "Example 4: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book takes R = 8.314 here.\n• Ask: and if it were compressed? (Heat flows out.)\n• Simply: Q = W.",
+   "body": [
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = 0 \\;\\Rightarrow\\; Q = W = nRT\\ln 3"
+    },
+    {
+     "eq": "Q = (1.00)(8.314)(300)(1.10) = 2.74 \\times 10^{3}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e5a",
+   "section": "example",
+   "title": "Example 5: boiling water",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: most of the heat goes into pulling molecules apart, a little into pushing the air back.\n• Ask: most of Q into W or E_int? (E_int.)\n• Simply: Q = mL_v, W = pΔV.",
+   "body": [
+    {
+     "text": "1.00 g of water at 100 °C and 1 atm boils into steam."
+    },
+    {
+     "text": "Its volume grows by $1.67 \\times 10^{-3}$ m³; $L_v = 2.26 \\times 10^{3}$ J/g."
+    },
+    {
+     "text": "Find the work done and $\\Delta E_{\\mathrm{int}}$."
+    }
+   ]
+  },
+  {
+   "id": "e5b",
+   "section": "example",
+   "title": "Example 5: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: steam takes far more room than water, so the gas pushes the atmosphere back.\n• Ask: why is ΔE_int not zero at constant T? (Water is not an ideal gas; bonds break.)\n• Simply: ΔE = mL_v − pΔV.",
+   "body": [
+    {
+     "eq": "W = p\\,\\Delta V = (1.01 \\times 10^{5})(1.67 \\times 10^{-3}) = 169\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "Q = mL_v = (1.00)(2.26 \\times 10^{3}) = 2.26 \\times 10^{3}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = 2.26 \\times 10^{3} - 169 = 2.09 \\times 10^{3}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: boiling ammonia",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: from the book's in-text exercise.\n• Ask: cm³ to m³? (× 10⁻⁶.)\n• Simply: same steps as boiling water.",
+   "body": [
+    {
+     "text": "1.00 g of ammonia boils at -33.0 °C and 1 atm."
+    },
+    {
+     "text": "Its volume goes from 1.47 cm³ to 1130 cm³; $L_v = 1.37 \\times 10^{6}$ J/kg."
+    },
+    {
+     "text": "Find $\\Delta E_{\\mathrm{int}}$."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: convert grams to kilograms for L_v in J/kg.\n• Ask: W or ΔE bigger? (ΔE.)\n• Simply: Q − W.",
+   "body": [
+    {
+     "eq": "Q = mL_v = (1.00 \\times 10^{-3})(1.37 \\times 10^{6}) = 1370\\;\\mathrm{J}"
+    },
+    {
+     "eq": "W = p\\,\\Delta V = (1.01 \\times 10^{5})(1.13 \\times 10^{-3}) = 114\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = 1370 - 114 = 1.26 \\times 10^{3}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the special processes, isobaric, isochoric, isothermal and adiabatic.\n• Ask: what is ΔE_int for a full cycle? (Zero.)\n• Simply: ΔE = Q − W.",
+   "body": [
+    {
+     "text": "$\\Delta E_{\\mathrm{int}} = Q - W$: heat in, work out."
+    },
+    {
+     "text": "$\\Delta E_{\\mathrm{int}}$ depends only on the states; $Q$ and $W$ depend on the path."
+    },
+    {
+     "text": "Ideal gas at constant $T$: $\\Delta E_{\\mathrm{int}} = 0$, so $Q = W$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples and the exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_first",
+   "text": "First law: Delta E_int = Q - W, with Q the heat into the system and W the work done by it; Delta E_int depends only on the end states.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_signs",
+   "text": "Q is positive into the system; W is positive when the system does work and negative when work is done on it; a closed cycle has Delta E_int = 0.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_system",
+   "kind": "concept:system_box",
+   "caption": "A system: heat Q in, work W out.",
+   "params": {}
+  },
+  {
+   "id": "d_paths",
+   "kind": "concept:graph",
+   "caption": "Two paths from A to C: ABC (red) and ADC (blue).",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       2.25,
+       4.5,
+       4.5
+      ],
+      [
+       2.1,
+       2.1,
+       1.05
+      ],
+      "red"
+     ],
+     [
+      "",
+      [
+       2.25,
+       2.25,
+       4.5
+      ],
+      [
+       2.1,
+       1.05,
+       1.05
+      ],
+      "blue"
+     ]
+    ],
+    "points": [
+     [
+      2.25,
+      2.1,
+      "A",
+      "ink",
+      "right"
+     ],
+     [
+      4.5,
+      2.1,
+      "B",
+      "ink",
+      "left"
+     ],
+     [
+      4.5,
+      1.05,
+      "C",
+      "ink",
+      "left"
+     ],
+     [
+      2.25,
+      1.05,
+      "D",
+      "ink",
+      "right"
+     ]
+    ],
+    "dashed": [
+     [
+      2.25,
+      0,
+      2.25,
+      1.05
+     ],
+     [
+      4.5,
+      0,
+      4.5,
+      1.05
+     ]
+    ],
+    "xlabel": "$V$",
+    "ylabel": "$p$",
+    "xticks": [
+     [
+      2.25,
+      "$V_1$"
+     ],
+     [
+      4.5,
+      "$V_2$"
+     ]
+    ],
+    "yticks": [
+     [
+      2.1,
+      "$p_1$"
+     ],
+     [
+      1.05,
+      "$p_2$"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 3.4, first law of thermodynamics",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.04%3A_First_Law_of_Thermodynamics",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

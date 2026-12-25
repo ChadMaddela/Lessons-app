@@ -1,0 +1,291 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.2",
+ "title": "Thermodynamic Systems",
+ "minutes": 23,
+ "outcomes": [
+  "Define a thermodynamic system, its boundary, and its surroundings.",
+  "Explain the roles of all the components involved in thermodynamics.",
+  "Define thermal equilibrium and thermodynamic temperature.",
+  "Link an equation of state to a system."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Thermodynamic Systems",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a car engine, a fridge and a pot of soup all trade heat and work with the world around them.\n• Ask: what would you study if you wanted to understand an engine? (The gas inside it.)\n• Simply: pick a system, watch what crosses its boundary."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the vocabulary for the rest of thermodynamics.\n• Ask: what separates a system from the rest? (A boundary.)\n• Simply: system, boundary, surroundings.",
+   "body": [
+    {
+     "text": "Define a system, its boundary and its surroundings."
+    },
+    {
+     "text": "Explain thermal equilibrium and temperature."
+    },
+    {
+     "text": "Use an equation of state, such as the ideal gas law."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "System and surroundings",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the system is whatever we choose to study; everything else is the surroundings. The boundary can be real, like a cylinder wall, or imaginary.\n• Ask: in a car engine, what would you pick as the system? (The gas in a cylinder.)\n• Simply: we choose the system.",
+   "body": [
+    {
+     "text": "System: the object or region we study.",
+     "claim": "c_system"
+    },
+    {
+     "text": "Surroundings: everything outside it.",
+     "claim": "c_system"
+    },
+    {
+     "text": "Boundary: separates them; heat and work can cross it.",
+     "claim": "c_system"
+    }
+   ],
+   "diagram": "d_system"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Equilibrium and temperature",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: when nothing changes any more, the system is in equilibrium. Systems in thermal equilibrium share one temperature: the zeroth law.\n• Ask: how does a thermometer use this? (It reaches the same T as the body.)\n• Simply: same T ⇔ equilibrium.",
+   "body": [
+    {
+     "text": "Thermal equilibrium: no net heat flows between systems in contact.",
+     "claim": "c_equil"
+    },
+    {
+     "text": "If $T_1 = T_2$ and $T_1 = T_3$, then $T_2 = T_3$ (zeroth law).",
+     "claim": "c_equil"
+    },
+    {
+     "text": "Temperature is the property they share.",
+     "claim": "c_equil"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Equation of state",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: for a fixed amount of a simple substance, p, V and T are not independent: fix two and the third follows.\n• Ask: if you know V and T of a gas, what else do you know? (Its p.)\n• Simply: f(p, V, T) = 0.",
+   "body": [
+    {
+     "eq": "f(p, V, T) = 0"
+    },
+    {
+     "text": "Ideal gas:",
+     "claim": "c_state"
+    },
+    {
+     "eq": "f(p, V, T) = pV - nRT = 0"
+    },
+    {
+     "text": "$p$, $V$, $T$ describe the state of the system.",
+     "claim": "c_state"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: the state of a gas",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own example: two of the state variables fix the third.\n• Ask: close to 1 atm? (Guess.)\n• Simply: p = nRT/V.",
+   "body": [
+    {
+     "text": "1.00 mol of an ideal gas fills 0.0249 m³ at 300 K."
+    },
+    {
+     "text": "Find its pressure."
+    }
+   ],
+   "diagram": "d_system"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: that is about 0.991 atm.\n• Ask: what if T doubled at the same V? (p doubles.)\n• Simply: solve the state equation for p.",
+   "body": [
+    {
+     "eq": "p = \\frac{nRT}{V} = \\frac{(1.00)(8.31)(300)}{0.0249}"
+    },
+    {
+     "eq": "p = 1.00 \\times 10^{5}\\;\\mathrm{Pa}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a volume",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: litres or cubic metres? (Give both.)\n• Simply: V = nRT/p.",
+   "body": [
+    {
+     "text": "Find the volume of 2.00 mol of an ideal gas at 273 K and $1.01 \\times 10^{5}$ Pa."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: 1 m³ = 1000 L.\n• Ask: and at twice the pressure? (Half the volume.)\n• Simply: V = nRT/p.",
+   "body": [
+    {
+     "eq": "V = \\frac{(2.00)(8.31)(273)}{1.01 \\times 10^{5}} = 0.0449\\;\\mathrm{m^3}",
+     "answer": true
+    },
+    {
+     "text": "That is 44.9 L."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the work a gas does, the heat it takes in, and its internal energy.\n• Ask: what can cross the boundary? (Heat and work.)\n• Simply: system + surroundings.",
+   "body": [
+    {
+     "text": "A system is what we study; the rest is the surroundings."
+    },
+    {
+     "text": "Systems in thermal equilibrium have the same temperature."
+    },
+    {
+     "text": "An equation of state links $p$, $V$ and $T$: $pV = nRT$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the section has no worked example, so the example and exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_system",
+   "text": "A thermodynamic system is the object or region studied; everything else is its surroundings, separated by a boundary.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_equil",
+   "text": "Systems in thermal equilibrium have the same temperature; the zeroth law: if T1 = T2 and T1 = T3 then T2 = T3.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_state",
+   "text": "An equation of state f(p, V, T) = 0 relates the state variables; for an ideal gas it is pV - nRT = 0.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_system",
+   "kind": "concept:system_box",
+   "caption": "A gas under a piston as the system: heat Q can enter and the gas can do work W on its surroundings.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 3.2, thermodynamic systems",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.02%3A_Thermodynamic_Systems",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

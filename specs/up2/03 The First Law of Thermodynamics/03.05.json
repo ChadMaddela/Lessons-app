@@ -1,0 +1,627 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.5",
+ "title": "Thermodynamic Processes",
+ "minutes": 28,
+ "outcomes": [
+  "Define a thermodynamic process.",
+  "Distinguish between quasi-static and non-quasi-static processes.",
+  "Calculate physical quantities, such as the heat transferred, work done, and internal energy change for isothermal, adiabatic, and cyclical thermodynamic processes."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Thermodynamic Processes",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a car engine takes its gas through the same set of steps thousands of times a minute.\n• Ask: what can stay fixed while a gas changes? (p, V or T.)\n• Simply: processes are named by what stays fixed."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: four named processes and the cycle.\n• Ask: which process does no work? (Constant volume.)\n• Simply: isobaric, isochoric, isothermal, adiabatic.",
+   "body": [
+    {
+     "text": "Name the four basic thermodynamic processes."
+    },
+    {
+     "text": "Show them on a $pV$ diagram."
+    },
+    {
+     "text": "Find the work in a cycle."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Slow and reversible",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a quasi-static process moves slowly through equilibrium states, so it has a path on a pV diagram. If it can also run backward exactly, it is reversible.\n• Ask: is a real piston reversible? (No: friction.)\n• Simply: slow = a drawable path.",
+   "body": [
+    {
+     "text": "Quasi-static: so slow the system is always near equilibrium.",
+     "claim": "c_quasi"
+    },
+    {
+     "text": "Reversible: can be run back exactly, with no friction or loss.",
+     "claim": "c_quasi"
+    },
+    {
+     "text": "Real processes are irreversible; we use these as ideal models.",
+     "claim": "c_quasi"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Four basic processes",
+   "minutes": 4,
+   "layout": "content_diagram",
+   "notes": "• Discuss: each is named for what stays fixed; adiabatic means no heat in or out.\n• Ask: which of the four is steepest at A? (Adiabatic, apart from the vertical one.)\n• Simply: fixed p, V, T, or Q = 0.",
+   "body": [
+    {
+     "text": "Isobaric: constant $p$.",
+     "claim": "c_four"
+    },
+    {
+     "text": "Isochoric: constant $V$, so $W = 0$.",
+     "claim": "c_four"
+    },
+    {
+     "text": "Isothermal: constant $T$.",
+     "claim": "c_four"
+    },
+    {
+     "text": "Adiabatic: $Q = 0$.",
+     "claim": "c_four"
+    }
+   ],
+   "diagram": "d_four"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The first law in each process",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: put each condition into ΔE = Q − W.\n• Ask: an ideal gas at constant T: where does the heat go? (All into work.)\n• Simply: one term drops out each time.",
+   "body": [
+    {
+     "text": "Isochoric: $W = 0$, so $\\Delta E_{\\mathrm{int}} = Q$.",
+     "claim": "c_law"
+    },
+    {
+     "text": "Isothermal ideal gas: $\\Delta E_{\\mathrm{int}} = 0$, so $Q = W$.",
+     "claim": "c_law"
+    },
+    {
+     "text": "Adiabatic: $Q = 0$, so $\\Delta E_{\\mathrm{int}} = -W$.",
+     "claim": "c_law"
+    },
+    {
+     "text": "Isobaric: $W = p\\Delta V$.",
+     "claim": "c_law"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Cycles",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a cycle returns to its start, so E_int returns too. The net work is the area inside the loop.\n• Ask: clockwise loop: is net work positive? (Yes.)\n• Simply: cycle: Q = W.",
+   "body": [
+    {
+     "text": "A cyclic process ends where it started: $\\Delta E_{\\mathrm{int}} = 0$.",
+     "claim": "c_cycle"
+    },
+    {
+     "text": "So $Q = W$ for the whole cycle.",
+     "claim": "c_cycle"
+    },
+    {
+     "text": "Net work = area enclosed; positive if the loop runs clockwise.",
+     "claim": "c_cycle"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a rectangular cycle",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own example: two isobaric and two isochoric steps, clockwise.\n• Ask: positive or negative net work? (Positive: clockwise.)\n• Simply: area of the rectangle.",
+   "body": [
+    {
+     "text": "A gas goes 1 → 2 → 3 → 4 → 1, with $p_1 = 2.0 \\times 10^{5}$ Pa, $p_2 = 1.0 \\times 10^{5}$ Pa,"
+    },
+    {
+     "text": "$V_1 = 1.0 \\times 10^{-3}$ m³ and $V_2 = 3.0 \\times 10^{-3}$ m³."
+    },
+    {
+     "text": "Find the net work and the net heat."
+    }
+   ],
+   "diagram": "d_cycle"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: only the horizontal steps do work: + on the way out, − on the way back.\n• Ask: what if it ran anticlockwise? (W and Q negative.)\n• Simply: W = (Δp)(ΔV).",
+   "body": [
+    {
+     "eq": "W_{12} = p_1(V_2 - V_1) = 400\\;\\mathrm{J}"
+    },
+    {
+     "eq": "W_{34} = p_2(V_1 - V_2) = -200\\;\\mathrm{J}"
+    },
+    {
+     "eq": "W = (p_1 - p_2)(V_2 - V_1) = (1.0 \\times 10^{5})(2.0 \\times 10^{-3}) = 200\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = 0 \\;\\Rightarrow\\; Q = W = 200\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: heating at constant pressure",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: do you need the pressure? (No: pV = nRT gives pΔV = nRΔT.)\n• Simply: W = nRΔT.",
+   "body": [
+    {
+     "text": "1.00 mol of an ideal gas is heated at constant pressure from 300 K to 400 K."
+    },
+    {
+     "text": "How much work does it do?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: pΔV = nRΔT at constant pressure.\n• Ask: and at constant volume? (Zero.)\n• Simply: nRΔT.",
+   "body": [
+    {
+     "eq": "W = p\\,\\Delta V = nR\\,\\Delta T = (1.00)(8.31)(100) = 831\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: how much heat a gas needs at constant volume and at constant pressure.\n• Ask: what is Q for a full cycle? (Equal to W.)\n• Simply: four processes; cycle Q = W.",
+   "body": [
+    {
+     "text": "Isobaric, isochoric ($W = 0$), isothermal, adiabatic ($Q = 0$)."
+    },
+    {
+     "text": "Each makes one term of $\\Delta E_{\\mathrm{int}} = Q - W$ simple."
+    },
+    {
+     "text": "Cycle: $\\Delta E_{\\mathrm{int}} = 0$, $Q = W$ = enclosed area."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_quasi",
+   "text": "A quasi-static process stays near equilibrium throughout; a reversible process can be run backward exactly; real processes are irreversible.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_four",
+   "text": "Isobaric: constant pressure; isochoric: constant volume and no work; isothermal: constant temperature; adiabatic: no heat transfer.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_law",
+   "text": "Isochoric Delta E = Q; isothermal ideal gas Q = W; adiabatic Delta E = -W; isobaric W = p Delta V.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cycle",
+   "text": "In a cyclic process Delta E_int = 0, so Q = W; the net work is the area enclosed, positive for a clockwise loop.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_four",
+   "kind": "concept:graph",
+   "caption": "Four processes from state A (not to scale).",
+   "params": {
+    "curves": [
+     [
+      "isobaric",
+      [
+       1,
+       2.5
+      ],
+      [
+       1,
+       1
+      ],
+      "grey",
+      1,
+      "left"
+     ],
+     [
+      "isochoric",
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2.2
+      ],
+      "grey",
+      1,
+      "left"
+     ],
+     [
+      "",
+      [
+       1.0,
+       1.05,
+       1.1,
+       1.15,
+       1.2,
+       1.25,
+       1.3,
+       1.35,
+       1.4,
+       1.45,
+       1.5,
+       1.55,
+       1.6,
+       1.65,
+       1.7000000000000002,
+       1.75,
+       1.8,
+       1.85,
+       1.9,
+       1.9500000000000002,
+       2.0,
+       2.05,
+       2.1,
+       2.1500000000000004,
+       2.2,
+       2.25,
+       2.3,
+       2.35,
+       2.4000000000000004,
+       2.45,
+       2.5
+      ],
+      [
+       1.0,
+       0.9524,
+       0.9091,
+       0.8696,
+       0.8333,
+       0.8,
+       0.7692,
+       0.7407,
+       0.7143,
+       0.6897,
+       0.6667,
+       0.6452,
+       0.625,
+       0.6061,
+       0.5882,
+       0.5714,
+       0.5556,
+       0.5405,
+       0.5263,
+       0.5128,
+       0.5,
+       0.4878,
+       0.4762,
+       0.4651,
+       0.4545,
+       0.4444,
+       0.4348,
+       0.4255,
+       0.4167,
+       0.4082,
+       0.4
+      ],
+      "blue"
+     ],
+     [
+      "",
+      [
+       1.0,
+       1.05,
+       1.1,
+       1.15,
+       1.2,
+       1.25,
+       1.3,
+       1.35,
+       1.4,
+       1.45,
+       1.5,
+       1.55,
+       1.6,
+       1.65,
+       1.7000000000000002,
+       1.75,
+       1.8,
+       1.85,
+       1.9,
+       1.9500000000000002,
+       2.0,
+       2.05,
+       2.1,
+       2.1500000000000004,
+       2.2,
+       2.25,
+       2.3,
+       2.35,
+       2.4000000000000004,
+       2.45,
+       2.5
+      ],
+      [
+       1.0,
+       0.934,
+       0.8751,
+       0.8223,
+       0.7747,
+       0.7317,
+       0.6926,
+       0.657,
+       0.6243,
+       0.5944,
+       0.5669,
+       0.5414,
+       0.5179,
+       0.496,
+       0.4757,
+       0.4568,
+       0.4392,
+       0.4226,
+       0.4071,
+       0.3926,
+       0.3789,
+       0.3661,
+       0.3539,
+       0.3424,
+       0.3316,
+       0.3213,
+       0.3116,
+       0.3023,
+       0.2936,
+       0.2852,
+       0.2773
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      1,
+      1,
+      "A",
+      "ink",
+      "right"
+     ]
+    ],
+    "texts": [
+     [
+      2.5,
+      0.48,
+      "isothermal",
+      "blue",
+      "left"
+     ],
+     [
+      2.5,
+      0.2,
+      "adiabatic",
+      "red",
+      "left"
+     ]
+    ],
+    "xlabel": "$V$",
+    "ylabel": "$p$"
+   }
+  },
+  {
+   "id": "d_cycle",
+   "kind": "concept:graph",
+   "caption": "A clockwise rectangular cycle.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       1.0,
+       3.0,
+       3.0,
+       1.0,
+       1.0
+      ],
+      [
+       2.0,
+       2.0,
+       1.0,
+       1.0,
+       2.0
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      1.0,
+      2.0,
+      "1",
+      "ink",
+      "right"
+     ],
+     [
+      3.0,
+      2.0,
+      "2",
+      "ink",
+      "left"
+     ],
+     [
+      3.0,
+      1.0,
+      "3",
+      "ink",
+      "left"
+     ],
+     [
+      1.0,
+      1.0,
+      "4",
+      "ink",
+      "right"
+     ]
+    ],
+    "dashed": [
+     [
+      1.0,
+      0,
+      1.0,
+      1.0
+     ],
+     [
+      3.0,
+      0,
+      3.0,
+      1.0
+     ]
+    ],
+    "xlabel": "$V$",
+    "ylabel": "$p$",
+    "xticks": [
+     [
+      1.0,
+      "$V_1$"
+     ],
+     [
+      3.0,
+      "$V_2$"
+     ]
+    ],
+    "yticks": [
+     [
+      2.0,
+      "$p_1$"
+     ],
+     [
+      1.0,
+      "$p_2$"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 3.5, thermodynamic processes",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.05%3A_Thermodynamic_Processes",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

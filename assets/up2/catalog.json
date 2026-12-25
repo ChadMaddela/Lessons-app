@@ -23,6 +23,11 @@
    "number": 2,
    "title": "The Kinetic Theory of Gases",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/02%3A_The_Kinetic_Theory_of_Gases"
+  },
+  {
+   "number": 3,
+   "title": "The First Law of Thermodynamics",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics"
   }
  ],
  "sections": [
@@ -85,6 +90,42 @@
    "chapter": 2,
    "title": "Distribution of Molecular Speeds",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/02%3A_The_Kinetic_Theory_of_Gases/2.05%3A_Distribution_of_Molecular_Speeds"
+  },
+  {
+   "id": "03.02",
+   "chapter": 3,
+   "title": "Thermodynamic Systems",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.02%3A_Thermodynamic_Systems"
+  },
+  {
+   "id": "03.03",
+   "chapter": 3,
+   "title": "Work, Heat, and Internal Energy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.03%3A_Work_Heat_and_Internal_Energy"
+  },
+  {
+   "id": "03.04",
+   "chapter": 3,
+   "title": "First Law of Thermodynamics",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.04%3A_First_Law_of_Thermodynamics"
+  },
+  {
+   "id": "03.05",
+   "chapter": 3,
+   "title": "Thermodynamic Processes",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.05%3A_Thermodynamic_Processes"
+  },
+  {
+   "id": "03.06",
+   "chapter": 3,
+   "title": "Heat Capacities of an Ideal Gas",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.06%3A_Heat_Capacities_of_an_Ideal_Gas"
+  },
+  {
+   "id": "03.07",
+   "chapter": 3,
+   "title": "Adiabatic Processes for an Ideal Gas",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.07%3A_Adiabatic_Processes_for_an_Ideal_Gas"
   }
  ]
 }

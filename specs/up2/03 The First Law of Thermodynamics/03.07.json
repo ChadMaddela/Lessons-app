@@ -1,0 +1,566 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.7",
+ "title": "Adiabatic Processes for an Ideal Gas",
+ "minutes": 30,
+ "outcomes": [
+  "Define adiabatic expansion of an ideal gas.",
+  "Demonstrate the qualitative difference between adiabatic and isothermal expansions."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 13
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Adiabatic Processes for an Ideal Gas",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: pump a bicycle tyre fast and the pump gets hot; spray an aerosol and the can gets cold. Both are too quick for heat to flow.\n• Ask: why does fast matter? (No time for heat to leave.)\n• Simply: fast, insulated = adiabatic."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: adiabatic means Q = 0.\n• Ask: if Q = 0 and the gas is compressed, what happens to T? (It rises.)\n• Simply: pV^γ = constant.",
+   "body": [
+    {
+     "text": "Describe an adiabatic process."
+    },
+    {
+     "text": "Use $pV^\\gamma$ = constant and $TV^{\\gamma - 1}$ = constant."
+    },
+    {
+     "text": "Find the work in an adiabatic process."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "No heat in or out",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: with Q = 0 the first law says ΔE = −W: work done on the gas heats it; work done by the gas cools it.\n• Ask: a gas expands adiabatically: hotter or colder? (Colder.)\n• Simply: ΔE = −W.",
+   "body": [
+    {
+     "text": "Adiabatic: $Q = 0$, because the process is fast or insulated.",
+     "claim": "c_adia"
+    },
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = -W"
+    },
+    {
+     "text": "Compressed: $T$ rises. Expanded: $T$ falls.",
+     "claim": "c_adia"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The adiabatic laws",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: combining ΔE = nC_VΔT, W = p dV and pV = nRT gives these (the derivation is in the book).\n• Ask: which form would you use with V and T given? (TV^(γ−1).)\n• Simply: pV^γ and TV^(γ−1) stay fixed.",
+   "body": [
+    {
+     "eq": "pV^{\\gamma} = \\text{constant}"
+    },
+    {
+     "eq": "TV^{\\gamma - 1} = \\text{constant}"
+    },
+    {
+     "text": "Quasi-static adiabatic process of an ideal gas; $\\gamma = C_p/C_V$.",
+     "claim": "c_laws"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Steeper than an isotherm",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: on expansion the gas also cools, so its pressure falls faster than at constant T.\n• Ask: which curve drops faster? (The adiabat.)\n• Simply: γ > 1 → steeper.",
+   "body": [
+    {
+     "text": "Isothermal: $pV$ = constant.",
+     "claim": "c_steep"
+    },
+    {
+     "text": "Adiabatic: $pV^\\gamma$ = constant, with $\\gamma > 1$.",
+     "claim": "c_steep"
+    },
+    {
+     "text": "Through the same point, the adiabat is steeper.",
+     "claim": "c_steep"
+    }
+   ],
+   "diagram": "d_steep"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Work in an adiabatic process",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: W = −ΔE = −nC_VΔT; written with p and V it is this.\n• Ask: compression: sign of W? (Negative.)\n• Simply: W = (p₁V₁ − p₂V₂)/(γ − 1).",
+   "body": [
+    {
+     "eq": "W = \\frac{p_1V_1 - p_2V_2}{\\gamma - 1}"
+    },
+    {
+     "eq": "W = -nC_V\\,\\Delta T"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Free expansion",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a gas rushes into an empty space: no heat, no work, so E_int and T of an ideal gas do not change. It is not quasi-static.\n• Ask: can it be drawn on a pV diagram? (No: no equilibrium states.)\n• Simply: Q = W = 0.",
+   "body": [
+    {
+     "text": "A gas expands into a vacuum: nothing to push, so $W = 0$; insulated, so $Q = 0$.",
+     "claim": "c_free"
+    },
+    {
+     "text": "$\\Delta E_{\\mathrm{int}} = 0$: an ideal gas keeps its temperature.",
+     "claim": "c_free"
+    },
+    {
+     "text": "It is adiabatic but not quasi-static.",
+     "claim": "c_free"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: an engine cylinder",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: compression is fast, so treat it as adiabatic.\n• Ask: hundreds of degrees? (Guess.)\n• Simply: pV^γ, TV^(γ−1), then W.",
+   "body": [
+    {
+     "text": "Air at 20 °C and $1.00 \\times 10^{5}$ Pa is compressed from 240 cm³ to 40 cm³."
+    },
+    {
+     "text": "The process is adiabatic, with $\\gamma$ = 1.40."
+    },
+    {
+     "text": "Find the final pressure and temperature, and the work done by the gas."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: pressure and temperature",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: kelvins in TV^(γ−1). The book writes 600 K as 328 °C; 600 − 273 = 327 °C.\n• Ask: why so hot? (All the work stays in the gas.)\n• Simply: V₁/V₂ = 6.",
+   "body": [
+    {
+     "eq": "p_2 = p_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma} = (1.00 \\times 10^{5})(6)^{1.40} = 1.23 \\times 10^{6}\\;\\mathrm{Pa}",
+     "answer": true
+    },
+    {
+     "eq": "T_2 = T_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma - 1} = (293)(6)^{0.40} = 600\\;\\mathrm{K}",
+     "answer": true
+    },
+    {
+     "text": "That is 327 °C."
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: work",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: W is negative: the piston does work on the gas.\n• Ask: where does that work go? (Into E_int: the gas heats up.)\n• Simply: cm³ to m³ first.",
+   "body": [
+    {
+     "eq": "W = \\frac{p_1V_1 - p_2V_2}{\\gamma - 1} = \\frac{(1.00 \\times 10^{5})(2.4 \\times 10^{-4}) - (1.23 \\times 10^{6})(4.0 \\times 10^{-5})}{0.40}"
+    },
+    {
+     "eq": "W = -63\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: adiabatic expansion",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: warmer or colder at the end? (Colder.)\n• Simply: TV^(γ−1) = constant.",
+   "body": [
+    {
+     "text": "A diatomic ideal gas ($\\gamma$ = 1.40) at 300 K expands adiabatically to 2 times its volume."
+    },
+    {
+     "text": "Find its final temperature."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: V₁/V₂ = 1/2 here.\n• Ask: what would an isothermal expansion give? (The same T.)\n• Simply: T₂ = T₁(V₁/V₂)^(γ−1).",
+   "body": [
+    {
+     "eq": "T_2 = T_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma - 1} = (300)\\left(\\frac{1}{2}\\right)^{0.40}"
+    },
+    {
+     "eq": "T_2 = (300)(0.758) = 227\\;\\mathrm{K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next chapter: the second law and heat engines.\n• Ask: what stays constant in an adiabatic process? (pV^γ.)\n• Simply: Q = 0.",
+   "body": [
+    {
+     "text": "Adiabatic: $Q = 0$, so $\\Delta E_{\\mathrm{int}} = -W$."
+    },
+    {
+     "text": "$pV^\\gamma$ and $TV^{\\gamma - 1}$ stay constant; the adiabat is steeper than an isotherm."
+    },
+    {
+     "text": "$W = (p_1V_1 - p_2V_2)/(\\gamma - 1)$. Free expansion: $Q = W = 0$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_adia",
+   "text": "In an adiabatic process Q = 0, so Delta E_int = -W: compression heats the gas and expansion cools it.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_laws",
+   "text": "For a quasi-static adiabatic process of an ideal gas, pV^gamma and TV^(gamma - 1) are constant, with gamma = C_p/C_V.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_steep",
+   "text": "Through the same state an adiabat is steeper than an isotherm on a pV diagram.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_free",
+   "text": "In a free expansion into vacuum Q = 0 and W = 0, so an ideal gas keeps its internal energy and temperature; the process is not quasi-static.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_steep",
+   "kind": "concept:graph",
+   "caption": "An isotherm and an adiabat through A (not to scale).",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75,
+       0.8,
+       0.8500000000000001,
+       0.9,
+       0.95,
+       1.0,
+       1.05,
+       1.1,
+       1.15,
+       1.2000000000000002,
+       1.25,
+       1.3,
+       1.35,
+       1.4,
+       1.4500000000000002,
+       1.5,
+       1.55,
+       1.6,
+       1.6500000000000001,
+       1.7000000000000002,
+       1.75,
+       1.8,
+       1.85,
+       1.9000000000000001,
+       1.9500000000000002,
+       2.0,
+       2.05,
+       2.1,
+       2.1500000000000004,
+       2.2,
+       2.25,
+       2.3,
+       2.35,
+       2.4000000000000004,
+       2.45,
+       2.5
+      ],
+      [
+       2.0,
+       1.8182,
+       1.6667,
+       1.5385,
+       1.4286,
+       1.3333,
+       1.25,
+       1.1765,
+       1.1111,
+       1.0526,
+       1.0,
+       0.9524,
+       0.9091,
+       0.8696,
+       0.8333,
+       0.8,
+       0.7692,
+       0.7407,
+       0.7143,
+       0.6897,
+       0.6667,
+       0.6452,
+       0.625,
+       0.6061,
+       0.5882,
+       0.5714,
+       0.5556,
+       0.5405,
+       0.5263,
+       0.5128,
+       0.5,
+       0.4878,
+       0.4762,
+       0.4651,
+       0.4545,
+       0.4444,
+       0.4348,
+       0.4255,
+       0.4167,
+       0.4082,
+       0.4
+      ],
+      "blue"
+     ],
+     [
+      "",
+      [
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75,
+       0.8,
+       0.8500000000000001,
+       0.9,
+       0.95,
+       1.0,
+       1.05,
+       1.1,
+       1.15,
+       1.2000000000000002,
+       1.25,
+       1.3,
+       1.35,
+       1.4,
+       1.4500000000000002,
+       1.5,
+       1.55,
+       1.6,
+       1.6500000000000001,
+       1.7000000000000002,
+       1.75,
+       1.8,
+       1.85,
+       1.9000000000000001,
+       1.9500000000000002,
+       2.0,
+       2.05,
+       2.1,
+       2.1500000000000004,
+       2.2,
+       2.25,
+       2.3,
+       2.35,
+       2.4000000000000004,
+       2.45,
+       2.5
+      ],
+      [
+       2.639,
+       2.3094,
+       2.0445,
+       1.8278,
+       1.6476,
+       1.4959,
+       1.3667,
+       1.2555,
+       1.1589,
+       1.0745,
+       1.0,
+       0.934,
+       0.8751,
+       0.8223,
+       0.7747,
+       0.7317,
+       0.6926,
+       0.657,
+       0.6243,
+       0.5944,
+       0.5669,
+       0.5414,
+       0.5179,
+       0.496,
+       0.4757,
+       0.4568,
+       0.4392,
+       0.4226,
+       0.4071,
+       0.3926,
+       0.3789,
+       0.3661,
+       0.3539,
+       0.3424,
+       0.3316,
+       0.3213,
+       0.3116,
+       0.3023,
+       0.2936,
+       0.2852,
+       0.2773
+      ],
+      "red"
+     ]
+    ],
+    "points": [
+     [
+      1,
+      1,
+      "A",
+      "ink",
+      "left"
+     ]
+    ],
+    "texts": [
+     [
+      2.5,
+      0.48,
+      "isothermal",
+      "blue",
+      "left"
+     ],
+     [
+      2.5,
+      0.2,
+      "adiabatic",
+      "red",
+      "left"
+     ]
+    ],
+    "xlabel": "$V$",
+    "ylabel": "$p$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 3.7, adiabatic processes for an ideal gas",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.07%3A_Adiabatic_Processes_for_an_Ideal_Gas",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

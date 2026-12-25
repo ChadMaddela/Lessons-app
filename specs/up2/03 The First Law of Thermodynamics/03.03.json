@@ -1,0 +1,497 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.3",
+ "title": "Work, Heat, and Internal Energy",
+ "minutes": 35,
+ "outcomes": [
+  "Describe the work done by a system, heat transfer between objects, and internal energy change of a system.",
+  "Calculate the work, heat transfer, and internal energy change in a simple process."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 14
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 15
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Work, Heat, and Internal Energy",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: pump up a bicycle tyre and the pump gets warm; let gas out of a spray can and it gets cold.\n• Ask: what did you do to the air in the pump? (Pushed on it: work.)\n• Simply: work and heat both change a gas's energy."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three quantities: work done by the system, heat into it, and its internal energy.\n• Ask: which of these does a gas have? (Internal energy only.)\n• Simply: W, Q and E_int.",
+   "body": [
+    {
+     "text": "Describe work, heat and internal energy."
+    },
+    {
+     "text": "Calculate the work done by a gas."
+    },
+    {
+     "text": "Find the internal energy of an ideal gas."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Work done by a gas",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the gas pushes the piston with force pA; moving it dx does work pA dx = p dV.\n• Ask: if the gas is compressed, is its work positive or negative? (Negative.)\n• Simply: dW = p dV.",
+   "body": [
+    {
+     "eq": "dW = F\\,dx = pA\\,dx = p\\,dV"
+    },
+    {
+     "eq": "W = \\int_{V_1}^{V_2} p\\,dV"
+    },
+    {
+     "text": "Valid for slow (quasi-static) changes.",
+     "claim": "c_work"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Work depends on the path",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the work is the area under the path on a pV diagram. ABC and ADC start and end at the same states but have different areas.\n• Ask: which path does more work? (ABC: higher pressure while expanding.)\n• Simply: work = area under the path.",
+   "body": [
+    {
+     "text": "Work = area under the path on a $pV$ diagram.",
+     "claim": "c_path"
+    },
+    {
+     "text": "Path ABC: $W = p_1(V_2 - V_1)$.",
+     "claim": "c_path"
+    },
+    {
+     "text": "Path ADC: $W = p_2(V_2 - V_1)$, less.",
+     "claim": "c_path"
+    }
+   ],
+   "diagram": "d_paths"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Three simple cases",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: constant pressure is a rectangle; constant volume has no area; constant temperature follows p = nRT/V.\n• Ask: a gas heated in a rigid tank: how much work? (None.)\n• Simply: isobaric, isochoric, isothermal.",
+   "body": [
+    {
+     "text": "Constant pressure: $W = p(V_2 - V_1)$.",
+     "claim": "c_cases"
+    },
+    {
+     "text": "Constant volume: $W = 0$.",
+     "claim": "c_cases"
+    },
+    {
+     "text": "Constant temperature (ideal gas):",
+     "claim": "c_cases"
+    },
+    {
+     "eq": "W = nRT\\ln\\frac{V_2}{V_1}"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Internal energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: internal energy is the total kinetic and potential energy of all the molecules. For an ideal monatomic gas it is all kinetic.\n• Ask: what does E_int depend on for an ideal gas? (Only T.)\n• Simply: E_int = (3/2)nRT.",
+   "body": [
+    {
+     "text": "$E_{\\mathrm{int}}$: sum of the molecules' kinetic and potential energies.",
+     "claim": "c_eint"
+    },
+    {
+     "text": "Ideal monatomic gas:",
+     "claim": "c_eint"
+    },
+    {
+     "eq": "E_{\\mathrm{int}} = \\tfrac{3}{2}nRT"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Heat and work are transfers",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a gas has internal energy, not heat or work; heat and work are energy crossing the boundary.\n• Ask: can two paths between the same states need different heat? (Yes.)\n• Simply: Q and W depend on the path.",
+   "body": [
+    {
+     "text": "Heat $Q$ and work $W$ are energy in transit.",
+     "claim": "c_transfer"
+    },
+    {
+     "text": "Both depend on the path; $E_{\\mathrm{int}}$ depends only on the state.",
+     "claim": "c_transfer"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: constant pressure",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: joules or kilojoules? (Guess.)\n• Simply: W = pΔV.",
+   "body": [
+    {
+     "text": "A gas at a constant $1.01 \\times 10^{5}$ Pa expands by 2.0 L."
+    },
+    {
+     "text": "How much work does it do?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: litres to cubic metres first.\n• Ask: and if it were compressed by the same amount? (The same work, negative.)\n• Simply: 1 L = 10⁻³ m³.",
+   "body": [
+    {
+     "eq": "\\Delta V = 2.0\\;\\mathrm{L} = 2.0 \\times 10^{-3}\\;\\mathrm{m^3}"
+    },
+    {
+     "eq": "W = p\\,\\Delta V = (1.01 \\times 10^{5})(2.0 \\times 10^{-3}) = 2.0 \\times 10^{2}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: constant temperature",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own example: the gas is kept at constant temperature while its volume doubles.\n• Ask: more or less than at constant pressure? (Depends on p; just compute.)\n• Simply: W = nRT ln(V₂/V₁).",
+   "body": [
+    {
+     "text": "1.00 mol of an ideal gas at 300 K expands slowly to twice its volume."
+    },
+    {
+     "text": "The temperature stays constant. Find the work done."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: V₂/V₁ = 2, so the log is ln 2.\n• Ask: what if it were compressed to half? (Same size, negative.)\n• Simply: nRT ln 2.",
+   "body": [
+    {
+     "eq": "W = nRT\\ln 2 = (1.00)(8.31)(300)(0.693)"
+    },
+    {
+     "eq": "W = 1.73 \\times 10^{3}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "section": "example",
+   "title": "Example 3: a van der Waals gas",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book's example, done with symbols: one mole of a van der Waals gas expanding at constant T.\n• Ask: what happens if a = b = 0? (It becomes the ideal gas result.)\n• Simply: same method, harder p(V).",
+   "body": [
+    {
+     "eq": "p = \\frac{RT}{V - b} - \\frac{a}{V^2}"
+    },
+    {
+     "eq": "W = RT\\ln\\frac{V_2 - b}{V_1 - b} + a\\left(\\frac{1}{V_2} - \\frac{1}{V_1}\\right)"
+    },
+    {
+     "text": "With $a = b = 0$ it becomes $RT\\ln(V_2/V_1)$.",
+     "claim": "c_vdw"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: internal energy",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: kilojoules? (Yes.)\n• Simply: E_int = (3/2)nRT.",
+   "body": [
+    {
+     "text": "Find the internal energy of 2.00 mol of an ideal monatomic gas at 300 K."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: only temperature matters for an ideal gas.\n• Ask: and at twice the temperature? (Twice the energy.)\n• Simply: (3/2)nRT.",
+   "body": [
+    {
+     "eq": "E_{\\mathrm{int}} = \\tfrac{3}{2}(2.00)(8.31)(300) = 7.48 \\times 10^{3}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the first law ties Q, W and E_int together.\n• Ask: what is the work on a pV diagram? (The area under the path.)\n• Simply: W = ∫p dV.",
+   "body": [
+    {
+     "text": "$W = \\int p\\,dV$: the area under the path; it depends on the path."
+    },
+    {
+     "text": "Isobaric $W = p\\Delta V$; isochoric $W = 0$; isothermal $W = nRT\\ln(V_2/V_1)$."
+    },
+    {
+     "text": "Ideal monatomic gas: $E_{\\mathrm{int}} = \\frac{3}{2}nRT$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); example 3 is the book's; the numerical examples and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_work",
+   "text": "The work done by a gas in a quasi-static process is W = integral of p dV.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_path",
+   "text": "Work equals the area under the path on a pV diagram and depends on the path, e.g. p1(V2 - V1) along ABC and p2(V2 - V1) along ADC.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cases",
+   "text": "At constant pressure W = p(V2 - V1); at constant volume W = 0; isothermal ideal gas W = nRT ln(V2/V1).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eint",
+   "text": "Internal energy is the sum of the molecules' mean kinetic and potential energies; an ideal monatomic gas has E_int = (3/2) nRT.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_transfer",
+   "text": "Heat and work are energy transferred across the boundary and depend on the path; internal energy is a property of the state.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_vdw",
+   "text": "For one mole of a van der Waals gas at constant T, W = RT ln((V2 - b)/(V1 - b)) + a(1/V2 - 1/V1).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_paths",
+   "kind": "concept:graph",
+   "caption": "Two paths from A to C: ABC (red) and ADC (blue).",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       2.25,
+       4.5,
+       4.5
+      ],
+      [
+       2.1,
+       2.1,
+       1.05
+      ],
+      "red"
+     ],
+     [
+      "",
+      [
+       2.25,
+       2.25,
+       4.5
+      ],
+      [
+       2.1,
+       1.05,
+       1.05
+      ],
+      "blue"
+     ]
+    ],
+    "points": [
+     [
+      2.25,
+      2.1,
+      "A",
+      "ink",
+      "right"
+     ],
+     [
+      4.5,
+      2.1,
+      "B",
+      "ink",
+      "left"
+     ],
+     [
+      4.5,
+      1.05,
+      "C",
+      "ink",
+      "left"
+     ],
+     [
+      2.25,
+      1.05,
+      "D",
+      "ink",
+      "right"
+     ]
+    ],
+    "dashed": [
+     [
+      2.25,
+      0,
+      2.25,
+      1.05
+     ],
+     [
+      4.5,
+      0,
+      4.5,
+      1.05
+     ]
+    ],
+    "xlabel": "$V$",
+    "ylabel": "$p$",
+    "xticks": [
+     [
+      2.25,
+      "$V_1$"
+     ],
+     [
+      4.5,
+      "$V_2$"
+     ]
+    ],
+    "yticks": [
+     [
+      2.1,
+      "$p_1$"
+     ],
+     [
+      1.05,
+      "$p_2$"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 3.3, work, heat, and internal energy",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.03%3A_Work_Heat_and_Internal_Energy",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

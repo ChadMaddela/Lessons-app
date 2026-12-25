@@ -1,0 +1,294 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 3,
+ "tag": "Section 3.6",
+ "title": "Heat Capacities of an Ideal Gas",
+ "minutes": 26,
+ "outcomes": [
+  "Define heat capacity of an ideal gas for a specific process.",
+  "Calculate the specific heat of an ideal gas for either an isobaric or isochoric process.",
+  "Explain the difference between the heat capacities of an ideal gas and a real gas.",
+  "Estimate the change in specific heat of a gas over temperature ranges."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Heat Capacities of an Ideal Gas",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: heating air in a closed bottle is quicker than heating it in a balloon that can grow.\n• Ask: why does the balloon need more heat? (Some goes into pushing the air back.)\n• Simply: constant pressure needs more heat."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: two molar heat capacities and their ratio γ.\n• Ask: which is larger, C_p or C_V? (C_p.)\n• Simply: C_p = C_V + R.",
+   "body": [
+    {
+     "text": "Define $C_V$ and $C_p$ for an ideal gas."
+    },
+    {
+     "text": "Explain why $C_p = C_V + R$."
+    },
+    {
+     "text": "Use $\\gamma = C_p/C_V$."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Constant volume",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: at constant volume no work is done, so all the heat raises E_int.\n• Ask: for helium, what is C_V? ((3/2)R.)\n• Simply: Q = nC_VΔT.",
+   "body": [
+    {
+     "eq": "Q = nC_V\\,\\Delta T"
+    },
+    {
+     "text": "$W = 0$, so $\\Delta E_{\\mathrm{int}} = nC_V\\,\\Delta T$.",
+     "claim": "c_cv"
+    },
+    {
+     "text": "This holds for any ideal-gas process, since $E_{\\mathrm{int}}$ depends only on $T$.",
+     "claim": "c_cv"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Constant pressure",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: at constant pressure the gas expands and does work pΔV = nRΔT, so it needs R more per mole per kelvin.\n• Ask: what is C_p for helium? ((5/2)R.)\n• Simply: C_p = C_V + R.",
+   "body": [
+    {
+     "eq": "Q = nC_p\\,\\Delta T = nC_V\\,\\Delta T + p\\,\\Delta V"
+    },
+    {
+     "eq": "p\\,\\Delta V = nR\\,\\Delta T"
+    },
+    {
+     "eq": "C_p = C_V + R"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The ratio γ",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: γ is the ratio of the two; it sets how steep an adiabat is (next section).\n• Ask: is γ ever below 1? (No: C_p > C_V.)\n• Simply: γ = C_p/C_V.",
+   "body": [
+    {
+     "eq": "\\gamma = \\frac{C_p}{C_V}"
+    },
+    {
+     "text": "Monatomic: $\\gamma$ = 1.67; diatomic: 1.40; polyatomic: 1.33.",
+     "claim": "c_table"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Values for ideal gases",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: from equipartition (chapter 2). The book's table prints 24.04 for the polyatomic C_V; 3R gives 24.9.\n• Ask: which kind has the largest C_V? (Polyatomic.)\n• Simply: C_V = (d/2)R.",
+   "body": [
+    {
+     "text": "Monatomic: $C_V$ = 1.5$R$ = 12.5, $C_p$ = 2.5$R$ = 20.8.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Diatomic: $C_V$ = 2.5$R$ = 20.8, $C_p$ = 3.5$R$ = 29.1.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Polyatomic: $C_V$ = 3$R$ = 24.9, $C_p$ = 4$R$ = 33.2.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Values in J/(mol·K), with $R$ = 8.31 J/(mol·K).",
+     "claim": "c_table"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: heating at constant pressure",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: will all the heat go into internal energy? (No: some becomes work.)\n• Simply: Q, ΔE_int and W.",
+   "body": [
+    {
+     "text": "2.00 mol of a diatomic ideal gas is heated by 50.0 K at constant pressure."
+    },
+    {
+     "text": "Find $Q$, $\\Delta E_{\\mathrm{int}}$ and $W$."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: diatomic: C_p = (7/2)R, C_V = (5/2)R.\n• Ask: check: does Q − W equal ΔE? (Yes.)\n• Simply: three products.",
+   "body": [
+    {
+     "eq": "Q = nC_p\\,\\Delta T = (2.00)(3.5)(8.31)(50.0) = 2.91 \\times 10^{3}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = nC_V\\,\\Delta T = (2.00)(2.5)(8.31)(50.0) = 2.08 \\times 10^{3}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "W = nR\\,\\Delta T = (2.00)(8.31)(50.0) = 831\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: constant volume",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: is any work done? (No.)\n• Simply: Q = nC_VΔT.",
+   "body": [
+    {
+     "text": "2.00 mol of a monatomic ideal gas is heated by 50.0 K at constant volume."
+    },
+    {
+     "text": "How much heat is needed?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: monatomic: C_V = (3/2)R.\n• Ask: and at constant pressure? (5/3 as much.)\n• Simply: nC_VΔT.",
+   "body": [
+    {
+     "eq": "Q = nC_V\\,\\Delta T = (2.00)(1.5)(8.31)(50.0) = 1.25 \\times 10^{3}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: adiabatic processes, where γ matters.\n• Ask: why is C_p bigger? (The gas also does work.)\n• Simply: C_p = C_V + R.",
+   "body": [
+    {
+     "text": "$Q = nC_V\\Delta T$ at constant volume; $Q = nC_p\\Delta T$ at constant pressure."
+    },
+    {
+     "text": "$C_p = C_V + R$; $\\Delta E_{\\mathrm{int}} = nC_V\\Delta T$ for any process."
+    },
+    {
+     "text": "$\\gamma = C_p/C_V$: 1.67, 1.40, 1.33 (mono-, di-, polyatomic)."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_cv",
+   "text": "At constant volume Q = n C_V dT; Delta E_int = n C_V dT for any ideal-gas process because E_int depends only on T.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_table",
+   "text": "Ideal gases: monatomic C_V = 3R/2, C_p = 5R/2; diatomic 5R/2, 7R/2; polyatomic 3R, 4R; gamma = C_p/C_V, with C_p = C_V + R.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 3.6, heat capacities of an ideal gas",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.06%3A_Heat_Capacities_of_an_Ideal_Gas",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
