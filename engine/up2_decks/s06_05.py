@@ -25,7 +25,7 @@ def ball() -> dict:
     c, o = data(6)["const"], data(6)["own"]
     q, r = o["cs_q_nC"] * 1e-9, o["cs_R"]
     s = q / (4 * math.pi * r ** 2)
-    return {"qn": sf(o["cs_q_nC"], 3), "q": sci(q, 3), "R": sf(r, 3), "s": sci(s, 4), "eps": sci(c["eps0"], 3),
+    return {"qn": sf(o["cs_q_nC"], 3), "q": sci(q, 3), "R": sf(r, 3), "s": sci(s, 3), "eps": sci(c["eps0"], 3),
             "E1": sci(s / c["eps0"], 3), "k": sci(c["k"], 3), "E2": sci(c["k"] * q / r ** 2, 3)}
 
 
@@ -62,7 +62,8 @@ def spec() -> dict:
                "why σ/ε₀ and not σ/(2ε₀)? (No flux through the inside face.)", "only one face has flux."),
               [T("Just outside, $\\vec{E}$ is at right angles to the surface.", "c_out"),
                EQ("E = \\frac{\\sigma}{\\varepsilon_0}"),
-               T("$\\sigma$: surface charge density there (C/m²).", "c_out")]),
+               T("Gaussian box: one face in the metal ($E = 0$), so only the outside face has flux.", "c_out"),
+               T("$\\sigma$: charge per area on that face (C/m²).", "c_out")], diagram="d_pill"),
         slide("k03", "concepts", "A charged conducting sphere", 2,
               ("all the charge spreads evenly over the outside.", "what is E at the centre? (Zero.)",
                "outside like a point charge."),
@@ -78,12 +79,14 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: parallel plates", 1,
               ("the book's example.", "does the gap matter? (No.)", "σ/ε₀ between the plates."),
               [T(f"Two large plates carry $\\pm{pl['s']}$ C/m² and are {pl['l']} mm apart."),
-               T("Find the field between them.")]),
+               T("Find the field between them.")], diagram="d_plates"),
         slide("e1b", "example", "Example 1: solution", 2,
               ("the field points from the + plate to the − plate.", "what is E outside the plates? (Zero.)",
                "σ/ε₀."),
-              [EQ(f"E = \\frac{{\\sigma}}{{\\varepsilon_0}} = \\frac{{{pl['s']}}}{{{pl['eps']}}}"),
-               EQ(f"E = {pl['E']}\\;\\mathrm{{N/C}}\\;\\text{{(from + to −)}}", answer=True)]),
+              [T("Charge sits on the inner faces: field just outside a conductor, $\\sigma/\\varepsilon_0$."),
+               EQ(f"E = \\frac{{\\sigma}}{{\\varepsilon_0}} = \\frac{{{pl['s']}}}{{{pl['eps']}}}"),
+               EQ(f"E = {pl['E']}\\;\\mathrm{{N/C}}\\;\\text{{(from + to −)}}", answer=True),
+               T("The gap is not needed: the field is the same everywhere between.")]),
         slide("e2a", "example", "Example 2: a charged metal ball", 1,
               ("our own example.", "where does the charge sit? (On the surface.)", "two ways, same answer."),
               [T(f"A metal ball of radius {bl['R']} m carries {bl['qn']} nC."),
@@ -102,7 +105,7 @@ def spec() -> dict:
                "the surface.)", "induced charges; σ/ε₀."),
               [T(f"(a) +{ty['qn']} nC sits in a hollow of a neutral metal block."),
                T("What charge is on the hollow's wall, and on the outer surface?"),
-               T(f"(b) A metal plate has $\\sigma = {ty['su']}$ μC/m². Find $E$ just outside.")]),
+               T(f"(b) A metal plate's face has $\\sigma = {ty['su']}$ μC/m². Find $E$ just outside it.")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("the wall gets the opposite charge; the outside gets the rest.", "is the block still neutral? "
                "(Yes.)", "−q wall, +q outside; σ/ε₀."),
@@ -139,4 +142,8 @@ def spec() -> dict:
                   [drawing("d_cond", "e_gauss", "A charged conductor: charge on the surface, no field inside, "
                            "field at right angles outside.", mode="conductor"),
                    drawing("d_cavity", "e_gauss", "A charge in a hollow: −q on the hollow's wall, +q on the outer "
-                           "surface.", mode="cavity", charge="$+q$")])
+                           "surface.", mode="cavity", charge="$+q$"),
+                   drawing("d_pill", "e_gauss", "A small Gaussian box across a conductor's surface: no field in the "
+                           "metal, field at right angles outside.", mode="pillbox"),
+                   drawing("d_plates", "e_plates", "Two oppositely charged plates: uniform field between, none "
+                           "outside.")])

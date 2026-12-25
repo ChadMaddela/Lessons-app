@@ -44,7 +44,7 @@ def profile() -> dict:
     xout = [1 + i / 10 for i in range(21)]
     return {"curves": [["", xin, xin, "red"], ["", xout, [1 / x ** 2 for x in xout], "red"]],
             "xticks": [[1, "$R$"]], "dashed": [[1, 0, 1, 1]],
-            "texts": [[0.45, 0.62, "$\\propto r$", "red", "left"], [2.0, 0.42, "$\\propto 1/r^2$", "red", "left"]],
+            "texts": [[0.12, 0.62, "$\\propto r$", "red", "left"], [2.0, 0.42, "$\\propto 1/r^2$", "red", "left"]],
             "xlabel": "$r$", "ylabel": "$E$"}
 
 
@@ -74,21 +74,22 @@ def spec() -> dict:
                "only its total charge.)", "acts like a point charge."),
               [EQ("E(4\\pi r^2) = \\frac{q_{\\mathrm{enc}}}{\\varepsilon_0} \\;\\Rightarrow\\; "
                   "E = k\\frac{q_{\\mathrm{enc}}}{r^2}"),
+               T("Here $k = 1/(4\\pi\\varepsilon_0)$.", "c_sphere"),
                T("Outside ($r \\ge R$): $q_{\\mathrm{enc}} = Q$, like a point charge at the centre.", "c_sphere"),
                T("Inside: only the charge within $r$ counts.", "c_sphere")], diagram="d_sphere"),
         slide("k03", "concepts", "Inside a uniform ball", 3,
               ("inside, the enclosed charge grows as r³ while the area grows as r².", "where is E largest? (At "
                "the surface, r = R.)", "up inside, down outside."),
-              [T("Uniform ball: $q_{\\mathrm{enc}} = Q\\,r^3/R^3$ for $r < R$.", "c_ball"),
+              [T("Uniform ball, $r < R$: $q_{\\mathrm{enc}} = Q\\,r^3/R^3$.", "c_ball"),
                EQ("E_{\\mathrm{in}} = k\\frac{Qr}{R^3} = \\frac{\\rho_0 r}{3\\varepsilon_0}"),
-               T("$E$ rises inside, peaks at $R$, then falls as $1/r^2$.", "c_ball")], diagram="d_profile"),
+               T("$\\rho_0$: charge per volume (C/m³). $E$ peaks at $R$.", "c_ball")], diagram="d_profile"),
         slide("k04", "concepts", "Cylindrical symmetry", 3,
               ("a Gaussian cylinder around a long line: E crosses the curved side; the flat ends get no flux.",
                "why no flux through the ends? (E runs along them.)", "same answer as the long line, quicker."),
               [EQ("E(2\\pi rL) = \\frac{\\lambda L}{\\varepsilon_0} \\;\\Rightarrow\\; "
                   "E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}"),
                T("$\\lambda$: charge per length; $r$: distance from the line.", "c_cyl"),
-               T("Charged tube of radius $R$: $E = 0$ inside; outside, $\\lambda = 2\\pi R\\sigma_0$.", "c_cyl")],
+               T("Charged tube of radius $R$: $E = 0$ inside; outside, $\\lambda = 2\\pi R\\sigma$.", "c_cyl")],
               diagram="d_cyl"),
         slide("k05", "concepts", "Planar symmetry", 2,
               ("a Gaussian box through the sheet: flux leaves both faces.", "does E depend on distance? (No.)",
@@ -131,7 +132,8 @@ def spec() -> dict:
                "2EA = σA/ε₀."),
               [EQ("E(2A) = \\frac{\\sigma A}{\\varepsilon_0}"),
                EQ(f"E = \\frac{{\\sigma}}{{2\\varepsilon_0}} = \\frac{{{pl['s']}}}{{2({pl['eps']})}} = {pl['E']}"
-                  "\\;\\mathrm{N/C}", answer=True)]),
+                  "\\;\\mathrm{N/C}", answer=True),
+               T("Direction: away from the sheet, on both sides.")]),
 
         slide("z01", "close", "Summary", 2,
               ("next: conductors.", "which surface for a long rod? (A cylinder.)", "match the surface to the "
@@ -157,8 +159,8 @@ def spec() -> dict:
                    claim("c_ball", "Inside a uniformly charged sphere E = rho0 r / (3 eps0); E grows linearly to "
                                    "r = R and falls as 1/r^2 outside."),
                    claim("c_cyl", "For cylindrical symmetry E = lambda_enc / (2 pi eps0 r); a charged cylindrical "
-                                  "shell has E = 0 inside and lambda = 2 pi R sigma0 outside."),
-                   claim("c_plane", "For an infinite plane E = sigma0 / (2 eps0), pointing away on both sides for "
+                                  "shell has E = 0 inside and lambda = 2 pi R sigma outside."),
+                   claim("c_plane", "For an infinite plane E = sigma / (2 eps0), pointing away on both sides for "
                                     "positive charge.")],
                   [drawing("d_sphere", "e_gauss", "A charged ball inside a Gaussian sphere of radius r.",
                            mode="sphere"),

@@ -99,6 +99,10 @@
      "eq": "E(4\\pi r^2) = \\frac{q_{\\mathrm{enc}}}{\\varepsilon_0} \\;\\Rightarrow\\; E = k\\frac{q_{\\mathrm{enc}}}{r^2}"
     },
     {
+     "text": "Here $k = 1/(4\\pi\\varepsilon_0)$.",
+     "claim": "c_sphere"
+    },
+    {
      "text": "Outside ($r \\ge R$): $q_{\\mathrm{enc}} = Q$, like a point charge at the centre.",
      "claim": "c_sphere"
     },
@@ -118,14 +122,14 @@
    "notes": "• Discuss: inside, the enclosed charge grows as r³ while the area grows as r².\n• Ask: where is E largest? (At the surface, r = R.)\n• Simply: up inside, down outside.",
    "body": [
     {
-     "text": "Uniform ball: $q_{\\mathrm{enc}} = Q\\,r^3/R^3$ for $r < R$.",
+     "text": "Uniform ball, $r < R$: $q_{\\mathrm{enc}} = Q\\,r^3/R^3$.",
      "claim": "c_ball"
     },
     {
      "eq": "E_{\\mathrm{in}} = k\\frac{Qr}{R^3} = \\frac{\\rho_0 r}{3\\varepsilon_0}"
     },
     {
-     "text": "$E$ rises inside, peaks at $R$, then falls as $1/r^2$.",
+     "text": "$\\rho_0$: charge per volume (C/m³). $E$ peaks at $R$.",
      "claim": "c_ball"
     }
    ],
@@ -147,7 +151,7 @@
      "claim": "c_cyl"
     },
     {
-     "text": "Charged tube of radius $R$: $E = 0$ inside; outside, $\\lambda = 2\\pi R\\sigma_0$.",
+     "text": "Charged tube of radius $R$: $E = 0$ inside; outside, $\\lambda = 2\\pi R\\sigma$.",
      "claim": "c_cyl"
     }
    ],
@@ -284,6 +288,9 @@
     {
      "eq": "E = \\frac{\\sigma}{2\\varepsilon_0} = \\frac{4.00 \\times 10^{-6}}{2(8.85 \\times 10^{-12})} = 2.26 \\times 10^{5}\\;\\mathrm{N/C}",
      "answer": true
+    },
+    {
+     "text": "Direction: away from the sheet, on both sides."
     }
    ]
   },
@@ -342,7 +349,7 @@
   },
   {
    "id": "c_cyl",
-   "text": "For cylindrical symmetry E = lambda_enc / (2 pi eps0 r); a charged cylindrical shell has E = 0 inside and lambda = 2 pi R sigma0 outside.",
+   "text": "For cylindrical symmetry E = lambda_enc / (2 pi eps0 r); a charged cylindrical shell has E = 0 inside and lambda = 2 pi R sigma outside.",
    "sources": [
     "up2_section"
    ],
@@ -350,7 +357,7 @@
   },
   {
    "id": "c_plane",
-   "text": "For an infinite plane E = sigma0 / (2 eps0), pointing away on both sides for positive charge.",
+   "text": "For an infinite plane E = sigma / (2 eps0), pointing away on both sides for positive charge.",
    "sources": [
     "up2_section"
    ],
@@ -469,7 +476,7 @@
     ],
     "texts": [
      [
-      0.45,
+      0.12,
       0.62,
       "$\\propto r$",
       "red",

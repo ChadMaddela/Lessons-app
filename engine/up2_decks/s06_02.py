@@ -51,8 +51,8 @@ def spec() -> dict:
               ("only the part of E along the normal goes through.", "at what angle is the flux zero? (Ninety "
                "degrees: surface parallel to E.)", "E A cos θ."),
               [EQ("\\Phi = \\vec{E}\\cdot\\vec{A} = EA\\cos\\theta"),
-               T("$\\theta$: angle between $\\vec{E}$ and the normal $\\hat{n}$.", "c_flat"),
-               T("Units: N·m²/C.", "c_flat")], diagram="d_flux"),
+               T("$\\vec{A} = A\\hat{n}$: area times the unit normal $\\hat{n}$.", "c_flat"),
+               T("$\\theta$: angle between $\\vec{E}$ and $\\hat{n}$. Units: N·m²/C.", "c_flat")], diagram="d_flux"),
         slide("k03", "concepts", "Which way is the normal?", 2,
               ("for a closed surface we always choose outward.", "field lines going into a closed box: + or −? "
                "(Negative.)", "out is +, in is −."),
@@ -62,9 +62,10 @@ def spec() -> dict:
         slide("k04", "concepts", "A closed box in a uniform field", 2,
               ("the book's cube: the same field enters the bottom and leaves the top.", "what about the four "
                "sides? (Zero: E runs along them.)", "in = out, so net zero."),
-              [T("Top face: $+E_0A$. Bottom face: $-E_0A$. Sides: $0$.", "c_cube"),
+              [T("Field points up: in at the bottom, out at the top.", "c_cube"),
+               T("Top: $+E_0A$. Bottom: $-E_0A$. Sides: $0$.", "c_cube"),
                EQ("\\Phi_{\\mathrm{net}} = E_0A - E_0A + 0 = 0"),
-               T("No charge inside: what goes in comes out.", "c_cube")]),
+               T("No charge inside: what goes in comes out.", "c_cube")], diagram="d_box"),
         slide("k05", "concepts", "Curved surfaces", 2,
               ("split the surface into tiny flat patches and add their fluxes.", "why tiny patches? (Each is "
                "nearly flat.)", "add up E·dA."),
@@ -128,4 +129,6 @@ def spec() -> dict:
                    claim("c_int", "In general Phi = integral of E . dA over the surface; for a closed surface the "
                                   "integral is taken over the whole surface.")],
                   [drawing("d_flux", "e_flux", "A flat surface (edge on) in a uniform field; its normal makes the "
-                           "angle theta with the field.", angle=float(data(6)["tilted"]["theta"]))])
+                           "angle theta with the field.", angle=float(data(6)["tilted"]["theta"])),
+                   drawing("d_box", "e_gauss", "A closed cube (edge on) in a uniform upward field; normals point "
+                           "outward.", mode="box")])

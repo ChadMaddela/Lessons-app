@@ -189,3 +189,6 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   confirmed). Fixes: field-line pictures now split lines exactly in proportion to charge, force subscript rule
   stated (F_12 = force on 1 due to 2), induction exercise picture no longer shows the answer, r-hat and theta
   defined, directions on answers, dipole far field conditions. Pushed; awaits approval.
+- 2026-12-25: Vol. 2 chapter 6 (6.02-6.05) built; all checks pass; renders viewed; lesson-reviewer run (all numbers
+  confirmed). Fixes: eps0, k and A-vector defined, cube and pillbox pictures added, parallel-plate picture and the
+  sigma/eps0 reason given, plate exercise says "face", five-surface solution shows the method. Pushed; awaits approval.

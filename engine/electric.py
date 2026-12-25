@@ -410,7 +410,9 @@ def gauss(box: d.Box, stem: Path, mode: str = "charges", items: list | None = No
     centre (inside or outside it); "sphere": a charged ball inside a larger Gaussian sphere, field radial;
     "cylinder": a line charge through a Gaussian cylinder, field radial; "plane": a charged sheet (edge on) with
     a Gaussian box through it, field out of both faces; "conductor": a charged conductor, charge on its surface,
-    field zero inside and at right angles outside; "cavity": a neutral conductor with a charge in a hollow."""
+    field zero inside and at right angles outside; "cavity": a neutral conductor with a charge in a hollow;
+    "pillbox": a conductor's surface (edge on) with a small Gaussian box half in the metal; "box": a closed cube
+    (edge on) in a uniform upward field, with outward normals."""
     w, h = box.width, box.height
     cv = Canvas(w, h, origin=(0, 0))
     cx, cy = w / 2, h / 2
@@ -430,7 +432,7 @@ def gauss(box: d.Box, stem: Path, mode: str = "charges", items: list | None = No
         cv.line((cx, cy), (cx + 0.9, cy), d.INK, 1.0)
         cv.label((cx + 0.45, cy + 0.2), "$R$", SMALL)
         cv.line((cx, cy), (cx - 1.13, cy - 1.13), d.GRAPHITE, 1.0, dashed=True)
-        cv.label((cx - 0.75, cy - 0.45), "$r$", SMALL, d.GRAPHITE)
+        cv.label((cx - 1.05, cy - 0.72), "$r$", LABEL_PT, d.GRAPHITE)
     elif mode == "cylinder":
         cv.ax.plot([0.3, w - 0.3], [cy, cy], color=c(d.CARDINAL), lw=5, zorder=3)
         x0, x1, rr = cx - 1.6, cx + 1.6, 1.0
@@ -473,7 +475,34 @@ def gauss(box: d.Box, stem: Path, mode: str = "charges", items: list | None = No
             _signs(cv, [(cx + 0.42 * math.cos(a), cy + 0.42 * math.sin(a))
                         for a in np.linspace(0, 2 * math.pi, 6, endpoint=False) + 0.5], "-")
             if charge:
-                cv.label((cx, cy - 0.85), charge, SMALL)
+                cv.label((cx + 0.95, cy + 0.0), charge, SMALL)
+                _arrow(cv, (cx + 0.75, cy), (cx + 0.28, cy), d.GRAPHITE, 1.0)
+            cv.label((cx - R - 0.55, cy + 0.0), "wall $-q$", SMALL, d.BLUE)
+            cv.label((cx, cy + R + 0.3), "outer surface $+q$", SMALL, d.CARDINAL)
+    elif mode == "pillbox":
+        cv.ax.add_patch(Rectangle((0.3, 0.3), cx - 0.3, h - 0.6, facecolor=c(d.MIST), edgecolor="none", zorder=1))
+        cv.line((cx, 0.3), (cx, h - 0.3), d.INK, 1.6)
+        _signs(cv, [(cx - 0.18, 0.6 + i * (h - 1.2) / 5) for i in range(6)], "+")
+        cv.ax.add_patch(Rectangle((cx - 0.8, cy - 0.6), 1.6, 1.2, facecolor="none", edgecolor=c(d.GRAPHITE),
+                                  lw=1.5, linestyle=(0, (5, 3)), zorder=4))
+        for y in (cy - 0.35, cy, cy + 0.35):
+            _arrow(cv, (cx + 0.05, y), (cx + 1.9, y), d.BLUE, 1.6)
+        cv.label((cx - 1.5, cy), inside or "$E = 0$", LABEL_PT)
+        cv.label((cx + 2.2, cy + 0.0), "$\\vec{E}$", LABEL_PT, d.BLUE)
+        cv.label((cx + 0.8, cy - 0.85), "$A$", SMALL, d.GRAPHITE)
+        cv.label((cx - 1.5, cy - 0.85), "metal", SMALL, d.GRAPHITE)
+    elif mode == "box":
+        a = 1.0
+        cv.ax.add_patch(Rectangle((cx - a, cy - a), 2 * a, 2 * a, facecolor="none", edgecolor=c(d.GRAPHITE),
+                                  lw=1.5, linestyle=(0, (5, 3)), zorder=2))
+        for x in (cx - 0.6, cx + 0.6):
+            _arrow(cv, (x, cy - a - 0.7), (x, cy + a + 0.7), d.BLUE, 1.6)
+        cv.label((cx - 0.6 - 0.3, cy + a + 0.55), "$\\vec{E}$", LABEL_PT, d.BLUE)
+        for (x0, y0, x1, y1) in ((cx, cy + a, cx, cy + a + 0.6), (cx, cy - a, cx, cy - a - 0.6),
+                                 (cx - a, cy, cx - a - 0.6, cy), (cx + a, cy, cx + a + 0.6, cy)):
+            _arrow(cv, (x0, y0), (x1, y1), d.CARDINAL, 1.3)
+        cv.label((cx + a + 0.6, cy + 0.3), "$\\hat{n}$", SMALL, d.CARDINAL)
+        cv.label((cx + 0.3, cy + a + 0.5), "$\\hat{n}$", SMALL, d.CARDINAL)
     if outside:
         cv.label((w / 2, 0.25), outside, SMALL, d.GRAPHITE)
     return cv.save(stem)

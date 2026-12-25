@@ -300,3 +300,6 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   are spread over the + charge's escaping arc, so counts match the rule. 5.4 example 2 keeps the book's charges
   with q1 directly above q2 (the solution's distances) and corrects F_x to +x (58.0 deg above +x; book: above -x).
   Sections 5.2, 5.3, 5.7, 5.8 have no book examples; ours are marked in the notes and references.
+- Ch 6: e_gauss drawer gains "box" (closed cube) and "pillbox" modes. The book's examples in 6.4 are symbolic, so
+  our numbers are used. We write sigma (not sigma0 or the book's delta) throughout; book gauss-case answers kept to
+  2 s.f. as printed.

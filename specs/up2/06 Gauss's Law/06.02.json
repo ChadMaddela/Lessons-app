@@ -96,11 +96,11 @@
      "eq": "\\Phi = \\vec{E}\\cdot\\vec{A} = EA\\cos\\theta"
     },
     {
-     "text": "$\\theta$: angle between $\\vec{E}$ and the normal $\\hat{n}$.",
+     "text": "$\\vec{A} = A\\hat{n}$: area times the unit normal $\\hat{n}$.",
      "claim": "c_flat"
     },
     {
-     "text": "Units: N·m²/C.",
+     "text": "$\\theta$: angle between $\\vec{E}$ and $\\hat{n}$. Units: N·m²/C.",
      "claim": "c_flat"
     }
    ],
@@ -133,11 +133,15 @@
    "section": "concepts",
    "title": "A closed box in a uniform field",
    "minutes": 2,
-   "layout": "content",
+   "layout": "content_diagram",
    "notes": "• Discuss: the book's cube: the same field enters the bottom and leaves the top.\n• Ask: what about the four sides? (Zero: E runs along them.)\n• Simply: in = out, so net zero.",
    "body": [
     {
-     "text": "Top face: $+E_0A$. Bottom face: $-E_0A$. Sides: $0$.",
+     "text": "Field points up: in at the bottom, out at the top.",
+     "claim": "c_cube"
+    },
+    {
+     "text": "Top: $+E_0A$. Bottom: $-E_0A$. Sides: $0$.",
      "claim": "c_cube"
     },
     {
@@ -147,7 +151,8 @@
      "text": "No charge inside: what goes in comes out.",
      "claim": "c_cube"
     }
-   ]
+   ],
+   "diagram": "d_box"
   },
   {
    "id": "k05",
@@ -343,6 +348,14 @@
    "caption": "A flat surface (edge on) in a uniform field; its normal makes the angle theta with the field.",
    "params": {
     "angle": 30.0
+   }
+  },
+  {
+   "id": "d_box",
+   "kind": "concept:e_gauss",
+   "caption": "A closed cube (edge on) in a uniform upward field; normals point outward.",
+   "params": {
+    "mode": "box"
    }
   }
  ],

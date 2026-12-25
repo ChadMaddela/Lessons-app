@@ -43,7 +43,8 @@ def turn() -> dict:
     o = data(6)["own"]
     qin, phi = flux_of(o["g_in_uC"])
     return {"in": ", ".join(uc(v) for v in o["g_in_uC"]), "out": ", ".join(uc(v) for v in o["g_out_uC"]),
-            "qin": qin, "phi": phi, "eps": sci(data(6)["const"]["eps0"], 3)}
+            "qin": qin, "phi": phi, "eps": sci(data(6)["const"]["eps0"], 3),
+            "sum": " + ".join(f"({uc(v)})" if v < 0 else sf(v, 2) for v in o["g_in_uC"])}
 
 
 def spec() -> dict:
@@ -63,7 +64,9 @@ def spec() -> dict:
               ("on a sphere around q the field has the same size everywhere and points straight out.", "does a "
                "bigger sphere catch more flux? (No: same lines.)", "the R² cancels."),
               [T("Sphere of radius $R$ around $q$: $E = kq/R^2$ everywhere on it.", "c_point"),
-               EQ("\\Phi = \\frac{kq}{R^2}(4\\pi R^2) = \\frac{q}{\\varepsilon_0}"),
+               EQ("\\Phi = \\frac{kq}{R^2}(4\\pi R^2) = \\frac{q}{\\varepsilon_0}, \\qquad "
+                  "k = \\frac{1}{4\\pi\\varepsilon_0}"),
+               T("$\\varepsilon_0 = 8.85\\times 10^{-12}$ C²/(N·m²): permittivity of free space.", "c_point"),
                T("The same for any radius.", "c_point")]),
         slide("k02", "concepts", "Gauss's law", 3,
               ("any closed surface we imagine works: a Gaussian surface.", "which charges count in the picture? "
@@ -81,7 +84,7 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: five surfaces", 2,
               ("the book's example; charges in μC.", "which charges do we ignore? (Those outside.)",
                "add the charges inside."),
-              [T(f"(a) inside {cs['a']['in']}. (b) inside {cs['b']['in']}."),
+              [T(f"Charges in μC. (a) inside {cs['a']['in']}. (b) inside {cs['b']['in']}."),
                T(f"(c) inside {cs['c']['in']}; outside {cs['c']['out']}."),
                T(f"(d) inside {cs['d']['in']}; outside {cs['d']['out']}."),
                T(f"(e) inside {cs['e']['in']}; outside {cs['e']['out']}."),
@@ -89,10 +92,12 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 3,
               ("divide the enclosed charge by ε₀ each time.", "why is (e) zero when charges are inside? (They add "
                "to zero.)", "q_enc / ε₀."),
-              [T(f"(a) $\\Phi = {cs['a']['phi']}$ N·m²/C. (b) $\\Phi = {cs['b']['phi']}$ N·m²/C."),
+              [EQ(f"\\text{{(a)}}\\; \\Phi = \\frac{{{cs['a']['qin']}\\times 10^{{-6}}}}{{{cb['eps']}}} = "
+                  f"{cs['a']['phi']}{UNIT}"),
+               T(f"(b) same method: $\\Phi = {cs['b']['phi']}$ N·m²/C."),
                T(f"(c) only {cs['c']['qin']} μC counts: $\\Phi = {cs['c']['phi']}$ N·m²/C."),
                T(f"(d) $q_{{\\mathrm{{enc}}}}$ = {cs['d']['qin']} μC: $\\Phi = {cs['d']['phi']}$ N·m²/C."),
-               T(f"(e) $q_{{\\mathrm{{enc}}}}$ = {cs['e']['qin']}: $\\Phi = {cs['e']['phi']}$.")]),
+               T(f"(e) $q_{{\\mathrm{{enc}}}}$ = {cs['e']['qin']} μC: $\\Phi = {cs['e']['phi']}$.")]),
         slide("e2a", "example", "Example 2: a cube", 1,
               ("the book's exercise.", "do the charges outside matter? (No.)", "only the inside charge."),
               [T(f"A cube encloses +{cb['qin']} μC; other charges sit outside it."),
@@ -112,7 +117,7 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("the net inside charge is negative, so the flux is inward.", "does the outside charge change the "
                "field on the surface? (Yes, but not the net flux.)", "negative flux = inward."),
-              [EQ(f"q_{{\\mathrm{{enc}}}} = {ty['qin']}\\;\\mu\\mathrm{{C}}"),
+              [EQ(f"q_{{\\mathrm{{enc}}}} = {ty['sum']} = {ty['qin']}\\;\\mu\\mathrm{{C}}"),
                EQ(f"\\Phi = \\frac{{{ty['qin']}\\times 10^{{-6}}}}{{{ty['eps']}}} = {ty['phi']}{UNIT}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,

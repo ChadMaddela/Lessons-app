@@ -79,7 +79,11 @@
      "claim": "c_point"
     },
     {
-     "eq": "\\Phi = \\frac{kq}{R^2}(4\\pi R^2) = \\frac{q}{\\varepsilon_0}"
+     "eq": "\\Phi = \\frac{kq}{R^2}(4\\pi R^2) = \\frac{q}{\\varepsilon_0}, \\qquad k = \\frac{1}{4\\pi\\varepsilon_0}"
+    },
+    {
+     "text": "$\\varepsilon_0 = 8.85\\times 10^{-12}$ C²/(N·m²): permittivity of free space.",
+     "claim": "c_point"
     },
     {
      "text": "The same for any radius.",
@@ -140,7 +144,7 @@
    "notes": "• Discuss: the book's example; charges in μC.\n• Ask: which charges do we ignore? (Those outside.)\n• Simply: add the charges inside.",
    "body": [
     {
-     "text": "(a) inside +2.0. (b) inside −2.0."
+     "text": "Charges in μC. (a) inside +2.0. (b) inside −2.0."
     },
     {
      "text": "(c) inside +2.0; outside +4.0, −2.0."
@@ -165,7 +169,10 @@
    "notes": "• Discuss: divide the enclosed charge by ε₀ each time.\n• Ask: why is (e) zero when charges are inside? (They add to zero.)\n• Simply: q_enc / ε₀.",
    "body": [
     {
-     "text": "(a) $\\Phi = 2.3 \\times 10^{5}$ N·m²/C. (b) $\\Phi = -2.3 \\times 10^{5}$ N·m²/C."
+     "eq": "\\text{(a)}\\; \\Phi = \\frac{2.0\\times 10^{-6}}{8.85 \\times 10^{-12}} = 2.3 \\times 10^{5}\\;\\mathrm{N}\\cdot\\mathrm{m^2/C}"
+    },
+    {
+     "text": "(b) same method: $\\Phi = -2.3 \\times 10^{5}$ N·m²/C."
     },
     {
      "text": "(c) only 2.0 μC counts: $\\Phi = 2.3 \\times 10^{5}$ N·m²/C."
@@ -174,7 +181,7 @@
      "text": "(d) $q_{\\mathrm{enc}}$ = 1.0 μC: $\\Phi = 1.1 \\times 10^{5}$ N·m²/C."
     },
     {
-     "text": "(e) $q_{\\mathrm{enc}}$ = 0: $\\Phi = 0$."
+     "text": "(e) $q_{\\mathrm{enc}}$ = 0 μC: $\\Phi = 0$."
     }
    ]
   },
@@ -236,7 +243,7 @@
    "notes": "• Discuss: the net inside charge is negative, so the flux is inward.\n• Ask: does the outside charge change the field on the surface? (Yes, but not the net flux.)\n• Simply: negative flux = inward.",
    "body": [
     {
-     "eq": "q_{\\mathrm{enc}} = -2.0\\;\\mu\\mathrm{C}"
+     "eq": "q_{\\mathrm{enc}} = 3.0 + (−5.0) = -2.0\\;\\mu\\mathrm{C}"
     },
     {
      "eq": "\\Phi = \\frac{-2.0\\times 10^{-6}}{8.85 \\times 10^{-12}} = -2.3 \\times 10^{5}\\;\\mathrm{N}\\cdot\\mathrm{m^2/C}",
