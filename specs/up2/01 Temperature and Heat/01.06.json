@@ -1,0 +1,453 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.6",
+ "title": "Phase Changes",
+ "minutes": 34,
+ "outcomes": [
+  "Interpret a phase diagram.",
+  "Solve problems involving latent heat and phase changes."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 17
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Phase Changes",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a pot of water on the stove: once it boils, its temperature stops rising even though the flame is still on.\n• Ask: where does the heat go? (Into turning water into steam.)\n• Simply: melting and boiling need heat without warming."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: phases, phase diagrams and latent heat.\n• Ask: name the three phases of water. (Ice, water, steam.)\n• Simply: Q = mL.",
+   "body": [
+    {
+     "text": "Read a phase diagram."
+    },
+    {
+     "text": "Use latent heat, $Q = mL$, for melting and boiling."
+    },
+    {
+     "text": "Combine $Q = mc\\Delta T$ and $Q = mL$ in one problem."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Phases and the phase diagram",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a phase diagram tells which phase a substance is in at each pressure and temperature. On a line, two phases exist together.\n• Ask: at a higher pressure, does water boil hotter or colder? (Hotter: pressure cookers.)\n• Simply: lines = two phases together.",
+   "body": [
+    {
+     "text": "Solid, liquid and gas: the phases of matter.",
+     "claim": "c_phase"
+    },
+    {
+     "text": "On a line of the diagram, two phases coexist.",
+     "claim": "c_phase"
+    },
+    {
+     "text": "Pressure changes the melting and boiling temperatures.",
+     "claim": "c_phase"
+    }
+   ],
+   "diagram": "d_phase"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Triple and critical points",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: at the triple point all three phases coexist. Past the critical point, liquid and gas can no longer be told apart.\n• Ask: is the triple point of water near 0 °C? (Yes, just above.)\n• Simply: two special points.",
+   "body": [
+    {
+     "text": "Water's triple point: 0.01 °C at 611.2 Pa.",
+     "claim": "c_points"
+    },
+    {
+     "text": "Water's critical point: 374 °C at 218 atm.",
+     "claim": "c_points"
+    },
+    {
+     "text": "Above the critical point there is no separate liquid and gas.",
+     "claim": "c_points"
+    }
+   ],
+   "diagram": "d_phase"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Latent heat",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: during melting or boiling the heat breaks bonds between molecules, so the temperature stays the same.\n• Ask: which needs more heat, melting or boiling 1 kg of water? (Boiling, by far.)\n• Simply: Q = mL.",
+   "body": [
+    {
+     "eq": "Q = mL"
+    },
+    {
+     "text": "$L_f$: heat of fusion (melting). $L_v$: heat of vaporization (boiling).",
+     "claim": "c_latent"
+    },
+    {
+     "text": "Water: $L_f$ = 334 kJ/kg; $L_v$ = 2256 kJ/kg.",
+     "claim": "c_latent"
+    },
+    {
+     "text": "The temperature does not change during the phase change.",
+     "claim": "c_latent"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The heating curve",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our ice example drawn as temperature against heat added: slopes are warming, flat parts are phase changes.\n• Ask: which flat part is longest? (Boiling.)\n• Simply: flat = phase change.",
+   "body": [
+    {
+     "text": "Sloped parts: $Q = mc\\Delta T$.",
+     "claim": "c_latent"
+    },
+    {
+     "text": "Flat parts: $Q = mL$ at a fixed temperature.",
+     "claim": "c_latent"
+    }
+   ],
+   "diagram": "d_curve"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: ice to steam",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own example, the heating curve in numbers.\n• Ask: how many steps? (Four.)\n• Simply: warm, melt, warm, boil.",
+   "body": [
+    {
+     "text": "1.00 kg of ice at −20 °C is heated until it is all steam at 100 °C."
+    },
+    {
+     "text": "$c_{ice}$ = 2090, $c_{w}$ = 4186 J/kg·°C."
+    },
+    {
+     "text": "How much heat is needed in all?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: boiling alone takes about 74 % of the total.\n• Ask: why is steam so dangerous? (It carries all that latent heat.)\n• Simply: add the four steps.",
+   "body": [
+    {
+     "eq": "Q_1 = (1.00)(2090)(20) = 41.8\\;\\mathrm{kJ}"
+    },
+    {
+     "eq": "Q_2 = (1.00)(334) = 334\\;\\mathrm{kJ}"
+    },
+    {
+     "eq": "Q_3 = (1.00)(4186)(100) = 419\\;\\mathrm{kJ}"
+    },
+    {
+     "eq": "Q_4 = (1.00)(2256) = 2260\\;\\mathrm{kJ}"
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: total",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the four steps are the four pieces of the heating curve.\n• Ask: which step is smallest? (Warming the ice.)\n• Simply: total = sum.",
+   "body": [
+    {
+     "eq": "Q = 41.8 + 334 + 419 + 2260"
+    },
+    {
+     "eq": "Q = 3050\\;\\mathrm{kJ}",
+     "answer": true
+    }
+   ],
+   "diagram": "d_curve"
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: ice in soda",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: treat the soda as water; the ice starts at 0 °C.\n• Ask: will the drink end below 0 °C? (No: the ice all melts.)\n• Simply: heat lost by soda = heat to melt and warm the ice.",
+   "body": [
+    {
+     "text": "3 ice cubes of 6.0 g each, at 0 °C, go into 0.25 kg of soda at 20 °C."
+    },
+    {
+     "text": "All the ice melts. Find the final temperature."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book rounds the answer to 13 °C.\n• Ask: why does melting cool the drink so much? (L_f is large.)\n• Simply: melt first, then warm the melt.",
+   "body": [
+    {
+     "eq": "m_s c(T - T_f) = m_i L_f + m_i c\\,T_f"
+    },
+    {
+     "eq": "T_f = \\frac{m_s c T - m_i L_f}{(m_s + m_i)c}"
+    },
+    {
+     "eq": "T_f = \\frac{20930 - 6012}{1122} = 13.3\\;^\\circ\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a steam burn",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise: compare steam with boiling water.\n• Ask: which burns worse? (Steam.)\n• Simply: condense, then cool.",
+   "body": [
+    {
+     "text": "0.0100 kg of steam at 100 °C condenses on skin and cools to 37 °C."
+    },
+    {
+     "text": "How much heat goes into the skin? Compare with 0.0100 kg of boiling water."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: steam gives about 9.6 times as much heat.\n• Ask: where does most of it come from? (Condensing.)\n• Simply: latent heat is large.",
+   "body": [
+    {
+     "eq": "Q_{steam} = m L_v + mc\\,\\Delta T = 22.6 + 2.64 = 25.2\\;\\mathrm{kJ}",
+     "answer": true
+    },
+    {
+     "eq": "Q_{water} = mc\\,\\Delta T = (0.0100)(4186)(63) = 2.64\\;\\mathrm{kJ}"
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: how heat moves by conduction, convection and radiation.\n• Ask: what stays constant during melting? (Temperature.)\n• Simply: Q = mL at a fixed temperature.",
+   "body": [
+    {
+     "text": "A phase diagram shows the phase at each $p$ and $T$."
+    },
+    {
+     "text": "Phase change: $Q = mL$, with no temperature change."
+    },
+    {
+     "text": "Warming: $Q = mc\\Delta T$; add the steps."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the soda example is the book's; the ice example and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_phase",
+   "text": "A phase diagram shows the phase of a substance at each pressure and temperature; two phases coexist along its lines.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_points",
+   "text": "All three phases coexist at the triple point; above the critical point liquid and gas are indistinguishable.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_latent",
+   "text": "During a phase change the heat is Q = m L at constant temperature, with L_f for melting and L_v for vaporization.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_phase",
+   "kind": "concept:phase_diagram",
+   "caption": "Phases of water against pressure and temperature (not to scale).",
+   "params": {}
+  },
+  {
+   "id": "d_curve",
+   "kind": "concept:graph",
+   "caption": "Heating 1.00 kg of ice to steam: temperature against heat added.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       41.8,
+       375.8,
+       794.4,
+       3050.4
+      ],
+      [
+       0,
+       20.0,
+       20.0,
+       120.0,
+       120.0
+      ],
+      "red"
+     ]
+    ],
+    "texts": [
+     [
+      435.8,
+      20.0,
+      "melting",
+      "ink",
+      "left"
+     ],
+     [
+      665.1,
+      70.0,
+      "water",
+      "ink",
+      "left"
+     ],
+     [
+      1922.4,
+      120.0,
+      "boiling",
+      "ink"
+     ]
+    ],
+    "xlabel": "$Q$ (kJ)",
+    "ylabel": "$T$ (°C)",
+    "xticks": [
+     [
+      376,
+      "376"
+     ],
+     [
+      794,
+      "794"
+     ],
+     [
+      3050,
+      "3050"
+     ]
+    ],
+    "yticks": [
+     [
+      0,
+      "−20"
+     ],
+     [
+      20.0,
+      "0"
+     ],
+     [
+      120.0,
+      "100"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 1.6, phase changes",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.06%3A_Phase_Changes",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

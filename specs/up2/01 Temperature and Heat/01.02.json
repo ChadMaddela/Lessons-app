@@ -1,0 +1,338 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.2",
+ "title": "Temperature and Thermal Equilibrium",
+ "minutes": 25,
+ "outcomes": [
+  "Define temperature and describe it qualitatively.",
+  "Explain thermal equilibrium.",
+  "Explain the zeroth law of thermodynamics."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Temperature and Thermal Equilibrium",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: leave a hot coffee on the table: it cools to room temperature and stops there.\n• Ask: why does it stop cooling? (It has reached the room's temperature.)\n• Simply: things in contact end up at one temperature."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three ideas: temperature, heat flow, equilibrium.\n• Ask: is heat the same as temperature? (No.)\n• Simply: temperature measures; heat flows.",
+   "body": [
+    {
+     "text": "Describe what temperature is."
+    },
+    {
+     "text": "Explain thermal equilibrium."
+    },
+    {
+     "text": "State the zeroth law of thermodynamics."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What temperature is",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: we define temperature by how we measure it: with a thermometer.\n• Ask: in a hot gas, do the molecules move faster or slower? (Faster.)\n• Simply: hotter = molecules move faster.",
+   "body": [
+    {
+     "text": "Temperature is what a thermometer reads.",
+     "claim": "c_temp"
+    },
+    {
+     "text": "It goes up with the average kinetic energy of the molecules.",
+     "claim": "c_temp"
+    },
+    {
+     "text": "Any everyday object holds about $10^{23}$ molecules: we see only their average.",
+     "claim": "c_temp"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Heat flows from hot to cold",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: heat is energy moving because of a temperature difference; an object does not 'contain' heat.\n• Ask: does heat ever flow by itself from cold to hot? (No.)\n• Simply: heat = energy on the move.",
+   "body": [
+    {
+     "text": "Heat: energy moving because of a temperature difference.",
+     "claim": "c_heat"
+    },
+    {
+     "text": "It flows from the hotter object to the colder one.",
+     "claim": "c_heat"
+    },
+    {
+     "text": "The hot one cools, the cold one warms, until the flow stops.",
+     "claim": "c_heat"
+    }
+   ],
+   "diagram": "d_contact"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Thermal equilibrium",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: once the temperatures are equal, energy still jiggles back and forth, but no net energy moves.\n• Ask: two objects in equilibrium: what is equal? (Their temperatures.)\n• Simply: equilibrium = same temperature.",
+   "body": [
+    {
+     "text": "Thermal equilibrium: in contact, no net energy flows.",
+     "claim": "c_eq"
+    },
+    {
+     "text": "Objects in thermal equilibrium have the same temperature.",
+     "claim": "c_eq"
+    },
+    {
+     "text": "This is why a thermometer works: it comes to the temperature of what it touches.",
+     "claim": "c_eq"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The zeroth law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: C plays the part of a thermometer: it can compare A and B without them touching.\n• Ask: why is it called the zeroth law? (It was named after the first and second laws, but comes before them.)\n• Simply: same as C ⇒ same as each other.",
+   "body": [
+    {
+     "text": "If A is in equilibrium with C, and B is in equilibrium with C,",
+     "claim": "c_zeroth"
+    },
+    {
+     "text": "then A and B are in equilibrium with each other.",
+     "claim": "c_zeroth"
+    },
+    {
+     "text": "So temperature is a property every object has.",
+     "claim": "c_zeroth"
+    }
+   ],
+   "diagram": "d_zeroth"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: two cups",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own example of the zeroth law.\n• Ask: what plays the part of C? (The thermometer.)\n• Simply: compare with a thermometer.",
+   "body": [
+    {
+     "text": "A thermometer reads 40 °C in cup A and 40 °C in cup B."
+    },
+    {
+     "text": "The cups are put side by side, touching."
+    },
+    {
+     "text": "Does heat flow from one cup to the other?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the readings say A and B are each in equilibrium with the thermometer.\n• Ask: what if B read lower? (Heat would flow from A to B.)\n• Simply: same reading ⇒ no net flow.",
+   "body": [
+    {
+     "text": "Each cup is in equilibrium with the thermometer (C).",
+     "claim": "c_zeroth"
+    },
+    {
+     "text": "By the zeroth law, A and B are in equilibrium with each other.",
+     "claim": "c_zeroth"
+    },
+    {
+     "text": "So no net heat flows between them.",
+     "claim": "c_eq"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: two spoons",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a classic puzzle; take answers before the reveal.\n• Ask: what does your hand really sense? (How fast it loses heat.)\n• Simply: feel is not temperature.",
+   "body": [
+    {
+     "text": "A metal spoon and a wooden spoon have been in the same drawer all night."
+    },
+    {
+     "text": "The metal one feels colder. Is it at a lower temperature?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: both are in equilibrium with the drawer's air, so both have its temperature.\n• Ask: which takes heat from your hand faster? (Metal.)\n• Simply: same T, different heat flow.",
+   "body": [
+    {
+     "text": "No: both are in equilibrium with the drawer, so they have the same temperature.",
+     "claim": "c_eq"
+    },
+    {
+     "text": "Metal carries heat away from your hand faster, so it feels colder.",
+     "claim": "c_heat"
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: how thermometers and temperature scales work.\n• Ask: what flows: heat or temperature? (Heat.)\n• Simply: heat flows until temperatures match.",
+   "body": [
+    {
+     "text": "Temperature: what a thermometer reads; it tracks molecular motion."
+    },
+    {
+     "text": "Heat flows from hot to cold until the temperatures are equal."
+    },
+    {
+     "text": "Zeroth law: equal to C ⇒ equal to each other."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the section has no worked example, so the example and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_temp",
+   "text": "Temperature is operationally defined as what a thermometer measures; it is proportional to the average translational kinetic energy of the molecules.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_heat",
+   "text": "Heat transfer is the movement of energy from one place or material to another because of a temperature difference; it flows from hotter to colder.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eq",
+   "text": "Two objects in thermal equilibrium exchange no net energy and have the same temperature.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_zeroth",
+   "text": "Zeroth law: if A is in thermal equilibrium with B, and B with C, then A is in thermal equilibrium with C.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_contact",
+   "kind": "concept:thermal_contact",
+   "caption": "Heat flows from the hot block to the cold one until both reach the same temperature.",
+   "params": {
+    "after": "same $T$"
+   }
+  },
+  {
+   "id": "d_zeroth",
+   "kind": "concept:zeroth",
+   "caption": "A and B are each in equilibrium with C, so they are in equilibrium with each other.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 1.2, temperature and thermal equilibrium",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.02%3A_Temperature_and_Thermal_Equilibrium",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

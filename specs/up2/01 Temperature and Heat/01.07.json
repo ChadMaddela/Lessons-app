@@ -1,0 +1,481 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.7",
+ "title": "Mechanisms of Heat Transfer",
+ "minutes": 42,
+ "outcomes": [
+  "Explain some phenomena that involve conductive, convective, and radiative heat transfer.",
+  "Solve problems on the relationships between heat transfer, time, and rate of heat transfer.",
+  "Solve problems using the formulas for conduction and radiation."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 15
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 21
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Mechanisms of Heat Transfer",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a campfire: your hands feel its warmth from a distance, the smoke rises, and a metal poker left in it gets hot at the handle.\n• Ask: name three ways the heat reached you. (Through the poker, by moving air, by glow.)\n• Simply: three ways heat moves."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: conduction, convection and radiation, with a formula for two of them.\n• Ask: which one works through empty space? (Radiation.)\n• Simply: touch, flow, glow.",
+   "body": [
+    {
+     "text": "Name and explain the three ways heat moves."
+    },
+    {
+     "text": "Find the rate of heat flow by conduction."
+    },
+    {
+     "text": "Find the power radiated by a warm object."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Three ways heat moves",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: conduction needs contact, convection needs a moving fluid, radiation needs nothing at all.\n• Ask: how does the Sun heat the Earth? (Radiation.)\n• Simply: contact, flow, waves.",
+   "body": [
+    {
+     "text": "Conduction: through a material, molecule to molecule.",
+     "claim": "c_three"
+    },
+    {
+     "text": "Convection: a warm fluid moves and carries the heat with it.",
+     "claim": "c_three"
+    },
+    {
+     "text": "Radiation: electromagnetic waves, even through a vacuum.",
+     "claim": "c_three"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Conduction",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: more area, a bigger temperature difference or a thinner wall all let heat through faster.\n• Ask: why are winter coats thick? (Larger d, less heat lost.)\n• Simply: P = kAΔT/d.",
+   "body": [
+    {
+     "eq": "P = \\frac{kA\\,\\Delta T}{d}"
+    },
+    {
+     "text": "$P$: rate of heat flow (W); $k$: thermal conductivity (W/m·°C).",
+     "claim": "c_conduction"
+    },
+    {
+     "text": "Resistance of a layer: $R = d/k$.",
+     "claim": "c_conduction"
+    }
+   ],
+   "diagram": "d_slab"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Some conductivities",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: from the book's table, in W/m·°C.\n• Ask: why does a metal bench feel colder than a wooden one at the same temperature? (Metal conducts heat away from you faster.)\n• Simply: metals conduct; air and foam insulate.",
+   "body": [
+    {
+     "text": "Copper: 390. Aluminum: 220. Steel: 80.",
+     "claim": "c_ktable"
+    },
+    {
+     "text": "Glass: 0.84. Air: 0.023.",
+     "claim": "c_ktable"
+    },
+    {
+     "text": "Styrofoam: 0.01 (all in W/m·°C).",
+     "claim": "c_ktable"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Convection",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: warm fluid is less dense, so it rises and cold fluid sinks in its place: a loop that carries heat. Fans and wind force it to go faster.\n• Ask: why are heaters put low and air conditioners high? (Warm air rises; cold air sinks.)\n• Simply: moving fluid carries heat.",
+   "body": [
+    {
+     "text": "A warmed fluid expands, rises, and cooler fluid takes its place.",
+     "claim": "c_convection"
+    },
+    {
+     "text": "Natural convection: driven by these density differences.",
+     "claim": "c_convection"
+    },
+    {
+     "text": "Forced convection: a fan or pump moves the fluid.",
+     "claim": "c_convection"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Radiation",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: every warm object glows, mostly in infrared we cannot see. The power rises very fast with temperature.\n• Ask: double the kelvin temperature: how much more power? (Sixteen times.)\n• Simply: P = σeAT⁴.",
+   "body": [
+    {
+     "eq": "P = \\sigma e A T^4"
+    },
+    {
+     "text": "$\\sigma = 5.67 \\times 10^{-8}$ W/m²·K⁴; $T$ in kelvins.",
+     "claim": "c_radiation"
+    },
+    {
+     "text": "Emissivity $e$: 1 for a perfect black body, near 0 for shiny metal.",
+     "claim": "c_radiation"
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "section": "concepts",
+   "title": "Net radiation",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: you also absorb radiation from the walls around you. The net power depends on both temperatures.\n• Ask: what if the room is warmer than you? (You gain heat.)\n• Simply: net = in − out.",
+   "body": [
+    {
+     "eq": "P_{\\mathrm{net}} = \\sigma e A\\,(T_2^4 - T_1^4)"
+    },
+    {
+     "text": "$T_1$: the object; $T_2$: its surroundings.",
+     "claim": "c_radiation"
+    },
+    {
+     "text": "Negative $P_{\\mathrm{net}}$: the object loses heat.",
+     "claim": "c_radiation"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a foam ice box",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example: heat leaks through the foam walls and melts the ice.\n• Ask: will a whole day melt grams or kilograms? (Guess.)\n• Simply: P first, then Q, then mass.",
+   "body": [
+    {
+     "text": "A foam ice box ($k$ = 0.010 W/m·°C) has area 0.950 m² and walls 2.50 cm thick."
+    },
+    {
+     "text": "Inside 0 °C, outside 35.0 °C."
+    },
+    {
+     "text": "How much ice melts in 24 h?"
+    }
+   ],
+   "diagram": "d_slab"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the heat that leaks in all goes to melting ice at 0 °C.\n• Ask: how would thicker walls help? (P falls in proportion.)\n• Simply: P → Q = Pt → m = Q/L_f.",
+   "body": [
+    {
+     "eq": "P = \\frac{(0.010)(0.950)(35.0)}{0.0250} = 13.3\\;\\mathrm{W}"
+    },
+    {
+     "eq": "Q = Pt = (13.3)(86400) = 1.15 \\times 10^{6}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "m = \\frac{Q}{L_f} = \\frac{1.15 \\times 10^{6}}{3.34 \\times 10^{5}} = 3.44\\;\\mathrm{kg}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: two rods",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example: the same heat flow must pass through both rods.\n• Ask: is the joint nearer the hot or the cold end temperature? (Cold: steel resists more.)\n• Simply: same P in both.",
+   "body": [
+    {
+     "text": "A steel rod and an aluminum rod, each 25.0 cm long and 1.00 cm across, are joined end to end."
+    },
+    {
+     "text": "The ends are at 100 °C and 20 °C; the sides are insulated."
+    },
+    {
+     "text": "Find the joint temperature and the heat flow."
+    }
+   ],
+   "diagram": "d_rods"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: joint temperature",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: equal lengths and areas cancel, leaving only the k's.\n• Ask: check: is it between the end temperatures? (Yes.)\n• Simply: same P ⇒ k_s(T_h − T) = k_al(T − T_c).",
+   "body": [
+    {
+     "eq": "k_s(T_h - T) = k_{al}(T - T_c)"
+    },
+    {
+     "eq": "T = \\frac{k_s T_h + k_{al} T_c}{k_s + k_{al}}"
+    },
+    {
+     "eq": "T = \\frac{12400}{300} = 41.3\\;^\\circ\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2c",
+   "section": "example",
+   "title": "Example 2: heat flow",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: using the aluminum rod instead gives the same 1.47 W, a good check.\n• Ask: why so small? (A thin rod has a tiny area.)\n• Simply: P = kAΔT/L for either rod.",
+   "body": [
+    {
+     "eq": "A = \\frac{\\pi d^2}{4} = 7.85 \\times 10^{-5}\\;\\mathrm{m^2}"
+    },
+    {
+     "eq": "P = \\frac{(80)(7.85 \\times 10^{-5})(58.67)}{0.250} = 1.47\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: radiation from a person",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: bare skin in a cooler room.\n• Ask: will the person gain or lose heat? (Lose: the room is cooler.)\n• Simply: use kelvins.",
+   "body": [
+    {
+     "text": "Skin at 33.0 °C, area 1.50 m², $e$ = 0.97."
+    },
+    {
+     "text": "The room is at 22.0 °C."
+    },
+    {
+     "text": "Find the net rate of heat transfer by radiation."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book converts with 273 and prints −99 W; the result is the same to two figures.\n• Ask: is that a lot? (About a bright light bulb's worth.)\n• Simply: kelvins, then T⁴.",
+   "body": [
+    {
+     "eq": "T_1 = 306.15\\;\\mathrm{K},\\qquad T_2 = 295.15\\;\\mathrm{K}"
+    },
+    {
+     "eq": "P_{\\mathrm{net}} = (5.67 \\times 10^{-8})(0.97)(1.50)\\,(295.15^4 - 306.15^4)"
+    },
+    {
+     "eq": "P_{\\mathrm{net}} = -99\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: sweating",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: from the book: sweat cools you by evaporating, using the latent heat at body temperature.\n• Ask: why do we sweat more in humid air? (Sweat evaporates slowly.)\n• Simply: mass rate = P/L_v.",
+   "body": [
+    {
+     "text": "A person loses 120 W by evaporating sweat."
+    },
+    {
+     "text": "$L_v$ at body temperature = $2.43 \\times 10^{6}$ J/kg."
+    },
+    {
+     "text": "How many grams of sweat evaporate per minute?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: divide power by latent heat, then turn seconds into minutes.\n• Ask: how much in an hour? (Sixty times more.)\n• Simply: g/s × 60 = g/min.",
+   "body": [
+    {
+     "eq": "\\frac{m}{t} = \\frac{P}{L_v} = \\frac{120}{2.43 \\times 10^{6}} = 0.0494\\;\\mathrm{g/s}"
+    },
+    {
+     "eq": "\\frac{m}{t} = 2.96\\;\\mathrm{g/min}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: this ends the chapter: temperature, expansion, heat, phase changes and heat transfer.\n• Ask: which mechanism needs no material? (Radiation.)\n• Simply: P = kAΔT/d; P = σeAT⁴.",
+   "body": [
+    {
+     "text": "Conduction: $P = kA\\Delta T/d$."
+    },
+    {
+     "text": "Convection: a moving fluid carries heat."
+    },
+    {
+     "text": "Radiation: $P = \\sigma e A T^4$; net uses $T_2^4 - T_1^4$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples and the exercise are the book's. We convert to kelvins with 273.15.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_three",
+   "text": "Heat moves by conduction, convection and radiation; radiation needs no medium.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_conduction",
+   "text": "The rate of heat conduction through a slab is P = k A Delta T / d; a layer's thermal resistance is R = d / k.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ktable",
+   "text": "The book's table lists thermal conductivities of copper, aluminum, steel, glass, air and styrofoam.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_convection",
+   "text": "Convection is heat carried by the bulk motion of a fluid, natural when driven by density differences and forced when driven by a fan or pump.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_radiation",
+   "text": "A body radiates P = sigma e A T^4; the net rate with surroundings at T2 is sigma e A (T2^4 - T1^4).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_slab",
+   "kind": "concept:slab",
+   "caption": "Heat flows through a slab from the hot face to the cold face.",
+   "params": {}
+  },
+  {
+   "id": "d_rods",
+   "kind": "concept:rods",
+   "caption": "Steel and aluminum rods joined end to end; the same heat flow passes through both.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 1.7, mechanisms of heat transfer",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.07%3A_Mechanisms_of_Heat_Transfer",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.5",
+ "title": "Heat Transfer, Specific Heat, and Calorimetry",
+ "minutes": 36,
+ "outcomes": [
+  "Explain the phenomenon of heat as a form of energy flow.",
+  "Solve problems involving heat transfer."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 19
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Heat Transfer, Specific Heat, and Calorimetry",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a metal spoon and a wooden spoon in the same hot soup: the metal one heats up fast.\n• Ask: why does the sand at the beach burn but the sea stays cool? (Water needs much more heat per degree.)\n• Simply: heat is energy on the move."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one formula for heating, one rule for mixing.\n• Ask: if you mix hot and cold water, where does the heat go? (From the hot to the cold.)\n• Simply: Q = mcΔT.",
+   "body": [
+    {
+     "text": "Explain heat as energy that moves because of a temperature difference."
+    },
+    {
+     "text": "Use $Q = mc\\Delta T$."
+    },
+    {
+     "text": "Find the final temperature when hot and cold things mix."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Heat is energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: heat is not something an object has; it is energy passing from hot to cold. Work can do the same job: rubbing your hands warms them.\n• Ask: what unit do we use for energy? (The joule.)\n• Simply: heat = energy transferred by a temperature difference.",
+   "body": [
+    {
+     "text": "Heat $Q$: energy moving from a hotter object to a colder one.",
+     "claim": "c_heat"
+    },
+    {
+     "text": "Doing work on a system can raise its temperature just as heat can.",
+     "claim": "c_heat"
+    },
+    {
+     "text": "Unit: joule (J). Older unit: 1 kcal = 4186 J.",
+     "claim": "c_cal"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Specific heat",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the heat needed grows with the mass, the temperature change and the material.\n• Ask: twice the water, same warming: how much heat? (Twice.)\n• Simply: Q = mcΔT.",
+   "body": [
+    {
+     "eq": "Q = mc\\,\\Delta T"
+    },
+    {
+     "text": "$c$: specific heat (J/kg·°C), the heat to warm 1 kg by 1 °C.",
+     "claim": "c_specific"
+    },
+    {
+     "text": "No phase change happens while this holds.",
+     "claim": "c_specific"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Some specific heats",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: from the book's table.\n• Ask: which needs the most heat per degree? (Water.)\n• Simply: water: very large c.",
+   "body": [
+    {
+     "text": "Water: 4186 J/kg·°C. Ice: 2090 J/kg·°C.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Aluminum: 900. Concrete: 840.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Iron: 452. Copper: 387 (all in J/kg·°C).",
+     "claim": "c_table"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Calorimetry",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: in an insulated cup, no heat escapes, so what the hot part loses the cold part gains.\n• Ask: which way does heat flow? (Hot to cold, until the temperatures are equal.)\n• Simply: heat lost = heat gained.",
+   "body": [
+    {
+     "text": "Insulated container: no heat in or out.",
+     "claim": "c_calorimetry"
+    },
+    {
+     "eq": "Q_{\\mathrm{hot}} + Q_{\\mathrm{cold}} = 0"
+    },
+    {
+     "text": "Both end at the same final temperature $T_f$.",
+     "claim": "c_calorimetry"
+    }
+   ],
+   "diagram": "d_cal"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a pan of water",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: both the pan and the water must be heated.\n• Ask: which needs more heat, pan or water? (The water, though the pan is heavier.)\n• Simply: Q = mcΔT for each.",
+   "body": [
+    {
+     "text": "An aluminum pan of 0.500 kg holds 0.250 L (0.250 kg) of water."
+    },
+    {
+     "text": "Both are heated from 20.0 °C to 80.0 °C."
+    },
+    {
+     "text": "How much heat is needed?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: about 69.9 % of the heat goes into the water, 30.1 % into the pan.\n• Ask: why does water take more? (Its specific heat is much larger.)\n• Simply: add the two heats.",
+   "body": [
+    {
+     "eq": "Q_w = (0.250)(4186)(60.0) = 62.8\\;\\mathrm{kJ}"
+    },
+    {
+     "eq": "Q_{Al} = (0.500)(900)(60.0) = 27.0\\;\\mathrm{kJ}"
+    },
+    {
+     "eq": "Q = 62.8 + 27.0 = 89.8\\;\\mathrm{kJ}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: truck brakes",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: going downhill at steady speed, the brakes turn lost height energy into heat.\n• Ask: where does the rest of the energy go? (Into the air, tyres and so on.)\n• Simply: a fraction of Mgh heats the brakes.",
+   "body": [
+    {
+     "text": "A 10000 kg truck goes down 75.0 m at steady speed."
+    },
+    {
+     "text": "10 % of the lost energy heats 10 kg of steel brakes."
+    },
+    {
+     "text": "Brakes: $c = 800$ J/kg·°C. Find their temperature rise."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: this is why truckers use low gears on long hills: hot brakes stop working.\n• Ask: a steeper or longer hill? (More heating.)\n• Simply: ΔT = Q/(mc).",
+   "body": [
+    {
+     "eq": "Mgh = (10000)(9.80)(75.0) = 7.35 \\times 10^{6}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "Q = (0.10)(Mgh) = 7.35 \\times 10^{5}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\Delta T = \\frac{Q}{mc} = \\frac{7.35 \\times 10^{5}}{(10)(800)} = 92\\;^\\circ\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a hot pan in water",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example: a hot pan is dropped into cool water in an insulated cup.\n• Ask: will the final temperature be nearer the pan's or the water's? (Guess first.)\n• Simply: heat lost = heat gained.",
+   "body": [
+    {
+     "text": "An aluminum pan of 0.500 kg at 150 °C is put into 0.250 kg of water at 20.0 °C."
+    },
+    {
+     "text": "The cup is insulated. Find the final temperature."
+    }
+   ],
+   "diagram": "d_cal"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: check: the pan loses 40.9 kJ and the water gains 40.9 kJ.\n• Ask: why is it nearer the water's temperature? (The water's mc is bigger.)\n• Simply: solve for T_f.",
+   "body": [
+    {
+     "eq": "m_{Al}c_{Al}(T_{Al} - T_f) = m_w c_w (T_f - T_w)"
+    },
+    {
+     "eq": "T_f = \\frac{m_{Al}c_{Al}T_{Al} + m_w c_w T_w}{m_{Al}c_{Al} + m_w c_w}"
+    },
+    {
+     "eq": "T_f = \\frac{(450)(150) + (1046.5)(20.0)}{450 + 1046.5} = 59.1\\;^\\circ\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a warm rock",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: from the book's check-your-understanding.\n• Ask: does the starting temperature matter? (No, only ΔT.)\n• Simply: Q ∝ ΔT.",
+   "body": [
+    {
+     "text": "25 kJ warms a rock from 25 °C to 30 °C."
+    },
+    {
+     "text": "How much heat warms it from 45 °C to 50 °C?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: same rock, same ΔT, so the same heat.\n• Ask: and from 25 °C to 35 °C? (Twice as much.)\n• Simply: only ΔT counts.",
+   "body": [
+    {
+     "text": "Both changes are 5 °C, so the same heat is needed."
+    },
+    {
+     "eq": "Q = 25\\;\\mathrm{kJ}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: what happens when ice melts or water boils.\n• Ask: what is c for? (Heat per kg per degree.)\n• Simply: Q = mcΔT; heat lost = heat gained.",
+   "body": [
+    {
+     "text": "Heat is energy moved by a temperature difference."
+    },
+    {
+     "text": "$Q = mc\\Delta T$; water has a very large $c$."
+    },
+    {
+     "text": "Insulated mixing: $Q_{\\mathrm{hot}} + Q_{\\mathrm{cold}} = 0$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples and the exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_heat",
+   "text": "Heat is energy transferred because of a temperature difference; work done on a system can change its temperature in the same way.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cal",
+   "text": "One kilocalorie equals 4186 joules.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_specific",
+   "text": "With no phase change, the heat needed is Q = m c Delta T, where c is the specific heat of the material.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_table",
+   "text": "The book's table lists specific heats of water, ice, aluminum, concrete, iron and copper.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_calorimetry",
+   "text": "In an insulated calorimeter the heat lost by the hot object equals the heat gained by the cold one, and both reach the same final temperature.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_cal",
+   "kind": "concept:calorimeter",
+   "caption": "Heat flows from the hot block to the water; the insulated wall lets none escape.",
+   "params": {
+    "hot": "hot pan",
+    "cold": "water"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 1.5, heat transfer, specific heat, and calorimetry",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.05%3A__Heat_Transfer_Specific_Heat_and_Calorimetry",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

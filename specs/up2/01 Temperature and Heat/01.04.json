@@ -1,0 +1,395 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 1,
+ "tag": "Section 1.4",
+ "title": "Thermal Expansion",
+ "minutes": 35,
+ "outcomes": [
+  "Answer qualitative questions about the effects of thermal expansion.",
+  "Solve problems involving thermal expansion, including those involving thermal stress."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 18
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Thermal Expansion",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: bridges have toothed gaps in the road; railway tracks have small gaps between rails.\n• Ask: why leave gaps on purpose? (Things grow when heated.)\n• Simply: heat makes things expand."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one rule for length, one for volume, and what happens when expansion is blocked.\n• Ask: does a hole in a metal plate get bigger or smaller when heated? (Bigger.)\n• Simply: ΔL = αLΔT.",
+   "body": [
+    {
+     "text": "Explain why most things expand when heated."
+    },
+    {
+     "text": "Find changes in length and volume."
+    },
+    {
+     "text": "Find the stress when expansion is blocked."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Linear expansion",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: hotter molecules jiggle more and push each other a little farther apart.\n• Ask: a rod twice as long, same heating: how much more does it grow? (Twice as much.)\n• Simply: ΔL ∝ L and ΔT.",
+   "body": [
+    {
+     "eq": "\\Delta L = \\alpha L\\,\\Delta T"
+    },
+    {
+     "text": "α: coefficient of linear expansion (1/°C), a property of the material.",
+     "claim": "c_linear"
+    },
+    {
+     "text": "Longer rod, bigger change; more heating, bigger change.",
+     "claim": "c_linear"
+    }
+   ],
+   "diagram": "d_bar"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Area and volume",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: every direction grows by the same fraction, so area grows by about twice and volume by about three times that fraction.\n• Ask: liquids have no fixed length; which coefficient do they use? (β.)\n• Simply: β ≈ 3α.",
+   "body": [
+    {
+     "eq": "\\Delta A = 2\\alpha A\\,\\Delta T"
+    },
+    {
+     "eq": "\\Delta V = \\beta V\\,\\Delta T,\\qquad \\beta \\approx 3\\alpha"
+    },
+    {
+     "text": "Liquids and gases have only β.",
+     "claim": "c_volume"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Some coefficients",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: from the book's table, near room temperature.\n• Ask: why is Pyrex used for cookware? (It barely expands, so it does not crack.)\n• Simply: α is small: millionths per degree.",
+   "body": [
+    {
+     "text": "Aluminum: $\\alpha = 25\\times10^{-6}$ /°C. Copper: $17\\times10^{-6}$ /°C.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Steel: $12\\times10^{-6}$ /°C. Ordinary glass: $9\\times10^{-6}$ /°C.",
+     "claim": "c_table"
+    },
+    {
+     "text": "Pyrex glass: $3\\times10^{-6}$ /°C.",
+     "claim": "c_table"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Thermal stress",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: if the ends are held, the rod cannot grow, so the supports squeeze it as if it had been stretched by ΔL and pushed back.\n• Ask: does a stiffer material get more stress? (Yes: Y is in the formula.)\n• Simply: blocked growth ⇒ stress YαΔT.",
+   "body": [
+    {
+     "text": "Held between fixed supports, a heated rod cannot grow.",
+     "claim": "c_stress"
+    },
+    {
+     "text": "The supports push back with the stress needed to undo $\\Delta L$:",
+     "claim": "c_stress"
+    },
+    {
+     "eq": "\\frac{F}{A} = Y\\alpha\\,\\Delta T"
+    },
+    {
+     "text": "$Y$: Young's modulus of the material.",
+     "claim": "c_stress"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a long bridge",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a long steel suspension bridge span.\n• Ask: will the change be millimetres or centimetres? (Close to a metre!)\n• Simply: ΔL = αLΔT.",
+   "body": [
+    {
+     "text": "A steel bridge span is 1275 m long."
+    },
+    {
+     "text": "Its temperature ranges from −15 °C to 40 °C."
+    },
+    {
+     "text": "How much does its length change?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: this is why long bridges need expansion joints.\n• Ask: would aluminium change more? (Yes: larger α.)\n• Simply: ΔT first.",
+   "body": [
+    {
+     "eq": "\\Delta T = 40 - (-15) = 55\\;^\\circ\\mathrm{C}"
+    },
+    {
+     "eq": "\\Delta L = (12\\times10^{-6})(1275)(55) = 0.84\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a full gas tank",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: both the tank and the gasoline expand.\n• Ask: which expands more? (The gasoline.)\n• Simply: spill = difference in growth.",
+   "body": [
+    {
+     "text": "A 60.0 L steel tank is filled with gasoline at 15.0 °C."
+    },
+    {
+     "text": "Both warm to 35.0 °C. How much gasoline spills?"
+    },
+    {
+     "text": "β: gasoline $950\\times10^{-6}$ /°C; steel $35\\times10^{-6}$ /°C."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the tank grows too, so only the difference spills.\n• Ask: why not leave out the tank? (It would overestimate the spill a little.)\n• Simply: ΔV = (β_gas − β_steel)VΔT.",
+   "body": [
+    {
+     "eq": "V_{\\mathrm{spill}} = (\\beta_{\\mathrm{gas}} - \\beta_{\\mathrm{steel}})\\,V\\,\\Delta T"
+    },
+    {
+     "eq": "V_{\\mathrm{spill}} = (915\\times10^{-6})(60.0)(20.0) = 1.10\\;\\mathrm{L}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a concrete path",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: blocks laid tight with no gaps.\n• Ask: what stops them growing? (Each other.)\n• Simply: F/A = YαΔT.",
+   "body": [
+    {
+     "text": "Concrete blocks are laid tight at 5 °C and heat up to 38 °C."
+    },
+    {
+     "text": "Concrete: $Y = 2.0 \\times 10^{10}$ N/m², $\\alpha = 12\\times10^{-6}$ /°C."
+    },
+    {
+     "text": "Find the stress in the blocks."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: that is about 40 % of the stress that crushes concrete. The book substitutes the wrong power of ten for Y in one line; its answer is right.\n• Ask: what do builders do about it? (Leave gaps.)\n• Simply: stress = YαΔT.",
+   "body": [
+    {
+     "eq": "\\frac{F}{A} = (2.0 \\times 10^{10})(12\\times10^{-6})(33)"
+    },
+    {
+     "eq": "\\frac{F}{A} = 7.9 \\times 10^{6}\\;\\mathrm{N/m^2}",
+     "answer": true
+    },
+    {
+     "text": "Crushing strength of concrete: $2.0 \\times 10^{7}$ N/m².",
+     "claim": "c_stress"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: rail gaps",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: millimetres or metres? (Millimetres.)\n• Simply: ΔL = αLΔT.",
+   "body": [
+    {
+     "text": "A steel rail is 12.0 m long at 0 °C."
+    },
+    {
+     "text": "How big a gap must be left so it can reach 40.0 °C?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: convert metres to millimetres at the end.\n• Ask: and for a rail twice as long? (Twice the gap.)\n• Simply: small but needed.",
+   "body": [
+    {
+     "eq": "\\Delta L = (12\\times10^{-6})(12.0)(40.0) = 5.76\\;\\mathrm{mm}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: heat, specific heat and calorimetry.\n• Ask: what does β ≈ 3α mean? (Three directions grow.)\n• Simply: ΔL = αLΔT; ΔV = βVΔT.",
+   "body": [
+    {
+     "text": "$\\Delta L = \\alpha L\\Delta T$; $\\Delta A = 2\\alpha A\\Delta T$; $\\Delta V = \\beta V\\Delta T$."
+    },
+    {
+     "text": "$\\beta \\approx 3\\alpha$; liquids and gases have only β."
+    },
+    {
+     "text": "Blocked expansion: stress $F/A = Y\\alpha\\Delta T$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's; the exercise is ours. The book's stress example uses the wrong power of ten in one line; we follow the given Y.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_linear",
+   "text": "The change in length is Delta L = alpha L Delta T, where alpha is the coefficient of linear expansion of the material.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_volume",
+   "text": "Delta A = 2 alpha A Delta T and Delta V = beta V Delta T with beta about 3 alpha; liquids and gases are described by beta only.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_table",
+   "text": "The book's table lists alpha for aluminum, copper, steel, ordinary glass and Pyrex glass.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_stress",
+   "text": "An object kept from expanding develops a thermal stress F/A = Y alpha Delta T.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_bar",
+   "kind": "concept:bar",
+   "caption": "A rod fixed at one end grows by ΔL when heated (change exaggerated).",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 1.4, thermal expansion",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.04%3A_Thermal_Expansion",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

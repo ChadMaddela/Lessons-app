@@ -1,0 +1,167 @@
+{
+ "source": "University Physics Vol. 2, chapter 1 (LibreTexts copy, CC BY 4.0): values from sections 1.2-1.7 and their worked examples. Known misprints and slips: 1.3 the figure caption gives 0 F as 255.25 K (255.37 K); the room-temperature example writes 298 K for 298.15 K; absolute zero printed as -459 F (-459.67 F). 1.4 the concrete-stress example states Y = 20 x 10^9 N/m^2 but substitutes 20 x 10^6 (its answer 7.9 x 10^6 N/m^2 follows from 10^9); the table prints concrete with a minus sign; dV/dT is printed with an extra Delta T. 1.6 the soda example prints 13 C (13.3 C); its body text gives Lv at body temperature as 2428 kJ/kg, the table footnote 2430. 1.7 the conduction rate is written dQ/dT for dQ/dt; the series-rod formula is printed P = 80 C/(A(R1 + R2)) for P = 80 C A/(R1 + R2); the person-radiation example converts with 273 (295 K, 306 K) and prints -99 W. Values under 'own' are our assumed examples.",
+ "system": {
+  "molecules_exp": 23
+ },
+ "scales": {
+  "room_C": 25,
+  "abs_F": -459.67,
+  "abs_C": -273.15,
+  "freeze_F": 32,
+  "freeze_K": 273.15,
+  "body_F": 98.6,
+  "body_C": 37,
+  "boil_F": 212,
+  "boil_C": 100,
+  "triple_K": 273.16,
+  "zeroF_book_K": 255.25
+ },
+ "expansion": {
+  "alpha": {
+   "aluminum": 2.5e-05,
+   "copper": 1.7e-05,
+   "steel": 1.2e-05,
+   "glass": 9e-06,
+   "pyrex": 3e-06
+  },
+  "beta": {
+   "steel": 3.5e-05,
+   "gasoline": 0.00095,
+   "water": 0.00021
+  }
+ },
+ "bridge": {
+  "L": 1275,
+  "T1": -15,
+  "T2": 40,
+  "book": 0.84
+ },
+ "tank": {
+  "V": 60.0,
+  "T1": 15.0,
+  "T2": 35.0,
+  "book": 1.1
+ },
+ "concrete": {
+  "Y": 20000000000.0,
+  "alpha": 1.2e-05,
+  "T1": 5,
+  "T2": 38,
+  "strength": 20000000.0,
+  "book": 7900000.0
+ },
+ "heat": {
+  "kcal_J": 4186,
+  "c": {
+   "water": 4186,
+   "aluminum": 900,
+   "copper": 387,
+   "iron": 452,
+   "ice": 2090,
+   "concrete": 840
+  }
+ },
+ "pan": {
+  "m_al": 0.5,
+  "V_L": 0.25,
+  "rho": 1000,
+  "T1": 20.0,
+  "T2": 80.0,
+  "book_Qw": 62.8,
+  "book_Q": 89.8
+ },
+ "truck": {
+  "M": 10000,
+  "h": 75.0,
+  "m_b": 10,
+  "c_b": 800,
+  "frac": 0.1,
+  "g": 9.8,
+  "book": 92
+ },
+ "calorimeter": {
+  "m_w": 0.25,
+  "T_w": 20.0,
+  "m_al": 0.5,
+  "T_al": 150,
+  "book": 59.1
+ },
+ "rock": {
+  "Q_kJ": 25,
+  "T1": 25,
+  "T2": 30,
+  "T3": 45,
+  "T4": 50
+ },
+ "phase": {
+  "Lf": 334000.0,
+  "Lv": 2256000.0,
+  "Lv37": 2430000.0,
+  "triple_C": 0.01,
+  "triple_Pa": 611.2,
+  "crit_C": 374,
+  "crit_atm": 218
+ },
+ "soda": {
+  "n": 3,
+  "cube_g": 6.0,
+  "m_soda": 0.25,
+  "T": 20,
+  "book": 13
+ },
+ "conduct": {
+  "k": {
+   "copper": 390,
+   "aluminum": 220,
+   "steel": 80,
+   "glass": 0.84,
+   "air": 0.023,
+   "foam": 0.01
+  },
+  "sigma": 5.67e-08
+ },
+ "icebox": {
+  "A": 0.95,
+  "d_cm": 2.5,
+  "k": 0.01,
+  "Tc": 0,
+  "Th": 35.0,
+  "hours": 24,
+  "book": 3.44
+ },
+ "rods": {
+  "d_cm": 1.0,
+  "L_cm": 25.0,
+  "k_s": 80,
+  "k_al": 220,
+  "Th": 100,
+  "Tc": 20,
+  "book_T": 41.3,
+  "book_P": 1.47
+ },
+ "person": {
+  "T2_C": 22.0,
+  "T1_C": 33.0,
+  "A": 1.5,
+  "e": 0.97,
+  "K_add": 273,
+  "book": -99
+ },
+ "sweat": {
+  "P": 120,
+  "Lv": 2430000.0
+ },
+ "own": {
+  "hot_F": 104,
+  "gas_ptp_kPa": 50.0,
+  "gas_p_kPa": 68.3,
+  "rail_L": 12.0,
+  "rail_T1": 0.0,
+  "rail_T2": 40.0,
+  "ice_m": 1.0,
+  "ice_T": -20.0,
+  "steam_m": 0.01,
+  "skin_C": 37.0,
+  "cup_C": 40
+ }
+}

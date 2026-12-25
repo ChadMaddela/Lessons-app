@@ -1,0 +1,61 @@
+{
+ "book": {
+  "title": "University Physics Volume 2",
+  "authors": [],
+  "publisher": "OpenStax",
+  "year": null,
+  "host": "LibreTexts",
+  "domain": "phys.libretexts.org",
+  "book_url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "OpenStax, University Physics Volume 2, via LibreTexts, CC BY 4.0",
+  "note": "Use only this LibreTexts copy (CC BY 4.0; page tags license:ccby, licenseversion:40). The LibreTexts pages credit the book to OpenStax and give no author list or publication year, so the reference names OpenStax as group author with no date. Nothing is taken from openstax.org.",
+  "checked": "2026-12-25"
+ },
+ "chapters": [
+  {
+   "number": 1,
+   "title": "Temperature and Heat",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat"
+  }
+ ],
+ "sections": [
+  {
+   "id": "01.02",
+   "chapter": 1,
+   "title": "Temperature and Thermal Equilibrium",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.02%3A_Temperature_and_Thermal_Equilibrium"
+  },
+  {
+   "id": "01.03",
+   "chapter": 1,
+   "title": "Thermometers and Temperature Scales",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.03%3A_Thermometers_and_Temperature_Scales"
+  },
+  {
+   "id": "01.04",
+   "chapter": 1,
+   "title": "Thermal Expansion",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.04%3A_Thermal_Expansion"
+  },
+  {
+   "id": "01.05",
+   "chapter": 1,
+   "title": "Heat Transfer, Specific Heat, and Calorimetry",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.05%3A__Heat_Transfer_Specific_Heat_and_Calorimetry"
+  },
+  {
+   "id": "01.06",
+   "chapter": 1,
+   "title": "Phase Changes",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.06%3A_Phase_Changes"
+  },
+  {
+   "id": "01.07",
+   "chapter": 1,
+   "title": "Mechanisms of Heat Transfer",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.07%3A_Mechanisms_of_Heat_Transfer"
+  }
+ ]
+}

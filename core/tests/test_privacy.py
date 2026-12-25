@@ -245,6 +245,7 @@ class GuardTests(TempRootTestCase):
             "engine/render.py": {"win32com", "pythoncom"},  # PowerPoint renders slides on this PC
             "core/views.py": {"startfile"},  # "Open lesson folder" in Explorer
             "engine/up1_decks/__init__.py": {"importlib"},  # loads only its own sCC_SS section modules
+            "engine/up2_decks/__init__.py": {"importlib"},  # the same, for the Volume 2 section modules
         }
         offenders = []
         for package in ("core", "engine", "lessons_site", "privacy_gate"):
