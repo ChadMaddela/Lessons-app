@@ -1,0 +1,425 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.2",
+ "title": "Molecular Model of an Ideal Gas",
+ "minutes": 41,
+ "outcomes": [
+  "Apply the ideal gas law to situations involving the pressure, volume, temperature, and the number of molecules of a gas.",
+  "Use the unit of moles in relation to numbers of molecules, and molecular and macroscopic masses.",
+  "Explain the ideal gas law in terms of moles rather than numbers of molecules.",
+  "Apply the van der Waals gas law to situations where the ideal gas law is inadequate."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 14
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 21
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Molecular Model of an Ideal Gas",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a bicycle tyre gets harder on a hot day, and a balloon shrinks in a freezer.\n• Ask: what is inside the tyre pushing out? (Air molecules hitting the walls.)\n• Simply: a gas is many tiny molecules flying around."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one law ties together pressure, volume, temperature and amount of gas.\n• Ask: name the four quantities. (p, V, T and N or n.)\n• Simply: pV = NkT.",
+   "body": [
+    {
+     "text": "Use the ideal gas law with numbers of molecules or with moles."
+    },
+    {
+     "text": "Convert between moles, molecules and mass."
+    },
+    {
+     "text": "Say when a real gas is not ideal."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The ideal gas law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: in an ideal gas the molecules are tiny and only bump; pressure comes from their hits on the walls.\n• Ask: double the molecules, same V and T: what happens to p? (It doubles.)\n• Simply: pV = Nk_BT.",
+   "body": [
+    {
+     "eq": "pV = N k_B T"
+    },
+    {
+     "text": "$p$: absolute pressure; $V$: volume; $N$: number of molecules; $T$ in kelvins.",
+     "claim": "c_ideal"
+    },
+    {
+     "text": "Boltzmann's constant: $k_B = 1.38 \\times 10^{-23}$ J/K.",
+     "claim": "c_ideal"
+    }
+   ],
+   "diagram": "d_gas"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Moles",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: molecules are so many that we count them in moles, like counting eggs in dozens.\n• Ask: how many molecules in 2 mol? (Twice Avogadro's number.)\n• Simply: N = nN_A.",
+   "body": [
+    {
+     "text": "One mole holds $N_A = 6.02 \\times 10^{23}$ molecules (Avogadro's number).",
+     "claim": "c_mole"
+    },
+    {
+     "eq": "N = nN_A,\\qquad n = \\frac{m}{M}"
+    },
+    {
+     "text": "$M$: molar mass, in g/mol, the mass of one mole.",
+     "claim": "c_mole"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The law in moles",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: put N = nN_A into pV = Nk_BT; the product N_A k_B is a new constant R.\n• Ask: which form uses R? (The moles form.)\n• Simply: pV = nRT.",
+   "body": [
+    {
+     "eq": "pV = nRT"
+    },
+    {
+     "eq": "R = N_A k_B = 8.31\\;\\mathrm{J/(mol}\\cdot\\mathrm{K)}"
+    },
+    {
+     "text": "Also $R$ = 1.99 cal/(mol·K) = 0.0821 L·atm/(mol·K).",
+     "claim": "c_mole"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Two states of one gas",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: if no gas leaks, N is fixed, so pV/T stays the same from one state to another.\n• Ask: warm a sealed rigid can: what happens to p? (It rises.)\n• Simply: pV/T = constant.",
+   "body": [
+    {
+     "eq": "\\frac{p_1V_1}{T_1} = \\frac{p_2V_2}{T_2}"
+    },
+    {
+     "text": "Use absolute pressure and kelvins.",
+     "claim": "c_ideal"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Real gases",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: at high pressure or low temperature molecules are close, so their size and attraction matter.\n• Ask: can you liquefy a gas just by squeezing? (Only below its critical temperature.)\n• Simply: ideal works when molecules are far apart.",
+   "body": [
+    {
+     "eq": "\\left[p + a\\left(\\frac{n}{V}\\right)^2\\right](V - nb) = nRT"
+    },
+    {
+     "text": "Van der Waals: $a$ for attraction, $b$ for molecular volume.",
+     "claim": "c_vdw"
+    },
+    {
+     "text": "Above its critical temperature a gas cannot be liquefied: water 647.4 K, CO₂ 304.2 K, N₂ 126.2 K.",
+     "claim": "c_critical"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a warm tyre",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: the tyre volume and the air inside stay the same.\n• Ask: will the pressure go up or down? (Up.)\n• Simply: p/T stays constant.",
+   "body": [
+    {
+     "text": "A tyre at absolute pressure $7.00 \\times 10^{5}$ Pa warms from 18.0 °C to 35.0 °C."
+    },
+    {
+     "text": "No air leaks and the volume does not change. Find the new pressure."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: convert to kelvins first; Celsius ratios give nonsense.\n• Ask: what if we used °C? (Nearly double the pressure: wrong.)\n• Simply: kelvins!",
+   "body": [
+    {
+     "eq": "T_0 = 291\\;\\mathrm{K},\\qquad T_f = 308\\;\\mathrm{K}"
+    },
+    {
+     "eq": "p_f = p_0\\frac{T_f}{T_0} = (7.00 \\times 10^{5})\\frac{308}{291} = 7.41 \\times 10^{5}\\;\\mathrm{Pa}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: one breath",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a breath of air at 0 °C and 1 atm (standard conditions).\n• Ask: thousands, millions, or more? (Far more.)\n• Simply: N = pV/(k_BT).",
+   "body": [
+    {
+     "text": "How many molecules are in a 500 mL breath of air at 273 K and $1.01 \\times 10^{5}$ Pa?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: that is about 2.68 × 10¹⁹ molecules in every cubic centimetre.\n• Ask: why so many? (Molecules are tiny.)\n• Simply: convert mL to m³ first.",
+   "body": [
+    {
+     "eq": "V = 500\\;\\mathrm{mL} = 5 \\times 10^{-4}\\;\\mathrm{m^3}"
+    },
+    {
+     "eq": "N = \\frac{pV}{k_BT} = \\frac{(1.01 \\times 10^{5})(5 \\times 10^{-4})}{(1.38 \\times 10^{-23})(273)}"
+    },
+    {
+     "eq": "N = 1.34 \\times 10^{22}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: density of air",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: dry air is a mix, so use a weighted molar mass.\n• Ask: is hot air lighter or heavier than cold air? (Lighter.)\n• Simply: ρ = nM/V.",
+   "body": [
+    {
+     "text": "Dry air: 78 % N₂, 21 % O₂, 1 % Ar."
+    },
+    {
+     "text": "Find its density at 273 K and $1.01 \\times 10^{5}$ Pa,"
+    },
+    {
+     "text": "and inside a hot air balloon at 120 °C."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: cold air",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: take 1 m³ of air: the mass in it is the density.\n• Ask: where does 29.0 g/mol come from? (Mostly nitrogen at 28.0.)\n• Simply: M → n → m.",
+   "body": [
+    {
+     "eq": "M = (0.78)(28.0) + (0.21)(32.0) + (0.01)(39.9) = 29.0\\;\\mathrm{g/mol}"
+    },
+    {
+     "eq": "n = \\frac{pV}{RT} = \\frac{(1.01 \\times 10^{5})(1)}{(8.31)(273)} = 44.5\\;\\mathrm{mol}"
+    },
+    {
+     "eq": "m = nM = (44.5)(29.0) = 1290\\;\\mathrm{g}"
+    },
+    {
+     "eq": "\\rho = 1.29\\;\\mathrm{kg/m^3}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3c",
+   "section": "example",
+   "title": "Example 3: hot air",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: same pressure, so density goes as 1/T.\n• Ask: why does the balloon rise? (Its air is less dense than the air outside.)\n• Simply: ρ ∝ 1/T at fixed p.",
+   "body": [
+    {
+     "eq": "T_{hot} = 120 + 273 = 393\\;\\mathrm{K}"
+    },
+    {
+     "eq": "\\rho_{hot} = \\rho\\,\\frac{T}{T_{hot}} = (1.29)\\frac{273}{393} = 0.896\\;\\mathrm{kg/m^3}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a vitamin tablet",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: from the book's in-text exercise.\n• Ask: milligrams to kilograms or grams? (Grams: M is in g/mol.)\n• Simply: n = m/M, then N = nN_A.",
+   "body": [
+    {
+     "text": "A tablet holds 14 mg of niacin (molar mass 123 g/mol)."
+    },
+    {
+     "text": "How many moles and how many molecules is that?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: even a tiny tablet holds an enormous number of molecules.\n• Ask: is that more than the people on Earth? (By far.)\n• Simply: moles first.",
+   "body": [
+    {
+     "eq": "n = \\frac{m}{M} = \\frac{1.4 \\times 10^{-2}}{123} = 1.14 \\times 10^{-4}\\;\\mathrm{mol}"
+    },
+    {
+     "eq": "N = nN_A = (1.14 \\times 10^{-4})(6.02 \\times 10^{23}) = 6.85 \\times 10^{19}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: where pressure and temperature come from, molecule by molecule.\n• Ask: what is R? (N_A k_B.)\n• Simply: pV = NkT = nRT.",
+   "body": [
+    {
+     "text": "$pV = Nk_BT = nRT$, with absolute $p$ and $T$ in kelvins."
+    },
+    {
+     "text": "$N = nN_A$; $n = m/M$; $R = N_Ak_B$."
+    },
+    {
+     "text": "Real gases depart from ideal when molecules are close."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples and the exercise are the book's. The book once prints Avogadro's number with the wrong sign of the exponent.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_ideal",
+   "text": "An ideal gas obeys pV = N k_B T with absolute pressure and kelvin temperature; for a fixed amount p1V1/T1 = p2V2/T2.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_mole",
+   "text": "N = n N_A; pV = nRT with R = N_A k_B; molar mass M is the mass of one mole.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_vdw",
+   "text": "The van der Waals equation corrects the ideal gas law for molecular attraction (a) and molecular volume (b).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_critical",
+   "text": "A gas above its critical temperature cannot be liquefied by pressure; the book tabulates critical temperatures.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_gas",
+   "kind": "concept:gas_box",
+   "caption": "A gas: many molecules moving at random inside a container.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 2.2, molecular model of an ideal gas",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/02%3A_The_Kinetic_Theory_of_Gases/2.02%3A_Molecular_Model_of_an_Ideal_Gas",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

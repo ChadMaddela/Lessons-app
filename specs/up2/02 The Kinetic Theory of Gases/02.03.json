@@ -1,0 +1,451 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.3",
+ "title": "Pressure, Temperature, and RMS Speed",
+ "minutes": 44,
+ "outcomes": [
+  "Explain the relations between microscopic and macroscopic quantities in a gas.",
+  "Solve problems involving mixtures of gases.",
+  "Solve problems involving the distance and time between a gas molecule's collisions."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 15
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 23
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Pressure, Temperature, and RMS Speed",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: air molecules in this room hit your skin billions of times a second; together those hits are air pressure.\n• Ask: how fast do you think an air molecule moves? (Faster than a jet.)\n• Simply: pressure = molecular hits."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: we connect what one molecule does to what a gauge or thermometer reads.\n• Ask: what does temperature measure, molecule by molecule? (Average kinetic energy.)\n• Simply: T ↔ ½mv².",
+   "body": [
+    {
+     "text": "Relate pressure and temperature to molecular motion."
+    },
+    {
+     "text": "Find mean kinetic energy and rms speed."
+    },
+    {
+     "text": "Work with gas mixtures, humidity and mean free path."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Pressure from collisions",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: each bounce reverses the molecule's x-velocity, so it pushes on the wall with momentum 2mv_x. Many bounces per second make a steady force.\n• Ask: a faster molecule: more or less push? (More, and more often.)\n• Simply: bounces → force → pressure.",
+   "body": [
+    {
+     "text": "A molecule bouncing off a wall gives it momentum $2mv_x$.",
+     "claim": "c_pressure"
+    },
+    {
+     "text": "Adding up all molecules in a box of volume $V$:",
+     "claim": "c_pressure"
+    },
+    {
+     "eq": "pV = \\tfrac{1}{3}Nm\\overline{v^2}"
+    }
+   ],
+   "diagram": "d_wall"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Temperature is kinetic energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: compare with pV = Nk_BT: temperature measures the average kinetic energy of the molecules.\n• Ask: at the same T, do light and heavy molecules have the same average KE? (Yes.)\n• Simply: K̄ = (3/2)k_BT.",
+   "body": [
+    {
+     "eq": "\\bar K = \\tfrac{1}{2}m\\overline{v^2} = \\tfrac{3}{2}k_BT"
+    },
+    {
+     "text": "Monatomic gas, internal energy:",
+     "claim": "c_ke"
+    },
+    {
+     "eq": "E_{\\mathrm{int}} = \\tfrac{3}{2}Nk_BT = \\tfrac{3}{2}nRT"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "RMS speed",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: rms = square root of the mean of the squares, a typical molecular speed.\n• Ask: lighter molecules at the same T: faster or slower? (Faster.)\n• Simply: v_rms = √(3RT/M).",
+   "body": [
+    {
+     "eq": "v_{\\mathrm{rms}} = \\sqrt{\\overline{v^2}} = \\sqrt{\\frac{3k_BT}{m}} = \\sqrt{\\frac{3RT}{M}}"
+    },
+    {
+     "text": "$m$: mass of one molecule; $M$: molar mass in kg/mol.",
+     "claim": "c_rms"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Mixtures and humidity",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each gas in a mix pushes as if it were alone; humidity compares water vapour with the most the air can hold.\n• Ask: at the dew point, what is the humidity? (100 %.)\n• Simply: partial pressures add.",
+   "body": [
+    {
+     "text": "Dalton's law: total pressure = sum of partial pressures.",
+     "claim": "c_dalton"
+    },
+    {
+     "text": "Relative humidity = water's partial pressure ÷ vapour pressure at that $T$ × 100 %.",
+     "claim": "c_humid"
+    },
+    {
+     "text": "Vapour pressure of water: 1705 Pa at 15 °C, 3167 Pa at 25 °C.",
+     "claim": "c_humid"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Mean free path",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: molecules are fast but keep bumping into each other, so they wander slowly. λ is the average distance between bumps.\n• Ask: higher pressure: longer or shorter λ? (Shorter.)\n• Simply: λ ∝ T/p.",
+   "body": [
+    {
+     "eq": "\\lambda = \\frac{k_BT}{4\\sqrt{2}\\,\\pi r^2 p}"
+    },
+    {
+     "eq": "\\tau = \\frac{\\lambda}{v_{\\mathrm{rms}}}"
+    },
+    {
+     "text": "$r$: radius of a molecule; τ: mean free time.",
+     "claim": "c_free"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: nitrogen at room temperature",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: faster or slower than sound in air? (A bit faster.)\n• Simply: K̄ first, then v_rms.",
+   "body": [
+    {
+     "text": "Find the average kinetic energy of a gas molecule at 20.0 °C,"
+    },
+    {
+     "text": "and the rms speed of a nitrogen molecule (N₂, $M$ = 28.0134 g/mol)."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the kinetic energy is the same for any gas at this T; the speed depends on the mass.\n• Ask: would oxygen be faster? (Slower: heavier.)\n• Simply: m = M/N_A.",
+   "body": [
+    {
+     "eq": "\\bar K = \\tfrac{3}{2}(1.38 \\times 10^{-23})(293) = 6.07 \\times 10^{-21}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "m = \\frac{M}{N_A} = \\frac{28.0134\\times10^{-3}}{6.02 \\times 10^{23}} = 4.65 \\times 10^{-26}\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "v_{\\mathrm{rms}} = \\sqrt{\\frac{3(1.38 \\times 10^{-23})(293)}{4.65 \\times 10^{-26}}} = 511\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: helium escaping",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: why Earth has almost no helium in its air.\n• Ask: will the temperature be hundreds or thousands of kelvins? (Guess.)\n• Simply: set v_rms = v_esc.",
+   "body": [
+    {
+     "text": "Escape speed from Earth, high in the atmosphere, is 11.1 km/s."
+    },
+    {
+     "text": "At what temperature would helium atoms have this rms speed?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the real upper air is far colder, but some atoms are much faster than v_rms, so helium slowly leaks away.\n• Ask: why not oxygen too? (Heavier, slower.)\n• Simply: T = mv²/(3k_B).",
+   "body": [
+    {
+     "eq": "m = \\frac{4.0026\\times10^{-3}}{6.02 \\times 10^{23}} = 6.65 \\times 10^{-27}\\;\\mathrm{kg}"
+    },
+    {
+     "eq": "v^2 = (1.11 \\times 10^{4})^2 = 1.23 \\times 10^{8}\\;\\mathrm{m}^2/\\mathrm{s}^2"
+    },
+    {
+     "eq": "T = \\frac{mv^2}{3k_B} = \\frac{(6.65 \\times 10^{-27})(1.23 \\times 10^{8})}{3(1.38 \\times 10^{-23})}"
+    },
+    {
+     "eq": "T = 1.98 \\times 10^{4}\\;\\mathrm{K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: relative humidity",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: at the dew point the water vapour in the air is just saturated.\n• Ask: is the air dry or humid? (Guess.)\n• Simply: use the vapour-pressure table.",
+   "body": [
+    {
+     "text": "Air is at 25 °C and its dew point is 15 °C."
+    },
+    {
+     "text": "Find the relative humidity."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the actual water pressure is the vapour pressure at the dew point.\n• Ask: comfortable indoors? (Yes, between 40 % and 60 %.)\n• Simply: ratio of two table values.",
+   "body": [
+    {
+     "eq": "\\mathrm{RH} = \\frac{1705}{3167}\\times100\\% = 53.8\\%",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e4a",
+   "section": "example",
+   "title": "Example 4: argon collisions",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: nanoseconds or less? (Much less.)\n• Simply: v_rms, then λ, then τ.",
+   "body": [
+    {
+     "text": "Argon ($M$ = 0.0399 kg/mol, $r = 1.70 \\times 10^{-10}$ m) is at 273 K and $1.01 \\times 10^{5}$ Pa."
+    },
+    {
+     "text": "Find the mean free path and the mean free time."
+    }
+   ]
+  },
+  {
+   "id": "e4b",
+   "section": "example",
+   "title": "Example 4: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each argon atom collides billions of times a second.\n• Ask: what would happen at half the pressure? (λ and τ double.)\n• Simply: τ = λ/v_rms.",
+   "body": [
+    {
+     "eq": "v_{\\mathrm{rms}} = \\sqrt{\\frac{3(8.31)(273)}{0.0399}} = 413\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "\\lambda = \\frac{(1.38 \\times 10^{-23})(273)}{4\\sqrt{2}\\,\\pi(1.70 \\times 10^{-10})^2(1.01 \\times 10^{5})} = 7.26 \\times 10^{-8}\\;\\mathrm{m}"
+    },
+    {
+     "eq": "\\tau = \\frac{7.26 \\times 10^{-8}}{413} = 1.76 \\times 10^{-10}\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: oxygen",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: faster or slower than nitrogen at the same T? (Slower.)\n• Simply: v_rms = √(3RT/M).",
+   "body": [
+    {
+     "text": "Find the rms speed of oxygen molecules (O₂, $M$ = 32.0 g/mol) at 300 K."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: remember M in kg/mol.\n• Ask: what if T were four times larger? (v_rms doubles.)\n• Simply: kg/mol!",
+   "body": [
+    {
+     "eq": "v_{\\mathrm{rms}} = \\sqrt{\\frac{3(8.31)(300)}{0.032}} = 483\\;\\mathrm{m/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: how much heat a gas needs to warm up, and why.\n• Ask: what does T measure? (Average KE.)\n• Simply: K̄ = (3/2)k_BT; v_rms = √(3RT/M).",
+   "body": [
+    {
+     "text": "$pV = \\frac{1}{3}Nm\\overline{v^2}$; $\\bar K = \\frac{3}{2}k_BT$."
+    },
+    {
+     "text": "$v_{\\mathrm{rms}} = \\sqrt{3RT/M}$; partial pressures add."
+    },
+    {
+     "text": "Mean free path $\\lambda = k_BT/(4\\sqrt{2}\\pi r^2p)$; $\\tau = \\lambda/v_{\\mathrm{rms}}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_pressure",
+   "text": "A molecule bouncing elastically off a wall transfers momentum 2 m v_x; summing over N molecules gives pV = (1/3) N m <v^2>.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ke",
+   "text": "The average translational kinetic energy is (3/2) k_B T; a monatomic ideal gas has E_int = (3/2) N k_B T = (3/2) nRT.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rms",
+   "text": "v_rms = sqrt(3 k_B T / m) = sqrt(3RT/M).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_dalton",
+   "text": "Dalton's law: the total pressure of a mixture is the sum of the partial pressures.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_humid",
+   "text": "Relative humidity is the partial pressure of water vapour divided by the vapour pressure at that temperature; the book tabulates the vapour pressure of water.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_free",
+   "text": "Mean free path lambda = k_B T / (4 sqrt2 pi r^2 p); mean free time tau = lambda / v_rms.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_wall",
+   "kind": "concept:wall_hit",
+   "caption": "A molecule bounces off a wall: its x-velocity reverses, so the wall receives momentum 2mvₓ.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 2.3, pressure, temperature, and rms speed",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/02%3A_The_Kinetic_Theory_of_Gases/2.03%3A_Pressure_Temperature_and_RMS_Speed",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "source": "University Physics Vol. 2, chapter 2 (LibreTexts copy, CC BY 4.0): values from sections 2.2-2.5 and their worked examples. Known misprints and slips: 2.2 Avogadro's number printed once as 6.02 x 10^-23 /mol (10^23); the breath example is titled 'a cubic meter of gas'; the air-density sum writes 0,21 for 0.21; the in-text exercise on air density gives 0.500 atm where the densities give 0.469 atm. 2.3 the helium example writes 6.02 x 10^23 mol without the -1, and gives 250 K as -25 C and -10 F (-23 C, -13 F). 2.5 the speed-ratio example states 273 C but solves with T = 300 K. The book takes 1 atm = 1.01 x 10^5 Pa and adds 273 for kelvins. Values under 'own' are our assumed examples.",
+ "const": {
+  "kB": 1.38e-23,
+  "NA": 6.02e+23,
+  "R": 8.31,
+  "R_cal": 1.99,
+  "R_Latm": 0.0821,
+  "atm": 101000.0,
+  "K_add": 273
+ },
+ "critical": {
+  "water": [
+   647.4,
+   22120000.0
+  ],
+  "carbon dioxide": [
+   304.2,
+   7390000.0
+  ],
+  "oxygen": [
+   154.8,
+   5080000.0
+  ],
+  "nitrogen": [
+   126.2,
+   3390000.0
+  ],
+  "helium": [
+   5.3,
+   229000.0
+  ]
+ },
+ "tire": {
+  "p0": 700000.0,
+  "T0_C": 18.0,
+  "Tf_C": 35.0,
+  "book": 741000.0
+ },
+ "breath": {
+  "V_mL": 500,
+  "T": 273,
+  "book": 1.34e+22,
+  "book_cm3": 2.68e+19
+ },
+ "air": {
+  "frac": {
+   "N2": 0.78,
+   "O2": 0.21,
+   "Ar": 0.01
+  },
+  "M": {
+   "N2": 28.0,
+   "O2": 32.0,
+   "Ar": 39.9
+  },
+  "book_M": 29.0,
+  "T": 273,
+  "T_hot_C": 120,
+  "book_n": 44.5,
+  "book_rho": 1.29,
+  "book_rho_hot": 0.896
+ },
+ "niacin": {
+  "m_mg": 14,
+  "M": 123,
+  "book_n": 0.000114,
+  "book_N": 6.85e+19
+ },
+ "molar": {
+  "N2": 28.0134,
+  "He": 4.0026,
+  "Ar": 39.9,
+  "Xe": 131.3,
+  "O2": 32.0,
+  "H2": 2.02
+ },
+ "ke": {
+  "T_C": 20.0,
+  "book_K": 6.07e-21,
+  "book_vrms": 511
+ },
+ "helium": {
+  "v_esc_kms": 11.1,
+  "book_T": 19800.0
+ },
+ "vapor": {
+  "0": 610.5,
+  "5": 872.3,
+  "10": 1228,
+  "15": 1705,
+  "20": 2338,
+  "25": 3167,
+  "30": 4243,
+  "35": 5623,
+  "40": 7376
+ },
+ "humid": {
+  "T_C": 25,
+  "dew_C": 15,
+  "book": 53.8,
+  "comfort": [
+   40,
+   60
+  ]
+ },
+ "argon": {
+  "M": 0.0399,
+  "T": 273,
+  "r": 1.7e-10,
+  "book_vrms": 413,
+  "book_tau": 1.76e-10
+ },
+ "cv_ratio": {
+  "Ar": 1.5,
+  "He": 1.5,
+  "Ne": 1.5,
+  "CO": 2.5,
+  "H2": 2.47,
+  "N2": 2.5,
+  "O2": 2.53,
+  "F2": 2.8,
+  "CO2": 3.48,
+  "H2S": 3.13,
+  "N2O": 3.66
+ },
+ "xenon": {
+  "m_g": 125,
+  "T0_C": 20.0,
+  "Q": 180,
+  "book_n": 0.952,
+  "book_dT": 15.2,
+  "book_T": 35.2
+ },
+ "mixing": {
+  "n": 2,
+  "T_He": 200,
+  "T_Kr": 400,
+  "book": 300
+ },
+ "gallium": {
+  "m_g": 300,
+  "T_melt": 30.0,
+  "n_air": 12.0,
+  "T_air": 95.0,
+  "melted_g": 202,
+  "book": 80.2
+ },
+ "speeds": {
+  "M": 0.028,
+  "T": 300,
+  "v1": 100,
+  "v2": 300,
+  "T_printed_C": 273,
+  "book": 5.74
+ },
+ "own": {
+  "o2_T": 300,
+  "n2_T": 300,
+  "n2_T2": 600,
+  "h2_T": 300
+ }
+}

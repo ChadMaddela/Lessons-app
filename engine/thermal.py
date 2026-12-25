@@ -199,5 +199,53 @@ def rods(box: d.Box, stem: Path, left: str = "steel", right: str = "aluminum", h
     return cv.save(stem)
 
 
-DRAWERS = {"thermal_contact": contact, "zeroth": zeroth, "scales": scales, "bar": bar, "calorimeter": calorimeter,
+def gas_box(box: d.Box, stem: Path, labels: str = "$p$, $V$, $T$, $N$", n: int = 40, piston: bool = True,
+            arrows: bool = True) -> tuple[Path, Path]:
+    """A gas in a container: n molecules scattered at random (fixed seed), a few with velocity arrows, an
+    optional piston on top, and one label line under the box."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    bw, bh = min(3.6, w - 1.0), min(2.6, h - 1.4)
+    x0, y0 = w / 2 - bw / 2, 0.9
+    cv.ax.add_patch(Rectangle((x0, y0), bw, bh, facecolor=c(d.WATER), edgecolor=c(d.INK), lw=1.8, zorder=2))
+    if piston:
+        cv.ax.add_patch(Rectangle((x0, y0 + bh - 0.25), bw, 0.25, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.4,
+                                  zorder=4))
+        cv.line((w / 2, y0 + bh), (w / 2, y0 + bh + 0.45), d.INK, 2.4, z=4)
+    rng = np.random.default_rng(7)
+    top = bh - (0.45 if piston else 0.2)
+    xs, ys = x0 + 0.2 + rng.random(n) * (bw - 0.4), y0 + 0.2 + rng.random(n) * (top - 0.2)
+    cv.ax.plot(xs, ys, "o", color=c(d.CARDINAL), ms=5, zorder=5)
+    if arrows:
+        for i in range(0, n, 6):
+            a = rng.random() * 2 * np.pi
+            _arrow(cv, (xs[i], ys[i]), (xs[i] + 0.35 * np.cos(a), ys[i] + 0.35 * np.sin(a)), d.GRAPHITE, 1.2)
+    cv.label((w / 2, y0 - 0.45), labels, LABEL_PT)
+    return cv.save(stem)
+
+
+def wall_hit(box: d.Box, stem: Path, before: str = "$v_x$", after: str = "$-v_x$", length: str = "$l$",
+             change: str = "$\\Delta P = 2mv_x$") -> tuple[Path, Path]:
+    """A molecule bouncing off the right wall of a box of length l: it arrives with x-velocity v_x and leaves
+    with -v_x, so the wall receives momentum 2 m v_x."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    x0, x1, y0, y1 = 0.6, w - 0.8, 0.9, h - 0.6
+    cv.ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, facecolor=c(d.WATER), edgecolor=c(d.INK), lw=1.8,
+                              zorder=2))
+    cv.line((x1, y0), (x1, y1), d.INK, 4.0, z=3)
+    ym = (y0 + y1) / 2
+    cv.ax.plot([x1 - 0.12], [ym], "o", color=c(d.CARDINAL), ms=10, zorder=6)
+    _arrow(cv, (x1 - 1.9, ym + 0.55), (x1 - 0.2, ym + 0.05), d.CARDINAL)
+    _arrow(cv, (x1 - 0.2, ym - 0.05), (x1 - 1.9, ym - 0.55), d.BLUE)
+    cv.label((x1 - 1.3, ym + 0.75), before, LABEL_PT, d.CARDINAL)
+    cv.label((x1 - 1.3, ym - 0.8), after, LABEL_PT, d.BLUE)
+    cv.label((x1 + 0.15, y1 - 0.3), "wall", SMALL, ha="left")
+    cv.label((x0 + 0.15, y1 - 0.3), change, LABEL_PT, ha="left")
+    _arrow(cv, (x0, y0 - 0.35), (x1, y0 - 0.35), d.GRAPHITE, 1.2, BOTH)
+    cv.label((w / 2, y0 - 0.65), length, LABEL_PT, d.GRAPHITE)
+    return cv.save(stem)
+
+
+DRAWERS = {"gas_box": gas_box, "wall_hit": wall_hit, "thermal_contact": contact, "zeroth": zeroth, "scales": scales, "bar": bar, "calorimeter": calorimeter,
            "phase_diagram": phase_diagram, "slab": slab, "rods": rods}

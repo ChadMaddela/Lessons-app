@@ -18,6 +18,11 @@
    "number": 1,
    "title": "Temperature and Heat",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat"
+  },
+  {
+   "number": 2,
+   "title": "The Kinetic Theory of Gases",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/02%3A_The_Kinetic_Theory_of_Gases"
   }
  ],
  "sections": [
@@ -56,6 +61,30 @@
    "chapter": 1,
    "title": "Mechanisms of Heat Transfer",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/01%3A_Temperature_and_Heat/1.07%3A_Mechanisms_of_Heat_Transfer"
+  },
+  {
+   "id": "02.02",
+   "chapter": 2,
+   "title": "Molecular Model of an Ideal Gas",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/02%3A_The_Kinetic_Theory_of_Gases/2.02%3A_Molecular_Model_of_an_Ideal_Gas"
+  },
+  {
+   "id": "02.03",
+   "chapter": 2,
+   "title": "Pressure, Temperature, and RMS Speed",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/02%3A_The_Kinetic_Theory_of_Gases/2.03%3A_Pressure_Temperature_and_RMS_Speed"
+  },
+  {
+   "id": "02.04",
+   "chapter": 2,
+   "title": "Heat Capacity and Equipartition of Energy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/02%3A_The_Kinetic_Theory_of_Gases/2.04%3A_Heat_Capacity_and_Equipartition_of_Energy"
+  },
+  {
+   "id": "02.05",
+   "chapter": 2,
+   "title": "Distribution of Molecular Speeds",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/02%3A_The_Kinetic_Theory_of_Gases/2.05%3A_Distribution_of_Molecular_Speeds"
   }
  ]
 }

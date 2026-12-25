@@ -1,0 +1,458 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 2,
+ "tag": "Section 2.4",
+ "title": "Heat Capacity and Equipartition of Energy",
+ "minutes": 36,
+ "outcomes": [
+  "Solve problems involving heat transfer to and from ideal monatomic gases whose volumes are held constant.",
+  "Solve similar problems for non-monatomic ideal gases based on the number of degrees of freedom of a molecule.",
+  "Estimate the heat capacities of metals using a model based on degrees of freedom."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 16
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Heat Capacity and Equipartition of Energy",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: the same heat warms a mole of helium more than a mole of nitrogen.\n• Ask: where could the extra heat go in nitrogen? (Into spinning the molecule.)\n• Simply: energy shares out among the ways a molecule can move."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: molar heat capacity, and a counting rule that predicts it.\n• Ask: how can a molecule store energy? (Moving, spinning, vibrating.)\n• Simply: C_V = (d/2)R.",
+   "body": [
+    {
+     "text": "Use $Q = nC_V\\Delta T$ for a gas at constant volume."
+    },
+    {
+     "text": "Predict $C_V$ from the degrees of freedom."
+    },
+    {
+     "text": "Estimate the heat capacity of a solid metal."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Molar heat capacity",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: like specific heat, but per mole. At constant volume the gas does no work, so all the heat raises its internal energy.\n• Ask: why per mole? (Every mole has the same number of molecules.)\n• Simply: Q = nC_VΔT.",
+   "body": [
+    {
+     "eq": "Q = nC_V\\,\\Delta T"
+    },
+    {
+     "text": "$C_V$: molar heat capacity at constant volume, J/(mol·K).",
+     "claim": "c_cv"
+    },
+    {
+     "text": "Constant volume: no work, so $\\Delta E_{\\mathrm{int}} = Q$.",
+     "claim": "c_cv"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "A monatomic gas",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: for single atoms all the energy is translational kinetic energy, (3/2)nRT.\n• Ask: does C_V depend on temperature here? (No.)\n• Simply: C_V = (3/2)R.",
+   "body": [
+    {
+     "eq": "E_{\\mathrm{int}} = \\tfrac{3}{2}nRT \\;\\Rightarrow\\; C_V = \\tfrac{3}{2}R"
+    },
+    {
+     "text": "Measured $C_V/R$: Ar, He, Ne all 1.50.",
+     "claim": "c_table"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Equipartition of energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each independent way to store energy (a degree of freedom) gets the same share, ½k_BT per molecule.\n• Ask: a dumbbell molecule: how many ways? (3 moving + 2 spinning = 5.)\n• Simply: C_V = (d/2)R.",
+   "body": [
+    {
+     "text": "Each degree of freedom holds $\\frac{1}{2}k_BT$ per molecule.",
+     "claim": "c_equip"
+    },
+    {
+     "eq": "C_V = \\tfrac{d}{2}R"
+    },
+    {
+     "text": "$d$ = 3 for atoms, 5 for two-atom molecules, about 6 for larger ones.",
+     "claim": "c_equip"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Checking with real gases",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's table at room temperature: d = 3 and d = 5 fit well.\n• Ask: why is CO₂ above 3? (More ways to spin and bend.)\n• Simply: theory matches.",
+   "body": [
+    {
+     "text": "$C_V/R$: N₂ 2.50, O₂ 2.53, CO 2.50, H₂ 2.47.",
+     "claim": "c_table"
+    },
+    {
+     "text": "CO₂ 3.48, H₂S 3.13, N₂O 3.66.",
+     "claim": "c_table"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Freezing out",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: quantum mechanics: spinning and vibrating need a minimum energy, so at low T they do not take part.\n• Ask: which joins last as T rises? (Vibration.)\n• Simply: steps in C_V.",
+   "body": [
+    {
+     "text": "Hydrogen's $C_V/R$ climbs in steps as $T$ rises.",
+     "claim": "c_freeze"
+    },
+    {
+     "text": "Low $T$: only translation. Then rotation. Then vibration.",
+     "claim": "c_freeze"
+    }
+   ],
+   "diagram": "d_steps"
+  },
+  {
+   "id": "k06",
+   "section": "concepts",
+   "title": "Solids",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: an atom in a solid moves in 3 directions and also has spring energy in 3 directions: d = 6.\n• Ask: copper or lead: different molar heat capacity? (About the same.)\n• Simply: 3R.",
+   "body": [
+    {
+     "text": "Each atom: 3 kinetic + 3 potential degrees of freedom, $d$ = 6.",
+     "claim": "c_dulong"
+    },
+    {
+     "eq": "C = 3R = 24.9\\;\\mathrm{J/(mol}\\cdot\\mathrm{K)}"
+    },
+    {
+     "text": "Law of Dulong and Petit.",
+     "claim": "c_dulong"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: warming xenon",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: xenon is monatomic and the cylinder is rigid.\n• Ask: a few degrees or tens? (Guess.)\n• Simply: Q = n(3/2)RΔT.",
+   "body": [
+    {
+     "text": "125 g of xenon ($M$ = 131.3 g/mol) is in a rigid cylinder at 20.0 °C."
+    },
+    {
+     "text": "It absorbs 180 J of heat. Find its final temperature."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a change of one kelvin is a change of one degree Celsius.\n• Ask: why 3/2? (Monatomic.)\n• Simply: ΔT = 2Q/(3nR).",
+   "body": [
+    {
+     "eq": "n = \\frac{125}{131.3} = 0.952\\;\\mathrm{mol}"
+    },
+    {
+     "eq": "\\Delta T = \\frac{2Q}{3nR} = \\frac{2(180)}{3(0.952)(8.31)} = 15.2\\;\\mathrm{K}"
+    },
+    {
+     "eq": "T = 20.0 + 15.2 = 35.2\\;^\\circ\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: melting gallium with air",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: the air cools to gallium's melting point, and its heat melts part of the gallium.\n• Ask: does the gallium warm up? (No: it is melting.)\n• Simply: heat lost by air = mL_f.",
+   "body": [
+    {
+     "text": "12.0 mol of air at 95.0 °C is sealed with 300 g of gallium at its melting point, 30.0 °C."
+    },
+    {
+     "text": "At equilibrium 202 g of gallium has melted. Air: $C_V = \\frac{5}{2}R$."
+    },
+    {
+     "text": "Find the heat of fusion of gallium."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the air ends at the melting point because some gallium is still solid.\n• Ask: why 5/2? (Air is mostly two-atom molecules.)\n• Simply: n C_V ΔT + mL_f = 0.",
+   "body": [
+    {
+     "eq": "n\\tfrac{5}{2}R\\,(T_m - T_{air}) + mL_f = 0"
+    },
+    {
+     "eq": "(12.0)(\\tfrac{5}{2})(8.31)(-65.0) = -1.62 \\times 10^{4}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "L_f = \\frac{1.62 \\times 10^{4}}{0.202} = 80.2\\;\\mathrm{kJ/kg}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: mixing two gases",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: from the book's in-text exercise.\n• Ask: nearer which temperature? (Neither: equal amounts.)\n• Simply: same n and same C_V.",
+   "body": [
+    {
+     "text": "2 mol of helium at 200 K is mixed with 2 mol of krypton at 400 K in a calorimeter."
+    },
+    {
+     "text": "Find the final temperature."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: both are monatomic, so the same C_V; equal moles, so the heat lost equals the heat gained for equal changes.\n• Ask: what if there were twice as much krypton? (Closer to the krypton.)\n• Simply: the average.",
+   "body": [
+    {
+     "eq": "n\\tfrac{3}{2}R(T - T_1) + n\\tfrac{3}{2}R(T - T_2) = 0"
+    },
+    {
+     "eq": "T = \\frac{T_1 + T_2}{2} = \\frac{200 + 400}{2} = 300\\;\\mathrm{K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the spread of molecular speeds.\n• Ask: what is d for a two-atom molecule? (5.)\n• Simply: C_V = (d/2)R.",
+   "body": [
+    {
+     "text": "$Q = nC_V\\Delta T$; monatomic $C_V = \\frac{3}{2}R$."
+    },
+    {
+     "text": "Equipartition: $C_V = \\frac{d}{2}R$; some motions freeze out at low $T$."
+    },
+    {
+     "text": "Solids: $C \\approx 3R$ (Dulong and Petit)."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples and the exercise are the book's; the step graph is schematic.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_cv",
+   "text": "The molar heat capacity at constant volume is defined by Q = n C_V Delta T; at constant volume no work is done, so Delta E_int = Q.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_table",
+   "text": "The book tabulates C_V/R for monatomic, diatomic and triatomic gases.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_equip",
+   "text": "Equipartition: each degree of freedom contributes (1/2) k_B T per molecule, so C_V = (d/2) R, with d = 3 monatomic, 5 diatomic, about 6 polyatomic.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_freeze",
+   "text": "At low temperatures rotational and vibrational degrees of freedom do not contribute; hydrogen's C_V rises in steps.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_dulong",
+   "text": "A solid element has d = 6 and molar heat capacity 3R (law of Dulong and Petit).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_steps",
+   "kind": "concept:graph",
+   "caption": "Hydrogen's C_V/R against temperature (schematic, not to scale).",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0,
+       3.6,
+       4.4,
+       7.1,
+       7.9,
+       10.5
+      ],
+      [
+       1.5,
+       1.5,
+       2.5,
+       2.5,
+       3.5,
+       3.5
+      ],
+      "red"
+     ]
+    ],
+    "texts": [
+     [
+      1.8,
+      1.5,
+      "translation",
+      "ink"
+     ],
+     [
+      5.75,
+      2.5,
+      "+ rotation",
+      "ink"
+     ],
+     [
+      9.2,
+      3.5,
+      "+ vibration",
+      "ink"
+     ]
+    ],
+    "xlabel": "$T$",
+    "ylabel": "$C_V/R$",
+    "xticks": [],
+    "yticks": [
+     [
+      1.5,
+      "3/2"
+     ],
+     [
+      2.5,
+      "5/2"
+     ],
+     [
+      3.5,
+      "7/2"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 2.4, heat capacity and equipartition of energy",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/02%3A_The_Kinetic_Theory_of_Gases/2.04%3A_Heat_Capacity_and_Equipartition_of_Energy",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
