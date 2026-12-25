@@ -66,6 +66,7 @@ def spec() -> dict:
                "integral = sum of tiny fields."),
               [T("Each small piece $dq$ makes a point-charge field.", "c_int"),
                EQ("\\vec{E} = k\\int \\frac{dq}{r^2}\\hat{r}"),
+               T("$\\hat{r}$: unit arrow from $dq$ toward the point.", "c_int"),
                T("Use symmetry first: matching pieces cancel sideways.", "c_int")]),
         slide("k03", "concepts", "A line segment", 3,
               ("the book's result for a point above the middle of a rod of length L.", "far away, what does it look "
@@ -86,16 +87,17 @@ def spec() -> dict:
         slide("k06", "concepts", "A disk and an infinite plane", 3,
               ("a disk is many rings; a huge disk is a plane.", "does the plane's field depend on distance? (No.)",
                "a plane gives a uniform field."),
-              [EQ("E_{\\mathrm{disk}} = 2\\pi k\\sigma\\left(1 - \\frac{z}{\\sqrt{R^2 + z^2}}\\right)"),
-               T("Let $R \\to \\infty$: an infinite plane.", "c_plane"),
+              [T("Disk of radius $R$; $P$ on its axis at height $z$:", "c_plane"),
+               EQ("E_{\\mathrm{disk}} = 2\\pi k\\sigma\\left(1 - \\frac{z}{\\sqrt{R^2 + z^2}}\\right)"),
+               T("Let $R \\to \\infty$ (infinite plane):", "c_plane"),
                EQ("E = \\frac{\\sigma}{2\\varepsilon_0}"),
-               T("The same at every distance from the plane.", "c_plane")], diagram="d_disk"),
+               T("Same at every distance.", "c_plane")], diagram="d_disk"),
         slide("k07", "concepts", "Two oppositely charged plates", 2,
               ("the two plane fields add between the plates and cancel outside.", "what if both plates were "
                "positive? (Zero between, σ/ε₀ outside.)", "uniform field inside."),
               [T("Plates with $+\\sigma$ and $-\\sigma$:", "c_plates"),
-               EQ("E = \\frac{\\sigma}{\\varepsilon_0}\\;\\text{between}, \\quad E = 0\\;\\text{outside}"),
-               T("Capacitors use this uniform field.")], diagram="d_plates"),
+               EQ("E = \\frac{\\sigma}{\\varepsilon_0}\\;\\text{between}, \\quad E = 0\\;\\text{outside}")],
+              diagram="d_plates"),
 
         slide("e1a", "example", "Example 1: a long charged wire", 1,
               ("our numbers for the book's infinite-line result.", "is the wire long enough to count as infinite? "
@@ -105,7 +107,7 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 2,
               ("convert μC/m to C/m.", "at twice the distance? (Half the field.)", "1/z fall-off."),
               [EQ(f"E = \\frac{{2k\\lambda}}{{z}} = \\frac{{2({ln['k']})({ln['lam']})}}{{{ln['z']}}}"),
-               EQ(f"E = {ln['E']}\\;\\mathrm{{N/C}}", answer=True)]),
+               EQ(f"E = {ln['E']}\\;\\mathrm{{N/C}}\\;\\text{{(away from the wire)}}", answer=True)]),
         slide("e2a", "example", "Example 2: a charged ring", 1,
               ("our numbers for the book's ring result.", "where on the axis is E zero? (At the centre.)",
                "kQz/(z²+R²)^(3/2)."),
@@ -134,14 +136,14 @@ def spec() -> dict:
               ("half of the two-plate value.", "on the other side, which way? (Away from the sheet too.)",
                "uniform field."),
               [EQ(f"E = \\frac{{\\sigma}}{{2\\varepsilon_0}} = \\frac{{{pn['s']}}}{{2({pn['eps']})}}"),
-               EQ(f"E = {pn['E']}\\;\\mathrm{{N/C}}", answer=True)]),
+               EQ(f"E = {pn['E']}\\;\\mathrm{{N/C}}\\;\\text{{(away from the sheet)}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: drawing fields with lines.", "which shape gives a uniform field? (A plane.)", "chop, add, use "
                "symmetry."),
               [T("Spread-out charge: chop into $dq$ pieces and integrate."),
                T("Infinite line: $E = 2k\\lambda/z$. Ring: $E = kQz/(z^2 + R^2)^{3/2}$."),
-               T("Plane: $E = \\sigma/2\\varepsilon_0$. Two plates: $E = \\sigma/\\varepsilon_0$ between.")],
+               T("Plane: $E = \\sigma/(2\\varepsilon_0)$. Two plates: $E = \\sigma/\\varepsilon_0$ between.")],
               layout="summary"),
         slide("z02", "close", "References", 1,
               ("text is our own, from the LibreTexts copy (CC BY 4.0); the field formulas are the book's; the numbers "

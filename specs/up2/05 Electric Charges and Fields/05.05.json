@@ -82,11 +82,11 @@
      "eq": "\\vec{F} = Q\\vec{E}"
     },
     {
-     "text": "$\\vec{E}$ is force per unit charge, in N/C.",
+     "text": "$Q$: the charge placed in the field.",
      "claim": "c_field"
     },
     {
-     "text": "On a negative $Q$ the force points opposite to $\\vec{E}$.",
+     "text": "$\\vec{E}$ is force per unit charge (N/C). On a − charge, $\\vec{F}$ is opposite to $\\vec{E}$.",
      "claim": "c_field"
     }
    ]
@@ -127,6 +127,10 @@
     },
     {
      "eq": "\\vec{E} = \\sum_i k\\frac{q_i}{r_i^2}\\hat{r}_i"
+    },
+    {
+     "text": "$\\hat{r}_i$: unit arrow from charge $i$ toward the point. Keep the sign of $q_i$.",
+     "claim": "c_sum"
     }
    ]
   },
@@ -157,21 +161,22 @@
    "section": "concepts",
    "title": "A + and − pair",
    "minutes": 3,
-   "layout": "content",
+   "layout": "content_diagram",
    "notes": "• Discuss: now the upward parts cancel and the sideways parts add, pointing from + toward −.\n• Ask: does it fall off faster than one charge? (Yes.)\n• Simply: a pair's field dies away quickly.",
    "body": [
     {
-     "text": "Make the right charge $-q$: the field at $P$ is parallel to $d$.",
+     "text": "Make the right charge $-q$: at $P$ the field points from $+q$ toward $-q$.",
      "claim": "c_two"
     },
     {
      "eq": "E = k\\frac{qd}{[z^2 + (d/2)^2]^{3/2}}"
     },
     {
-     "text": "Far away: $E \\approx kqd/z^3$, weaker than one charge.",
+     "text": "Far away: $E \\approx kqd/z^3$; it falls off faster, as $1/z^3$.",
      "claim": "c_two"
     }
-   ]
+   ],
+   "diagram": "d_pm"
   },
   {
    "id": "e1a",
@@ -273,7 +278,7 @@
      "eq": "E_1 = E_2 = (8.99 \\times 10^{9})\\frac{4.00 \\times 10^{-9}}{(0.100)^2} = 3.596 \\times 10^{3}\\;\\mathrm{N/C}"
     },
     {
-     "eq": "E = 2E_1 = 7.19 \\times 10^{3}\\;\\mathrm{N/C}\\;\\text{(toward }-q)",
+     "eq": "E = 2E_1 = 7.19 \\times 10^{3}\\;\\mathrm{N/C}\\;\\text{(toward the − charge)}",
      "answer": true
     }
    ]
@@ -425,6 +430,101 @@
      5.0,
      -1.7,
      1.7
+    ]
+   }
+  },
+  {
+   "id": "d_pm",
+   "kind": "concept:e_charges",
+   "caption": "A + and − pair: the up-down parts cancel at P; the field points from + toward −.",
+   "params": {
+    "items": [
+     [
+      -1.2,
+      0,
+      "+",
+      "$+q$",
+      "below"
+     ],
+     [
+      1.2,
+      0,
+      "-",
+      "$-q$",
+      "below"
+     ],
+     [
+      0,
+      2.0,
+      "",
+      "$P$",
+      "left"
+     ]
+    ],
+    "arrows": [
+     [
+      0,
+      2.0,
+      0.55,
+      2.92,
+      "blue"
+     ],
+     [
+      0,
+      2.0,
+      0.55,
+      1.08,
+      "blue"
+     ],
+     [
+      0,
+      2.0,
+      1.1,
+      2.0,
+      "red",
+      "$\\vec{E}$",
+      "right"
+     ]
+    ],
+    "dashed": [
+     [
+      -1.2,
+      0,
+      0,
+      2.0
+     ],
+     [
+      1.2,
+      0,
+      0,
+      2.0
+     ],
+     [
+      0,
+      0,
+      0,
+      2.0
+     ]
+    ],
+    "texts": [
+     [
+      -0.25,
+      1.0,
+      "$z$",
+      "grey"
+     ],
+     [
+      0,
+      -0.7,
+      "$d$",
+      "grey"
+     ]
+    ],
+    "bounds": [
+     -2.2,
+     2.2,
+     -1.0,
+     3.7
     ]
    }
   },

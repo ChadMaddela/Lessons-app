@@ -56,19 +56,20 @@ def spec() -> dict:
                "the torque zero? (When p lines up with E.)", "no push, only a twist."),
               [T("The forces on $+q$ and $-q$ cancel: no net force.", "c_torque"),
                T("They twist the dipole toward the field:", "c_torque"),
-               EQ("\\vec{\\tau} = \\vec{p} \\times \\vec{E}, \\quad \\tau = pE\\sin\\theta")],
+               EQ("\\vec{\\tau} = \\vec{p} \\times \\vec{E}, \\quad \\tau = pE\\sin\\theta"),
+               T("$\\theta$: angle between $\\vec{p}$ and $\\vec{E}$.", "c_torque")],
               diagram="d_dipole"),
         slide("k03", "concepts", "Induced dipoles", 2,
               ("a field pulls the nucleus one way and the electron cloud the other.", "does the induced dipole line "
                "up with E? (Yes.)", "a field can make a dipole."),
               [T("Permanent dipole: the molecule is lopsided anyway (water).", "c_induced"),
                T("Induced dipole: a field stretches a neutral atom into a dipole.", "c_induced"),
-               T("Both kinds end up lined up with the field.", "c_induced")]),
+               T("Both kinds tend to line up with the field.", "c_induced")]),
         slide("k04", "concepts", "The field of a dipole", 2,
               ("from the electric field section: on the middle line, far away.", "faster or slower fall-off than a point charge? "
                "(Faster.)", "falls off as 1/z³."),
-              [T("Far away on its middle line (at right angles to $\\vec{d}$):", "c_far"),
-               EQ("E \\approx k\\frac{p}{z^3}"),
+              [T("At distance $z$ on its middle line (at right angles to $\\vec{d}$), with $z \\gg d$:", "c_far"),
+               EQ("E \\approx k\\frac{p}{z^3}\\;\\text{(opposite to }\\vec{p}\\text{)}"),
                T("Near a dipole in a field: total field = outside field + dipole's field.", "c_far")]),
 
         slide("e1a", "example", "Example 1: torque on a dipole", 1,
@@ -88,7 +89,7 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: solution", 2,
               ("cube the distance.", "at twice the distance? (An eighth.)", "fast fall-off."),
               [EQ(f"E = k\\frac{{p}}{{z^3}} = \\frac{{({fr['k']})({fr['p']})}}{{({fr['z']})^3}}"),
-               EQ(f"E = {fr['E']}\\;\\mathrm{{N/C}}", answer=True)]),
+               EQ(f"E = {fr['E']}\\;\\mathrm{{N/C}}\\;\\text{{(opposite to }}\\vec{{p}}\\text{{)}}", answer=True)]),
 
         slide("y01", "example", "Your turn: biggest and smallest torque", 2,
               ("our own exercise, same dipole and field.", "at what angle is the torque largest? (Ninety "
@@ -98,9 +99,10 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("the dipole settles where the torque is zero, lined up with E.", "is there a second zero? (Yes, "
                "pointing exactly against E, but it is unstable.)", "τ = pE at most."),
-              [EQ(f"\\tau_{{\\max}} = pE = ({tq['p']})({tq['E']}) = {tq['max']}\\;\\mathrm{{N}}\\cdot\\mathrm{{m}}",
+              [T("Largest torque at $\\theta = 90^\\circ$ ($\\sin\\theta = 1$):"),
+               EQ(f"\\tau_{{\\mathrm{{max}}}} = pE = ({tq['p']})({tq['E']}) = {tq['max']}\\;\\mathrm{{N}}\\cdot\\mathrm{{m}}",
                   answer=True),
-               T("Zero torque when $\\vec{p}$ lines up with $\\vec{E}$ ($\\theta = 0$).")]),
+               T("Zero torque at $\\theta = 0$ (stable) and $\\theta = 180^\\circ$ (unstable).")]),
 
         slide("z01", "close", "Summary", 2,
               ("end of chapter 5.", "what does a field do to a dipole? (Turns it.)", "p = qd, τ = pE sin θ."),

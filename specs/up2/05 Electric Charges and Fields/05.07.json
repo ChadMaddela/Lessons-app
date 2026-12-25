@@ -125,6 +125,10 @@
      "claim": "c_rules"
     },
     {
+     "text": "The outer lines loop back from far outside the picture.",
+     "claim": "c_rules"
+    },
+    {
      "text": "The field is strongest between and near the charges.",
      "claim": "c_lines"
     }
@@ -159,7 +163,7 @@
    "notes": "• Discuss: the bigger charge has more lines.\n• Ask: where do the extra lines go? (To infinity.)\n• Simply: lines in proportion to charge.",
    "body": [
     {
-     "text": "$+3q$ has 3 times as many lines as $-q$.",
+     "text": "$+3q$ has 3 times as many lines as the $-q$ charge.",
      "claim": "c_rules"
     },
     {

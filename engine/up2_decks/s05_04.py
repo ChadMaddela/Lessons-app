@@ -37,7 +37,7 @@ def two_sources() -> dict:
     f = math.hypot(f23, f21)
     ang = math.degrees(math.atan2(f21, f23))
     return {"n1": g(t["q1_e"]), "n2": g(abs(t["q2_e"])), "n3": g(abs(t["q3_e"])), "d": sci(dd, 2),
-            "k": sci(k, 3), "q1": sci(q1, 4), "q2": sci(q2, 4), "q3": sci(q3, 3), "r23": sci(2 * dd, 3),
+            "k": sci(k, 3), "q1": sci(q1, 4), "q2": sci(q2, 4), "q3": sci(q3, 4), "r23": sci(2 * dd, 3),
             "r21": sci(dd, 3), "f23": sci(f23, 3), "f21": sci(f21, 3), "f23f": sci(f23, 4), "f21f": sci(f21, 4),
             "F": sci(f, 3), "ang": sf(ang, 3), "bF": sci(t["book_F"], 3), "bang": g(t["book_angle"])}
 
@@ -66,18 +66,19 @@ def protons() -> dict:
 def spec() -> dict:
     co, h, ts, pr, pp = consts(), hydrogen(), two_sources(), pair(), protons()
     law = {"items": [[0, 0, "+", "$q_1$", "below"], [3, 0, "+", "$q_2$", "below"]],
-           "arrows": [[-0.4, 0, -1.4, 0, "red", "$\\vec{F}_{21}$", "above"],
-                      [3.4, 0, 4.4, 0, "red", "$\\vec{F}_{12}$", "above"]],
+           "arrows": [[-0.4, 0, -1.4, 0, "red", "$\\vec{F}_{12}$", "above"],
+                      [3.4, 0, 4.4, 0, "red", "$\\vec{F}_{21}$", "above"]],
            "dashed": [[0, -0.9, 3, -0.9]], "texts": [[1.5, -0.6, "$r$", "grey"]], "bounds": [-1.8, 4.8, -1.8, 1.4]}
     up = 1.4
     lf = up * two_sources_ratio()
-    geo = {"items": [[0, 0, "-", "$q_3$", "below"], [2.4, 0, "-", "$q_2$", "below"], [2.4, 2.3, "+", "$q_1$", "left"]],
+    geo = {"items": [[0, 0, "-"], [2.4, 0, "-", "$q_2$", "below"], [2.4, 2.3, "+", "$q_1$", "right"]],
            "arrows": [[2.4, 0, 2.4 + lf, 0, "red", "$\\vec{F}_{23}$", "below"],
                       [2.4, 0, 2.4, up, "red", "", "right"],
                       [2.4, 0, 2.4 + lf, up, "blue", "$\\vec{F}$", "right"]],
-           "dashed": [[2.4 + lf, 0, 2.4 + lf, up], [2.4, up, 2.4 + lf, up]],
-           "texts": [[2.0, 0.8, "$\\vec{F}_{21}$", "red"], [1.2, -0.35, "$2d$", "grey"], [2.15, 1.85, "$d$", "grey"]],
-           "axes": True, "bounds": [-0.6, 4.0, -0.9, 2.8]}
+           "dashed": [[2.4 + lf, 0, 2.4 + lf, up], [2.4, up, 2.4 + lf, up], [1.75, 0, 1.75, 2.3]],
+           "texts": [[2.0, 0.8, "$\\vec{F}_{21}$", "red"], [1.2, -0.35, "$2d$", "grey"], [1.55, 1.15, "$d$", "grey"],
+                     [3.55, 2.75, "not to scale", "grey"], [-0.45, -0.4, "$q_3$", "ink"]],
+           "axes": True, "bounds": [-0.9, 4.0, -0.9, 2.9]}
     slides = [
         slide("s01", "intro", TITLE, 2, ("two charged balloons push apart harder the closer they are.", "if the "
               "distance doubles, what happens to the force? (It drops to a quarter.)", "closer = much stronger."),
@@ -101,7 +102,8 @@ def spec() -> dict:
                "Newton's third law.)", "like push apart, unlike pull together."),
               [T("The force acts along the line joining the charges.", "c_dir"),
                T("Like charges repel; unlike charges attract.", "c_dir"),
-               T("Each charge pushes (or pulls) the other equally hard.", "c_dir")]),
+               T("Each charge pushes (or pulls) the other equally hard.", "c_dir"),
+               T("$\\vec{F}_{12}$: force on $q_1$ due to $q_2$.")]),
         slide("k03", "concepts", "Several charges: superposition", 3,
               ("each pair acts as if the others were not there.", "can we just add the sizes? (No: add as "
                "vectors.)", "one force per charge, then add arrows."),
@@ -124,24 +126,28 @@ def spec() -> dict:
         slide("e2a", "example", "Example 2: two source charges", 2,
               ("the book's example; we place q₁ directly above q₂, as its distances show.", "which charges repel "
                "q₂? (q₃: both negative.)", "one force from each charge."),
-              [T(f"$q_1 = +{ts['n1']}e$, $q_2 = -{ts['n2']}e$, $q_3 = -{ts['n3']}e$; $d = {ts['d']}$ m."),
+              [T(f"$q_1 = +{ts['n1']}e$, $q_2 = -{ts['n2']}e$, $q_3 = -{ts['n3']}e$."),
+               T(f"$d = {ts['d']}$ m."),
                T("$q_3$ is $2d$ left of $q_2$; $q_1$ is $d$ above $q_2$."),
                T("Find the net force on $q_2$.")], diagram="d_geo"),
         slide("e2b", "example", "Example 2: each force", 3,
               ("use sizes only; decide each direction from the signs.", "why does F₂₃ point right? (Like charges "
                "repel.)", "q₃ pushes right, q₁ pulls up."),
-              [EQ(f"F_{{23}} = k\\frac{{q_2 q_3}}{{(2d)^2}} = \\frac{{({ts['k']})({ts['q2']})({ts['q3']})}}"
+              [EQ(f"F_{{23}} = k\\frac{{|q_2 q_3|}}{{(2d)^2}} = \\frac{{({ts['k']})({ts['q2']})({ts['q3']})}}"
                   f"{{({ts['r23']})^2}}"),
                EQ(f"F_{{23}} = {ts['f23f']}\\;\\mathrm{{N}}\\;(+x)"),
+               EQ("F_{21} = k\\frac{|q_2 q_1|}{d^2}"),
                EQ(f"F_{{21}} = \\frac{{({ts['k']})({ts['q2']})({ts['q1']})}}{{({ts['r21']})^2}} = {ts['f21f']}"
                   "\\;\\mathrm{N}\\;(+y)")]),
         slide("e2c", "example", "Example 2: net force", 3,
               (f"the book prints {ts['bang']} degrees above the −x-axis; repulsion from q₃ makes it +x.", "is the "
                "net force bigger than each part? (Yes.)", "Pythagoras and inverse tangent."),
               [EQ(f"F = \\sqrt{{F_{{23}}^2 + F_{{21}}^2}} = {ts['F']}\\;\\mathrm{{N}}", answer=True),
-               EQ(f"\\theta = \\tan^{{-1}}\\frac{{F_{{21}}}}{{F_{{23}}}} = {ts['ang']}^\\circ\\;\\text{{above }}+x",
+               EQ(f"\\theta = \\tan^{{-1}}\\frac{{F_{{21}}}}{{F_{{23}}}} = {ts['ang']}^\\circ",
                   answer=True),
-               T(f"The book prints {ts['bang']}° above the −x-axis; $q_3$ repels $q_2$, so $F_x$ is +.")],
+               T("It points up and to the right."),
+               T(f"The book prints {ts['bang']}° above $-x$."),
+               T("But $q_3$ repels $q_2$, so $F_x$ is +.")],
               diagram="d_geo"),
         slide("e3a", "example", "Example 3: two point charges", 1,
               ("our own example.", "attract or repel? (Attract: opposite signs.)", "use sizes in Coulomb's law."),

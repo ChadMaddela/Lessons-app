@@ -112,6 +112,9 @@
     {
      "text": "Each charge pushes (or pulls) the other equally hard.",
      "claim": "c_dir"
+    },
+    {
+     "text": "$\\vec{F}_{12}$: force on $q_1$ due to $q_2$."
     }
    ]
   },
@@ -185,7 +188,10 @@
    "notes": "• Discuss: the book's example; we place q₁ directly above q₂, as its distances show.\n• Ask: which charges repel q₂? (q₃: both negative.)\n• Simply: one force from each charge.",
    "body": [
     {
-     "text": "$q_1 = +2e$, $q_2 = -3e$, $q_3 = -5e$; $d = 2.0 \\times 10^{-7}$ m."
+     "text": "$q_1 = +2e$, $q_2 = -3e$, $q_3 = -5e$."
+    },
+    {
+     "text": "$d = 2.0 \\times 10^{-7}$ m."
     },
     {
      "text": "$q_3$ is $2d$ left of $q_2$; $q_1$ is $d$ above $q_2$."
@@ -205,10 +211,13 @@
    "notes": "• Discuss: use sizes only; decide each direction from the signs.\n• Ask: why does F₂₃ point right? (Like charges repel.)\n• Simply: q₃ pushes right, q₁ pulls up.",
    "body": [
     {
-     "eq": "F_{23} = k\\frac{q_2 q_3}{(2d)^2} = \\frac{(8.99 \\times 10^{9})(4.806 \\times 10^{-19})(8.01 \\times 10^{-19})}{(4.00 \\times 10^{-7})^2}"
+     "eq": "F_{23} = k\\frac{|q_2 q_3|}{(2d)^2} = \\frac{(8.99 \\times 10^{9})(4.806 \\times 10^{-19})(8.010 \\times 10^{-19})}{(4.00 \\times 10^{-7})^2}"
     },
     {
      "eq": "F_{23} = 2.163 \\times 10^{-14}\\;\\mathrm{N}\\;(+x)"
+    },
+    {
+     "eq": "F_{21} = k\\frac{|q_2 q_1|}{d^2}"
     },
     {
      "eq": "F_{21} = \\frac{(8.99 \\times 10^{9})(4.806 \\times 10^{-19})(3.204 \\times 10^{-19})}{(2.00 \\times 10^{-7})^2} = 3.461 \\times 10^{-14}\\;\\mathrm{N}\\;(+y)"
@@ -228,11 +237,17 @@
      "answer": true
     },
     {
-     "eq": "\\theta = \\tan^{-1}\\frac{F_{21}}{F_{23}} = 58.0^\\circ\\;\\text{above }+x",
+     "eq": "\\theta = \\tan^{-1}\\frac{F_{21}}{F_{23}} = 58.0^\\circ",
      "answer": true
     },
     {
-     "text": "The book prints 58° above the −x-axis; $q_3$ repels $q_2$, so $F_x$ is +."
+     "text": "It points up and to the right."
+    },
+    {
+     "text": "The book prints 58° above $-x$."
+    },
+    {
+     "text": "But $q_3$ repels $q_2$, so $F_x$ is +."
     }
    ],
    "diagram": "d_geo"
@@ -386,7 +401,7 @@
       -1.4,
       0,
       "red",
-      "$\\vec{F}_{21}$",
+      "$\\vec{F}_{12}$",
       "above"
      ],
      [
@@ -395,7 +410,7 @@
       4.4,
       0,
       "red",
-      "$\\vec{F}_{12}$",
+      "$\\vec{F}_{21}$",
       "above"
      ]
     ],
@@ -432,9 +447,7 @@
      [
       0,
       0,
-      "-",
-      "$q_3$",
-      "below"
+      "-"
      ],
      [
       2.4,
@@ -448,7 +461,7 @@
       2.3,
       "+",
       "$q_1$",
-      "left"
+      "right"
      ]
     ],
     "arrows": [
@@ -492,6 +505,12 @@
       1.4,
       3.275,
       1.4
+     ],
+     [
+      1.75,
+      0,
+      1.75,
+      2.3
      ]
     ],
     "texts": [
@@ -508,18 +527,30 @@
       "grey"
      ],
      [
-      2.15,
-      1.85,
+      1.55,
+      1.15,
       "$d$",
       "grey"
+     ],
+     [
+      3.55,
+      2.75,
+      "not to scale",
+      "grey"
+     ],
+     [
+      -0.45,
+      -0.4,
+      "$q_3$",
+      "ink"
      ]
     ],
     "axes": true,
     "bounds": [
-     -0.6,
+     -0.9,
      4.0,
      -0.9,
-     2.8
+     2.9
     ]
    }
   }

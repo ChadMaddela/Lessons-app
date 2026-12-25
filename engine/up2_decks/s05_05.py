@@ -51,6 +51,11 @@ def spec() -> dict:
                       [0, 2.0, 0, 3.4, "red", "$\\vec{E}$", "right"]],
            "dashed": [[-1.2, 0, 0, 2.0], [1.2, 0, 0, 2.0], [0, 0, 0, 2.0]],
            "texts": [[0.25, 1.0, "$z$", "grey"], [0, -0.7, "$d$", "grey"]], "bounds": [-2.2, 2.2, -1.0, 3.7]}
+    pm = {"items": [[-1.2, 0, "+", "$+q$", "below"], [1.2, 0, "-", "$-q$", "below"], [0, 2.0, "", "$P$", "left"]],
+          "arrows": [[0, 2.0, 0.55, 2.92, "blue"], [0, 2.0, 0.55, 1.08, "blue"],
+                     [0, 2.0, 1.1, 2.0, "red", "$\\vec{E}$", "right"]],
+          "dashed": [[-1.2, 0, 0, 2.0], [1.2, 0, 0, 2.0], [0, 0, 0, 2.0]],
+          "texts": [[-0.25, 1.0, "$z$", "grey"], [0, -0.7, "$d$", "grey"]], "bounds": [-2.2, 2.2, -1.0, 3.7]}
     slides = [
         slide("s01", "intro", TITLE, 2, ("a charge changes the space around it; another charge put there feels a "
               "push or pull.", "does the field need a second charge to exist? (No.)", "field = force per unit "
@@ -67,8 +72,9 @@ def spec() -> dict:
                "pointing right: which way is the force? (Left.)", "F = QE."),
               [T("Source charges set up a field $\\vec{E}$ in the space around them.", "c_field"),
                EQ("\\vec{F} = Q\\vec{E}"),
-               T("$\\vec{E}$ is force per unit charge, in N/C.", "c_field"),
-               T("On a negative $Q$ the force points opposite to $\\vec{E}$.", "c_field")]),
+               T("$Q$: the charge placed in the field.", "c_field"),
+               T("$\\vec{E}$ is force per unit charge (N/C). On a − charge, $\\vec{F}$ is opposite to $\\vec{E}$.",
+                 "c_field")]),
         slide("k02", "concepts", "Field of a point charge", 3,
               ("same form as Coulomb's law with one charge removed.", "which way does E point near an electron? "
                "(Toward it.)", "away from +, toward −."),
@@ -79,7 +85,8 @@ def spec() -> dict:
               ("each charge makes its own field; they add as vectors.", "can two fields cancel? (Yes.)",
                "superposition again."),
               [T("Find the field of each charge alone, then add them as vectors.", "c_sum"),
-               EQ("\\vec{E} = \\sum_i k\\frac{q_i}{r_i^2}\\hat{r}_i")]),
+               EQ("\\vec{E} = \\sum_i k\\frac{q_i}{r_i^2}\\hat{r}_i"),
+               T("$\\hat{r}_i$: unit arrow from charge $i$ toward the point. Keep the sign of $q_i$.", "c_sum")]),
         slide("k04", "concepts", "Two equal charges", 3,
               ("the book's result. Sideways parts cancel by symmetry; upward parts add.", "far away, what does it "
                "look like? (One charge 2q.)", "symmetry kills the sideways parts."),
@@ -89,9 +96,9 @@ def spec() -> dict:
         slide("k05", "concepts", "A + and − pair", 3,
               ("now the upward parts cancel and the sideways parts add, pointing from + toward −.", "does it fall "
                "off faster than one charge? (Yes.)", "a pair's field dies away quickly."),
-              [T("Make the right charge $-q$: the field at $P$ is parallel to $d$.", "c_two"),
+              [T("Make the right charge $-q$: at $P$ the field points from $+q$ toward $-q$.", "c_two"),
                EQ("E = k\\frac{qd}{[z^2 + (d/2)^2]^{3/2}}"),
-               T("Far away: $E \\approx kqd/z^3$, weaker than one charge.", "c_two")]),
+               T("Far away: $E \\approx kqd/z^3$; it falls off faster, as $1/z^3$.", "c_two")], diagram="d_pm"),
 
         slide("e1a", "example", "Example 1: the helium nucleus", 1,
               ("the book's example: a helium ion with one electron.", "what is the charge of the nucleus? (2e.)",
@@ -124,7 +131,7 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("each charge is half the distance away.", "what if both were positive? (Zero.)", "double one field."),
               [EQ(f"E_1 = E_2 = ({md['k']})\\frac{{{md['q']}}}{{({md['half']})^2}} = {md['one']}\\;\\mathrm{{N/C}}"),
-               EQ(f"E = 2E_1 = {md['E']}\\;\\mathrm{{N/C}}\\;\\text{{(toward }}-q)", answer=True)]),
+               EQ(f"E = 2E_1 = {md['E']}\\;\\mathrm{{N/C}}\\;\\text{{(toward the − charge)}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: fields of spread-out charge.", "units of E? (N/C.)", "F = QE; add fields as vectors."),
@@ -152,5 +159,7 @@ def spec() -> dict:
                                   "qd / (4 pi eps0 z^3) far away.")],
                   [drawing("d_single", "e_charges", "The field points away from a + charge and toward a − charge.",
                            **single),
+                   drawing("d_pm", "e_charges", "A + and − pair: the up-down parts cancel at P; the field "
+                           "points from + toward −.", **pm),
                    drawing("d_two", "e_charges", "Two equal charges: the sideways parts of their fields cancel at P.",
                            **two)])

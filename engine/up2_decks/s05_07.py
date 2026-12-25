@@ -56,6 +56,7 @@ def spec() -> dict:
               ("every line from the + charge ends on the − charge.", "which way do the arrows point? (From + to "
                "−.)", "lines curve from + to −."),
               [T("Equal and opposite charges: every line leaving + ends on −.", "c_rules"),
+               T("The outer lines loop back from far outside the picture.", "c_rules"),
                T("The field is strongest between and near the charges.", "c_lines")], diagram="d_dipole"),
         slide("k04", "concepts", "Two equal + charges", 2,
               ("the lines push away from each other; none join the two charges.", "what is E at the midpoint? "
@@ -65,7 +66,7 @@ def spec() -> dict:
         slide("k05", "concepts", "Unequal charges", 2,
               ("the bigger charge has more lines.", "where do the extra lines go? (To infinity.)",
                "lines in proportion to charge."),
-              [T(f"$+{big}q$ has {big} times as many lines as $-q$.", "c_rules"),
+              [T(f"$+{big}q$ has {big} times as many lines as the $-q$ charge.", "c_rules"),
                T("Lines that cannot end on $-q$ go to infinity.", "c_rules")], diagram="d_big"),
 
         slide("e1a", "example", "Example 1: counting lines", 1,

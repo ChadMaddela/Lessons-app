@@ -1,5 +1,5 @@
 {
- "source": "University Physics Vol. 2, chapter 5 (LibreTexts copy, CC BY 4.0): values from sections 5.4 and 5.5 and their worked examples. Known misprints and slips: 5.4 example 2 prints k as 9.99 x 10^9 in one line (it uses 8.99 x 10^9), places q1 at (0, d) in the caption while the solution uses r21 = d (q1 directly above q2), and gives F_x = -F_23 although q2 and q3 are both negative and repel (F_x is +x); the book's answer 58 degrees above the -x-axis becomes 58 degrees above the +x-axis. 5.5 example 1A uses e = 1.6 x 10^-19 C. 5.6 says rho is in coulombs per square meter (C/m^3). Values under 'own' are our assumed examples.",
+ "source": "University Physics Vol. 2, chapter 5 (LibreTexts copy, CC BY 4.0): values from sections 5.4 and 5.5 and their worked examples. Known misprints and slips: 5.4 example 2 prints k as 9.99 x 10^9 in one line (it uses 8.99 x 10^9), places q1 at (0, d) in the caption while the solution uses r21 = d (q1 directly above q2), and gives F_x = -F_23 although q2 and q3 are both negative and repel (F_x is +x); the book's answer 58 degrees above the -x-axis becomes 58 degrees above the +x-axis. 5.5 example 1A uses e = 1.6 x 10^-19 C. 5.6 calls the units of rho coulombs per square meter; they are C/m^3. Values under 'own' are our assumed examples.",
  "const": {
   "k": 8990000000.0,
   "eps0": 8.85e-12,

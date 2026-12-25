@@ -26,7 +26,7 @@ def spec() -> dict:
               layout="title"),
         slide("s02", "intro", "What you will be able to do", 1,
               ("metal wires carry charge; the rubber around them does not.", "why is a plug's cord covered in "
-               "plastic? (To keep charge in.)", "conductors let charge move; insulators do not."),
+               "plastic? (To keep the current in the wire, away from your hand.)", "conductors let charge move; insulators do not."),
               [T("Explain what conductors and insulators are."),
                T("Compare conductors and insulators."),
                T("Describe charging by induction.")]),
@@ -90,13 +90,13 @@ def spec() -> dict:
                "now? (Down, to the ground.)", "the rod pushes electrons away."),
               [T("A − rod is held near a grounded metal sphere."),
                T("The ground is broken, then the rod is removed."),
-               T("What charge is left on the sphere?")], diagram="d_neg"),
+               T("What charge is left on the sphere?")], diagram="d_neg_setup"),
         slide("y02", "example", "Your turn: answer", 2,
               ("opposite to the rod again.", "what if the ground is never broken? (No charge left.)",
                "electrons leave: positive."),
               [T("The − rod pushes electrons down into the ground."),
                T("Breaking the ground traps the shortage."),
-               T("The sphere is left positive (+).")]),
+               T("The sphere is left positive (+).")], diagram="d_neg"),
 
         slide("z01", "close", "Summary", 2,
               ("next: how big the force between charges is.", "conductor or insulator: copper? (Conductor.)",
@@ -131,5 +131,7 @@ def spec() -> dict:
                            stage="ground"),
                    drawing("d_after", "e_induction", "Ground broken, rod removed: the sphere is left negative.",
                            stage="after"),
+                   drawing("d_neg_setup", "e_induction", "A − rod near a grounded sphere.", stage="grounded",
+                           rod="-"),
                    drawing("d_neg", "e_induction", "A − rod near a grounded sphere.", stage="ground", rod="-",
                            flow="electrons", flow2="to ground")])

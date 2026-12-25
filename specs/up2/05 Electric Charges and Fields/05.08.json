@@ -106,6 +106,10 @@
     },
     {
      "eq": "\\vec{\\tau} = \\vec{p} \\times \\vec{E}, \\quad \\tau = pE\\sin\\theta"
+    },
+    {
+     "text": "$\\theta$: angle between $\\vec{p}$ and $\\vec{E}$.",
+     "claim": "c_torque"
     }
    ],
    "diagram": "d_dipole"
@@ -127,7 +131,7 @@
      "claim": "c_induced"
     },
     {
-     "text": "Both kinds end up lined up with the field.",
+     "text": "Both kinds tend to line up with the field.",
      "claim": "c_induced"
     }
    ]
@@ -141,11 +145,11 @@
    "notes": "• Discuss: from the electric field section: on the middle line, far away.\n• Ask: faster or slower fall-off than a point charge? (Faster.)\n• Simply: falls off as 1/z³.",
    "body": [
     {
-     "text": "Far away on its middle line (at right angles to $\\vec{d}$):",
+     "text": "At distance $z$ on its middle line (at right angles to $\\vec{d}$), with $z \\gg d$:",
      "claim": "c_far"
     },
     {
-     "eq": "E \\approx k\\frac{p}{z^3}"
+     "eq": "E \\approx k\\frac{p}{z^3}\\;\\text{(opposite to }\\vec{p}\\text{)}"
     },
     {
      "text": "Near a dipole in a field: total field = outside field + dipole's field.",
@@ -218,7 +222,7 @@
      "eq": "E = k\\frac{p}{z^3} = \\frac{(8.99 \\times 10^{9})(8.00 \\times 10^{-12})}{(0.100)^3}"
     },
     {
-     "eq": "E = 71.9\\;\\mathrm{N/C}",
+     "eq": "E = 71.9\\;\\mathrm{N/C}\\;\\text{(opposite to }\\vec{p}\\text{)}",
      "answer": true
     }
    ]
@@ -248,11 +252,14 @@
    "notes": "• Discuss: the dipole settles where the torque is zero, lined up with E.\n• Ask: is there a second zero? (Yes, pointing exactly against E, but it is unstable.)\n• Simply: τ = pE at most.",
    "body": [
     {
-     "eq": "\\tau_{\\max} = pE = (8.00 \\times 10^{-12})(5.00 \\times 10^{4}) = 4.00 \\times 10^{-7}\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "text": "Largest torque at $\\theta = 90^\\circ$ ($\\sin\\theta = 1$):"
+    },
+    {
+     "eq": "\\tau_{\\mathrm{max}} = pE = (8.00 \\times 10^{-12})(5.00 \\times 10^{4}) = 4.00 \\times 10^{-7}\\;\\mathrm{N}\\cdot\\mathrm{m}",
      "answer": true
     },
     {
-     "text": "Zero torque when $\\vec{p}$ lines up with $\\vec{E}$ ($\\theta = 0$)."
+     "text": "Zero torque at $\\theta = 0$ (stable) and $\\theta = 180^\\circ$ (unstable)."
     }
    ]
   },

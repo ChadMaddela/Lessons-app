@@ -102,6 +102,10 @@
      "eq": "\\vec{E} = k\\int \\frac{dq}{r^2}\\hat{r}"
     },
     {
+     "text": "$\\hat{r}$: unit arrow from $dq$ toward the point.",
+     "claim": "c_int"
+    },
+    {
      "text": "Use symmetry first: matching pieces cancel sideways.",
      "claim": "c_int"
     }
@@ -177,17 +181,21 @@
    "notes": "• Discuss: a disk is many rings; a huge disk is a plane.\n• Ask: does the plane's field depend on distance? (No.)\n• Simply: a plane gives a uniform field.",
    "body": [
     {
+     "text": "Disk of radius $R$; $P$ on its axis at height $z$:",
+     "claim": "c_plane"
+    },
+    {
      "eq": "E_{\\mathrm{disk}} = 2\\pi k\\sigma\\left(1 - \\frac{z}{\\sqrt{R^2 + z^2}}\\right)"
     },
     {
-     "text": "Let $R \\to \\infty$: an infinite plane.",
+     "text": "Let $R \\to \\infty$ (infinite plane):",
      "claim": "c_plane"
     },
     {
      "eq": "E = \\frac{\\sigma}{2\\varepsilon_0}"
     },
     {
-     "text": "The same at every distance from the plane.",
+     "text": "Same at every distance.",
      "claim": "c_plane"
     }
    ],
@@ -207,9 +215,6 @@
     },
     {
      "eq": "E = \\frac{\\sigma}{\\varepsilon_0}\\;\\text{between}, \\quad E = 0\\;\\text{outside}"
-    },
-    {
-     "text": "Capacitors use this uniform field."
     }
    ],
    "diagram": "d_plates"
@@ -242,7 +247,7 @@
      "eq": "E = \\frac{2k\\lambda}{z} = \\frac{2(8.99 \\times 10^{9})(2.00 \\times 10^{-6})}{0.100}"
     },
     {
-     "eq": "E = 3.60 \\times 10^{5}\\;\\mathrm{N/C}",
+     "eq": "E = 3.60 \\times 10^{5}\\;\\mathrm{N/C}\\;\\text{(away from the wire)}",
      "answer": true
     }
    ]
@@ -341,7 +346,7 @@
      "eq": "E = \\frac{\\sigma}{2\\varepsilon_0} = \\frac{3.00 \\times 10^{-6}}{2(8.85 \\times 10^{-12})}"
     },
     {
-     "eq": "E = 1.69 \\times 10^{5}\\;\\mathrm{N/C}",
+     "eq": "E = 1.69 \\times 10^{5}\\;\\mathrm{N/C}\\;\\text{(away from the sheet)}",
      "answer": true
     }
    ]
@@ -361,7 +366,7 @@
      "text": "Infinite line: $E = 2k\\lambda/z$. Ring: $E = kQz/(z^2 + R^2)^{3/2}$."
     },
     {
-     "text": "Plane: $E = \\sigma/2\\varepsilon_0$. Two plates: $E = \\sigma/\\varepsilon_0$ between."
+     "text": "Plane: $E = \\sigma/(2\\varepsilon_0)$. Two plates: $E = \\sigma/\\varepsilon_0$ between."
     }
    ]
   },

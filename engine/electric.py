@@ -144,25 +144,58 @@ def field_lines(box: d.Box, stem: Path, qs: list | None = None, n: int = 8, boun
     starts = pos if pos else [q for q in qs if q[2] < 0]
     sign = 1.0 if pos else -1.0
     r0 = 0.12
-    jobs = [(q, sign, False) for q in starts]
-    if pos and len(pos) < len(qs):
-        jobs += [(q, -1.0, True) for q in qs if q[2] < 0]  # lines that come in from far away
-    for (x, y, q), sign, outer_only in jobs:
-        count = int(round(n * abs(q)))
-        for i in range(count):
-            a = 2 * math.pi * (i + 0.5) / count
-            path = _trace(np.array([x + r0 * math.cos(a), y + r0 * math.sin(a)]), qs, sign, lim, r0)
-            end = path[-1]
-            if outer_only and lim[0] <= end[0] <= lim[1] and lim[2] <= end[1] <= lim[3]:
+    far = [x0 - 15, x1 + 15, y0 - 15, y1 + 15]
+
+    def draw(path: np.ndarray, forward: bool) -> None:
+        pts = [f(px, py) for px, py in path]
+        cv.ax.plot([p[0] for p in pts], [p[1] for p in pts], color=c(d.GRAPHITE), lw=1.3, zorder=3)
+        seg = np.cumsum([0] + [math.dist(pts[j], pts[j + 1]) for j in range(len(pts) - 1)])
+        j = int(np.searchsorted(seg, min(1.1, 0.45 * seg[-1])))
+        if 0 < j < len(pts) - 1:
+            a_, b_ = (pts[j - 1], pts[j]) if forward else (pts[j], pts[j - 1])
+            _arrow(cv, a_, b_, d.GRAPHITE, 1.3, "-|>,head_length=8,head_width=3.2", 4)
+
+    def start(x: float, y: float, a: float) -> np.ndarray:
+        return np.array([x + r0 * math.cos(a), y + r0 * math.sin(a)])
+
+    def ends_on(path: np.ndarray, charges: list) -> int | None:
+        for k, (x, y, _) in enumerate(charges):
+            if math.hypot(path[-1][0] - x, path[-1][1] - y) < 2 * r0:
+                return k
+        return None
+
+    neg = [q for q in qs if q[2] < 0]
+    if pos and neg and sum(q[2] for q in qs) > 0:
+        # Lines in proportion to charge: every line ending on a negative charge is traced back from it, then each
+        # positive charge sends its remaining lines, evenly spaced, across the arc of start angles that escape.
+        landed = [0] * len(pos)
+        for x, y, q in neg:
+            count = int(round(n * abs(q)))
+            for i in range(count):
+                path = _trace(start(x, y, 2 * math.pi * (i + 0.5) / count), qs, -1.0, far, r0)
+                draw(path, False)
+                k = ends_on(path, pos)
+                if k is not None:
+                    landed[k] += 1
+        for k, (x, y, q) in enumerate(pos):
+            rest = int(round(n * q)) - landed[k]
+            samples = 180
+            esc = [ends_on(_trace(start(x, y, 2 * math.pi * i / samples), qs, 1.0, far, r0), neg) is None
+                   for i in range(samples)]
+            if rest <= 0 or not any(esc):
                 continue
-            pts = [f(px, py) for px, py in path]
-            cv.ax.plot([p[0] for p in pts], [p[1] for p in pts], color=c(d.GRAPHITE), lw=1.3, zorder=3)
-            seg = np.cumsum([0] + [math.dist(pts[j], pts[j + 1]) for j in range(len(pts) - 1)])
-            target = min(1.1, 0.45 * seg[-1])
-            j = int(np.searchsorted(seg, target))
-            if 0 < j < len(pts) - 1:
-                a_, b_ = (pts[j - 1], pts[j]) if sign > 0 else (pts[j], pts[j - 1])
-                _arrow(cv, a_, b_, d.GRAPHITE, 1.3, "-|>,head_length=8,head_width=3.2", 4)
+            first = next(i for i in range(samples) if esc[i] and not esc[i - 1]) if not all(esc) else 0
+            length = next((m for m in range(samples) if not esc[(first + m) % samples]), samples)
+            for i in range(rest):
+                a = 2 * math.pi * (first + (i + 0.5) * length / rest) / samples
+                draw(_trace(start(x, y, a), qs, 1.0, far, r0), True)
+    else:
+        starts = pos if pos else neg
+        sign = 1.0 if pos else -1.0
+        for x, y, q in starts:
+            count = int(round(n * abs(q)))
+            for i in range(count):
+                draw(_trace(start(x, y, 2 * math.pi * (i + 0.5) / count), qs, sign, lim, r0), sign > 0)
     cv.ax.set_xlim(0, box.width)
     cv.ax.set_ylim(0, box.height)
     for x, y, q in qs:
@@ -200,12 +233,13 @@ def induction(box: d.Box, stem: Path, stage: str = "polarize", rod: str = "+", l
     cy, r = h / 2 + 0.2, 0.95
     near = lambda cx: [(cx - r * 0.62, cy + 0.45), (cx - r * 0.75, cy), (cx - r * 0.62, cy - 0.45)]  # noqa: E731
     far = lambda cx: [(cx + r * 0.62, cy + 0.45), (cx + r * 0.75, cy), (cx + r * 0.62, cy - 0.45)]  # noqa: E731
-    spread = lambda cx: [(cx + 0.6 * math.cos(a), cy + 0.6 * math.sin(a)) for a in (0.5, 2.1, 3.7, 5.3)]  # noqa: E731
-    if stage in ("polarize", "ground"):
+    spread = lambda cx: [(cx + 0.6 * math.cos(a), cy + 0.6 * math.sin(a)) for a in (0.5, 2.6, 4.7)]  # noqa: E731
+    if stage in ("polarize", "ground", "grounded"):
         _rod(cv, 0.7, cy, rod)
         cx = w / 2 - 0.4
         _sphere(cv, (cx, cy), r)
-        _signs(cv, near(cx), other)
+        if stage != "grounded":
+            _signs(cv, near(cx), other)
         if stage == "polarize":
             _signs(cv, far(cx), rod)
         else:
@@ -214,10 +248,11 @@ def induction(box: d.Box, stem: Path, stage: str = "polarize", rod: str = "+", l
             cv.line((gx, cy), (gx, 0.7), d.INK, 1.5)
             for i, half in enumerate((0.35, 0.24, 0.13)):
                 cv.line((gx - half, 0.7 - 0.12 * i), (gx + half, 0.7 - 0.12 * i), d.INK, 1.5)
-            ends = [(gx - 0.25, 0.9), (gx - 0.25, cy - 0.3)]
-            _arrow(cv, *(ends if rod == "+" else ends[::-1]), d.BLUE, 1.8)
-            cv.label((gx - 0.4, 1.25), flow, SMALL, d.BLUE, ha="right")
-            cv.label((gx - 0.4, 0.9), flow2, SMALL, d.BLUE, ha="right")
+            if stage == "ground":
+                ends = [(gx - 0.25, 0.9), (gx - 0.25, cy - 0.3)]
+                _arrow(cv, *(ends if rod == "+" else ends[::-1]), d.BLUE, 1.8)
+                cv.label((gx - 0.4, 1.25), flow, SMALL, d.BLUE, ha="right")
+                cv.label((gx - 0.4, 0.9), flow2, SMALL, d.BLUE, ha="right")
     elif stage == "pair":
         _rod(cv, 0.9, cy, rod)
         c1, c2 = w / 2 - 0.35, w / 2 - 0.35 + 2 * r
@@ -267,7 +302,7 @@ def distribution(box: d.Box, stem: Path, kind: str = "line", size: str = "$L$", 
                                     zorder=3))
             els = [(cx - rx, base), (cx + rx, base)]
         cv.line((cx, base), (cx + rx, base), d.GRAPHITE, 1.1)
-        cv.label((cx + rx / 2, base - 0.25), size, SMALL, d.GRAPHITE)
+        cv.label((cx + 0.82 * rx, base - 0.25), size, SMALL, d.GRAPHITE)
     cv.line((cx, base), (cx, pz), d.GRAPHITE, 1.0, dashed=True)
     cv.label((cx - 0.15, (base + pz) / 2), height, LABEL_PT, d.GRAPHITE, ha="right")
     cv.ax.add_patch(Circle((cx, pz), 0.07, color=c(d.INK), zorder=6))
@@ -278,6 +313,8 @@ def distribution(box: d.Box, stem: Path, kind: str = "line", size: str = "$L$", 
         ux, uy = cx - ex, pz - ey
         n = math.hypot(ux, uy)
         _arrow(cv, (cx, pz), (cx + 0.9 * ux / n, pz + 0.9 * uy / n), d.BLUE, 2.2)
+    _arrow(cv, (cx, pz), (cx, pz + 1.2), d.CARDINAL, 2.6)
+    cv.label((cx - 0.15, pz + 1.15), "$\\vec{E}$", SMALL, d.CARDINAL, ha="right")
     cv.label((els[0][0], els[0][1] + 0.35), element, SMALL)
     cv.label((cx + 0.9 * (cx - els[0][0]) / math.hypot(cx - els[0][0], pz - base) + 0.15, pz + 0.75), field,
              SMALL, d.BLUE, ha="left")
@@ -336,5 +373,112 @@ def dipole(box: d.Box, stem: Path, angle: float = 35.0, field: str = "$\\vec{E}$
     return cv.save(stem)
 
 
+def flux(box: d.Box, stem: Path, angle: float = 30.0, field: str = "$\\vec{E}$", normal: str = "$\\hat{n}$",
+         theta: str = "$\\theta$", area: str = "$A$") -> tuple[Path, Path]:
+    """Side view of a flat surface of area A in a uniform field pointing right: the surface's normal makes the
+    angle theta with the field, so only E cos(theta) crosses it."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    for i in range(6):
+        y = 0.5 + i * (h - 1.2) / 5
+        _arrow(cv, (0.3, y), (w - 0.4, y), d.STEEL, 1.1, "-|>,head_length=8,head_width=3")
+    cv.label((w - 0.45, h - 0.4), field, LABEL_PT, d.GRAPHITE, ha="right")
+    cx, cy, half = w / 2 - 0.3, h / 2 - 0.2, 1.5
+    a = math.radians(angle)
+    t = (-math.sin(a), math.cos(a))  # along the surface; the normal is (cos a, sin a)
+    cv.ax.plot([cx - half * t[0], cx + half * t[0]], [cy - half * t[1], cy + half * t[1]], color=c(d.CARDINAL),
+               lw=6, solid_capstyle="butt", zorder=5)
+    cv.label((cx + half * t[0] - 0.3, cy + half * t[1] + 0.15), area, LABEL_PT, d.CARDINAL, ha="right")
+    _arrow(cv, (cx, cy), (cx + 1.4 * math.cos(a), cy + 1.4 * math.sin(a)), d.INK, 2.8, z=6)
+    cv.label((cx + 1.55 * math.cos(a) + 0.1, cy + 1.55 * math.sin(a) + 0.15), normal, LABEL_PT, ha="left")
+    cv.line((cx, cy), (cx + 1.3, cy), d.GRAPHITE, 0.9, dashed=True, z=6)
+    cv.angle((cx, cy), 0, angle, theta)
+    return cv.save(stem)
+
+
+def _dashed_circle(cv: Canvas, xy, r: float, label: str = "") -> None:
+    cv.ax.add_patch(Circle(xy, r, facecolor="none", edgecolor=c(d.GRAPHITE), lw=1.6, linestyle=(0, (5, 3)),
+                           zorder=2))
+    if label:
+        cv.label((xy[0] + r * 0.75 + 0.15, xy[1] + r * 0.75 + 0.15), label, LABEL_PT, d.GRAPHITE, ha="left")
+
+
+def gauss(box: d.Box, stem: Path, mode: str = "charges", items: list | None = None, label: str = "$S$",
+          inside: str = "", outside: str = "", charge: str = "") -> tuple[Path, Path]:
+    """Gaussian surfaces (dashed) for Gauss's law.
+    mode "charges": a closed surface with point charges items = [[x, y, sign, name], ...] in inches from the
+    centre (inside or outside it); "sphere": a charged ball inside a larger Gaussian sphere, field radial;
+    "cylinder": a line charge through a Gaussian cylinder, field radial; "plane": a charged sheet (edge on) with
+    a Gaussian box through it, field out of both faces; "conductor": a charged conductor, charge on its surface,
+    field zero inside and at right angles outside; "cavity": a neutral conductor with a charge in a hollow."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    cx, cy = w / 2, h / 2
+    if mode == "charges":
+        _dashed_circle(cv, (cx, cy), 1.5, label)
+        for x, y, sign, *rest in items or []:
+            _charge(cv, (cx + x, cy + y), sign, 0.24)
+            if rest and rest[0]:
+                cv.label((cx + x, cy + y - 0.45), rest[0], SMALL)
+    elif mode == "sphere":
+        cv.ax.add_patch(Circle((cx, cy), 0.9, facecolor=c("F4D9DD"), edgecolor=c(d.CARDINAL), lw=1.8, zorder=2))
+        _dashed_circle(cv, (cx, cy), 1.6, label)
+        for k in range(8):
+            a = 2 * math.pi * (k + 0.5) / 8
+            _arrow(cv, (cx + 1.0 * math.cos(a), cy + 1.0 * math.sin(a)),
+                   (cx + 2.2 * math.cos(a), cy + 2.2 * math.sin(a)), d.BLUE, 1.6)
+        cv.line((cx, cy), (cx + 0.9, cy), d.INK, 1.0)
+        cv.label((cx + 0.45, cy + 0.2), "$R$", SMALL)
+        cv.line((cx, cy), (cx - 1.13, cy - 1.13), d.GRAPHITE, 1.0, dashed=True)
+        cv.label((cx - 0.75, cy - 0.45), "$r$", SMALL, d.GRAPHITE)
+    elif mode == "cylinder":
+        cv.ax.plot([0.3, w - 0.3], [cy, cy], color=c(d.CARDINAL), lw=5, zorder=3)
+        x0, x1, rr = cx - 1.6, cx + 1.6, 1.0
+        for x in (x0, x1):
+            cv.ax.add_patch(Ellipse((x, cy), 0.6, 2 * rr, facecolor="none", edgecolor=c(d.GRAPHITE), lw=1.5,
+                                    linestyle=(0, (5, 3)), zorder=2))
+        cv.line((x0, cy + rr), (x1, cy + rr), d.GRAPHITE, 1.5, dashed=True)
+        cv.line((x0, cy - rr), (x1, cy - rr), d.GRAPHITE, 1.5, dashed=True)
+        for x in (cx - 1.0, cx, cx + 1.0):
+            _arrow(cv, (x, cy + 0.15), (x, cy + rr + 0.8), d.BLUE, 1.6)
+            _arrow(cv, (x, cy - 0.15), (x, cy - rr - 0.8), d.BLUE, 1.6)
+        _arrow(cv, (x0, cy - rr - 0.35), (x1, cy - rr - 0.35), d.GRAPHITE, 1.0, BOTH)
+        cv.label((cx + 0.5, cy - rr - 0.6), "$L$", SMALL, d.GRAPHITE)
+        cv.label((x1 + 0.45, cy + 0.5), "$r$", SMALL, d.GRAPHITE)
+        cv.line((x1 + 0.3, cy), (x1 + 0.3, cy + rr), d.GRAPHITE, 1.0)
+    elif mode == "plane":
+        cv.ax.plot([cx, cx], [0.3, h - 0.3], color=c(d.CARDINAL), lw=5, zorder=3)
+        cv.ax.add_patch(Rectangle((cx - 1.2, cy - 0.8), 2.4, 1.6, facecolor="none", edgecolor=c(d.GRAPHITE),
+                                  lw=1.5, linestyle=(0, (5, 3)), zorder=2))
+        for y in (cy - 0.45, cy, cy + 0.45):
+            _arrow(cv, (cx + 0.15, y), (cx + 2.0, y), d.BLUE, 1.6)
+            _arrow(cv, (cx - 0.15, y), (cx - 2.0, y), d.BLUE, 1.6)
+        cv.label((cx - 1.3, cy + 1.05), "$A$", SMALL, d.GRAPHITE)
+        cv.label((cx + 1.3, cy + 1.05), "$A$", SMALL, d.GRAPHITE)
+    elif mode in ("conductor", "cavity"):
+        R = 1.5
+        cv.ax.add_patch(Circle((cx, cy), R, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.6, zorder=2))
+        pts = [(cx + (R - 0.2) * math.cos(a), cy + (R - 0.2) * math.sin(a))
+               for a in np.linspace(0, 2 * math.pi, 12, endpoint=False)]
+        _signs(cv, pts, "+")
+        if mode == "conductor":
+            for k in range(8):
+                a = 2 * math.pi * (k + 0.5) / 8
+                _arrow(cv, (cx + (R + 0.05) * math.cos(a), cy + (R + 0.05) * math.sin(a)),
+                       (cx + (R + 0.75) * math.cos(a), cy + (R + 0.75) * math.sin(a)), d.BLUE, 1.6)
+            cv.label((cx, cy), inside or "$E = 0$", LABEL_PT)
+        else:
+            cv.ax.add_patch(Circle((cx, cy), 0.6, facecolor="white", edgecolor=c(d.INK), lw=1.4, zorder=3))
+            _charge(cv, (cx, cy), "+", 0.2)
+            _signs(cv, [(cx + 0.42 * math.cos(a), cy + 0.42 * math.sin(a))
+                        for a in np.linspace(0, 2 * math.pi, 6, endpoint=False) + 0.5], "-")
+            if charge:
+                cv.label((cx, cy - 0.85), charge, SMALL)
+    if outside:
+        cv.label((w / 2, 0.25), outside, SMALL, d.GRAPHITE)
+    return cv.save(stem)
+
+
 DRAWERS = {"e_charges": charges, "e_field_lines": field_lines, "e_induction": induction,
-           "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole}
+           "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole, "e_flux": flux,
+           "e_gauss": gauss}

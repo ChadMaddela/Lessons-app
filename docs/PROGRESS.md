@@ -185,3 +185,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   book misprints shown on the slides, Q = W/e step in 4.3, sign rule for Q in entropy, enough figures to reproduce
   answers, Carnot graph relabelled with direction arrows. Privacy test failure from ch 3 (`system` parameter name)
   fixed. Pushed; awaits approval.
+- 2026-12-25: Vol. 2 chapter 5 (5.02-5.08) built; all checks pass; renders viewed; lesson-reviewer run (all numbers
+  confirmed). Fixes: field-line pictures now split lines exactly in proportion to charge, force subscript rule
+  stated (F_12 = force on 1 due to 2), induction exercise picture no longer shows the answer, r-hat and theta
+  defined, directions on answers, dipole far field conditions. Pushed; awaits approval.

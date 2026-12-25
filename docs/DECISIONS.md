@@ -295,3 +295,8 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   book 61.5; 4.8 universe 4.7 J/K, book 4.6). The 4.7 Stirling example is skipped (book values inconsistent).
   New drawer `reservoirs`; gas_box takes `half`. system_box's parameter is `name`, not `system` (privacy AST test
   bans the word). Own heat-pump example uses W = 300 J so K_P = 4.00.
+- Ch 5: new engine/electric.py (drawer names prefixed e_ because gravity already has field_lines). Field lines are
+  traced numerically; with unequal charges the lines ending on the - charge are traced back from it and the rest
+  are spread over the + charge's escaping arc, so counts match the rule. 5.4 example 2 keeps the book's charges
+  with q1 directly above q2 (the solution's distances) and corrects F_x to +x (58.0 deg above +x; book: above -x).
+  Sections 5.2, 5.3, 5.7, 5.8 have no book examples; ours are marked in the notes and references.

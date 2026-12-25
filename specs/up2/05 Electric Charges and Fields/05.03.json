@@ -54,7 +54,7 @@
    "title": "What you will be able to do",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: metal wires carry charge; the rubber around them does not.\n• Ask: why is a plug's cord covered in plastic? (To keep charge in.)\n• Simply: conductors let charge move; insulators do not.",
+   "notes": "• Discuss: metal wires carry charge; the rubber around them does not.\n• Ask: why is a plug's cord covered in plastic? (To keep the current in the wire, away from your hand.)\n• Simply: conductors let charge move; insulators do not.",
    "body": [
     {
      "text": "Explain what conductors and insulators are."
@@ -275,14 +275,14 @@
      "text": "What charge is left on the sphere?"
     }
    ],
-   "diagram": "d_neg"
+   "diagram": "d_neg_setup"
   },
   {
    "id": "y02",
    "section": "example",
    "title": "Your turn: answer",
    "minutes": 2,
-   "layout": "content",
+   "layout": "content_diagram",
    "notes": "• Discuss: opposite to the rod again.\n• Ask: what if the ground is never broken? (No charge left.)\n• Simply: electrons leave: positive.",
    "body": [
     {
@@ -294,7 +294,8 @@
     {
      "text": "The sphere is left positive (+)."
     }
-   ]
+   ],
+   "diagram": "d_neg"
   },
   {
    "id": "z01",
@@ -397,6 +398,15 @@
    "caption": "Ground broken, rod removed: the sphere is left negative.",
    "params": {
     "stage": "after"
+   }
+  },
+  {
+   "id": "d_neg_setup",
+   "kind": "concept:e_induction",
+   "caption": "A − rod near a grounded sphere.",
+   "params": {
+    "stage": "grounded",
+    "rod": "-"
    }
   },
   {
