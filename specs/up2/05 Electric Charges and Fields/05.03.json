@@ -1,0 +1,440 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.3",
+ "title": "Conductors, Insulators, and Charging by Induction",
+ "minutes": 31,
+ "outcomes": [
+  "Explain what a conductor is.",
+  "Explain what an insulator is.",
+  "List the differences and similarities between conductors and insulators.",
+  "Describe the process of charging by induction."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 16
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Conductors, Insulators, and Charging by Induction",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a charged comb picks up bits of paper that have no charge.\n• Ask: how can it pull on something neutral? (The paper's charges shift.)\n• Simply: charge can move inside some materials."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: metal wires carry charge; the rubber around them does not.\n• Ask: why is a plug's cord covered in plastic? (To keep charge in.)\n• Simply: conductors let charge move; insulators do not.",
+   "body": [
+    {
+     "text": "Explain what conductors and insulators are."
+    },
+    {
+     "text": "Compare conductors and insulators."
+    },
+    {
+     "text": "Describe charging by induction."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Conductors and insulators",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: in a metal each atom gives up one or two outer electrons that wander through the whole piece.\n• Ask: is your body a conductor? (Yes, a fair one.)\n• Simply: free electrons = conductor.",
+   "body": [
+    {
+     "text": "Conductor: outer electrons move freely (metals such as copper).",
+     "claim": "c_cond"
+    },
+    {
+     "text": "Insulator: electrons stay bound to their atoms (rubber, glass, plastic).",
+     "claim": "c_cond"
+    },
+    {
+     "text": "Charge put on an insulator stays where it is put.",
+     "claim": "c_cond"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Polarization",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the sphere stays neutral overall; its charges only move apart.\n• Ask: why is the sphere pulled toward the rod? (The unlike charge is nearer.)\n• Simply: near side unlike, far side like.",
+   "body": [
+    {
+     "text": "A charged rod pulls unlike charge to the near side of a neutral metal sphere.",
+     "claim": "c_polar"
+    },
+    {
+     "text": "Like charge is pushed to the far side; the total stays zero.",
+     "claim": "c_polar"
+    },
+    {
+     "text": "The near charge is closer, so the pull wins.",
+     "claim": "c_polar"
+    }
+   ],
+   "diagram": "d_polar"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Insulators polarize too",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: charges in an insulator cannot travel, but each molecule stretches a little.\n• Ask: will a charged rod attract a neutral piece of paper? (Yes.)\n• Simply: any charged object attracts a neutral one.",
+   "body": [
+    {
+     "text": "In an insulator each molecule stretches a little: its + and − shift apart.",
+     "claim": "c_polar"
+    },
+    {
+     "text": "Some molecules, like water, are already lopsided (polar).",
+     "claim": "c_polar"
+    },
+    {
+     "text": "So a charged object attracts any neutral object.",
+     "claim": "c_polar"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Induction: two spheres",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the rod never touches the spheres.\n• Ask: which sphere gets the electrons? (The near one.)\n• Simply: electrons move toward a + rod.",
+   "body": [
+    {
+     "text": "Two metal spheres touch; a + rod is brought near.",
+     "claim": "c_induct"
+    },
+    {
+     "text": "Electrons move to the near sphere; the far sphere is left +.",
+     "claim": "c_induct"
+    }
+   ],
+   "diagram": "d_pair"
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Induction: pull them apart",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: separate the spheres first, then take the rod away.\n• Ask: what if the rod is removed first? (The charges flow back.)\n• Simply: equal and opposite charges.",
+   "body": [
+    {
+     "text": "Separate the spheres, then remove the rod.",
+     "claim": "c_induct"
+    },
+    {
+     "text": "Near sphere: −. Far sphere: +. Equal amounts.",
+     "claim": "c_induct"
+    },
+    {
+     "text": "The rod keeps its own charge.",
+     "claim": "c_induct"
+    }
+   ],
+   "diagram": "d_apart"
+  },
+  {
+   "id": "k06",
+   "section": "concepts",
+   "title": "Induction by grounding",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the ground is a huge supply of electrons.\n• Ask: which way do electrons flow? (Up, toward the + rod.)\n• Simply: ground gives or takes electrons.",
+   "body": [
+    {
+     "text": "Connect the sphere to the ground while the rod is near.",
+     "claim": "c_ground"
+    },
+    {
+     "text": "Electrons flow up from the ground, pulled by the + rod.",
+     "claim": "c_ground"
+    }
+   ],
+   "diagram": "d_ground"
+  },
+  {
+   "id": "k07",
+   "section": "concepts",
+   "title": "Break the ground",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: order matters: break the ground, then move the rod.\n• Ask: what charge is left? (Negative.)\n• Simply: opposite to the rod.",
+   "body": [
+    {
+     "text": "Break the ground wire, then remove the rod.",
+     "claim": "c_ground"
+    },
+    {
+     "text": "The extra electrons spread out: the sphere is left −.",
+     "claim": "c_ground"
+    },
+    {
+     "text": "Induction gives a charge opposite to the rod's.",
+     "claim": "c_ground"
+    }
+   ],
+   "diagram": "d_after"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: free electrons in copper",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own example: one free electron per copper atom.\n• Ask: how many atoms in a mole? (Avogadro's number.)\n• Simply: moles times N_A.",
+   "body": [
+    {
+     "text": "A 1.00 g piece of copper has one free electron per atom."
+    },
+    {
+     "text": "Molar mass 63.5 g/mol; $N_A = 6.02 \\times 10^{23}$ /mol."
+    },
+    {
+     "text": "How many free electrons? What is their total charge?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a huge charge, but the protons cancel it exactly.\n• Ask: why don't we feel it? (The copper is neutral.)\n• Simply: lots of free charge, zero net charge.",
+   "body": [
+    {
+     "eq": "N = \\frac{m}{M}N_A = \\frac{1.00}{63.5}(6.02 \\times 10^{23}) = 9.48 \\times 10^{21}"
+    },
+    {
+     "eq": "Q = Ne = (9.480 \\times 10^{21})(1.602 \\times 10^{-19})"
+    },
+    {
+     "eq": "Q = 1.52 \\times 10^{3}\\;\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a negative rod",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own exercise: the same grounding steps with a negative rod.\n• Ask: which way do electrons flow now? (Down, to the ground.)\n• Simply: the rod pushes electrons away.",
+   "body": [
+    {
+     "text": "A − rod is held near a grounded metal sphere."
+    },
+    {
+     "text": "The ground is broken, then the rod is removed."
+    },
+    {
+     "text": "What charge is left on the sphere?"
+    }
+   ],
+   "diagram": "d_neg"
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: opposite to the rod again.\n• Ask: what if the ground is never broken? (No charge left.)\n• Simply: electrons leave: positive.",
+   "body": [
+    {
+     "text": "The − rod pushes electrons down into the ground."
+    },
+    {
+     "text": "Breaking the ground traps the shortage."
+    },
+    {
+     "text": "The sphere is left positive (+)."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: how big the force between charges is.\n• Ask: conductor or insulator: copper? (Conductor.)\n• Simply: induction charges without touching.",
+   "body": [
+    {
+     "text": "Conductors have free electrons; insulators do not."
+    },
+    {
+     "text": "A charged object polarizes a neutral one and attracts it."
+    },
+    {
+     "text": "Induction leaves a charge opposite to the rod's."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_cond",
+   "text": "Conductors have loosely bound outer electrons that move freely; insulators have no free electrons, so charge stays in place.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_polar",
+   "text": "A charged object shifts charge in a neutral object (polarization); the nearer unlike charge makes the net force attractive.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_induct",
+   "text": "Charging by induction: two touching spheres near a charged rod are separated, leaving equal and opposite charges; the rod keeps its charge.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ground",
+   "text": "Charging by grounding: the sphere is grounded while the rod is near, the ground is broken, then the rod is removed, leaving a charge opposite to the rod's.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_polar",
+   "kind": "concept:e_induction",
+   "caption": "A + rod polarizes a neutral metal sphere.",
+   "params": {
+    "stage": "polarize"
+   }
+  },
+  {
+   "id": "d_pair",
+   "kind": "concept:e_induction",
+   "caption": "Electrons move to the near sphere.",
+   "params": {
+    "stage": "pair"
+   }
+  },
+  {
+   "id": "d_apart",
+   "kind": "concept:e_induction",
+   "caption": "The separated spheres keep equal and opposite charges.",
+   "params": {
+    "stage": "apart"
+   }
+  },
+  {
+   "id": "d_ground",
+   "kind": "concept:e_induction",
+   "caption": "Grounded sphere: electrons flow up from the ground.",
+   "params": {
+    "stage": "ground"
+   }
+  },
+  {
+   "id": "d_after",
+   "kind": "concept:e_induction",
+   "caption": "Ground broken, rod removed: the sphere is left negative.",
+   "params": {
+    "stage": "after"
+   }
+  },
+  {
+   "id": "d_neg",
+   "kind": "concept:e_induction",
+   "caption": "A − rod near a grounded sphere.",
+   "params": {
+    "stage": "ground",
+    "rod": "-",
+    "flow": "electrons",
+    "flow2": "to ground"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 5.3, conductors, insulators, and charging by induction",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.03%3A_Conductors_Insulators_and_Charging_by_Induction",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

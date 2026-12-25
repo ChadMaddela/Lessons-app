@@ -1,0 +1,553 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.4",
+ "title": "Coulomb's Law",
+ "minutes": 32,
+ "outcomes": [
+  "Describe the electric force, both qualitatively and quantitatively.",
+  "Calculate the force that charges exert on each other.",
+  "Determine the direction of the electric force for different source charges.",
+  "Correctly describe and apply the superposition principle for multiple source charges."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 18
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Coulomb's Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: two charged balloons push apart harder the closer they are.\n• Ask: if the distance doubles, what happens to the force? (It drops to a quarter.)\n• Simply: closer = much stronger."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: Coulomb measured this force with a twisting wire.\n• Ask: what does the force depend on? (The charges and the distance.)\n• Simply: Coulomb's law gives the size; signs give the direction.",
+   "body": [
+    {
+     "text": "Find the force between two charges."
+    },
+    {
+     "text": "Find its direction from the signs."
+    },
+    {
+     "text": "Add the forces from several charges."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Coulomb's law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: bigger charges, bigger force; double the distance, a quarter of the force.\n• Ask: does the force depend on mass? (No.)\n• Simply: product of charges over distance squared.",
+   "body": [
+    {
+     "eq": "F = k\\frac{|q_1 q_2|}{r^2}"
+    },
+    {
+     "text": "$k = \\frac{1}{4\\pi\\varepsilon_0} = 8.99 \\times 10^{9}$ N·m²/C²",
+     "claim": "c_law"
+    },
+    {
+     "text": "$\\varepsilon_0 = 8.85 \\times 10^{-12}$ C²/(N·m²)",
+     "claim": "c_law"
+    },
+    {
+     "text": "$r$: distance between the charges (m).",
+     "claim": "c_law"
+    }
+   ],
+   "diagram": "d_law"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Direction of the force",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the force lies along the line joining the charges.\n• Ask: do the two charges feel equal forces? (Yes: Newton's third law.)\n• Simply: like push apart, unlike pull together.",
+   "body": [
+    {
+     "text": "The force acts along the line joining the charges.",
+     "claim": "c_dir"
+    },
+    {
+     "text": "Like charges repel; unlike charges attract.",
+     "claim": "c_dir"
+    },
+    {
+     "text": "Each charge pushes (or pulls) the other equally hard.",
+     "claim": "c_dir"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Several charges: superposition",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each pair acts as if the others were not there.\n• Ask: can we just add the sizes? (No: add as vectors.)\n• Simply: one force per charge, then add arrows.",
+   "body": [
+    {
+     "text": "Find the force from each charge alone.",
+     "claim": "c_super"
+    },
+    {
+     "text": "Size from Coulomb's law; direction from the signs.",
+     "claim": "c_super"
+    },
+    {
+     "eq": "\\vec{F}_{\\mathrm{net}} = \\vec{F}_1 + \\vec{F}_2 + \\cdots"
+    },
+    {
+     "text": "Add the forces as vectors (components).",
+     "claim": "c_super"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: hydrogen",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a classical picture of the hydrogen atom.\n• Ask: attract or repel? (Attract.)\n• Simply: proton +e, electron −e.",
+   "body": [
+    {
+     "text": "In hydrogen the electron is $5.29 \\times 10^{-11}$ m from the proton."
+    },
+    {
+     "text": "Find the force on the electron."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: both charges have size e.\n• Ask: which way does the force point? (Toward the proton.)\n• Simply: tiny force, but the electron is tiny too.",
+   "body": [
+    {
+     "eq": "F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{e^2}{r^2}"
+    },
+    {
+     "eq": "= \\frac{(1.602 \\times 10^{-19})^2}{4\\pi(8.85 \\times 10^{-12})(5.29 \\times 10^{-11})^2}"
+    },
+    {
+     "eq": "F = 8.25 \\times 10^{-8}\\;\\mathrm{N}\\;\\text{(toward the proton)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: two source charges",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example; we place q₁ directly above q₂, as its distances show.\n• Ask: which charges repel q₂? (q₃: both negative.)\n• Simply: one force from each charge.",
+   "body": [
+    {
+     "text": "$q_1 = +2e$, $q_2 = -3e$, $q_3 = -5e$; $d = 2.0 \\times 10^{-7}$ m."
+    },
+    {
+     "text": "$q_3$ is $2d$ left of $q_2$; $q_1$ is $d$ above $q_2$."
+    },
+    {
+     "text": "Find the net force on $q_2$."
+    }
+   ],
+   "diagram": "d_geo"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: each force",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: use sizes only; decide each direction from the signs.\n• Ask: why does F₂₃ point right? (Like charges repel.)\n• Simply: q₃ pushes right, q₁ pulls up.",
+   "body": [
+    {
+     "eq": "F_{23} = k\\frac{q_2 q_3}{(2d)^2} = \\frac{(8.99 \\times 10^{9})(4.806 \\times 10^{-19})(8.01 \\times 10^{-19})}{(4.00 \\times 10^{-7})^2}"
+    },
+    {
+     "eq": "F_{23} = 2.163 \\times 10^{-14}\\;\\mathrm{N}\\;(+x)"
+    },
+    {
+     "eq": "F_{21} = \\frac{(8.99 \\times 10^{9})(4.806 \\times 10^{-19})(3.204 \\times 10^{-19})}{(2.00 \\times 10^{-7})^2} = 3.461 \\times 10^{-14}\\;\\mathrm{N}\\;(+y)"
+    }
+   ]
+  },
+  {
+   "id": "e2c",
+   "section": "example",
+   "title": "Example 2: net force",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book prints 58 degrees above the −x-axis; repulsion from q₃ makes it +x.\n• Ask: is the net force bigger than each part? (Yes.)\n• Simply: Pythagoras and inverse tangent.",
+   "body": [
+    {
+     "eq": "F = \\sqrt{F_{23}^2 + F_{21}^2} = 4.08 \\times 10^{-14}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "\\theta = \\tan^{-1}\\frac{F_{21}}{F_{23}} = 58.0^\\circ\\;\\text{above }+x",
+     "answer": true
+    },
+    {
+     "text": "The book prints 58° above the −x-axis; $q_3$ repels $q_2$, so $F_x$ is +."
+    }
+   ],
+   "diagram": "d_geo"
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: two point charges",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: attract or repel? (Attract: opposite signs.)\n• Simply: use sizes in Coulomb's law.",
+   "body": [
+    {
+     "text": "$q_1 = +3.00$ μC and $q_2 = -5.00$ μC are 0.200 m apart."
+    },
+    {
+     "text": "Find the force between them."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: convert microcoulombs to coulombs first.\n• Ask: would doubling r change F much? (A quarter.)\n• Simply: kq₁q₂/r².",
+   "body": [
+    {
+     "eq": "F = (8.99 \\times 10^{9})\\frac{(3.00 \\times 10^{-6})(5.00 \\times 10^{-6})}{(0.200)^2}"
+    },
+    {
+     "eq": "F = 3.37\\;\\mathrm{N}\\;\\text{(attractive)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: two protons",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise: two protons inside a nucleus.\n• Ask: attract or repel? (Repel.)\n• Simply: same as hydrogen, much closer.",
+   "body": [
+    {
+     "text": "Two protons are $2.00 \\times 10^{-15}$ m apart in a nucleus."
+    },
+    {
+     "text": "Find the electric force between them."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a big force for two tiny particles; another force holds the nucleus together.\n• Ask: why so large? (r is tiny and squared.)\n• Simply: ke²/r².",
+   "body": [
+    {
+     "eq": "F = (8.99 \\times 10^{9})\\frac{(1.602 \\times 10^{-19})^2}{(2.00 \\times 10^{-15})^2}"
+    },
+    {
+     "eq": "F = 57.7\\;\\mathrm{N}\\;\\text{(repulsive)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the electric field.\n• Ask: what happens to F if r doubles? (A quarter.)\n• Simply: kq₁q₂/r², then add vectors.",
+   "body": [
+    {
+     "text": "Coulomb's law: $F = k|q_1q_2|/r^2$, along the line joining the charges."
+    },
+    {
+     "text": "Like charges repel; unlike charges attract."
+    },
+    {
+     "text": "Several charges: add the forces as vectors."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; example 3 and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_law",
+   "text": "Coulomb's law: F = |q1 q2| / (4 pi eps0 r^2), with eps0 = 8.85 x 10^-12 C^2/(N m^2) and k = 8.99 x 10^9 N m^2/C^2.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_dir",
+   "text": "The force acts along the line joining the charges; like charges repel and unlike charges attract; the forces on the two charges are equal and opposite.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_super",
+   "text": "The net force on a charge is the vector sum of the forces from each source charge (superposition).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_law",
+   "kind": "concept:e_charges",
+   "caption": "Two like charges a distance r apart repel equally.",
+   "params": {
+    "items": [
+     [
+      0,
+      0,
+      "+",
+      "$q_1$",
+      "below"
+     ],
+     [
+      3,
+      0,
+      "+",
+      "$q_2$",
+      "below"
+     ]
+    ],
+    "arrows": [
+     [
+      -0.4,
+      0,
+      -1.4,
+      0,
+      "red",
+      "$\\vec{F}_{21}$",
+      "above"
+     ],
+     [
+      3.4,
+      0,
+      4.4,
+      0,
+      "red",
+      "$\\vec{F}_{12}$",
+      "above"
+     ]
+    ],
+    "dashed": [
+     [
+      0,
+      -0.9,
+      3,
+      -0.9
+     ]
+    ],
+    "texts": [
+     [
+      1.5,
+      -0.6,
+      "$r$",
+      "grey"
+     ]
+    ],
+    "bounds": [
+     -1.8,
+     4.8,
+     -1.8,
+     1.4
+    ]
+   }
+  },
+  {
+   "id": "d_geo",
+   "kind": "concept:e_charges",
+   "caption": "Example 2 (not to scale): q3 at the origin, q2 at 2d, q1 a distance d above q2.",
+   "params": {
+    "items": [
+     [
+      0,
+      0,
+      "-",
+      "$q_3$",
+      "below"
+     ],
+     [
+      2.4,
+      0,
+      "-",
+      "$q_2$",
+      "below"
+     ],
+     [
+      2.4,
+      2.3,
+      "+",
+      "$q_1$",
+      "left"
+     ]
+    ],
+    "arrows": [
+     [
+      2.4,
+      0,
+      3.275,
+      0,
+      "red",
+      "$\\vec{F}_{23}$",
+      "below"
+     ],
+     [
+      2.4,
+      0,
+      2.4,
+      1.4,
+      "red",
+      "",
+      "right"
+     ],
+     [
+      2.4,
+      0,
+      3.275,
+      1.4,
+      "blue",
+      "$\\vec{F}$",
+      "right"
+     ]
+    ],
+    "dashed": [
+     [
+      3.275,
+      0,
+      3.275,
+      1.4
+     ],
+     [
+      2.4,
+      1.4,
+      3.275,
+      1.4
+     ]
+    ],
+    "texts": [
+     [
+      2.0,
+      0.8,
+      "$\\vec{F}_{21}$",
+      "red"
+     ],
+     [
+      1.2,
+      -0.35,
+      "$2d$",
+      "grey"
+     ],
+     [
+      2.15,
+      1.85,
+      "$d$",
+      "grey"
+     ]
+    ],
+    "axes": true,
+    "bounds": [
+     -0.6,
+     4.0,
+     -0.9,
+     2.8
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 5.4, Coulomb's law",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.04%3A_Coulomb's_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

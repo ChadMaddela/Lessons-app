@@ -1,0 +1,487 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.6",
+ "title": "Calculating Electric Fields of Charge Distributions",
+ "minutes": 37,
+ "outcomes": [
+  "Explain what a continuous source charge distribution is and how it is related to the concept of quantization of charge.",
+  "Describe line charges, surface charges, and volume charges.",
+  "Calculate the field of a continuous source charge distribution of either sign."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 18
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Calculating Electric Fields of Charge Distributions",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a charged rod holds billions of electrons; we treat its charge as smooth.\n• Ask: can we add billions of point fields one by one? (No: integrate.)\n• Simply: chop into tiny pieces, add them up."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: this section uses integrals, but the key results are short formulas.\n• Ask: what shapes might hold charge? (Rods, rings, plates.)\n• Simply: know the shape, use its formula.",
+   "body": [
+    {
+     "text": "Describe charge spread along a line, over a surface or through a volume."
+    },
+    {
+     "text": "Find the field of a line, a ring, a disk and a plane."
+    },
+    {
+     "text": "Use symmetry to make sideways parts cancel."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Charge densities",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: charge per length, per area or per volume.\n• Ask: units of σ? (C/m².)\n• Simply: how packed the charge is.",
+   "body": [
+    {
+     "eq": "\\lambda = \\frac{dq}{dl}\\;(\\mathrm{C/m}), \\quad \\sigma = \\frac{dq}{dA}\\;(\\mathrm{C/m^2})"
+    },
+    {
+     "eq": "\\rho = \\frac{dq}{dV}\\;(\\mathrm{C/m^3})"
+    },
+    {
+     "text": "Line: $\\lambda$. Surface: $\\sigma$. Volume: $\\rho$.",
+     "claim": "c_dens"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Add up the pieces",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: each piece dq acts like a point charge.\n• Ask: what does symmetry do? (Cancels sideways parts.)\n• Simply: integral = sum of tiny fields.",
+   "body": [
+    {
+     "text": "Each small piece $dq$ makes a point-charge field.",
+     "claim": "c_int"
+    },
+    {
+     "eq": "\\vec{E} = k\\int \\frac{dq}{r^2}\\hat{r}"
+    },
+    {
+     "text": "Use symmetry first: matching pieces cancel sideways.",
+     "claim": "c_int"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "A line segment",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's result for a point above the middle of a rod of length L.\n• Ask: far away, what does it look like? (A point charge λL.)\n• Simply: symmetry leaves only the upward part.",
+   "body": [
+    {
+     "text": "Rod of length $L$, charge per length $\\lambda$; $P$ at height $z$ above its middle.",
+     "claim": "c_line"
+    },
+    {
+     "eq": "E = k\\frac{\\lambda L}{z\\sqrt{z^2 + L^2/4}}"
+    },
+    {
+     "text": "Far away ($z \\gg L$): $E \\to k\\lambda L/z^2$.",
+     "claim": "c_line"
+    }
+   ],
+   "diagram": "d_line"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "An infinite line",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: let L grow without limit.\n• Ask: does E fall off as 1/z²? (No: 1/z.)\n• Simply: slower fall-off.",
+   "body": [
+    {
+     "eq": "E = \\frac{2k\\lambda}{z} = \\frac{\\lambda}{2\\pi\\varepsilon_0 z}"
+    },
+    {
+     "text": "It falls off as $1/z$, not $1/z^2$.",
+     "claim": "c_line"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "A ring",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's result on the axis of a ring of radius R.\n• Ask: what is E at the centre? (Zero: all parts cancel.)\n• Simply: only the axis part survives.",
+   "body": [
+    {
+     "text": "Ring of radius $R$ and charge $Q$; $P$ on its axis at height $z$.",
+     "claim": "c_ring"
+    },
+    {
+     "eq": "E = k\\frac{Qz}{(z^2 + R^2)^{3/2}}"
+    },
+    {
+     "text": "At the centre ($z = 0$), $E = 0$; far away, $E \\to kQ/z^2$.",
+     "claim": "c_ring"
+    }
+   ],
+   "diagram": "d_ring"
+  },
+  {
+   "id": "k06",
+   "section": "concepts",
+   "title": "A disk and an infinite plane",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a disk is many rings; a huge disk is a plane.\n• Ask: does the plane's field depend on distance? (No.)\n• Simply: a plane gives a uniform field.",
+   "body": [
+    {
+     "eq": "E_{\\mathrm{disk}} = 2\\pi k\\sigma\\left(1 - \\frac{z}{\\sqrt{R^2 + z^2}}\\right)"
+    },
+    {
+     "text": "Let $R \\to \\infty$: an infinite plane.",
+     "claim": "c_plane"
+    },
+    {
+     "eq": "E = \\frac{\\sigma}{2\\varepsilon_0}"
+    },
+    {
+     "text": "The same at every distance from the plane.",
+     "claim": "c_plane"
+    }
+   ],
+   "diagram": "d_disk"
+  },
+  {
+   "id": "k07",
+   "section": "concepts",
+   "title": "Two oppositely charged plates",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the two plane fields add between the plates and cancel outside.\n• Ask: what if both plates were positive? (Zero between, σ/ε₀ outside.)\n• Simply: uniform field inside.",
+   "body": [
+    {
+     "text": "Plates with $+\\sigma$ and $-\\sigma$:",
+     "claim": "c_plates"
+    },
+    {
+     "eq": "E = \\frac{\\sigma}{\\varepsilon_0}\\;\\text{between}, \\quad E = 0\\;\\text{outside}"
+    },
+    {
+     "text": "Capacitors use this uniform field."
+    }
+   ],
+   "diagram": "d_plates"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a long charged wire",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our numbers for the book's infinite-line result.\n• Ask: is the wire long enough to count as infinite? (Yes, if much longer than z.)\n• Simply: 2kλ/z.",
+   "body": [
+    {
+     "text": "A long straight wire carries $\\lambda = 2.00$ μC/m."
+    },
+    {
+     "text": "Find $E$ at 0.100 m from it."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: convert μC/m to C/m.\n• Ask: at twice the distance? (Half the field.)\n• Simply: 1/z fall-off.",
+   "body": [
+    {
+     "eq": "E = \\frac{2k\\lambda}{z} = \\frac{2(8.99 \\times 10^{9})(2.00 \\times 10^{-6})}{0.100}"
+    },
+    {
+     "eq": "E = 3.60 \\times 10^{5}\\;\\mathrm{N/C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a charged ring",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our numbers for the book's ring result.\n• Ask: where on the axis is E zero? (At the centre.)\n• Simply: kQz/(z²+R²)^(3/2).",
+   "body": [
+    {
+     "text": "A ring of radius 0.100 m carries 5.00 nC."
+    },
+    {
+     "text": "Find $E$ on its axis, 0.200 m from the centre."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: square, add, then raise to the power 3/2.\n• Ask: far away, which formula is it close to? (kQ/z².)\n• Simply: plug in carefully.",
+   "body": [
+    {
+     "eq": "E = \\frac{(8.99 \\times 10^{9})(5.00 \\times 10^{-9})(0.200)}{(0.200^2 + 0.100^2)^{3/2}}"
+    },
+    {
+     "eq": "E = 804\\;\\mathrm{N/C}\\;\\text{(along the axis)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: parallel plates",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our numbers for the book's two-plate result.\n• Ask: does it matter where between the plates? (No.)\n• Simply: σ/ε₀.",
+   "body": [
+    {
+     "text": "Two large plates carry $+2.00$ and $-2.00$ nC/m²."
+    },
+    {
+     "text": "Find the field between them and outside."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: uniform between, zero outside.\n• Ask: which way does E point? (From + to −.)\n• Simply: σ/ε₀ inside.",
+   "body": [
+    {
+     "eq": "E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{2.00 \\times 10^{-9}}{8.85 \\times 10^{-12}}"
+    },
+    {
+     "eq": "E = 226\\;\\mathrm{N/C}\\;\\text{between; 0 outside}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: one large plane",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: does it matter how far away you are? (No.)\n• Simply: σ/(2ε₀).",
+   "body": [
+    {
+     "text": "A large flat sheet carries $\\sigma = 3.00$ μC/m²."
+    },
+    {
+     "text": "Find the field near it."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: half of the two-plate value.\n• Ask: on the other side, which way? (Away from the sheet too.)\n• Simply: uniform field.",
+   "body": [
+    {
+     "eq": "E = \\frac{\\sigma}{2\\varepsilon_0} = \\frac{3.00 \\times 10^{-6}}{2(8.85 \\times 10^{-12})}"
+    },
+    {
+     "eq": "E = 1.69 \\times 10^{5}\\;\\mathrm{N/C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: drawing fields with lines.\n• Ask: which shape gives a uniform field? (A plane.)\n• Simply: chop, add, use symmetry.",
+   "body": [
+    {
+     "text": "Spread-out charge: chop into $dq$ pieces and integrate."
+    },
+    {
+     "text": "Infinite line: $E = 2k\\lambda/z$. Ring: $E = kQz/(z^2 + R^2)^{3/2}$."
+    },
+    {
+     "text": "Plane: $E = \\sigma/2\\varepsilon_0$. Two plates: $E = \\sigma/\\varepsilon_0$ between."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the field formulas are the book's; the numbers in the examples and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_dens",
+   "text": "Charge densities: lambda = dq/dl (C/m), sigma = dq/dA (C/m^2), rho = dq/dV (C/m^3).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_int",
+   "text": "The field of a continuous distribution is the integral of point-charge fields of its pieces dq; symmetry makes some components cancel.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_line",
+   "text": "Above the middle of a segment E = (1/4 pi eps0) lambda L / (z sqrt(z^2 + L^2/4)); for an infinite line E = (1/4 pi eps0) 2 lambda / z.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_ring",
+   "text": "On the axis of a ring E = (1/4 pi eps0) q z / (z^2 + R^2)^(3/2).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_plane",
+   "text": "On the axis of a disk E = (1/4 pi eps0)(2 pi sigma - 2 pi sigma z / sqrt(R^2 + z^2)); for an infinite plane E = sigma / (2 eps0).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_plates",
+   "text": "Between two infinite planes with equal and opposite sigma, E = sigma / eps0; outside, the fields cancel.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_line",
+   "kind": "concept:e_distribution",
+   "caption": "A charged rod: matching pieces cancel sideways at P.",
+   "params": {
+    "kind": "line"
+   }
+  },
+  {
+   "id": "d_ring",
+   "kind": "concept:e_distribution",
+   "caption": "A charged ring: only the field along the axis survives.",
+   "params": {
+    "kind": "ring",
+    "size": "$R$"
+   }
+  },
+  {
+   "id": "d_disk",
+   "kind": "concept:e_distribution",
+   "caption": "A disk is made of rings.",
+   "params": {
+    "kind": "disk",
+    "size": "$R$"
+   }
+  },
+  {
+   "id": "d_plates",
+   "kind": "concept:e_plates",
+   "caption": "Two oppositely charged plates: uniform field between, none outside.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 5.6, calculating electric fields of charge distributions",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.06%3A_Calculating_Electric_Fields_of_Charge_Distributions",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

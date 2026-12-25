@@ -1,0 +1,457 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.2",
+ "title": "Electric Charge",
+ "minutes": 27,
+ "outcomes": [
+  "Describe the concept of electric charge.",
+  "Explain qualitatively the force electric charge creates."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Electric Charge",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: rub a balloon on your hair and it sticks to the wall.\n• Ask: why does it stick? (It picked up charge.)\n• Simply: rubbing moves charge from one thing to another."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: charge is a property of matter, like mass.\n• Ask: have you felt a shock from a door knob? (Static charge.)\n• Simply: two kinds of charge; like repel, unlike attract.",
+   "body": [
+    {
+     "text": "Describe electric charge and its two kinds."
+    },
+    {
+     "text": "Explain the force between charges in words."
+    },
+    {
+     "text": "Count charge in units of the elementary charge $e$."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Two kinds of charge",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: Franklin named them positive and negative; the names are only labels.\n• Ask: two rubbed balloons: push or pull? (Push: same charge.)\n• Simply: same sign pushes, opposite signs pull.",
+   "body": [
+    {
+     "text": "Two kinds of charge: positive (+) and negative (−).",
+     "claim": "c_kinds"
+    },
+    {
+     "text": "Like charges repel; unlike charges attract.",
+     "claim": "c_kinds"
+    },
+    {
+     "text": "The force acts without contact and gets weaker with distance.",
+     "claim": "c_kinds"
+    }
+   ],
+   "diagram": "d_pairs"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The unit of charge",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the coulomb is a very large charge; everyday static charges are micro- or nanocoulombs.\n• Ask: which particle has no charge? (The neutron.)\n• Simply: the proton and electron have the same size of charge.",
+   "body": [
+    {
+     "text": "SI unit of charge: the coulomb (C).",
+     "claim": "c_e"
+    },
+    {
+     "text": "The elementary charge:",
+     "claim": "c_e"
+    },
+    {
+     "eq": "e = 1.602 \\times 10^{-19}\\;\\mathrm{C}"
+    },
+    {
+     "text": "Proton: $+e$. Electron: $-e$. Neutron: $0$.",
+     "claim": "c_e"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Charge comes in whole units",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: no object carries half an electron's charge.\n• Ask: can an object have charge 1.5e? (No.)\n• Simply: charge = a whole number times e.",
+   "body": [
+    {
+     "text": "Charge is quantized: only whole multiples of $e$.",
+     "claim": "c_quant"
+    },
+    {
+     "eq": "q = ne, \\quad n = 0, \\pm 1, \\pm 2, \\ldots"
+    },
+    {
+     "text": "A negative object has extra electrons; a positive one is missing some.",
+     "claim": "c_quant"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Charge is conserved",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: rubbing does not make charge; it moves electrons from one material to the other.\n• Ask: the fur loses electrons: what sign is it now? (Positive.)\n• Simply: what one side gains, the other loses.",
+   "body": [
+    {
+     "text": "Charge is never made or destroyed, only moved.",
+     "claim": "c_cons"
+    },
+    {
+     "text": "Rubbing moves electrons: the side that gains them becomes −, the other side +.",
+     "claim": "c_cons"
+    },
+    {
+     "text": "The total charge stays the same.",
+     "claim": "c_cons"
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Inside the atom",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: almost all the mass is in the tiny nucleus; the electrons move around it.\n• Ask: a neutral atom: how many electrons? (As many as protons.)\n• Simply: neutral = equal + and −.",
+   "body": [
+    {
+     "text": "Nucleus: protons (+) and neutrons (no charge).",
+     "claim": "c_atom"
+    },
+    {
+     "text": "Electrons (−) move around the nucleus.",
+     "claim": "c_atom"
+    },
+    {
+     "text": "Neutral atom: as many electrons as protons. An ion has gained or lost electrons.",
+     "claim": "c_atom"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a rubbed balloon",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: what sign will the balloon have? (Negative.)\n• Simply: extra electrons = negative.",
+   "body": [
+    {
+     "text": "A balloon rubbed on hair gains $5.00 \\times 10^{12}$ electrons."
+    },
+    {
+     "text": "Find its charge."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: each electron brings −e.\n• Ask: is this a big charge? (Under a microcoulomb: small.)\n• Simply: q = −ne.",
+   "body": [
+    {
+     "eq": "q = -ne = -(5.00 \\times 10^{12})(1.602 \\times 10^{-19})"
+    },
+    {
+     "eq": "q = -8.01 \\times 10^{-7}\\;\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a charged glass rod",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: did the rod gain or lose electrons? (Lost.)\n• Simply: positive = missing electrons.",
+   "body": [
+    {
+     "text": "A glass rod has charge $+3.20$ μC."
+    },
+    {
+     "text": "How many electrons did it lose?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: divide the charge by the charge of one electron.\n• Ask: why is n so large? (e is tiny.)\n• Simply: n = q/e.",
+   "body": [
+    {
+     "eq": "n = \\frac{q}{e} = \\frac{3.20 \\times 10^{-6}}{1.602 \\times 10^{-19}}"
+    },
+    {
+     "eq": "n = 2.00 \\times 10^{13}\\;\\text{electrons}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: extra electrons",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: more or fewer electrons than protons? (More.)\n• Simply: n = |q|/e.",
+   "body": [
+    {
+     "text": "An object has charge $q = -8.00$ nC."
+    },
+    {
+     "text": "How many extra electrons does it carry?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a nanocoulomb is still billions of electrons.\n• Ask: could the answer be a fraction? (No.)\n• Simply: divide by e.",
+   "body": [
+    {
+     "eq": "n = \\frac{|q|}{e} = \\frac{8.00 \\times 10^{-9}}{1.602 \\times 10^{-19}}"
+    },
+    {
+     "eq": "n = 4.99 \\times 10^{10}\\;\\text{electrons}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: charge is the start of electricity.\n• Ask: what are the two kinds? (+ and −.)\n• Simply: like repel, unlike attract.",
+   "body": [
+    {
+     "text": "Two kinds of charge: like charges repel, unlike charges attract."
+    },
+    {
+     "text": "Charge comes in whole multiples of $e = 1.602 \\times 10^{-19}$ C."
+    },
+    {
+     "text": "Charge is conserved: it moves but is never made or destroyed."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_kinds",
+   "text": "There are two types of charge; like charges repel and unlike charges attract; the force acts at a distance and weakens with distance.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_e",
+   "text": "The SI unit of charge is the coulomb; the elementary charge is e = 1.602 x 10^-19 C; the proton carries +e and the electron -e.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_quant",
+   "text": "Charge is quantized: every charge is a whole multiple of e.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cons",
+   "text": "Charge is conserved: it is never created or destroyed, only transferred.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_atom",
+   "text": "An atom has a nucleus of protons and neutrons with electrons around it; a neutral atom has as many electrons as protons; an ion has gained or lost electrons.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_pairs",
+   "kind": "concept:e_charges",
+   "caption": "Like charges repel; unlike charges attract.",
+   "params": {
+    "items": [
+     [
+      0,
+      1.2,
+      "+"
+     ],
+     [
+      2.4,
+      1.2,
+      "+"
+     ],
+     [
+      0,
+      -1.2,
+      "+"
+     ],
+     [
+      2.4,
+      -1.2,
+      "-"
+     ]
+    ],
+    "arrows": [
+     [
+      -0.4,
+      1.2,
+      -1.4,
+      1.2,
+      "red"
+     ],
+     [
+      2.8,
+      1.2,
+      3.8,
+      1.2,
+      "red"
+     ],
+     [
+      0.4,
+      -1.2,
+      1.05,
+      -1.2,
+      "red"
+     ],
+     [
+      2.0,
+      -1.2,
+      1.35,
+      -1.2,
+      "blue"
+     ]
+    ],
+    "texts": [
+     [
+      1.2,
+      1.85,
+      "repel",
+      "grey"
+     ],
+     [
+      1.2,
+      -0.55,
+      "attract",
+      "grey"
+     ]
+    ],
+    "bounds": [
+     -1.7,
+     4.1,
+     -2.0,
+     2.3
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 5.2, electric charge",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.02%3A_Electric_Charge",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

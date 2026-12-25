@@ -1,0 +1,340 @@
+"""Electric charge and field diagrams (University Physics Vol. 2, chapter 5), drawn in code. Each drawer takes the
+picture box and an output stem and returns (svg, png). Positions are schematic world units scaled to fit the box;
+the deck module writes every label and passes every number that is printed."""
+
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+import numpy as np
+from matplotlib.patches import Circle, Ellipse, FancyArrowPatch, Rectangle
+
+from engine import design as d
+from engine.diagrams import ANGLE_PT, LABEL_PT, Canvas, c
+
+SMALL = ANGLE_PT * 0.85
+HEAD = "-|>,head_length=9,head_width=3.5"
+BOTH = "<|-|>,head_length=7,head_width=2.5"
+COL = {"red": d.CARDINAL, "blue": d.BLUE, "grey": d.GRAPHITE, "ink": d.INK}
+MINUS = "−"
+
+
+def _col(name: str) -> str:
+    return COL.get(name, name)
+
+
+def _arrow(cv: Canvas, a, b, colour: str, lw: float = 2.2, style: str = HEAD, z: int = 5) -> None:
+    cv.ax.add_patch(FancyArrowPatch(a, b, arrowstyle=style, mutation_scale=1, color=c(colour), lw=lw,
+                                    shrinkA=0, shrinkB=0, zorder=z))
+
+
+def _sign_colour(sign: str) -> str:
+    return d.CARDINAL if sign.startswith("+") else d.BLUE
+
+
+def _charge(cv: Canvas, xy, sign: str, r: float = 0.26) -> None:
+    """A point charge: a filled disc (cardinal for +, blue for -) with its sign in white."""
+    if not sign:
+        cv.ax.add_patch(Circle(xy, 0.07, color=c(d.INK), zorder=6))
+        return
+    cv.ax.add_patch(Circle(xy, r, facecolor=c(_sign_colour(sign)), edgecolor="none", zorder=6))
+    cv.ax.text(xy[0], xy[1] - 0.01, sign.replace("-", MINUS), fontsize=SMALL, color="white", ha="center",
+               va="center", zorder=7, fontweight="bold")
+
+
+class _Fit:
+    """Maps world units into the picture box with equal scale and an inch margin."""
+
+    def __init__(self, box: d.Box, bounds, margin: float = 0.55):
+        x0, x1, y0, y1 = bounds
+        self.k = min((box.width - 2 * margin) / (x1 - x0), (box.height - 2 * margin) / (y1 - y0))
+        self.ox = box.width / 2 - self.k * (x0 + x1) / 2
+        self.oy = box.height / 2 - self.k * (y0 + y1) / 2
+        self.cv = Canvas(box.width, box.height, origin=(0, 0))
+
+    def __call__(self, x: float, y: float) -> tuple[float, float]:
+        return self.ox + self.k * x, self.oy + self.k * y
+
+
+OFFSETS = {"above": (0, 0.48, "center"), "below": (0, -0.48, "center"), "left": (-0.42, 0, "right"),
+           "right": (0.42, 0, "left")}
+
+
+def charges(box: d.Box, stem: Path, items: list | None = None, arrows: list | None = None,
+            texts: list | None = None, dashed: list | None = None, axes: bool = False,
+            bounds: list | None = None) -> tuple[Path, Path]:
+    """Point charges and force or field arrows. items = [[x, y, sign, name, where], ...] (sign "+", "-", or "" for
+    a field point drawn as a dot; where = above/below/left/right); arrows = [[x0, y0, x1, y1, colour, label,
+    where], ...] in world units, label placed at the head; texts = [[x, y, text, colour], ...]; dashed = guide
+    lines; axes draws x and y axes through the world origin."""
+    items, arrows = items or [], arrows or []
+    pts = [(i[0], i[1]) for i in items] + [(a[0], a[1]) for a in arrows] + [(a[2], a[3]) for a in arrows]
+    if bounds is None:
+        xs, ys = [p[0] for p in pts] + [0.0], [p[1] for p in pts] + [0.0]
+        bounds = [min(xs) - 0.6, max(xs) + 0.6, min(ys) - 0.6, max(ys) + 0.6]
+    f = _Fit(box, bounds)
+    cv = f.cv
+    if axes:
+        x0, x1, y0, y1 = bounds
+        _arrow(cv, f(x0, 0), f(x1, 0), d.GRAPHITE, 1.2, "-|>,head_length=7,head_width=2.5", 2)
+        _arrow(cv, f(0, y0), f(0, y1), d.GRAPHITE, 1.2, "-|>,head_length=7,head_width=2.5", 2)
+        cv.label((f(x1, 0)[0] + 0.05, f(x1, 0)[1] - 0.25), "$x$", LABEL_PT, d.GRAPHITE, ha="right")
+        cv.label((f(0, y1)[0] + 0.12, f(0, y1)[1] - 0.05), "$y$", LABEL_PT, d.GRAPHITE, ha="left", va="top")
+    for a, b, e, g in dashed or []:
+        cv.line(f(a, b), f(e, g), d.GRAPHITE, 0.9, dashed=True)
+    for x0, y0, x1, y1, colour, *rest in arrows:
+        _arrow(cv, f(x0, y0), f(x1, y1), _col(colour), 2.5)
+        if rest and rest[0]:
+            dx, dy, ha = OFFSETS[rest[1] if len(rest) > 1 else "above"]
+            hx, hy = f(x1, y1)
+            cv.label((hx + dx * 0.7, hy + dy * 0.7), rest[0], LABEL_PT, _col(colour), ha=ha)
+    for x, y, sign, *rest in items:
+        _charge(cv, f(x, y), sign)
+        if rest and rest[0]:
+            dx, dy, ha = OFFSETS[rest[1] if len(rest) > 1 else "above"]
+            cx, cy = f(x, y)
+            cv.label((cx + dx, cy + dy), rest[0], LABEL_PT, ha=ha)
+    for x, y, text, *rest in texts or []:
+        cv.label(f(x, y), text, LABEL_PT, _col(rest[0]) if rest else d.INK)
+    return cv.save(stem)
+
+
+def _field(p: np.ndarray, qs: list) -> np.ndarray:
+    e = np.zeros(2)
+    for x, y, q in qs:
+        r = p - np.array([x, y])
+        e += q * r / (np.hypot(*r) ** 3 + 1e-12)
+    return e
+
+
+def _trace(start: np.ndarray, qs: list, sign: float, lim: list, stop: float) -> np.ndarray:
+    """Follows the field (sign +1) or against it (-1) from start until it reaches another charge or leaves."""
+    x0, x1, y0, y1 = lim
+    path, p, ds = [start.copy()], start.copy(), 0.02
+    for _ in range(4000):
+        k1 = _field(p, qs)
+        n1 = np.hypot(*k1)
+        if n1 < 1e-9:
+            break
+        mid = p + 0.5 * ds * sign * k1 / n1
+        k2 = _field(mid, qs)
+        p = p + ds * sign * k2 / (np.hypot(*k2) + 1e-12)
+        path.append(p.copy())
+        if not (x0 <= p[0] <= x1 and y0 <= p[1] <= y1):
+            break
+        if any(math.hypot(p[0] - x, p[1] - y) < stop and q * sign < 0 for x, y, q in qs):
+            break
+    return np.array(path)
+
+
+def field_lines(box: d.Box, stem: Path, qs: list | None = None, n: int = 8, bounds: list | None = None,
+                names: list | None = None) -> tuple[Path, Path]:
+    """Field lines of point charges qs = [[x, y, q], ...] (q in units of the smallest charge): n lines per unit of
+    charge leave each positive charge (or enter each negative charge when there is no positive one), evenly
+    spaced, with an arrowhead on each. names = [[x, y, text], ...] labels written next to the charges."""
+    qs = [[float(a), float(b), float(q)] for a, b, q in (qs or [[0, 0, 1]])]
+    n = int(n)
+    bounds = bounds or [-3, 3, -2.2, 2.2]
+    f = _Fit(box, bounds, margin=0.3)
+    cv = f.cv
+    x0, x1, y0, y1 = bounds
+    lim = [x0 - 2, x1 + 2, y0 - 2, y1 + 2]
+    pos = [q for q in qs if q[2] > 0]
+    starts = pos if pos else [q for q in qs if q[2] < 0]
+    sign = 1.0 if pos else -1.0
+    r0 = 0.12
+    jobs = [(q, sign, False) for q in starts]
+    if pos and len(pos) < len(qs):
+        jobs += [(q, -1.0, True) for q in qs if q[2] < 0]  # lines that come in from far away
+    for (x, y, q), sign, outer_only in jobs:
+        count = int(round(n * abs(q)))
+        for i in range(count):
+            a = 2 * math.pi * (i + 0.5) / count
+            path = _trace(np.array([x + r0 * math.cos(a), y + r0 * math.sin(a)]), qs, sign, lim, r0)
+            end = path[-1]
+            if outer_only and lim[0] <= end[0] <= lim[1] and lim[2] <= end[1] <= lim[3]:
+                continue
+            pts = [f(px, py) for px, py in path]
+            cv.ax.plot([p[0] for p in pts], [p[1] for p in pts], color=c(d.GRAPHITE), lw=1.3, zorder=3)
+            seg = np.cumsum([0] + [math.dist(pts[j], pts[j + 1]) for j in range(len(pts) - 1)])
+            target = min(1.1, 0.45 * seg[-1])
+            j = int(np.searchsorted(seg, target))
+            if 0 < j < len(pts) - 1:
+                a_, b_ = (pts[j - 1], pts[j]) if sign > 0 else (pts[j], pts[j - 1])
+                _arrow(cv, a_, b_, d.GRAPHITE, 1.3, "-|>,head_length=8,head_width=3.2", 4)
+    cv.ax.set_xlim(0, box.width)
+    cv.ax.set_ylim(0, box.height)
+    for x, y, q in qs:
+        _charge(cv, f(x, y), "+" if q > 0 else "-", 0.22)
+    for x, y, text in names or []:
+        cv.ax.text(*f(x, y), text, fontsize=LABEL_PT, color=c(d.INK), ha="center", va="center", zorder=8,
+                   bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
+    return cv.save(stem)
+
+
+def _signs(cv: Canvas, pts, sign: str) -> None:
+    for x, y in pts:
+        cv.ax.text(x, y, sign.replace("-", MINUS), fontsize=LABEL_PT, color=c(_sign_colour(sign)), ha="center",
+                   va="center", zorder=7, fontweight="bold")
+
+
+def _sphere(cv: Canvas, xy, r: float) -> None:
+    cv.ax.add_patch(Circle(xy, r, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=3))
+
+
+def _rod(cv: Canvas, x: float, y: float, sign: str) -> None:
+    cv.ax.add_patch(Rectangle((x - 0.25, y - 1.1), 0.5, 2.2, facecolor="white", edgecolor=c(d.INK), lw=1.5,
+                              zorder=3))
+    _signs(cv, [(x, y - 0.75 + 0.5 * i) for i in range(4)], sign)
+
+
+def induction(box: d.Box, stem: Path, stage: str = "polarize", rod: str = "+", label: str = "",
+              flow: str = "electrons", flow2: str = "from ground") -> tuple[Path, Path]:
+    """Charging by induction, one stage per picture. stage: "polarize" (charged rod near a neutral metal sphere),
+    "pair" (rod near two touching spheres), "apart" (the spheres pulled apart, rod gone), "ground" (rod near a
+    grounded sphere, electrons flow along the wire) or "after" (grounded sphere left charged, rod gone)."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    other = "-" if rod == "+" else "+"
+    cy, r = h / 2 + 0.2, 0.95
+    near = lambda cx: [(cx - r * 0.62, cy + 0.45), (cx - r * 0.75, cy), (cx - r * 0.62, cy - 0.45)]  # noqa: E731
+    far = lambda cx: [(cx + r * 0.62, cy + 0.45), (cx + r * 0.75, cy), (cx + r * 0.62, cy - 0.45)]  # noqa: E731
+    spread = lambda cx: [(cx + 0.6 * math.cos(a), cy + 0.6 * math.sin(a)) for a in (0.5, 2.1, 3.7, 5.3)]  # noqa: E731
+    if stage in ("polarize", "ground"):
+        _rod(cv, 0.7, cy, rod)
+        cx = w / 2 - 0.4
+        _sphere(cv, (cx, cy), r)
+        _signs(cv, near(cx), other)
+        if stage == "polarize":
+            _signs(cv, far(cx), rod)
+        else:
+            gx = cx + r + 1.0
+            cv.line((cx + r, cy), (gx, cy), d.INK, 1.5)
+            cv.line((gx, cy), (gx, 0.7), d.INK, 1.5)
+            for i, half in enumerate((0.35, 0.24, 0.13)):
+                cv.line((gx - half, 0.7 - 0.12 * i), (gx + half, 0.7 - 0.12 * i), d.INK, 1.5)
+            ends = [(gx - 0.25, 0.9), (gx - 0.25, cy - 0.3)]
+            _arrow(cv, *(ends if rod == "+" else ends[::-1]), d.BLUE, 1.8)
+            cv.label((gx - 0.4, 1.25), flow, SMALL, d.BLUE, ha="right")
+            cv.label((gx - 0.4, 0.9), flow2, SMALL, d.BLUE, ha="right")
+    elif stage == "pair":
+        _rod(cv, 0.9, cy, rod)
+        c1, c2 = w / 2 - 0.35, w / 2 - 0.35 + 2 * r
+        _sphere(cv, (c1, cy), r)
+        _sphere(cv, (c2, cy), r)
+        _signs(cv, near(c1), other)
+        _signs(cv, far(c2), rod)
+    elif stage == "apart":
+        c1, c2 = w / 2 - 1.5, w / 2 + 1.5
+        _sphere(cv, (c1, cy), r)
+        _sphere(cv, (c2, cy), r)
+        _signs(cv, spread(c1), other)
+        _signs(cv, spread(c2), rod)
+    else:
+        cx = w / 2
+        _sphere(cv, (cx, cy), r)
+        _signs(cv, spread(cx), other)
+    if label:
+        cv.label((w / 2, 0.3), label, SMALL, d.GRAPHITE)
+    return cv.save(stem)
+
+
+def distribution(box: d.Box, stem: Path, kind: str = "line", size: str = "$L$", height: str = "$z$",
+                 element: str = "$dq$", field: str = "$d\\vec{E}$") -> tuple[Path, Path]:
+    """A charge distribution and a point P on its axis at height z. kind "line": a rod with two matching elements
+    whose sideways field parts cancel; "ring": a ring of radius R seen at an angle; "disk": a disk made of rings."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    cx, base = w / 2, 1.1
+    pz = h - 1.7
+    if kind == "line":
+        half = 2.1
+        cv.ax.plot([cx - half, cx + half], [base, base], color=c(d.CARDINAL), lw=6, solid_capstyle="butt", zorder=3)
+        _arrow(cv, (cx - half, base - 0.45), (cx + half, base - 0.45), d.GRAPHITE, 1.1, BOTH)
+        cv.label((cx, base - 0.72), size, LABEL_PT, d.GRAPHITE)
+        els = [(cx - 1.2, base), (cx + 1.2, base)]
+    else:
+        rx, ry = 2.0, 0.55
+        if kind == "disk":
+            cv.ax.add_patch(Ellipse((cx, base), 2 * rx, 2 * ry, facecolor=c("F4D9DD"),
+                                    edgecolor=c(d.CARDINAL), lw=2, zorder=2))
+            cv.ax.add_patch(Ellipse((cx, base), 1.2 * rx, 1.2 * ry, facecolor="none", edgecolor=c(d.CARDINAL),
+                                    lw=3, zorder=3))
+            els = [(cx - 0.6 * rx, base), (cx + 0.6 * rx, base)]
+        else:
+            cv.ax.add_patch(Ellipse((cx, base), 2 * rx, 2 * ry, facecolor="none", edgecolor=c(d.CARDINAL), lw=5,
+                                    zorder=3))
+            els = [(cx - rx, base), (cx + rx, base)]
+        cv.line((cx, base), (cx + rx, base), d.GRAPHITE, 1.1)
+        cv.label((cx + rx / 2, base - 0.25), size, SMALL, d.GRAPHITE)
+    cv.line((cx, base), (cx, pz), d.GRAPHITE, 1.0, dashed=True)
+    cv.label((cx - 0.15, (base + pz) / 2), height, LABEL_PT, d.GRAPHITE, ha="right")
+    cv.ax.add_patch(Circle((cx, pz), 0.07, color=c(d.INK), zorder=6))
+    cv.label((cx - 0.2, pz + 0.05), "$P$", LABEL_PT, ha="right")
+    for i, (ex, ey) in enumerate(els):
+        cv.ax.add_patch(Circle((ex, ey), 0.09, color=c(d.INK), zorder=6))
+        cv.line((ex, ey), (cx, pz), d.GRAPHITE, 0.9, dashed=True)
+        ux, uy = cx - ex, pz - ey
+        n = math.hypot(ux, uy)
+        _arrow(cv, (cx, pz), (cx + 0.9 * ux / n, pz + 0.9 * uy / n), d.BLUE, 2.2)
+    cv.label((els[0][0], els[0][1] + 0.35), element, SMALL)
+    cv.label((cx + 0.9 * (cx - els[0][0]) / math.hypot(cx - els[0][0], pz - base) + 0.15, pz + 0.75), field,
+             SMALL, d.BLUE, ha="left")
+    return cv.save(stem)
+
+
+def plates(box: d.Box, stem: Path, left: str = "$+\\sigma$", right: str = "$-\\sigma$", inside: str = "$E$",
+           outside: str = "$E = 0$") -> tuple[Path, Path]:
+    """Two large parallel plates, positive on the left and negative on the right: a uniform field between them
+    (arrows left to right) and none outside."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    xl, xr, y0, y1 = w / 2 - 1.4, w / 2 + 1.4, 0.7, h - 0.9
+    for x, sign in ((xl, "+"), (xr, "-")):
+        cv.ax.add_patch(Rectangle((x - 0.08, y0), 0.16, y1 - y0, facecolor=c(_sign_colour(sign)), edgecolor="none",
+                                  zorder=3))
+        _signs(cv, [(x + (-0.3 if sign == "+" else 0.3), y0 + 0.35 + i * (y1 - y0 - 0.7) / 4) for i in range(5)],
+               sign)
+    for i in range(5):
+        y = y0 + 0.35 + i * (y1 - y0 - 0.7) / 4
+        _arrow(cv, (xl + 0.2, y), (xr - 0.2, y), d.GRAPHITE, 1.4)
+    cv.label((xl, y1 + 0.35), left, LABEL_PT, d.CARDINAL)
+    cv.label((xr, y1 + 0.35), right, LABEL_PT, d.BLUE)
+    cv.ax.text(w / 2, (y0 + y1) / 2 + (y1 - y0) / 8, inside, fontsize=LABEL_PT, color=c(d.INK), ha="center",
+               va="center", zorder=7, bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5})
+    cv.label((xl - 0.9, (y0 + y1) / 2), outside, SMALL, d.GRAPHITE)
+    cv.label((xr + 0.9, (y0 + y1) / 2), outside, SMALL, d.GRAPHITE)
+    return cv.save(stem)
+
+
+def dipole(box: d.Box, stem: Path, angle: float = 35.0, field: str = "$\\vec{E}$", moment: str = "$\\vec{p}$",
+           theta: str = "$\\theta$", fplus: str = "$\\vec{F}_+$", fminus: str = "$\\vec{F}_-$") -> tuple[Path, Path]:
+    """A dipole (-q and +q joined by a rod) tilted at an angle to a uniform field pointing right: equal and
+    opposite forces (no net force) that turn it toward the field."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    for y in (0.45, 0.95, h - 1.45, h - 0.95):
+        _arrow(cv, (0.3, y), (w - 0.4, y), d.STEEL, 1.1, "-|>,head_length=8,head_width=3")
+    cv.label((w - 0.45, h - 0.65), field, LABEL_PT, d.GRAPHITE, ha="right")
+    cx, cy, half = w / 2 - 0.2, h / 2 - 0.15, 1.35
+    a = math.radians(angle)
+    pp = (cx + half * math.cos(a), cy + half * math.sin(a))
+    pm = (cx - half * math.cos(a), cy - half * math.sin(a))
+    cv.line(pm, pp, d.INK, 2.0, z=5)
+    _arrow(cv, (cx - 0.55 * math.cos(a), cy - 0.55 * math.sin(a)), (cx + 0.75 * math.cos(a), cy + 0.75 * math.sin(a)),
+           d.INK, 3.0, z=6)
+    cv.label((cx - 0.25, cy + 0.35), moment, LABEL_PT, ha="right")
+    _charge(cv, pp, "+")
+    _charge(cv, pm, "-")
+    _arrow(cv, (pp[0] + 0.3, pp[1]), (pp[0] + 1.3, pp[1]), d.CARDINAL, 2.5, z=6)
+    cv.label((pp[0] + 0.8, pp[1] + 0.32), fplus, LABEL_PT, d.CARDINAL)
+    _arrow(cv, (pm[0] - 0.3, pm[1]), (pm[0] - 1.3, pm[1]), d.BLUE, 2.5, z=6)
+    cv.label((pm[0] - 0.8, pm[1] + 0.32), fminus, LABEL_PT, d.BLUE)
+    cv.line((cx, cy), (cx + 1.2, cy), d.GRAPHITE, 0.9, dashed=True)
+    cv.angle((cx, cy), 0, angle, theta)
+    return cv.save(stem)
+
+
+DRAWERS = {"e_charges": charges, "e_field_lines": field_lines, "e_induction": induction,
+           "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole}

@@ -1,0 +1,483 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.7",
+ "title": "Electric Field Lines",
+ "minutes": 25,
+ "outcomes": [
+  "Explain the purpose of an electric field diagram.",
+  "Describe the relationship between a vector diagram and a field line diagram.",
+  "Explain the rules for creating a field diagram and why these rules make physical sense.",
+  "Sketch the field of an arbitrary source charge."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 12
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 7
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Electric Field Lines",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: arrows everywhere get messy; lines are a cleaner picture of a field.\n• Ask: how would you draw wind on a map? (Lines with arrows.)\n• Simply: lines show direction and strength."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: field lines are a drawing tool, not real objects.\n• Ask: is there a field between the lines? (Yes.)\n• Simply: a map of the field.",
+   "body": [
+    {
+     "text": "Explain why we draw field lines."
+    },
+    {
+     "text": "State the rules for drawing them."
+    },
+    {
+     "text": "Sketch the field lines of a group of charges."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "From arrows to lines",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: at each point the line runs along the field.\n• Ask: where are the lines closest? (Near the charge.)\n• Simply: close lines = strong field.",
+   "body": [
+    {
+     "text": "A field line runs along $\\vec{E}$ at every point; arrows show its direction.",
+     "claim": "c_lines"
+    },
+    {
+     "text": "Where lines crowd together, the field is strong.",
+     "claim": "c_lines"
+    },
+    {
+     "text": "The field exists between the lines too.",
+     "claim": "c_lines"
+    }
+   ],
+   "diagram": "d_one"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Rules for drawing field lines",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each rule follows from what the field does.\n• Ask: why can't two lines cross? (E has one direction at a point.)\n• Simply: start on +, end on −, never cross.",
+   "body": [
+    {
+     "text": "Lines start on + charges and end on − charges (or at infinity).",
+     "claim": "c_rules"
+    },
+    {
+     "text": "The number of lines is proportional to the size of the charge.",
+     "claim": "c_rules"
+    },
+    {
+     "text": "Lines never cross.",
+     "claim": "c_rules"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "A + and − pair (dipole)",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: every line from the + charge ends on the − charge.\n• Ask: which way do the arrows point? (From + to −.)\n• Simply: lines curve from + to −.",
+   "body": [
+    {
+     "text": "Equal and opposite charges: every line leaving + ends on −.",
+     "claim": "c_rules"
+    },
+    {
+     "text": "The field is strongest between and near the charges.",
+     "claim": "c_lines"
+    }
+   ],
+   "diagram": "d_dipole"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Two equal + charges",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the lines push away from each other; none join the two charges.\n• Ask: what is E at the midpoint? (Zero.)\n• Simply: a gap in the middle.",
+   "body": [
+    {
+     "text": "Two equal + charges: all lines go out to infinity.",
+     "claim": "c_rules"
+    },
+    {
+     "text": "Midway between them the fields cancel: $E = 0$.",
+     "claim": "c_lines"
+    }
+   ],
+   "diagram": "d_pp"
+  },
+  {
+   "id": "k05",
+   "section": "concepts",
+   "title": "Unequal charges",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the bigger charge has more lines.\n• Ask: where do the extra lines go? (To infinity.)\n• Simply: lines in proportion to charge.",
+   "body": [
+    {
+     "text": "$+3q$ has 3 times as many lines as $-q$.",
+     "claim": "c_rules"
+    },
+    {
+     "text": "Lines that cannot end on $-q$ go to infinity.",
+     "claim": "c_rules"
+    }
+   ],
+   "diagram": "d_big"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: counting lines",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example, using the picture on the last slide.\n• Ask: which charge has more lines? (The +3q.)\n• Simply: lines ∝ charge.",
+   "body": [
+    {
+     "text": "A drawing uses 8 lines for a charge $q$."
+    },
+    {
+     "text": "How many lines leave $+3q$? How many end on $-q$? How many go to infinity?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: multiply by the size of the charge; the rest leave.\n• Ask: what if the charges were +3q and −3q? (All lines would end on the − charge.)\n• Simply: leave − end = go far.",
+   "body": [
+    {
+     "text": "Leave $+3q$: 3 × 8 = 24 lines."
+    },
+    {
+     "text": "End on $-q$: 8 lines."
+    },
+    {
+     "text": "Go to infinity: 24 − 8 = 16 lines."
+    }
+   ],
+   "diagram": "d_big"
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: +2q and −q",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which charge has more lines? (The +2q.)\n• Simply: lines ∝ charge.",
+   "body": [
+    {
+     "text": "Same drawing scale: 8 lines for a charge $q$."
+    },
+    {
+     "text": "Charges $+2q$ and $-q$. How many lines leave $+2q$?"
+    },
+    {
+     "text": "How many end on $-q$, and how many go to infinity?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the − charge can take only its share of lines; the rest leave.\n• Ask: what if the charges were +2q and −2q? (None would go to infinity.)\n• Simply: extra lines go far away.",
+   "body": [
+    {
+     "text": "Leave $+2q$: 2 × 8 = 16 lines."
+    },
+    {
+     "text": "End on $-q$: 8 lines."
+    },
+    {
+     "text": "Go to infinity: 16 − 8 = 8 lines."
+    }
+   ],
+   "diagram": "d_turn"
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: dipoles.\n• Ask: can field lines cross? (No.)\n• Simply: start +, end −, crowd = strong.",
+   "body": [
+    {
+     "text": "Field lines run along $\\vec{E}$; crowded lines mean a strong field."
+    },
+    {
+     "text": "They start on + and end on − (or at infinity), and never cross."
+    },
+    {
+     "text": "The number of lines is proportional to the charge."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example and the exercise are ours; the pictures are traced from the charges in code.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_lines",
+   "text": "A field line is tangent to the field at each point; the density of lines is proportional to the field's magnitude; the field exists at every point, not only on the lines.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_rules",
+   "text": "Field lines start on positive charges and end on negative charges or at infinity; the number of lines is proportional to the charge; lines never cross.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_one",
+   "kind": "concept:e_field_lines",
+   "caption": "Field lines of a single + charge.",
+   "params": {
+    "qs": [
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "n": 8,
+    "names": [
+     [
+      0.55,
+      -0.5,
+      "$+q$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_dipole",
+   "kind": "concept:e_field_lines",
+   "caption": "A + and − pair: every line from + ends on −.",
+   "params": {
+    "qs": [
+     [
+      -1.2,
+      0,
+      1
+     ],
+     [
+      1.2,
+      0,
+      -1
+     ]
+    ],
+    "n": 8,
+    "names": [
+     [
+      -1.2,
+      -0.55,
+      "$+q$"
+     ],
+     [
+      1.2,
+      -0.55,
+      "$-q$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_pp",
+   "kind": "concept:e_field_lines",
+   "caption": "Two equal + charges: no line joins them.",
+   "params": {
+    "qs": [
+     [
+      -1.2,
+      0,
+      1
+     ],
+     [
+      1.2,
+      0,
+      1
+     ]
+    ],
+    "n": 8,
+    "names": [
+     [
+      -1.2,
+      -0.55,
+      "$+q$"
+     ],
+     [
+      1.2,
+      -0.55,
+      "$+q$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_big",
+   "kind": "concept:e_field_lines",
+   "caption": "+3q and −q: the extra lines go to infinity.",
+   "params": {
+    "qs": [
+     [
+      -1.2,
+      0,
+      3
+     ],
+     [
+      1.2,
+      0,
+      -1
+     ]
+    ],
+    "n": 8,
+    "bounds": [
+     -3.5,
+     3.5,
+     -3,
+     3
+    ],
+    "names": [
+     [
+      -1.2,
+      -0.6,
+      "$+3q$"
+     ],
+     [
+      1.2,
+      -0.6,
+      "$-q$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d_turn",
+   "kind": "concept:e_field_lines",
+   "caption": "+2q and −q: the extra lines go to infinity.",
+   "params": {
+    "qs": [
+     [
+      -1.2,
+      0,
+      2
+     ],
+     [
+      1.2,
+      0,
+      -1
+     ]
+    ],
+    "n": 8,
+    "bounds": [
+     -3.5,
+     3.5,
+     -3,
+     3
+    ],
+    "names": [
+     [
+      -1.2,
+      -0.6,
+      "$+2q$"
+     ],
+     [
+      1.2,
+      -0.6,
+      "$-q$"
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 5.7, electric field lines",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.07%3A_Electric_Field_Lines",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

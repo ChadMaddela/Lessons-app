@@ -33,6 +33,11 @@
    "number": 4,
    "title": "The Second Law of Thermodynamics",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics"
+  },
+  {
+   "number": 5,
+   "title": "Electric Charges and Fields",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields"
   }
  ],
  "sections": [
@@ -173,6 +178,48 @@
    "chapter": 4,
    "title": "Entropy on a Microscopic Scale",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.08%3A_Entropy_on_a_Microscopic_Scale"
+  },
+  {
+   "id": "05.02",
+   "chapter": 5,
+   "title": "Electric Charge",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.02%3A_Electric_Charge"
+  },
+  {
+   "id": "05.03",
+   "chapter": 5,
+   "title": "Conductors, Insulators, and Charging by Induction",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.03%3A_Conductors_Insulators_and_Charging_by_Induction"
+  },
+  {
+   "id": "05.04",
+   "chapter": 5,
+   "title": "Coulomb's Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.04%3A_Coulomb's_Law"
+  },
+  {
+   "id": "05.05",
+   "chapter": 5,
+   "title": "Electric Field",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.05%3A_Electric_Field"
+  },
+  {
+   "id": "05.06",
+   "chapter": 5,
+   "title": "Calculating Electric Fields of Charge Distributions",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.06%3A_Calculating_Electric_Fields_of_Charge_Distributions"
+  },
+  {
+   "id": "05.07",
+   "chapter": 5,
+   "title": "Electric Field Lines",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.07%3A_Electric_Field_Lines"
+  },
+  {
+   "id": "05.08",
+   "chapter": 5,
+   "title": "Electric Dipoles",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.08%3A_Electric_Dipoles"
   }
  ]
 }

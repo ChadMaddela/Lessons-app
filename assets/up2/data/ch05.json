@@ -1,0 +1,57 @@
+{
+ "source": "University Physics Vol. 2, chapter 5 (LibreTexts copy, CC BY 4.0): values from sections 5.4 and 5.5 and their worked examples. Known misprints and slips: 5.4 example 2 prints k as 9.99 x 10^9 in one line (it uses 8.99 x 10^9), places q1 at (0, d) in the caption while the solution uses r21 = d (q1 directly above q2), and gives F_x = -F_23 although q2 and q3 are both negative and repel (F_x is +x); the book's answer 58 degrees above the -x-axis becomes 58 degrees above the +x-axis. 5.5 example 1A uses e = 1.6 x 10^-19 C. 5.6 says rho is in coulombs per square meter (C/m^3). Values under 'own' are our assumed examples.",
+ "const": {
+  "k": 8990000000.0,
+  "eps0": 8.85e-12,
+  "e": 1.602e-19
+ },
+ "hydrogen": {
+  "r": 5.29e-11,
+  "book_F": 8.25e-08
+ },
+ "two_src": {
+  "q1_e": 2,
+  "q2_e": -3,
+  "q3_e": -5,
+  "d": 2e-07,
+  "book_F": 4.08e-14,
+  "book_angle": 58
+ },
+ "helium": {
+  "Z": 2,
+  "e": 1.6e-19,
+  "r": 2.65e-11,
+  "book_E": 4100000000000.0
+ },
+ "own": {
+  "rub_n": 5000000000000.0,
+  "rod_q_uC": 3.2,
+  "y_q_nC": -8.0,
+  "cu_m_g": 1.0,
+  "cu_M": 63.5,
+  "NA": 6.02e+23,
+  "cl_q1_uC": 3.0,
+  "cl_q2_uC": -5.0,
+  "cl_r": 0.2,
+  "pp_r": 2e-15,
+  "pt_q_nC": 2.0,
+  "pt_r": 0.3,
+  "mid_q_nC": 4.0,
+  "mid_d": 0.2,
+  "line_lam_uC": 2.0,
+  "line_z": 0.1,
+  "ring_Q_nC": 5.0,
+  "ring_R": 0.1,
+  "ring_z": 0.2,
+  "plates_sigma_nC": 2.0,
+  "plane_sigma_uC": 3.0,
+  "lines_per_q": 8,
+  "lines_big": 3,
+  "lines_two": 2,
+  "dip_q_nC": 2.0,
+  "dip_d_mm": 4.0,
+  "dip_E": 50000.0,
+  "dip_angle": 30,
+  "dip_z": 0.1
+ }
+}

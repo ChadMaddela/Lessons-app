@@ -1,0 +1,357 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 5,
+ "tag": "Section 5.8",
+ "title": "Electric Dipoles",
+ "minutes": 26,
+ "outcomes": [
+  "Describe a permanent dipole.",
+  "Describe an induced dipole.",
+  "Define and calculate an electric dipole moment.",
+  "Explain the physical meaning of the dipole moment."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Electric Dipoles",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a water molecule has a + end and a − end.\n• Ask: what happens to a compass in a magnetic field? (It turns to line up.)\n• Simply: a dipole turns to line up with E."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: dipoles explain why water dissolves salt and how microwave ovens heat food.\n• Ask: what is a dipole? (A + and − pair.)\n• Simply: equal and opposite charges a small distance apart.",
+   "body": [
+    {
+     "text": "Describe permanent and induced dipoles."
+    },
+    {
+     "text": "Find a dipole moment."
+    },
+    {
+     "text": "Find the torque on a dipole in a field."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The dipole moment",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: p measures how strong the pair is: more charge or more separation, bigger p.\n• Ask: which way does p point? (From − to +.)\n• Simply: p = qd.",
+   "body": [
+    {
+     "text": "Charges $+q$ and $-q$ a distance $d$ apart.",
+     "claim": "c_moment"
+    },
+    {
+     "eq": "\\vec{p} = q\\vec{d}"
+    },
+    {
+     "text": "$\\vec{d}$ points from $-q$ to $+q$. Units: C·m.",
+     "claim": "c_moment"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "A dipole in a uniform field",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the two forces are equal and opposite, so the dipole does not move off, but it turns.\n• Ask: when is the torque zero? (When p lines up with E.)\n• Simply: no push, only a twist.",
+   "body": [
+    {
+     "text": "The forces on $+q$ and $-q$ cancel: no net force.",
+     "claim": "c_torque"
+    },
+    {
+     "text": "They twist the dipole toward the field:",
+     "claim": "c_torque"
+    },
+    {
+     "eq": "\\vec{\\tau} = \\vec{p} \\times \\vec{E}, \\quad \\tau = pE\\sin\\theta"
+    }
+   ],
+   "diagram": "d_dipole"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Induced dipoles",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a field pulls the nucleus one way and the electron cloud the other.\n• Ask: does the induced dipole line up with E? (Yes.)\n• Simply: a field can make a dipole.",
+   "body": [
+    {
+     "text": "Permanent dipole: the molecule is lopsided anyway (water).",
+     "claim": "c_induced"
+    },
+    {
+     "text": "Induced dipole: a field stretches a neutral atom into a dipole.",
+     "claim": "c_induced"
+    },
+    {
+     "text": "Both kinds end up lined up with the field.",
+     "claim": "c_induced"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The field of a dipole",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: from the electric field section: on the middle line, far away.\n• Ask: faster or slower fall-off than a point charge? (Faster.)\n• Simply: falls off as 1/z³.",
+   "body": [
+    {
+     "text": "Far away on its middle line (at right angles to $\\vec{d}$):",
+     "claim": "c_far"
+    },
+    {
+     "eq": "E \\approx k\\frac{p}{z^3}"
+    },
+    {
+     "text": "Near a dipole in a field: total field = outside field + dipole's field.",
+     "claim": "c_far"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: torque on a dipole",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own example.\n• Ask: will it turn toward the field or away? (Toward.)\n• Simply: first p, then τ.",
+   "body": [
+    {
+     "text": "Charges $\\pm2.00$ nC are 4.00 mm apart."
+    },
+    {
+     "text": "The dipole makes 30° with a field of $5.00 \\times 10^{4}$ N/C."
+    },
+    {
+     "text": "Find the dipole moment and the torque."
+    }
+   ],
+   "diagram": "d_dipole"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: convert nC and mm to C and m.\n• Ask: what angle gives the biggest torque? (Ninety degrees.)\n• Simply: p = qd, τ = pE sin θ.",
+   "body": [
+    {
+     "eq": "p = qd = (2.00 \\times 10^{-9})(4.00 \\times 10^{-3}) = 8.00 \\times 10^{-12}\\;\\mathrm{C}\\cdot\\mathrm{m}"
+    },
+    {
+     "eq": "\\tau = pE\\sin\\theta = (8.00 \\times 10^{-12})(5.00 \\times 10^{4})\\sin 30^\\circ"
+    },
+    {
+     "eq": "\\tau = 2.00 \\times 10^{-7}\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: the dipole's own field",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example, same dipole.\n• Ask: is z much bigger than d? (Yes.)\n• Simply: kp/z³.",
+   "body": [
+    {
+     "text": "Find the field of the dipole in example 1 at 0.100 m from it, on its middle line."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: cube the distance.\n• Ask: at twice the distance? (An eighth.)\n• Simply: fast fall-off.",
+   "body": [
+    {
+     "eq": "E = k\\frac{p}{z^3} = \\frac{(8.99 \\times 10^{9})(8.00 \\times 10^{-12})}{(0.100)^3}"
+    },
+    {
+     "eq": "E = 71.9\\;\\mathrm{N/C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: biggest and smallest torque",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise, same dipole and field.\n• Ask: at what angle is the torque largest? (Ninety degrees.)\n• Simply: sin θ decides.",
+   "body": [
+    {
+     "text": "For the dipole in example 1, find the largest torque."
+    },
+    {
+     "text": "At what angle is the torque zero?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the dipole settles where the torque is zero, lined up with E.\n• Ask: is there a second zero? (Yes, pointing exactly against E, but it is unstable.)\n• Simply: τ = pE at most.",
+   "body": [
+    {
+     "eq": "\\tau_{\\max} = pE = (8.00 \\times 10^{-12})(5.00 \\times 10^{4}) = 4.00 \\times 10^{-7}\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "text": "Zero torque when $\\vec{p}$ lines up with $\\vec{E}$ ($\\theta = 0$)."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 5.\n• Ask: what does a field do to a dipole? (Turns it.)\n• Simply: p = qd, τ = pE sin θ.",
+   "body": [
+    {
+     "text": "Dipole moment $\\vec{p} = q\\vec{d}$, from − to +, in C·m."
+    },
+    {
+     "text": "Uniform field: no net force, torque $\\tau = pE\\sin\\theta$."
+    },
+    {
+     "text": "A field also induces dipoles; dipoles line up with the field."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_moment",
+   "text": "The dipole moment is p = q d, with d pointing from -q to +q.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_torque",
+   "text": "In a uniform field the net force on a dipole is zero and the torque is tau = p x E.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_induced",
+   "text": "A field induces a dipole in a neutral atom; permanent and induced dipoles align with the external field.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_far",
+   "text": "Far from a dipole its field is E = (1/4 pi eps0) p / z^3; the total field is the external field plus the dipole's field.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_dipole",
+   "kind": "concept:e_dipole",
+   "caption": "A dipole tilted in a uniform field: equal and opposite forces turn it.",
+   "params": {
+    "angle": 30.0
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 5.8, electric dipoles",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/05%3A_Electric_Charges_and_Fields/5.08%3A_Electric_Dipoles",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
