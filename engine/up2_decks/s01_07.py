@@ -22,6 +22,7 @@ def icebox() -> dict:
     t = b["hours"] * 3600
     return {"A": sf(b["A"], 3), "dcm": sf(b["d_cm"], 3), "d": sf(d, 3), "k": sf(b["k"], 2), "Tc": g(b["Tc"]),
             "Th": sf(b["Th"], 3), "dT": sf(dT, 3), "h": g(b["hours"]), "P": sf(p, 3), "t": g(t),
+            "ts": g(3600),
             "Q": sci(p * t, 3), "Lf": sci(lf, 3), "m": sf(p * t / lf, 3)}
 
 
@@ -36,7 +37,7 @@ def rods() -> dict:
     p = r["k_s"] * a * (r["Th"] - t) / L
     return {"dcm": sf(r["d_cm"], 3), "Lcm": sf(r["L_cm"], 3), "L": sf(L, 3), "ks": g(r["k_s"]), "kal": g(r["k_al"]),
             "Th": g(r["Th"]), "Tc": g(r["Tc"]), "A": sci(a, 3), "num": g(r["k_s"] * r["Th"] + r["k_al"] * r["Tc"]),
-            "den": g(r["k_s"] + r["k_al"]), "T": sf(t, 3), "dTs": sf(r["Th"] - t, 4), "P": sf(p, 3),
+            "den": g(r["k_s"] + r["k_al"]), "T": sf(t, 3), "dTs": sf(r["Th"] - t, 3), "D": sf(d, 3), "P": sf(p, 3),
             "check": sf(r["k_al"] * a * (t - r["Tc"]) / L, 3)}
 
 
@@ -53,7 +54,7 @@ def person() -> dict:
 
 
 def sweat() -> dict:
-    """The book's sweating estimate: losing heat P by evaporating sweat with L_v at body temperature: mass rate
+    """Our exercise: losing heat P by evaporating sweat with L_v at body temperature: mass rate
     P / L_v, in g/s and g/min."""
     w = data(1)["sweat"]
     r = w["P"] / w["Lv"] * 1000
@@ -85,7 +86,7 @@ def spec() -> dict:
                "why are winter coats thick? (Larger d, less heat lost.)", "P = kAΔT/d."),
               [EQ("P = \\frac{kA\\,\\Delta T}{d}"),
                T("$P$: rate of heat flow (W); $k$: thermal conductivity (W/m·°C).", "c_conduction"),
-               T("Resistance of a layer: $R = d/k$.", "c_conduction")], diagram="d_slab"),
+               T("$d$: thickness of the layer.", "c_conduction")], diagram="d_slab"),
         slide("k03", "concepts", "Some conductivities", 2,
               ("from the book's table, in W/m·°C.", "why does a metal bench feel colder than a wooden one at the same "
                "temperature? (Metal conducts heat away from you faster.)", "metals conduct; air and foam insulate."),
@@ -122,6 +123,7 @@ def spec() -> dict:
               ("the heat that leaks in all goes to melting ice at 0 °C.", "how would thicker walls help? (P falls in "
                "proportion.)", "P → Q = Pt → m = Q/L_f."),
               [EQ(f"P = \\frac{{({ib['k']})({ib['A']})({ib['dT']})}}{{{ib['d']}}} = {ib['P']}\\;\\mathrm{{W}}"),
+               EQ(f"t = {ib['h']}\\;\\mathrm{{h}} \\times {ib['ts']}\\;\\mathrm{{s/h}} = {ib['t']}\\;\\mathrm{{s}}"),
                EQ(f"Q = Pt = ({ib['P']})({ib['t']}) = {ib['Q']}\\;\\mathrm{{J}}"),
                EQ(f"m = \\frac{{Q}}{{L_f}} = \\frac{{{ib['Q']}}}{{{ib['Lf']}}} = {ib['m']}\\;\\mathrm{{kg}}",
                   answer=True)]),
@@ -137,13 +139,15 @@ def spec() -> dict:
                "(Yes.)", "same P ⇒ k_s(T_h − T) = k_al(T − T_c)."),
               [EQ("k_s(T_h - T) = k_{al}(T - T_c)"),
                EQ("T = \\frac{k_s T_h + k_{al} T_c}{k_s + k_{al}}"),
-               EQ(f"T = \\frac{{{rd['num']}}}{{{rd['den']}}} = {rd['T']}\\;^\\circ\\mathrm{{C}}", answer=True)]),
+               EQ(f"T = \\frac{{({rd['ks']})({rd['Th']}) + ({rd['kal']})({rd['Tc']})}}{{{rd['ks']} + {rd['kal']}}} "
+                  f"= \\frac{{{rd['num']}}}{{{rd['den']}}} = {rd['T']}\\;^\\circ\\mathrm{{C}}", answer=True)]),
         slide("e2c", "example", "Example 2: heat flow", 2,
               (f"using the aluminum rod instead gives the same {rd['check']} W, a good check.", "why so small? (A thin "
                "rod has a tiny area.)", "P = kAΔT/L for either rod."),
-              [EQ(f"A = \\frac{{\\pi d^2}}{{4}} = {rd['A']}\\;\\mathrm{{m^2}}"),
-               EQ(f"P = \\frac{{({rd['ks']})({rd['A']})({rd['dTs']})}}{{{rd['L']}}} = {rd['P']}\\;\\mathrm{{W}}",
-                  answer=True)]),
+              [EQ(f"A = \\frac{{\\pi D^2}}{{4}} = \\frac{{\\pi ({rd['D']})^2}}{{4}} = {rd['A']}\\;\\mathrm{{m^2}}"),
+               EQ(f"T_h - T = {rd['Th']} - {rd['T']} = {rd['dTs']}\\;^\\circ\\mathrm{{C}}"),
+               EQ(f"P = \\frac{{k_s A (T_h - T)}}{{L}} = \\frac{{({rd['ks']})({rd['A']})({rd['dTs']})}}{{{rd['L']}}} "
+                  f"= {rd['P']}\\;\\mathrm{{W}}", answer=True)]),
         slide("e3a", "example", "Example 3: radiation from a person", 2,
               ("the book's example: bare skin in a cooler room.", "will the person gain or lose heat? (Lose: the room "
                "is cooler.)", "use kelvins."),
@@ -158,8 +162,8 @@ def spec() -> dict:
                EQ(f"P_{{\\mathrm{{net}}}} = {pr['Px']}\\;\\mathrm{{W}}", answer=True)]),
 
         slide("y01", "example", "Your turn: sweating", 2,
-              ("from the book: sweat cools you by evaporating, using the latent heat at body temperature.", "why do we "
-               "sweat more in humid air? (Sweat evaporates slowly.)", "mass rate = P/L_v."),
+              ("our own exercise, using the book's latent heat at body temperature.", "why does sweat cool you less in "
+               "humid air? (It evaporates slowly.)", "mass rate = P/L_v."),
               [T(f"A person loses {sw['P']} W by evaporating sweat."),
                T(f"$L_v$ at body temperature = ${sw['Lv']}$ J/kg."),
                T("How many grams of sweat evaporate per minute?")]),
@@ -177,8 +181,8 @@ def spec() -> dict:
                T("Convection: a moving fluid carries heat."),
                T("Radiation: $P = \\sigma e A T^4$; net uses $T_2^4 - T_1^4$.")], layout="summary"),
         slide("z02", "close", "References", 1,
-              ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples and the exercise are "
-               "the book's. We convert to kelvins with 273.15.", "where can you read more? (The section page.)",
+              ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's; the "
+               "exercise is ours. We convert to kelvins with 273.15.", "where can you read more? (The section page.)",
                "anyone may reuse this book if they credit it."),
               layout="references"),
     ]
@@ -188,8 +192,7 @@ def spec() -> dict:
                    "Solve problems using the formulas for conduction and radiation."],
                   slides,
                   [claim("c_three", "Heat moves by conduction, convection and radiation; radiation needs no medium."),
-                   claim("c_conduction", "The rate of heat conduction through a slab is P = k A Delta T / d; a layer's "
-                                         "thermal resistance is R = d / k."),
+                   claim("c_conduction", "The rate of heat conduction through a slab is P = k A Delta T / d."),
                    claim("c_ktable", "The book's table lists thermal conductivities of copper, aluminum, steel, glass, "
                                      "air and styrofoam."),
                    claim("c_convection", "Convection is heat carried by the bulk motion of a fluid, natural when driven "

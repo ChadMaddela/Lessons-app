@@ -277,3 +277,11 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   rounded paths give 439.74 Hz); 17.7 keeps the book's 256 Hz "beat" but says it is too fast to hear and adds a
   440/444 Hz example; 17.8 rise is 17.2 Hz (book 17.0).
 - Doppler formula is taught with the sign of each term chosen separately (observer on top, source below).
+- Vol. 2 reuses the Vol. 1 deck engine through its own catalog, deck package and a `--book up2` build flag;
+  Vol. 1 is unchanged. Its LibreTexts copy is CC BY 4.0 (checked 2026-12-25).
+- Vol. 2 references use OpenStax as group author with n.d.: LibreTexts gives no author list or year, so none
+  are written from memory.
+- engine/thermal.py holds the chapter 1 drawers; its contact drawer is registered as `thermal_contact`
+  (dynamics already has `contact`).
+- Ch 1 corrections: 1.3 uses 298.15 K (book 298 K); 1.4 uses the stated Y = 20 x 10^9 N/m^2; 1.6 shows 13.3 C
+  (book 13); 1.7 converts with 273.15 (still -99 W). 1.6 heating curve is drawn shifted so the axis sits at -20 C.

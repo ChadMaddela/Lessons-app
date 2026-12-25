@@ -31,7 +31,8 @@ def gas() -> dict:
     sc, o = data(1)["scales"], data(1)["own"]
     T_ = o["gas_p_kPa"] / o["gas_ptp_kPa"] * sc["triple_K"]
     return {"p": sf(o["gas_p_kPa"], 3), "ptp": sf(o["gas_ptp_kPa"], 3), "TTP": f"{sc['triple_K']:.2f}",
-            "T": sf(T_, 4), "C": sf(T_ + sc["abs_C"], 3), "add": f"{-sc['abs_C']:.2f}"}
+            "T5": sf(T_, 5), "T": sf(T_, 3), "C4": sf(T_ + sc["abs_C"], 4), "C": g(round(T_ + sc["abs_C"])),
+            "tpC": g(data(1)["phase"]["triple_C"]), "add": f"{-sc['abs_C']:.2f}"}
 
 
 def hot_day() -> dict:
@@ -91,7 +92,7 @@ def spec() -> dict:
               ("a gas at fixed volume has a pressure that falls in step with temperature; at absolute zero it would "
                "reach zero.", "can anything be colder than 0 K? (No.)", "T ∝ p at fixed volume."),
               [T(f"Absolute zero: 0 K = {minus(g(sc['abs_C']))} °C, the lowest possible temperature.", "c_abs"),
-               T(f"Triple point of water: ice, water and vapour together, at {gs['TTP']} K.", "c_abs"),
+               T(f"Triple point of water: ice, water and vapour together, at {gs['TTP']} K ({gs['tpC']} °C).", "c_abs"),
                T("Constant-volume gas thermometer:", "c_gas"),
                EQ("T = \\frac{p}{p_{TP}}\\,T_{TP}")]),
 
@@ -112,10 +113,11 @@ def spec() -> dict:
                T(f"Put in a pot of water, it reads {gs['p']} kPa."),
                T("Find the water's temperature in K and in °C.")]),
         slide("e2b", "example", "Example 2: solution", 2,
-              ("this water is boiling.", "if the pressure doubled, what would T do? (Double, in kelvin.)",
-               "ratio of pressures = ratio of kelvin temperatures."),
-              [EQ(f"T = \\frac{{{gs['p']}}}{{{gs['ptp']}}}({gs['TTP']}) = {gs['T']}\\;\\mathrm{{K}}", answer=True),
-               EQ(f"T_C = {gs['T']} - {gs['add']} = {gs['C']}\\;^\\circ\\mathrm{{C}}", answer=True)]),
+              (f"this water is boiling. {gs['p']} kPa has three figures, so round to three.", "if the pressure "
+               "doubled, what would T do? (Double, in kelvin.)", "ratio of pressures = ratio of kelvin temperatures."),
+              [EQ(f"T = \\frac{{{gs['p']}}}{{{gs['ptp']}}}({gs['TTP']}) = {gs['T5']} \\approx {gs['T']}\\;\\mathrm{{K}}",
+                  answer=True),
+               EQ(f"T_C = {gs['T5']} - {gs['add']} = {gs['C4']} \\approx {gs['C']}\\;^\\circ\\mathrm{{C}}", answer=True)]),
 
         slide("y01", "example", "Your turn: a hot day", 2,
               ("our own exercise.", "is it hotter than body temperature? (Yes.)", "°F to °C, then K."),
@@ -155,5 +157,5 @@ def spec() -> dict:
                                   f"is defined as {gs['TTP']} K."),
                    claim("c_gas", "In a constant-volume gas thermometer the temperature is proportional to the "
                                   "pressure: T = (p / p_TP) T_TP.")],
-                  [drawing("d_scales", "scales", "Reference temperatures on the Fahrenheit, Celsius and Kelvin "
+                  [drawing("d_scales", "scales", "Not to scale: reference temperatures on the Fahrenheit, Celsius and Kelvin "
                                                  "scales.", heads=["°F", "°C", "K"], rows=scale_rows())])

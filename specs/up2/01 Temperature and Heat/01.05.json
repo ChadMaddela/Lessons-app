@@ -10,7 +10,7 @@
  "week": 1,
  "tag": "Section 1.5",
  "title": "Heat Transfer, Specific Heat, and Calorimetry",
- "minutes": 36,
+ "minutes": 38,
  "outcomes": [
   "Explain the phenomenon of heat as a form of energy flow.",
   "Solve problems involving heat transfer."
@@ -29,7 +29,7 @@
   {
    "id": "example",
    "title": "Worked examples and practice",
-   "minutes": 19
+   "minutes": 21
   },
   {
    "id": "close",
@@ -103,7 +103,7 @@
      "claim": "c_specific"
     },
     {
-     "text": "No phase change happens while this holds.",
+     "text": "Valid only when there is no phase change.",
      "claim": "c_specific"
     }
    ]
@@ -144,6 +144,10 @@
     },
     {
      "eq": "Q_{\\mathrm{hot}} + Q_{\\mathrm{cold}} = 0"
+    },
+    {
+     "text": "Each $Q = mc(T_f - T_i)$: negative for the one that cools.",
+     "claim": "c_calorimetry"
     },
     {
      "text": "Both end at the same final temperature $T_f$.",
@@ -203,7 +207,7 @@
      "text": "A 10000 kg truck goes down 75.0 m at steady speed."
     },
     {
-     "text": "10 % of the lost energy heats 10 kg of steel brakes."
+     "text": "10 % of the lost energy heats 10 kg of brake material."
     },
     {
      "text": "Brakes: $c = 800$ J/kg·°C. Find their temperature rise."
@@ -235,17 +239,19 @@
    "section": "example",
    "title": "Example 3: a hot pan in water",
    "minutes": 2,
-   "layout": "content_diagram",
-   "notes": "• Discuss: the book's example: a hot pan is dropped into cool water in an insulated cup.\n• Ask: will the final temperature be nearer the pan's or the water's? (Guess first.)\n• Simply: heat lost = heat gained.",
+   "layout": "content",
+   "notes": "• Discuss: the book's example: cool water is poured into a pan just taken off the stove.\n• Ask: will the final temperature be nearer the pan's or the water's? (Guess first.)\n• Simply: heat lost = heat gained.",
    "body": [
     {
-     "text": "An aluminum pan of 0.500 kg at 150 °C is put into 0.250 kg of water at 20.0 °C."
+     "text": "0.250 kg of water at 20.0 °C is poured into a 0.500 kg aluminum pan at 150 °C."
     },
     {
-     "text": "The cup is insulated. Find the final temperature."
+     "text": "Assume no heat is lost to the surroundings."
+    },
+    {
+     "text": "Find the final temperature."
     }
-   ],
-   "diagram": "d_cal"
+   ]
   },
   {
    "id": "e3b",
@@ -258,6 +264,22 @@
     {
      "eq": "m_{Al}c_{Al}(T_{Al} - T_f) = m_w c_w (T_f - T_w)"
     },
+    {
+     "eq": "m_{Al}c_{Al} = (0.500)(900) = 450\\;\\mathrm{J}/^\\circ\\mathrm{C}"
+    },
+    {
+     "eq": "m_w c_w = (0.250)(4186) = 1046.5\\;\\mathrm{J}/^\\circ\\mathrm{C}"
+    }
+   ]
+  },
+  {
+   "id": "e3c",
+   "section": "example",
+   "title": "Example 3: final temperature",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: solve the balance for T_f, then put in the two mc values.\n• Ask: is the answer between the two starting temperatures? (It must be.)\n• Simply: T_f is a weighted average.",
+   "body": [
     {
      "eq": "T_f = \\frac{m_{Al}c_{Al}T_{Al} + m_w c_w T_w}{m_{Al}c_{Al} + m_w c_w}"
     },
@@ -376,7 +398,7 @@
    "kind": "concept:calorimeter",
    "caption": "Heat flows from the hot block to the water; the insulated wall lets none escape.",
    "params": {
-    "hot": "hot pan",
+    "hot": "hot",
     "cold": "water"
    }
   }

@@ -143,7 +143,7 @@
      "claim": "c_abs"
     },
     {
-     "text": "Triple point of water: ice, water and vapour together, at 273.16 K.",
+     "text": "Triple point of water: ice, water and vapour together, at 273.16 K (0.01 °C).",
      "claim": "c_abs"
     },
     {
@@ -214,14 +214,14 @@
    "title": "Example 2: solution",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: this water is boiling.\n• Ask: if the pressure doubled, what would T do? (Double, in kelvin.)\n• Simply: ratio of pressures = ratio of kelvin temperatures.",
+   "notes": "• Discuss: this water is boiling. 68.3 kPa has three figures, so round to three.\n• Ask: if the pressure doubled, what would T do? (Double, in kelvin.)\n• Simply: ratio of pressures = ratio of kelvin temperatures.",
    "body": [
     {
-     "eq": "T = \\frac{68.3}{50.0}(273.16) = 373.1\\;\\mathrm{K}",
+     "eq": "T = \\frac{68.3}{50.0}(273.16) = 373.14 \\approx 373\\;\\mathrm{K}",
      "answer": true
     },
     {
-     "eq": "T_C = 373.1 - 273.15 = 100.0\\;^\\circ\\mathrm{C}",
+     "eq": "T_C = 373.14 - 273.15 = 99.99 \\approx 100\\;^\\circ\\mathrm{C}",
      "answer": true
     }
    ]
@@ -326,7 +326,7 @@
   {
    "id": "d_scales",
    "kind": "concept:scales",
-   "caption": "Reference temperatures on the Fahrenheit, Celsius and Kelvin scales.",
+   "caption": "Not to scale: reference temperatures on the Fahrenheit, Celsius and Kelvin scales.",
    "params": {
     "heads": [
      "°F",

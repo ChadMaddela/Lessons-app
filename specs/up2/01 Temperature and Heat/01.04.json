@@ -221,6 +221,9 @@
      "eq": "V_{\\mathrm{spill}} = (\\beta_{\\mathrm{gas}} - \\beta_{\\mathrm{steel}})\\,V\\,\\Delta T"
     },
     {
+     "eq": "\\beta_{\\mathrm{gas}} - \\beta_{\\mathrm{steel}} = (950 - 35)\\times10^{-6} = 915\\times10^{-6}\\;/^\\circ\\mathrm{C}"
+    },
+    {
      "eq": "V_{\\mathrm{spill}} = (915\\times10^{-6})(60.0)(20.0) = 1.10\\;\\mathrm{L}",
      "answer": true
     }
@@ -291,7 +294,10 @@
    "notes": "• Discuss: convert metres to millimetres at the end.\n• Ask: and for a rail twice as long? (Twice the gap.)\n• Simply: small but needed.",
    "body": [
     {
-     "eq": "\\Delta L = (12\\times10^{-6})(12.0)(40.0) = 5.76\\;\\mathrm{mm}",
+     "eq": "\\Delta L = (12\\times10^{-6})(12.0)(40.0)"
+    },
+    {
+     "eq": "\\Delta L = 5.76 \\times 10^{-3}\\;\\mathrm{m} = 5.76\\;\\mathrm{mm}",
      "answer": true
     }
    ]

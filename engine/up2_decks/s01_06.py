@@ -27,7 +27,7 @@ def ice() -> dict:
         cum.append(cum[-1] + v)
     xs = [v / 1000 for v in cum]
     ys = [0, -t0, -t0, t100 - t0, t100 - t0]  # shifted up by -T0: the axis sits at T0, not on the melt line
-    return {"m": sf(m, 3), "T0": g(t0).replace("-", "−"), "dT0": g(-t0), "ci": g(c["ice"]), "cw": g(c["water"]),
+    return {"m": sf(m, 3), "T0": g(t0).replace("-", "−"), "dT0": g(-t0), "ci": g(c["ice"] / 1000), "cw": g(c["water"] / 1000),
             "Lf": g(p["Lf"] / 1000), "Lv": g(p["Lv"] / 1000), "t100": g(t100),
             "q1": kj(q[0]), "q2": kj(q[1]), "q3": kj(q[2]), "q4": kj(q[3]), "q": kj(cum[-1]),
             "pv": sf(100 * q[3] / cum[-1], 2),
@@ -47,7 +47,8 @@ def soda() -> dict:
     mi = s["n"] * s["cube_g"] / 1000
     top, melt, bot = s["m_soda"] * c * s["T"], mi * p["Lf"], (s["m_soda"] + mi) * c
     return {"n": g(s["n"]), "cube": sf(s["cube_g"], 2), "mi": g(mi), "ms": g(s["m_soda"]), "T": g(s["T"]),
-            "c": g(c), "Lf": g(p["Lf"] / 1000), "top": g(round(top)), "melt": g(round(melt)), "bot": g(round(bot)),
+            "c": g(c), "Lf": g(p["Lf"] / 1000), "Lfj": g(p["Lf"]), "mt": g(round(s["m_soda"] + mi, 3)),
+            "top": g(round(top)), "melt": g(round(melt)), "bot": g(round(bot)),
             "Tf": sf((top - melt) / bot, 3), "book": g(s["book"])}
 
 
@@ -57,8 +58,8 @@ def steam() -> dict:
     o, p, c, sc = data(1)["own"], data(1)["phase"], data(1)["heat"]["c"]["water"], data(1)["scales"]
     m, dT = o["steam_m"], sc["boil_C"] - o["skin_C"]
     qc, qw = m * p["Lv"], m * c * dT
-    return {"m": sf(m, 3), "skin": g(o["skin_C"]), "t100": g(sc["boil_C"]), "dT": g(dT), "Lv": g(p["Lv"]),
-            "c": g(c), "qc": kj(qc), "qw": kj(qw), "q": kj(qc + qw), "r": sf((qc + qw) / qw, 2)}
+    return {"m": sf(m, 3), "skin": g(o["skin_C"]), "t100": g(sc["boil_C"]), "dT": g(dT), "Lv": g(p["Lv"] / 1000),
+            "c": g(c / 1000), "qc": kj(qc), "qw": kj(qw), "q": kj(qc + qw), "r": sf((qc + qw) / qw, 2)}
 
 
 def spec() -> dict:
@@ -106,7 +107,7 @@ def spec() -> dict:
               ("our own example, the heating curve in numbers.", "how many steps? (Four.)",
                "warm, melt, warm, boil."),
               [T(f"{ic['m']} kg of ice at {ic['T0']} °C is heated until it is all steam at {ic['t100']} °C."),
-               T(f"$c_{{ice}}$ = {ic['ci']}, $c_{{w}}$ = {ic['cw']} J/kg·°C."),
+               T(f"$c_{{ice}}$ = {ic['ci']}, $c_{{w}}$ = {ic['cw']} kJ/kg·°C; $L_f$ = {ic['Lf']}, $L_v$ = {ic['Lv']} kJ/kg."),
                T("How much heat is needed in all?")]),
         slide("e1b", "example", "Example 1: solution", 3,
               (f"boiling alone takes about {ic['pv']} % of the total.", "why is steam so dangerous? (It carries all "
@@ -128,22 +129,29 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: solution", 3,
               (f"the book rounds the answer to {sd['book']} °C.", "why does melting cool the drink so much? (L_f is large.)",
                "melt first, then warm the melt."),
-              [EQ("m_s c(T - T_f) = m_i L_f + m_i c\\,T_f"),
-               EQ("T_f = \\frac{m_s c T - m_i L_f}{(m_s + m_i)c}"),
+              [EQ("m_s c(T - T_f) = m_i L_f + m_i c\\,(T_f - 0)"),
+               EQ("T_f = \\frac{m_s c T - m_i L_f}{(m_s + m_i)c}")]),
+        slide("e2c", "example", "Example 2: numbers", 3,
+              ("work out each product first, then divide.", "why subtract m_i L_f? (That heat goes into melting, not "
+               "warming.)", "top: heat left over; bottom: heat per degree."),
+              [EQ(f"m_s c T = ({sd['ms']})({sd['c']})({sd['T']}) = {sd['top']}\\;\\mathrm{{J}}"),
+               EQ(f"m_i L_f = ({sd['mi']})({sd['Lfj']}) = {sd['melt']}\\;\\mathrm{{J}}"),
+               EQ(f"(m_s + m_i)c = ({sd['mt']})({sd['c']}) = {sd['bot']}\\;\\mathrm{{J}}/^\\circ\\mathrm{{C}}"),
                EQ(f"T_f = \\frac{{{sd['top']} - {sd['melt']}}}{{{sd['bot']}}} = {sd['Tf']}\\;^\\circ\\mathrm{{C}}",
                   answer=True)]),
 
         slide("y01", "example", "Your turn: a steam burn", 2,
               ("our own exercise: compare steam with boiling water.", "which burns worse? (Steam.)",
                "condense, then cool."),
-              [T(f"{st['m']} kg of steam at {st['t100']} °C condenses on skin and cools to {st['skin']} °C."),
+              [T(f"{st['m']} kg of steam at {st['t100']} °C condenses on skin and cools to body temperature ({st['skin']} °C)."),
                T(f"How much heat goes into the skin? Compare with {st['m']} kg of boiling water.")]),
         slide("y02", "example", "Your turn: answer", 3,
               (f"steam gives about {st['r']} times as much heat.", "where does most of it come from? (Condensing.)",
                "latent heat is large."),
-              [EQ(f"Q_{{steam}} = m L_v + mc\\,\\Delta T = {st['qc']} + {st['qw']} = {st['q']}\\;\\mathrm{{kJ}}",
-                  answer=True),
-               EQ(f"Q_{{water}} = mc\\,\\Delta T = ({st['m']})({st['c']})({st['dT']}) = {st['qw']}\\;\\mathrm{{kJ}}")]),
+              [EQ(f"Q_{{water}} = mc\\,\\Delta T = ({st['m']})({st['c']})({st['dT']}) = {st['qw']}\\;\\mathrm{{kJ}}"),
+               EQ(f"Q_{{steam}} = mL_v + mc\\,\\Delta T = ({st['m']})({st['Lv']}) + {st['qw']}"),
+               EQ(f"Q_{{steam}} = {st['q']}\\;\\mathrm{{kJ}}", answer=True),
+               T(f"Steam gives about {st['r']} times as much heat.")]),
 
         slide("z01", "close", "Summary", 2,
               ("next: how heat moves by conduction, convection and radiation.", "what stays constant during melting? "

@@ -30,7 +30,7 @@ def tank() -> dict:
     dT = t["T2"] - t["T1"]
     db = be["gasoline"] - be["steel"]
     return {"V": sf(t["V"], 3), "T1": sf(t["T1"], 3), "T2": sf(t["T2"], 3), "dT": sf(dT, 3),
-            "bg": a6(be["gasoline"]), "bs": a6(be["steel"]), "db": a6(db), "dV": sf(db * t["V"] * dT, 3)}
+            "bg": a6(be["gasoline"]), "bs": a6(be["steel"]), "bgn": g(round(be["gasoline"] * 1e6)), "bsn": g(round(be["steel"] * 1e6)), "db": a6(db), "dV": sf(db * t["V"] * dT, 3)}
 
 
 def concrete() -> dict:
@@ -48,7 +48,8 @@ def rail() -> dict:
     o, al = data(1)["own"], data(1)["expansion"]["alpha"]["steel"]
     dT = o["rail_T2"] - o["rail_T1"]
     return {"L": sf(o["rail_L"], 3), "T1": sf(o["rail_T1"], 2), "T2": sf(o["rail_T2"], 3), "dT": sf(dT, 3),
-            "a": a6(al), "dL": sf(al * o["rail_L"] * dT * 1000, 3)}
+            "a": a6(al), "dL": sf(al * o["rail_L"] * dT * 1000, 3),
+            "dLm": sci(al * o["rail_L"] * dT, 3)}
 
 
 def spec() -> dict:
@@ -114,6 +115,8 @@ def spec() -> dict:
               ("the tank grows too, so only the difference spills.", "why not leave out the tank? (It would "
                "overestimate the spill a little.)", "ΔV = (β_gas − β_steel)VΔT."),
               [EQ("V_{\\mathrm{spill}} = (\\beta_{\\mathrm{gas}} - \\beta_{\\mathrm{steel}})\\,V\\,\\Delta T"),
+               EQ(f"\\beta_{{\\mathrm{{gas}}}} - \\beta_{{\\mathrm{{steel}}}} = ({tk['bgn']} - {tk['bsn']})\\times10^{{-6}} "
+                  f"= {tk['db']}\\;/^\\circ\\mathrm{{C}}"),
                EQ(f"V_{{\\mathrm{{spill}}}} = ({tk['db']})({tk['V']})({tk['dT']}) = {tk['dV']}\\;\\mathrm{{L}}",
                   answer=True)]),
         slide("e3a", "example", "Example 3: a concrete path", 2,
@@ -137,7 +140,8 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("convert metres to millimetres at the end.", "and for a rail twice as long? (Twice the gap.)",
                "small but needed."),
-              [EQ(f"\\Delta L = ({rl['a']})({rl['L']})({rl['dT']}) = {rl['dL']}\\;\\mathrm{{mm}}", answer=True)]),
+              [EQ(f"\\Delta L = ({rl['a']})({rl['L']})({rl['dT']})"),
+               EQ(f"\\Delta L = {rl['dLm']}\\;\\mathrm{{m}} = {rl['dL']}\\;\\mathrm{{mm}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: heat, specific heat and calorimetry.", "what does β ≈ 3α mean? (Three directions grow.)",

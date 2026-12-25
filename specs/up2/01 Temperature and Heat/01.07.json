@@ -104,7 +104,7 @@
      "claim": "c_conduction"
     },
     {
-     "text": "Resistance of a layer: $R = d/k$.",
+     "text": "$d$: thickness of the layer.",
      "claim": "c_conduction"
     }
    ],
@@ -228,6 +228,9 @@
      "eq": "P = \\frac{(0.010)(0.950)(35.0)}{0.0250} = 13.3\\;\\mathrm{W}"
     },
     {
+     "eq": "t = 24\\;\\mathrm{h} \\times 3600\\;\\mathrm{s/h} = 86400\\;\\mathrm{s}"
+    },
+    {
      "eq": "Q = Pt = (13.3)(86400) = 1.15 \\times 10^{6}\\;\\mathrm{J}"
     },
     {
@@ -271,7 +274,7 @@
      "eq": "T = \\frac{k_s T_h + k_{al} T_c}{k_s + k_{al}}"
     },
     {
-     "eq": "T = \\frac{12400}{300} = 41.3\\;^\\circ\\mathrm{C}",
+     "eq": "T = \\frac{(80)(100) + (220)(20)}{80 + 220} = \\frac{12400}{300} = 41.3\\;^\\circ\\mathrm{C}",
      "answer": true
     }
    ]
@@ -285,10 +288,13 @@
    "notes": "• Discuss: using the aluminum rod instead gives the same 1.47 W, a good check.\n• Ask: why so small? (A thin rod has a tiny area.)\n• Simply: P = kAΔT/L for either rod.",
    "body": [
     {
-     "eq": "A = \\frac{\\pi d^2}{4} = 7.85 \\times 10^{-5}\\;\\mathrm{m^2}"
+     "eq": "A = \\frac{\\pi D^2}{4} = \\frac{\\pi (0.0100)^2}{4} = 7.85 \\times 10^{-5}\\;\\mathrm{m^2}"
     },
     {
-     "eq": "P = \\frac{(80)(7.85 \\times 10^{-5})(58.67)}{0.250} = 1.47\\;\\mathrm{W}",
+     "eq": "T_h - T = 100 - 41.3 = 58.7\\;^\\circ\\mathrm{C}"
+    },
+    {
+     "eq": "P = \\frac{k_s A (T_h - T)}{L} = \\frac{(80)(7.85 \\times 10^{-5})(58.7)}{0.250} = 1.47\\;\\mathrm{W}",
      "answer": true
     }
    ]
@@ -338,7 +344,7 @@
    "title": "Your turn: sweating",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: from the book: sweat cools you by evaporating, using the latent heat at body temperature.\n• Ask: why do we sweat more in humid air? (Sweat evaporates slowly.)\n• Simply: mass rate = P/L_v.",
+   "notes": "• Discuss: our own exercise, using the book's latent heat at body temperature.\n• Ask: why does sweat cool you less in humid air? (It evaporates slowly.)\n• Simply: mass rate = P/L_v.",
    "body": [
     {
      "text": "A person loses 120 W by evaporating sweat."
@@ -393,7 +399,7 @@
    "title": "References",
    "minutes": 1,
    "layout": "references",
-   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples and the exercise are the book's. We convert to kelvins with 273.15.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's; the exercise is ours. We convert to kelvins with 273.15.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
   }
  ],
  "claims": [
@@ -407,7 +413,7 @@
   },
   {
    "id": "c_conduction",
-   "text": "The rate of heat conduction through a slab is P = k A Delta T / d; a layer's thermal resistance is R = d / k.",
+   "text": "The rate of heat conduction through a slab is P = k A Delta T / d.",
    "sources": [
     "up2_section"
    ],

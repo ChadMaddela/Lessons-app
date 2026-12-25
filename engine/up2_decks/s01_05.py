@@ -35,7 +35,8 @@ def truck() -> dict:
 
 
 def cup() -> dict:
-    """The book's example: a hot aluminum pan dropped into water in an insulated cup. Heat lost = heat gained gives
+    """The book's example: water poured into a hot aluminum pan, no heat lost to the surroundings. Heat lost = heat
+    gained gives
     T_f = (m_al c_al T_al + m_w c_w T_w) / (m_al c_al + m_w c_w)."""
     k, c = data(1)["calorimeter"], data(1)["heat"]["c"]
     a, w = k["m_al"] * c["aluminum"], k["m_w"] * c["water"]
@@ -81,7 +82,7 @@ def spec() -> dict:
                "warming: how much heat? (Twice.)", "Q = mcΔT."),
               [EQ("Q = mc\\,\\Delta T"),
                T("$c$: specific heat (J/kg·°C), the heat to warm 1 kg by 1 °C.", "c_specific"),
-               T("No phase change happens while this holds.", "c_specific")]),
+               T("Valid only when there is no phase change.", "c_specific")]),
         slide("k03", "concepts", "Some specific heats", 2,
               ("from the book's table.", "which needs the most heat per degree? (Water.)",
                "water: very large c."),
@@ -93,6 +94,7 @@ def spec() -> dict:
                "heat flow? (Hot to cold, until the temperatures are equal.)", "heat lost = heat gained."),
               [T("Insulated container: no heat in or out.", "c_calorimetry"),
                EQ("Q_{\\mathrm{hot}} + Q_{\\mathrm{cold}} = 0"),
+               T("Each $Q = mc(T_f - T_i)$: negative for the one that cools.", "c_calorimetry"),
                T("Both end at the same final temperature $T_f$.", "c_calorimetry")], diagram="d_cal"),
 
         slide("e1a", "example", "Example 1: a pan of water", 2,
@@ -112,7 +114,7 @@ def spec() -> dict:
                "where does the rest of the energy go? (Into the air, tyres and so on.)", "a fraction of Mgh heats "
                "the brakes."),
               [T(f"A {tr['M']} kg truck goes down {tr['h']} m at steady speed."),
-               T(f"{tr['pct']} % of the lost energy heats {tr['mb']} kg of steel brakes."),
+               T(f"{tr['pct']} % of the lost energy heats {tr['mb']} kg of brake material."),
                T(f"Brakes: $c = {tr['cb']}$ J/kg·°C. Find their temperature rise.")]),
         slide("e2b", "example", "Example 2: solution", 3,
               ("this is why truckers use low gears on long hills: hot brakes stop working.", "a steeper or longer "
@@ -122,16 +124,22 @@ def spec() -> dict:
                EQ(f"\\Delta T = \\frac{{Q}}{{mc}} = \\frac{{{tr['Q']}}}{{({tr['mb']})({tr['cb']})}} "
                   f"= {tr['dT']}\\;^\\circ\\mathrm{{C}}", answer=True)]),
         slide("e3a", "example", "Example 3: a hot pan in water", 2,
-              ("the book's example: a hot pan is dropped into cool water in an insulated cup.", "will the final "
+              ("the book's example: cool water is poured into a pan just taken off the stove.", "will the final "
                "temperature be nearer the pan's or the water's? (Guess first.)", "heat lost = heat gained."),
-              [T(f"An aluminum pan of {cp['mal']} kg at {cp['Tal']}\u00a0°C is put into {cp['mw']} kg of water at "
-                 f"{cp['Tw']} °C."),
-               T("The cup is insulated. Find the final temperature.")], diagram="d_cal"),
+              [T(f"{cp['mw']} kg of water at {cp['Tw']} °C is poured into a {cp['mal']} kg aluminum pan at "
+                 f"{cp['Tal']}\u00a0°C."),
+               T("Assume no heat is lost to the surroundings."),
+               T("Find the final temperature.")]),
         slide("e3b", "example", "Example 3: solution", 3,
               (f"check: the pan loses {cp['ql']} kJ and the water gains {cp['qg']} kJ.", "why is it nearer the "
                "water's temperature? (The water's mc is bigger.)", "solve for T_f."),
               [EQ("m_{Al}c_{Al}(T_{Al} - T_f) = m_w c_w (T_f - T_w)"),
-               EQ("T_f = \\frac{m_{Al}c_{Al}T_{Al} + m_w c_w T_w}{m_{Al}c_{Al} + m_w c_w}"),
+               EQ(f"m_{{Al}}c_{{Al}} = ({cp['mal']})({cp['ca']}) = {cp['a']}\\;\\mathrm{{J}}/^\\circ\\mathrm{{C}}"),
+               EQ(f"m_w c_w = ({cp['mw']})({cp['cw']}) = {cp['w']}\\;\\mathrm{{J}}/^\\circ\\mathrm{{C}}")]),
+        slide("e3c", "example", "Example 3: final temperature", 2,
+              ("solve the balance for T_f, then put in the two mc values.", "is the answer between the two starting "
+               "temperatures? (It must be.)", "T_f is a weighted average."),
+              [EQ("T_f = \\frac{m_{Al}c_{Al}T_{Al} + m_w c_w T_w}{m_{Al}c_{Al} + m_w c_w}"),
                EQ(f"T_f = \\frac{{({cp['a']})({cp['Tal']}) + ({cp['w']})({cp['Tw']})}}{{{cp['a']} + {cp['w']}}} "
                   f"= {cp['Tf']}\\;^\\circ\\mathrm{{C}}", answer=True)]),
 
@@ -172,4 +180,4 @@ def spec() -> dict:
                    claim("c_calorimetry", "In an insulated calorimeter the heat lost by the hot object equals the heat "
                                           "gained by the cold one, and both reach the same final temperature.")],
                   [drawing("d_cal", "calorimeter", "Heat flows from the hot block to the water; the insulated wall "
-                           "lets none escape.", hot="hot pan", cold="water")])
+                           "lets none escape.", hot="hot", cold="water")])

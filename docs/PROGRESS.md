@@ -171,3 +171,6 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   and flight axis, label backing on the Doppler figures, spy-plane note) and most nice-to-haves done; pushed.
   Chapters 16 and 17 await Chad's approval.
 - 2026-12-25: Chapters 16 and 17 approved by Chad. University Physics Vol. 1 is complete (chapters 1-17).
+- 2026-12-25: University Physics Vol. 2 set up (assets/up2/catalog.json, engine/up2.py, engine/up2_decks/,
+  `build_up1.py --book up2`). Chapter 1 (1.02-1.07) built; all checks pass; renders viewed; lesson-reviewer run.
+  Review fixes done: worked substitutions shown, one unit per example, 1.5 example 3 follows the book's setup, sweating exercise marked ours.
