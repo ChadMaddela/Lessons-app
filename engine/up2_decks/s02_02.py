@@ -61,7 +61,7 @@ def spec() -> dict:
               "a gas is many tiny molecules flying around."), layout="title"),
         slide("s02", "intro", "What you will be able to do", 1,
               ("one law ties together pressure, volume, temperature and amount of gas.", "name the four quantities. "
-               "(p, V, T and N or n.)", "pV = NkT."),
+               "(p, V, T and N or n.)", "pV = Nk_BT."),
               [T("Use the ideal gas law with numbers of molecules or with moles."),
                T("Convert between moles, molecules and mass."),
                T("Say when a real gas is not ideal.")]),
@@ -77,7 +77,7 @@ def spec() -> dict:
                "in 2 mol? (Twice Avogadro's number.)", "N = nN_A."),
               [T(f"One mole holds $N_A = {sci(c['NA'], 3)}$ molecules (Avogadro's number).", "c_mole"),
                EQ("N = nN_A,\\qquad n = \\frac{m}{M}"),
-               T("$M$: molar mass, in g/mol, the mass of one mole.", "c_mole")]),
+               T("$m$: mass of the sample, in g; $M$: molar mass, in g/mol.", "c_mole")]),
         slide("k03", "concepts", "The law in moles", 3,
               ("put N = nN_A into pV = Nk_BT; the product N_A k_B is a new constant R.", "which form uses R? (The "
                "moles form.)", "pV = nRT."),
@@ -131,9 +131,10 @@ def spec() -> dict:
                f"(Mostly nitrogen at {ar['MN']}.)", "M → n → m."),
               [EQ(f"M = ({ar['fN']})({ar['MN']}) + ({ar['fO']})({ar['MO']}) + ({ar['fA']})({ar['MA']}) = {ar['M']}"
                   "\\;\\mathrm{g/mol}"),
-               EQ(f"n = \\frac{{pV}}{{RT}} = \\frac{{({ar['p']})(1)}}{{({ar['R']})({ar['T']})}} = {ar['n']}"
+               EQ(f"n = \\frac{{pV}}{{RT}} = \\frac{{({ar['p']})(1\\;\\mathrm{{m^3}})}}{{({ar['R']})({ar['T']})}} = {ar['n']}"
                   "\\;\\mathrm{mol}"),
                EQ(f"m = nM = ({ar['n']})({ar['Mr']}) = {ar['m']}\\;\\mathrm{{g}}"),
+               T(f"{ar['m']} g = {ar['rho']} kg in 1 m³:"),
                EQ(f"\\rho = {ar['rho']}\\;\\mathrm{{kg/m^3}}", answer=True)]),
         slide("e3c", "example", "Example 3: hot air", 2,
               ("same pressure, so density goes as 1/T.", "why does the balloon rise? (Its air is less dense than the "
@@ -150,12 +151,12 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("even a tiny tablet holds an enormous number of molecules.", "is that more than the people on Earth? "
                "(By far.)", "moles first."),
-              [EQ(f"n = \\frac{{m}}{{M}} = \\frac{{{ni['mg']}}}{{{ni['M']}}} = {ni['n']}\\;\\mathrm{{mol}}"),
+              [EQ(f"n = \\frac{{m}}{{M}} = \\frac{{{ni['mg']}\\;\\mathrm{{g}}}}{{{ni['M']}\\;\\mathrm{{g/mol}}}} = {ni['n']}\\;\\mathrm{{mol}}"),
                EQ(f"N = nN_A = ({ni['n']})({ni['NA']}) = {ni['N']}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: where pressure and temperature come from, molecule by molecule.", "what is R? (N_A k_B.)",
-               "pV = NkT = nRT."),
+               "pV = Nk_BT = nRT."),
               [T("$pV = Nk_BT = nRT$, with absolute $p$ and $T$ in kelvins."),
                T("$N = nN_A$; $n = m/M$; $R = N_Ak_B$."),
                T("Real gases depart from ideal when molecules are close.")], layout="summary"),

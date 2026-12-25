@@ -174,3 +174,6 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
 - 2026-12-25: University Physics Vol. 2 set up (assets/up2/catalog.json, engine/up2.py, engine/up2_decks/,
   `build_up1.py --book up2`). Chapter 1 (1.02-1.07) built; all checks pass; renders viewed; lesson-reviewer run.
   Review fixes done: worked substitutions shown, one unit per example, 1.5 example 3 follows the book's setup, sweating exercise marked ours.
+- 2026-12-25: Vol. 2 chapter 2 (2.02-2.05) built; all checks pass; renders viewed; lesson-reviewer run. Fixes:
+  <v^2> notation for the mean square, wall drawing relabelled, CO2 reason (vibration, linear molecule), unit and
+  sign steps in the gallium and air-density examples, RH as an equation, speed-graph key. Pushed; awaits approval.

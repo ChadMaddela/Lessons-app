@@ -89,7 +89,7 @@
    "title": "The Maxwell–Boltzmann formula",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: v² makes the curve start at zero; the exponential kills very high speeds.\n• Ask: what happens as T rises? (The peak moves right and gets lower.)\n• Simply: rise, peak, long tail.",
+   "notes": "• Discuss: v² makes the curve start at zero; the exponential kills very high speeds.\n• Ask: why is f zero at v = 0? (The v² factor.)\n• Simply: rise, peak, long tail.",
    "body": [
     {
      "eq": "f(v) = \\frac{4}{\\sqrt{\\pi}}\\left(\\frac{m}{2k_BT}\\right)^{3/2} v^2 e^{-mv^2/2k_BT}"
@@ -131,7 +131,7 @@
    "title": "Temperature and mass",
    "minutes": 2,
    "layout": "content_diagram",
-   "notes": "• Discuss: hotter gas or lighter molecules: the curve spreads to higher speeds.\n• Ask: hydrogen or oxygen at the same T: which is faster? (Hydrogen.)\n• Simply: speeds ∝ √(T/M).",
+   "notes": "• Discuss: hotter gas or lighter molecules: the curve spreads to higher speeds.\n• Ask: what happens as T rises? (The peak moves right and gets lower.)\n• Simply: speeds ∝ √(T/M).",
    "body": [
     {
      "text": "Higher $T$: the peak moves to higher speed and the curve flattens.",
@@ -166,7 +166,7 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the book's text states 273 °C; its working uses 300 K.\n• Ask: why do the constants in front cancel? (Same gas, same T.)\n• Simply: only v² and the exponential differ.",
+   "notes": "• Discuss: the constants in front cancel; the factor 9 favours the faster speed, and the exponential cuts it back.\n• Ask: why do the constants in front cancel? (Same gas, same T.)\n• Simply: only v² and the exponential differ.",
    "body": [
     {
      "eq": "\\frac{f(v_2)}{f(v_1)} = \\left(\\frac{v_2}{v_1}\\right)^2 e^{-m(v_2^2 - v_1^2)/2k_BT}"
@@ -200,7 +200,7 @@
    "title": "Example 2: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: all three are a little faster than sound in air.\n• Ask: what changes if T doubles? (All grow by √2.)\n• Simply: factors 2, 8/π, 3.",
+   "notes": "• Discuss: all three are 1.2 to 1.5 times the speed of sound in air.\n• Ask: what changes if T doubles? (All grow by √2.)\n• Simply: factors 2, 8/π, 3.",
    "body": [
     {
      "eq": "v_p = \\sqrt{\\frac{2(8.31)(300)}{0.0280}} = 422\\;\\mathrm{m/s}"
@@ -415,57 +415,7 @@
        1070,
        1080,
        1090,
-       1100,
-       1110,
-       1120,
-       1130,
-       1140,
-       1150,
-       1160,
-       1170,
-       1180,
-       1190,
-       1200,
-       1210,
-       1220,
-       1230,
-       1240,
-       1250,
-       1260,
-       1270,
-       1280,
-       1290,
-       1300,
-       1310,
-       1320,
-       1330,
-       1340,
-       1350,
-       1360,
-       1370,
-       1380,
-       1390,
-       1400,
-       1410,
-       1420,
-       1430,
-       1440,
-       1450,
-       1460,
-       1470,
-       1480,
-       1490,
-       1500,
-       1510,
-       1520,
-       1530,
-       1540,
-       1550,
-       1560,
-       1570,
-       1580,
-       1590,
-       1600
+       1100
       ],
       [
        0.0,
@@ -578,57 +528,7 @@
        0.05547,
        0.05009,
        0.04517,
-       0.04068,
-       0.03658,
-       0.03286,
-       0.02948,
-       0.02641,
-       0.02364,
-       0.02112,
-       0.01885,
-       0.01681,
-       0.01496,
-       0.0133,
-       0.01181,
-       0.01048,
-       0.00928,
-       0.00821,
-       0.00726,
-       0.0064,
-       0.00564,
-       0.00497,
-       0.00437,
-       0.00384,
-       0.00336,
-       0.00295,
-       0.00258,
-       0.00225,
-       0.00197,
-       0.00171,
-       0.00149,
-       0.0013,
-       0.00113,
-       0.00098,
-       0.00085,
-       0.00073,
-       0.00063,
-       0.00055,
-       0.00047,
-       0.00041,
-       0.00035,
-       0.0003,
-       0.00026,
-       0.00022,
-       0.00019,
-       0.00016,
-       0.00014,
-       0.00012,
-       0.0001,
-       8e-05,
-       7e-05,
-       6e-05,
-       5e-05,
-       4e-05
+       0.04068
       ],
       "red"
      ]
@@ -637,23 +537,20 @@
      [
       421.9851046795711,
       1.9674035543780681,
-      "$v_p$",
-      "ink",
-      "right"
+      "",
+      "ink"
      ],
      [
       476.15920094504713,
       1.9060625293291875,
-      "$\\bar v$",
-      "ink",
-      "center"
+      "",
+      "ink"
      ],
      [
       516.8240927599476,
       1.7899358636368643,
-      "$v_{\\mathrm{rms}}$",
-      "ink",
-      "left"
+      "",
+      "ink"
      ]
     ],
     "dashed": [
@@ -686,10 +583,22 @@
      [
       1000,
       "1000"
+     ]
+    ],
+    "texts": [
+     [
+      650,
+      1.6722219999999999,
+      "dashed, left to right:",
+      "ink",
+      "left"
      ],
      [
-      1500,
-      "1500"
+      650,
+      1.3771239999999998,
+      "$v_p$,  $\\bar v$,  $v_{\\mathrm{rms}}$",
+      "ink",
+      "left"
      ]
     ]
    }

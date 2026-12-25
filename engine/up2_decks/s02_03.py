@@ -21,7 +21,7 @@ def nitrogen() -> dict:
     t = e["T_C"] + c["K_add"]
     m = mm * 1e-3 / c["NA"]
     k = 1.5 * c["kB"] * t
-    return {"TC": sf(e["T_C"], 3), "T": g(t), "kB": sci(c["kB"], 3), "M": g(mm), "NA": sci(c["NA"], 3),
+    return {"TC": sf(e["T_C"], 3), "T": g(t), "kB": sci(c["kB"], 3), "M": sf(mm, 3), "NA": sci(c["NA"], 3),
             "m": sci(m, 3), "K": sci(k, 3), "v": sf(math.sqrt(3 * c["kB"] * t / m), 3)}
 
 
@@ -30,7 +30,7 @@ def helium() -> dict:
     h, c, mm = data(2)["helium"], data(2)["const"], data(2)["molar"]["He"]
     m = mm * 1e-3 / c["NA"]
     v = h["v_esc_kms"] * 1e3
-    return {"v": sf(h["v_esc_kms"], 3), "vm": sci(v, 3), "M": g(mm), "m": sci(m, 3), "kB": sci(c["kB"], 3),
+    return {"v": sf(h["v_esc_kms"], 3), "vm": sci(v, 3), "M": sf(mm, 3), "m": sci(m, 3), "kB": sci(c["kB"], 3),
             "v2": sci(v ** 2, 3), "T": sci(m * v ** 2 / (3 * c["kB"]), 3)}
 
 
@@ -63,7 +63,7 @@ def oxygen() -> dict:
 def spec() -> dict:
     n2, he, hu, ar, ox = nitrogen(), helium(), humidity(), argon(), oxygen()
     slides = [
-        slide("s01", "intro", TITLE, 2, ("air molecules in this room hit your skin billions of times a second; together "
+        slide("s01", "intro", TITLE, 2, ("air molecules in this room hit your skin trillions of trillions of times a second; together "
               "those hits are air pressure.", "how fast do you think an air molecule moves? (Faster than a jet.)",
               "pressure = molecular hits."), layout="title"),
         slide("s02", "intro", "What you will be able to do", 1,
@@ -77,25 +77,27 @@ def spec() -> dict:
               ("each bounce reverses the molecule's x-velocity, so it pushes on the wall with momentum 2mv_x. Many "
                "bounces per second make a steady force.", "a faster molecule: more or less push? (More, and more "
                "often.)", "bounces → force → pressure."),
-              [T("A molecule bouncing off a wall gives it momentum $2mv_x$.", "c_pressure"),
+              [T("A molecule bouncing off a wall gives the wall momentum $2mv_x$.", "c_pressure"),
+               T("$\\langle v^2\\rangle$: the average of $v^2$ over all molecules.", "c_pressure"),
                T("Adding up all molecules in a box of volume $V$:", "c_pressure"),
-               EQ("pV = \\tfrac{1}{3}Nm\\overline{v^2}")], diagram="d_wall"),
-        slide("k02", "concepts", "Temperature is kinetic energy", 3,
+               EQ("pV = \\tfrac{1}{3}Nm\\langle v^2\\rangle")], diagram="d_wall"),
+        slide("k02", "concepts", "Temperature measures kinetic energy", 3,
               ("compare with pV = Nk_BT: temperature measures the average kinetic energy of the molecules.", "at the "
                "same T, do light and heavy molecules have the same average KE? (Yes.)", "K̄ = (3/2)k_BT."),
-              [EQ("\\bar K = \\tfrac{1}{2}m\\overline{v^2} = \\tfrac{3}{2}k_BT"),
+              [EQ("\\bar K = \\tfrac{1}{2}m\\langle v^2\\rangle = \\tfrac{3}{2}k_BT"),
                T("Monatomic gas, internal energy:", "c_ke"),
                EQ("E_{\\mathrm{int}} = \\tfrac{3}{2}Nk_BT = \\tfrac{3}{2}nRT")]),
         slide("k03", "concepts", "RMS speed", 3,
               ("rms = square root of the mean of the squares, a typical molecular speed.", "lighter molecules at the "
                "same T: faster or slower? (Faster.)", "v_rms = √(3RT/M)."),
-              [EQ("v_{\\mathrm{rms}} = \\sqrt{\\overline{v^2}} = \\sqrt{\\frac{3k_BT}{m}} = \\sqrt{\\frac{3RT}{M}}"),
+              [EQ("v_{\\mathrm{rms}} = \\sqrt{\\langle v^2\\rangle} = \\sqrt{\\frac{3k_BT}{m}} = \\sqrt{\\frac{3RT}{M}}"),
                T("$m$: mass of one molecule; $M$: molar mass in kg/mol.", "c_rms")]),
         slide("k04", "concepts", "Mixtures and humidity", 3,
-              ("each gas in a mix pushes as if it were alone; humidity compares water vapour with the most the air "
-               "can hold.", "at the dew point, what is the humidity? (100 %.)", "partial pressures add."),
+              ("each gas in a mix pushes as if it were alone; humidity compares water vapour with the most water vapour "
+               "that can exist at that temperature.", "at the dew point, what is the humidity? (100 %.)", "partial pressures add."),
               [T("Dalton's law: total pressure = sum of partial pressures.", "c_dalton"),
-               T("Relative humidity = water's partial pressure ÷ vapour pressure at that $T$ × 100 %.", "c_humid"),
+               T("Relative humidity:", "c_humid"),
+               EQ("\\mathrm{RH} = \\frac{p_{\\mathrm{water}}}{p_{\\mathrm{vapour}}(T)}\\times100\\%"),
                T(f"Vapour pressure of water: {hu['pa']} Pa at {hu['dew']} °C, {hu['pb']} Pa at {hu['T']} °C.", "c_humid")]),
         slide("k05", "concepts", "Mean free path", 3,
               ("molecules are fast but keep bumping into each other, so they wander slowly. λ is the average distance "
@@ -105,7 +107,7 @@ def spec() -> dict:
                T("$r$: radius of a molecule; τ: mean free time.", "c_free")]),
 
         slide("e1a", "example", "Example 1: nitrogen at room temperature", 2,
-              ("the book's example.", "faster or slower than sound in air? (A bit faster.)", "K̄ first, then v_rms."),
+              ("the book's example.", "faster or slower than sound in air? (About one and a half times faster.)", "K̄ first, then v_rms."),
               [T(f"Find the average kinetic energy of a gas molecule at {n2['TC']} °C,"),
                T(f"and the rms speed of a nitrogen molecule (N₂, $M$ = {n2['M']} g/mol).")]),
         slide("e1b", "example", "Example 1: solution", 3,
@@ -161,7 +163,7 @@ def spec() -> dict:
         slide("z01", "close", "Summary", 2,
               ("next: how much heat a gas needs to warm up, and why.", "what does T measure? (Average KE.)",
                "K̄ = (3/2)k_BT; v_rms = √(3RT/M)."),
-              [T("$pV = \\frac{1}{3}Nm\\overline{v^2}$; $\\bar K = \\frac{3}{2}k_BT$."),
+              [T("$pV = \\frac{1}{3}Nm\\langle v^2\\rangle$; $\\bar K = \\frac{3}{2}k_BT$."),
                T("$v_{\\mathrm{rms}} = \\sqrt{3RT/M}$; partial pressures add."),
                T("Mean free path $\\lambda = k_BT/(4\\sqrt{2}\\pi r^2p)$; $\\tau = \\lambda/v_{\\mathrm{rms}}$.")],
               layout="summary"),

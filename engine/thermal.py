@@ -224,8 +224,8 @@ def gas_box(box: d.Box, stem: Path, labels: str = "$p$, $V$, $T$, $N$", n: int =
     return cv.save(stem)
 
 
-def wall_hit(box: d.Box, stem: Path, before: str = "$v_x$", after: str = "$-v_x$", length: str = "$l$",
-             change: str = "$\\Delta P = 2mv_x$") -> tuple[Path, Path]:
+def wall_hit(box: d.Box, stem: Path, before: str = "$v$ (in)", after: str = "$v'$ (out)", length: str = "",
+             change: str = "wall gets $2mv_x$") -> tuple[Path, Path]:
     """A molecule bouncing off the right wall of a box of length l: it arrives with x-velocity v_x and leaves
     with -v_x, so the wall receives momentum 2 m v_x."""
     w, h = box.width, box.height
@@ -242,10 +242,34 @@ def wall_hit(box: d.Box, stem: Path, before: str = "$v_x$", after: str = "$-v_x$
     cv.label((x1 - 1.3, ym - 0.8), after, LABEL_PT, d.BLUE)
     cv.label((x1 + 0.15, y1 - 0.3), "wall", SMALL, ha="left")
     cv.label((x0 + 0.15, y1 - 0.3), change, LABEL_PT, ha="left")
-    _arrow(cv, (x0, y0 - 0.35), (x1, y0 - 0.35), d.GRAPHITE, 1.2, BOTH)
-    cv.label((w / 2, y0 - 0.65), length, LABEL_PT, d.GRAPHITE)
+    if length:
+        _arrow(cv, (x0, y0 - 0.35), (x1, y0 - 0.35), d.GRAPHITE, 1.2, BOTH)
+        cv.label((w / 2, y0 - 0.65), length, LABEL_PT, d.GRAPHITE)
     return cv.save(stem)
 
 
-DRAWERS = {"gas_box": gas_box, "wall_hit": wall_hit, "thermal_contact": contact, "zeroth": zeroth, "scales": scales, "bar": bar, "calorimeter": calorimeter,
+def system_box(box: d.Box, stem: Path, system: str = "system", boundary: str = "boundary",
+               surroundings: str = "surroundings", heat: str = "$Q$", work: str = "$W$") -> tuple[Path, Path]:
+    """A thermodynamic system (gas under a piston) inside a dashed boundary, with the surroundings outside;
+    heat Q enters through the bottom and the gas does work W on the piston."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    bw, bh = 2.4, 2.0
+    x0, y0 = w / 2 - bw / 2, 1.0
+    cv.ax.add_patch(Rectangle((x0 - 0.3, y0 - 0.3), bw + 0.6, bh + 0.6, facecolor="none", edgecolor=c(d.GRAPHITE),
+                              lw=1.4, ls=(0, (5, 4)), zorder=2))
+    cv.ax.add_patch(Rectangle((x0, y0), bw, bh, facecolor=c(d.WATER), edgecolor=c(d.INK), lw=1.8, zorder=3))
+    cv.ax.add_patch(Rectangle((x0, y0 + bh - 0.25), bw, 0.25, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.4,
+                              zorder=4))
+    cv.label((w / 2, y0 + bh / 2 - 0.1), system, LABEL_PT)
+    cv.label((x0 + bw + 0.4, y0 + bh + 0.45), boundary, SMALL, d.GRAPHITE, ha="left")
+    cv.label((0.3, h - 0.35), surroundings, SMALL, d.GRAPHITE, ha="left")
+    _arrow(cv, (w / 2, y0 - 0.9), (w / 2, y0 - 0.05), d.CARDINAL)
+    cv.label((w / 2 + 0.15, y0 - 0.6), heat, LABEL_PT, d.CARDINAL, ha="left")
+    _arrow(cv, (w / 2, y0 + bh), (w / 2, y0 + bh + 0.8), d.BLUE)
+    cv.label((w / 2 + 0.15, y0 + bh + 0.55), work, LABEL_PT, d.BLUE, ha="left")
+    return cv.save(stem)
+
+
+DRAWERS = {"system_box": system_box, "gas_box": gas_box, "wall_hit": wall_hit, "thermal_contact": contact, "zeroth": zeroth, "scales": scales, "bar": bar, "calorimeter": calorimeter,
            "phase_diagram": phase_diagram, "slab": slab, "rods": rods}

@@ -34,11 +34,16 @@ def curves() -> dict:
     y1 = [round(1e3 * f(v, m, t1), 5) for v in vs]
     y2 = [round(1e3 * f(v, m, t2), 5) for v in vs]
     vp, va, vr = three(m, t1)
-    pts = [[vp, 1e3 * f(vp, m, t1), "$v_p$", "ink", "right"], [va, 1e3 * f(va, m, t1), "$\\bar v$", "ink", "center"],
-           [vr, 1e3 * f(vr, m, t1), "$v_{\\mathrm{rms}}$", "ink", "left"]]
+    pts = [[vp, 1e3 * f(vp, m, t1), "", "ink"], [va, 1e3 * f(va, m, t1), "", "ink"],
+           [vr, 1e3 * f(vr, m, t1), "", "ink"]]
     dashed = [[x, 0, x, y] for x, y, *_ in pts]
     xt = [[v, g(v)] for v in (500, 1000, 1500)]
-    return {"one": [["", vs, y1, "red"]], "two": [[f"{g(t1)} K", vs, y1, "red", y1.index(max(y1)), "left"],
+    n1 = vs.index(1100)  # the single curve is drawn only to 1100 m/s, so the three speeds spread out
+    xt1 = [[v, g(v)] for v in (500, 1000)]
+    ym = max(y1)
+    key = [[650, 0.85 * ym, "dashed, left to right:", "ink", "left"],
+           [650, 0.7 * ym, "$v_p$,  $\\bar v$,  $v_{\\mathrm{rms}}$", "ink", "left"]]
+    return {"one": [["", vs[:n1 + 1], y1[:n1 + 1], "red"]], "xt1": xt1, "key": key, "two": [[f"{g(t1)} K", vs, y1, "red", y1.index(max(y1)), "left"],
                                                     [f"{g(t2)} K", vs, y2, "blue", y2.index(max(y2)), "left"]],
             "pts": pts, "dashed": dashed, "xt": xt}
 
@@ -89,8 +94,8 @@ def spec() -> dict:
                EQ("dN = Nf(v)\\,dv,\\qquad \\int_0^\\infty f(v)\\,dv = 1"),
                T("$f$ has units of s/m.", "c_dist")]),
         slide("k02", "concepts", "The Maxwell–Boltzmann formula", 3,
-              ("v² makes the curve start at zero; the exponential kills very high speeds.", "what happens as T rises? "
-               "(The peak moves right and gets lower.)", "rise, peak, long tail."),
+              ("v² makes the curve start at zero; the exponential kills very high speeds.", "why is f zero at v = 0? "
+               "(The v² factor.)", "rise, peak, long tail."),
               [EQ("f(v) = \\frac{4}{\\sqrt{\\pi}}\\left(\\frac{m}{2k_BT}\\right)^{3/2} v^2 e^{-mv^2/2k_BT}"),
                T("$m$: mass of a molecule; $T$ in kelvins.", "c_mb")], diagram="d_two"),
         slide("k03", "concepts", "Three typical speeds", 3,
@@ -101,8 +106,8 @@ def spec() -> dict:
                EQ("v_{\\mathrm{rms}} = \\sqrt{\\frac{3RT}{M}}"),
                T("Most probable < average < rms.", "c_speeds")], diagram="d_one"),
         slide("k04", "concepts", "Temperature and mass", 2,
-              ("hotter gas or lighter molecules: the curve spreads to higher speeds.", "hydrogen or oxygen at the same "
-               "T: which is faster? (Hydrogen.)", "speeds ∝ √(T/M)."),
+              ("hotter gas or lighter molecules: the curve spreads to higher speeds.", "what happens as T rises? (The "
+               "peak moves right and gets lower.)", "speeds ∝ √(T/M)."),
               [T("Higher $T$: the peak moves to higher speed and the curve flattens.", "c_mb"),
                T("Lighter molecules move faster at the same $T$.", "c_speeds")], diagram="d_two"),
 
@@ -113,8 +118,8 @@ def spec() -> dict:
               [T(f"Nitrogen (N₂, $M$ = {ra['M']} g/mol) is at {ra['T']} K."),
                T(f"Find the ratio of molecules with speeds near {ra['v2']} m/s to those near {ra['v1']} m/s.")]),
         slide("e1b", "example", "Example 1: solution", 3,
-              (f"the book's text states {ra['Tp']} °C; its working uses {ra['T']} K.", "why do the constants in "
-               "front cancel? (Same gas, same T.)", "only v² and the exponential differ."),
+              ("the constants in front cancel; the factor 9 favours the faster speed, and the exponential cuts it "
+               "back.", "why do the constants in front cancel? (Same gas, same T.)", "only v² and the exponential differ."),
               [EQ(f"\\frac{{f(v_2)}}{{f(v_1)}} = \\left(\\frac{{v_2}}{{v_1}}\\right)^2 "
                   "e^{-m(v_2^2 - v_1^2)/2k_BT}"),
                EQ(f"\\frac{{m(v_2^2 - v_1^2)}}{{2k_BT}} = \\frac{{({ra['m']})({ra['dv']})}}{{2({ra['kB']})({ra['T']})}}"
@@ -125,7 +130,7 @@ def spec() -> dict:
               [T(f"Find $v_p$, $\\bar v$ and $v_{{\\mathrm{{rms}}}}$ for nitrogen ($M$ = {n2['M']} kg/mol) at "
                  f"{n2['T']} K.")], diagram="d_one"),
         slide("e2b", "example", "Example 2: solution", 3,
-              ("all three are a little faster than sound in air.", "what changes if T doubles? (All grow by "
+              ("all three are 1.2 to 1.5 times the speed of sound in air.", "what changes if T doubles? (All grow by "
                "√2.)", "factors 2, 8/π, 3."),
               [EQ(f"v_p = \\sqrt{{\\frac{{2({n2['R']})({n2['T']})}}{{{n2['M']}}}}} = {n2['vp']}\\;\\mathrm{{m/s}}"),
                EQ(f"\\bar v = \\sqrt{{\\frac{{8({n2['R']})({n2['T']})}}{{\\pi({n2['M']})}}}} = {n2['va']}"
@@ -166,6 +171,6 @@ def spec() -> dict:
                                      "v_p < v_avg < v_rms.")],
                   [drawing("d_one", "graph", f"Speeds of nitrogen molecules at {n2['T']} K, with the three typical "
                            "speeds.", curves=cu["one"], points=cu["pts"], dashed=cu["dashed"], xlabel="$v$ (m/s)",
-                           ylabel="$f(v)$", xticks=cu["xt"]),
+                           ylabel="$f(v)$", xticks=cu["xt1"], texts=cu["key"]),
                    drawing("d_two", "graph", "Speeds of nitrogen molecules at two temperatures.", curves=cu["two"],
                            xlabel="$v$ (m/s)", ylabel="$f(v)$", xticks=cu["xt"])])

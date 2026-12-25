@@ -45,7 +45,7 @@
    "title": "Pressure, Temperature, and RMS Speed",
    "minutes": 2,
    "layout": "title",
-   "notes": "• Discuss: air molecules in this room hit your skin billions of times a second; together those hits are air pressure.\n• Ask: how fast do you think an air molecule moves? (Faster than a jet.)\n• Simply: pressure = molecular hits."
+   "notes": "• Discuss: air molecules in this room hit your skin trillions of trillions of times a second; together those hits are air pressure.\n• Ask: how fast do you think an air molecule moves? (Faster than a jet.)\n• Simply: pressure = molecular hits."
   },
   {
    "id": "s02",
@@ -75,7 +75,11 @@
    "notes": "• Discuss: each bounce reverses the molecule's x-velocity, so it pushes on the wall with momentum 2mv_x. Many bounces per second make a steady force.\n• Ask: a faster molecule: more or less push? (More, and more often.)\n• Simply: bounces → force → pressure.",
    "body": [
     {
-     "text": "A molecule bouncing off a wall gives it momentum $2mv_x$.",
+     "text": "A molecule bouncing off a wall gives the wall momentum $2mv_x$.",
+     "claim": "c_pressure"
+    },
+    {
+     "text": "$\\langle v^2\\rangle$: the average of $v^2$ over all molecules.",
      "claim": "c_pressure"
     },
     {
@@ -83,7 +87,7 @@
      "claim": "c_pressure"
     },
     {
-     "eq": "pV = \\tfrac{1}{3}Nm\\overline{v^2}"
+     "eq": "pV = \\tfrac{1}{3}Nm\\langle v^2\\rangle"
     }
    ],
    "diagram": "d_wall"
@@ -91,13 +95,13 @@
   {
    "id": "k02",
    "section": "concepts",
-   "title": "Temperature is kinetic energy",
+   "title": "Temperature measures kinetic energy",
    "minutes": 3,
    "layout": "content",
    "notes": "• Discuss: compare with pV = Nk_BT: temperature measures the average kinetic energy of the molecules.\n• Ask: at the same T, do light and heavy molecules have the same average KE? (Yes.)\n• Simply: K̄ = (3/2)k_BT.",
    "body": [
     {
-     "eq": "\\bar K = \\tfrac{1}{2}m\\overline{v^2} = \\tfrac{3}{2}k_BT"
+     "eq": "\\bar K = \\tfrac{1}{2}m\\langle v^2\\rangle = \\tfrac{3}{2}k_BT"
     },
     {
      "text": "Monatomic gas, internal energy:",
@@ -117,7 +121,7 @@
    "notes": "• Discuss: rms = square root of the mean of the squares, a typical molecular speed.\n• Ask: lighter molecules at the same T: faster or slower? (Faster.)\n• Simply: v_rms = √(3RT/M).",
    "body": [
     {
-     "eq": "v_{\\mathrm{rms}} = \\sqrt{\\overline{v^2}} = \\sqrt{\\frac{3k_BT}{m}} = \\sqrt{\\frac{3RT}{M}}"
+     "eq": "v_{\\mathrm{rms}} = \\sqrt{\\langle v^2\\rangle} = \\sqrt{\\frac{3k_BT}{m}} = \\sqrt{\\frac{3RT}{M}}"
     },
     {
      "text": "$m$: mass of one molecule; $M$: molar mass in kg/mol.",
@@ -131,15 +135,18 @@
    "title": "Mixtures and humidity",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: each gas in a mix pushes as if it were alone; humidity compares water vapour with the most the air can hold.\n• Ask: at the dew point, what is the humidity? (100 %.)\n• Simply: partial pressures add.",
+   "notes": "• Discuss: each gas in a mix pushes as if it were alone; humidity compares water vapour with the most water vapour that can exist at that temperature.\n• Ask: at the dew point, what is the humidity? (100 %.)\n• Simply: partial pressures add.",
    "body": [
     {
      "text": "Dalton's law: total pressure = sum of partial pressures.",
      "claim": "c_dalton"
     },
     {
-     "text": "Relative humidity = water's partial pressure ÷ vapour pressure at that $T$ × 100 %.",
+     "text": "Relative humidity:",
      "claim": "c_humid"
+    },
+    {
+     "eq": "\\mathrm{RH} = \\frac{p_{\\mathrm{water}}}{p_{\\mathrm{vapour}}(T)}\\times100\\%"
     },
     {
      "text": "Vapour pressure of water: 1705 Pa at 15 °C, 3167 Pa at 25 °C.",
@@ -173,13 +180,13 @@
    "title": "Example 1: nitrogen at room temperature",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the book's example.\n• Ask: faster or slower than sound in air? (A bit faster.)\n• Simply: K̄ first, then v_rms.",
+   "notes": "• Discuss: the book's example.\n• Ask: faster or slower than sound in air? (About one and a half times faster.)\n• Simply: K̄ first, then v_rms.",
    "body": [
     {
      "text": "Find the average kinetic energy of a gas molecule at 20.0 °C,"
     },
     {
-     "text": "and the rms speed of a nitrogen molecule (N₂, $M$ = 28.0134 g/mol)."
+     "text": "and the rms speed of a nitrogen molecule (N₂, $M$ = 28.0 g/mol)."
     }
    ]
   },
@@ -196,7 +203,7 @@
      "answer": true
     },
     {
-     "eq": "m = \\frac{M}{N_A} = \\frac{28.0134\\times10^{-3}}{6.02 \\times 10^{23}} = 4.65 \\times 10^{-26}\\;\\mathrm{kg}"
+     "eq": "m = \\frac{M}{N_A} = \\frac{28.0\\times10^{-3}}{6.02 \\times 10^{23}} = 4.65 \\times 10^{-26}\\;\\mathrm{kg}"
     },
     {
      "eq": "v_{\\mathrm{rms}} = \\sqrt{\\frac{3(1.38 \\times 10^{-23})(293)}{4.65 \\times 10^{-26}}} = 511\\;\\mathrm{m/s}",
@@ -229,13 +236,13 @@
    "notes": "• Discuss: the real upper air is far colder, but some atoms are much faster than v_rms, so helium slowly leaks away.\n• Ask: why not oxygen too? (Heavier, slower.)\n• Simply: T = mv²/(3k_B).",
    "body": [
     {
-     "eq": "m = \\frac{4.0026\\times10^{-3}}{6.02 \\times 10^{23}} = 6.65 \\times 10^{-27}\\;\\mathrm{kg}"
+     "eq": "m = \\frac{4.00\\times10^{-3}}{6.02 \\times 10^{23}} = 6.64 \\times 10^{-27}\\;\\mathrm{kg}"
     },
     {
      "eq": "v^2 = (1.11 \\times 10^{4})^2 = 1.23 \\times 10^{8}\\;\\mathrm{m}^2/\\mathrm{s}^2"
     },
     {
-     "eq": "T = \\frac{mv^2}{3k_B} = \\frac{(6.65 \\times 10^{-27})(1.23 \\times 10^{8})}{3(1.38 \\times 10^{-23})}"
+     "eq": "T = \\frac{mv^2}{3k_B} = \\frac{(6.64 \\times 10^{-27})(1.23 \\times 10^{8})}{3(1.38 \\times 10^{-23})}"
     },
     {
      "eq": "T = 1.98 \\times 10^{4}\\;\\mathrm{K}",
@@ -345,7 +352,7 @@
    "notes": "• Discuss: next: how much heat a gas needs to warm up, and why.\n• Ask: what does T measure? (Average KE.)\n• Simply: K̄ = (3/2)k_BT; v_rms = √(3RT/M).",
    "body": [
     {
-     "text": "$pV = \\frac{1}{3}Nm\\overline{v^2}$; $\\bar K = \\frac{3}{2}k_BT$."
+     "text": "$pV = \\frac{1}{3}Nm\\langle v^2\\rangle$; $\\bar K = \\frac{3}{2}k_BT$."
     },
     {
      "text": "$v_{\\mathrm{rms}} = \\sqrt{3RT/M}$; partial pressures add."

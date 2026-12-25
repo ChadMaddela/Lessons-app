@@ -120,7 +120,7 @@
      "eq": "C_V = \\tfrac{d}{2}R"
     },
     {
-     "text": "$d$ = 3 for atoms, 5 for two-atom molecules, about 6 for larger ones.",
+     "text": "$d$ = 3 for atoms, 5 for two-atom molecules, about 6 for larger non-linear ones.",
      "claim": "c_equip"
     }
    ]
@@ -131,7 +131,7 @@
    "title": "Checking with real gases",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the book's table at room temperature: d = 3 and d = 5 fit well.\n• Ask: why is CO₂ above 3? (More ways to spin and bend.)\n• Simply: theory matches.",
+   "notes": "• Discuss: the book's table at room temperature: d = 3 and d = 5 fit well.\n• Ask: why is CO₂ above 2.5? (It is a straight molecule, so it spins like N₂; bending vibrations start to count.)\n• Simply: theory matches.",
    "body": [
     {
      "text": "$C_V/R$: N₂ 2.50, O₂ 2.53, CO 2.50, H₂ 2.47.",
@@ -228,7 +228,7 @@
    "notes": "• Discuss: the book's example: the air cools to gallium's melting point, and its heat melts part of the gallium.\n• Ask: does the gallium warm up? (No: it is melting.)\n• Simply: heat lost by air = mL_f.",
    "body": [
     {
-     "text": "12.0 mol of air at 95.0 °C is sealed with 300 g of gallium at its melting point, 30.0 °C."
+     "text": "12.0 mol of air at 95.0 °C is sealed in a rigid container with 300 g of gallium at its melting point, 30.0 °C."
     },
     {
      "text": "At equilibrium 202 g of gallium has melted. Air: $C_V = \\frac{5}{2}R$."
@@ -250,10 +250,13 @@
      "eq": "n\\tfrac{5}{2}R\\,(T_m - T_{air}) + mL_f = 0"
     },
     {
-     "eq": "(12.0)(\\tfrac{5}{2})(8.31)(-65.0) = -1.62 \\times 10^{4}\\;\\mathrm{J}"
+     "eq": "nC_V\\Delta T = (12.0)(2.5)(8.31)(-65.0) = -1.62 \\times 10^{4}\\;\\mathrm{J}"
     },
     {
-     "eq": "L_f = \\frac{1.62 \\times 10^{4}}{0.202} = 80.2\\;\\mathrm{kJ/kg}",
+     "eq": "mL_f = -nC_V\\Delta T = +1.62 \\times 10^{4}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "L_f = \\frac{1.62 \\times 10^{4}\\;\\mathrm{J}}{0.202\\;\\mathrm{kg}} = 8.02 \\times 10^{4}\\;\\mathrm{J/kg} = 80.2\\;\\mathrm{kJ/kg}",
      "answer": true
     }
    ]

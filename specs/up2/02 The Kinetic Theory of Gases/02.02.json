@@ -54,7 +54,7 @@
    "title": "What you will be able to do",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: one law ties together pressure, volume, temperature and amount of gas.\n• Ask: name the four quantities. (p, V, T and N or n.)\n• Simply: pV = NkT.",
+   "notes": "• Discuss: one law ties together pressure, volume, temperature and amount of gas.\n• Ask: name the four quantities. (p, V, T and N or n.)\n• Simply: pV = Nk_BT.",
    "body": [
     {
      "text": "Use the ideal gas law with numbers of molecules or with moles."
@@ -105,7 +105,7 @@
      "eq": "N = nN_A,\\qquad n = \\frac{m}{M}"
     },
     {
-     "text": "$M$: molar mass, in g/mol, the mass of one mole.",
+     "text": "$m$: mass of the sample, in g; $M$: molar mass, in g/mol.",
      "claim": "c_mole"
     }
    ]
@@ -265,10 +265,13 @@
      "eq": "M = (0.78)(28.0) + (0.21)(32.0) + (0.01)(39.9) = 29.0\\;\\mathrm{g/mol}"
     },
     {
-     "eq": "n = \\frac{pV}{RT} = \\frac{(1.01 \\times 10^{5})(1)}{(8.31)(273)} = 44.5\\;\\mathrm{mol}"
+     "eq": "n = \\frac{pV}{RT} = \\frac{(1.01 \\times 10^{5})(1\\;\\mathrm{m^3})}{(8.31)(273)} = 44.5\\;\\mathrm{mol}"
     },
     {
      "eq": "m = nM = (44.5)(29.0) = 1290\\;\\mathrm{g}"
+    },
+    {
+     "text": "1290 g = 1.29 kg in 1 m³:"
     },
     {
      "eq": "\\rho = 1.29\\;\\mathrm{kg/m^3}",
@@ -318,7 +321,7 @@
    "notes": "• Discuss: even a tiny tablet holds an enormous number of molecules.\n• Ask: is that more than the people on Earth? (By far.)\n• Simply: moles first.",
    "body": [
     {
-     "eq": "n = \\frac{m}{M} = \\frac{1.4 \\times 10^{-2}}{123} = 1.14 \\times 10^{-4}\\;\\mathrm{mol}"
+     "eq": "n = \\frac{m}{M} = \\frac{1.4 \\times 10^{-2}\\;\\mathrm{g}}{123\\;\\mathrm{g/mol}} = 1.14 \\times 10^{-4}\\;\\mathrm{mol}"
     },
     {
      "eq": "N = nN_A = (1.14 \\times 10^{-4})(6.02 \\times 10^{23}) = 6.85 \\times 10^{19}",
@@ -332,7 +335,7 @@
    "title": "Summary",
    "minutes": 2,
    "layout": "summary",
-   "notes": "• Discuss: next: where pressure and temperature come from, molecule by molecule.\n• Ask: what is R? (N_A k_B.)\n• Simply: pV = NkT = nRT.",
+   "notes": "• Discuss: next: where pressure and temperature come from, molecule by molecule.\n• Ask: what is R? (N_A k_B.)\n• Simply: pV = Nk_BT = nRT.",
    "body": [
     {
      "text": "$pV = Nk_BT = nRT$, with absolute $p$ and $T$ in kelvins."

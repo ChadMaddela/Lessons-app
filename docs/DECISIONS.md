@@ -285,3 +285,6 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   (dynamics already has `contact`).
 - Ch 1 corrections: 1.3 uses 298.15 K (book 298 K); 1.4 uses the stated Y = 20 x 10^9 N/m^2; 1.6 shows 13.3 C
   (book 13); 1.7 converts with 273.15 (still -99 W). 1.6 heating curve is drawn shifted so the axis sits at -20 C.
+- Ch 2: the mean square speed is written <v^2> (a bar over v^2 renders like v-bar squared). 2.5 ratio example uses
+  300 K (the book prints 273 C but solves with 300 K). Molar masses kept at 3 s.f. (N2 28.0, He 4.00).
+  New drawers in engine/thermal.py: gas_box, wall_hit; ch 3 adds system_box.

@@ -28,7 +28,7 @@ def gallium() -> dict:
     m = q["melted_g"] / 1000
     return {"mg": g(q["m_g"]), "Tm": sf(q["T_melt"], 3), "n": sf(q["n_air"], 3), "Ta": sf(q["T_air"], 3),
             "melt": g(q["melted_g"]), "mkg": sf(m, 3), "R": sf(c["R"], 3), "dT": sf(q["T_melt"] - q["T_air"], 3),
-            "qa": sci(qa, 3), "qpos": sci(-qa, 3), "L": sf(-qa / m / 1000, 3)}
+            "qa": sci(qa, 3), "qpos": sci(-qa, 3), "Lj": sci(-qa / m, 3), "L": sf(-qa / m / 1000, 3)}
 
 
 def mixing() -> dict:
@@ -78,10 +78,10 @@ def spec() -> dict:
                "a dumbbell molecule: how many ways? (3 moving + 2 spinning = 5.)", "C_V = (d/2)R."),
               [T("Each degree of freedom holds $\\frac{1}{2}k_BT$ per molecule.", "c_equip"),
                EQ("C_V = \\tfrac{d}{2}R"),
-               T("$d$ = 3 for atoms, 5 for two-atom molecules, about 6 for larger ones.", "c_equip")]),
+               T("$d$ = 3 for atoms, 5 for two-atom molecules, about 6 for larger non-linear ones.", "c_equip")]),
         slide("k04", "concepts", "Checking with real gases", 2,
-              ("the book's table at room temperature: d = 3 and d = 5 fit well.", "why is CO₂ above 3? (More ways "
-               "to spin and bend.)", "theory matches."),
+              ("the book's table at room temperature: d = 3 and d = 5 fit well.", "why is CO₂ above 2.5? (It is a straight "
+               "molecule, so it spins like N₂; bending vibrations start to count.)", "theory matches."),
               [T(f"$C_V/R$: N₂ {sf(cv['N2'], 3)}, O₂ {sf(cv['O2'], 3)}, CO {sf(cv['CO'], 3)}, "
                  f"H₂ {sf(cv['H2'], 3)}.", "c_table"),
                T(f"CO₂ {sf(cv['CO2'], 3)}, H₂S {sf(cv['H2S'], 3)}, N₂O {sf(cv['N2O'], 3)}.", "c_table")]),
@@ -112,7 +112,7 @@ def spec() -> dict:
         slide("e2a", "example", "Example 2: melting gallium with air", 2,
               ("the book's example: the air cools to gallium's melting point, and its heat melts part of the "
                "gallium.", "does the gallium warm up? (No: it is melting.)", "heat lost by air = mL_f."),
-              [T(f"{ga['n']} mol of air at {ga['Ta']} °C is sealed with {ga['mg']} g of gallium at its melting point, "
+              [T(f"{ga['n']} mol of air at {ga['Ta']} °C is sealed in a rigid container with {ga['mg']} g of gallium at its melting point, "
                  f"{ga['Tm']} °C."),
                T(f"At equilibrium {ga['melt']} g of gallium has melted. Air: $C_V = \\frac{{5}}{{2}}R$."),
                T("Find the heat of fusion of gallium.")]),
@@ -120,8 +120,10 @@ def spec() -> dict:
               ("the air ends at the melting point because some gallium is still solid.", "why 5/2? (Air is mostly "
                "two-atom molecules.)", "n C_V ΔT + mL_f = 0."),
               [EQ("n\\tfrac{5}{2}R\\,(T_m - T_{air}) + mL_f = 0"),
-               EQ(f"({ga['n']})(\\tfrac{{5}}{{2}})({ga['R']})({ga['dT']}) = {ga['qa']}\\;\\mathrm{{J}}"),
-               EQ(f"L_f = \\frac{{{ga['qpos']}}}{{{ga['mkg']}}} = {ga['L']}\\;\\mathrm{{kJ/kg}}", answer=True)]),
+               EQ(f"nC_V\\Delta T = ({ga['n']})(2.5)({ga['R']})({ga['dT']}) = {ga['qa']}\\;\\mathrm{{J}}"),
+               EQ(f"mL_f = -nC_V\\Delta T = +{ga['qpos']}\\;\\mathrm{{J}}"),
+               EQ(f"L_f = \\frac{{{ga['qpos']}\\;\\mathrm{{J}}}}{{{ga['mkg']}\\;\\mathrm{{kg}}}} = {ga['Lj']}"
+                  f"\\;\\mathrm{{J/kg}} = {ga['L']}\\;\\mathrm{{kJ/kg}}", answer=True)]),
 
         slide("y01", "example", "Your turn: mixing two gases", 2,
               ("from the book's in-text exercise.", "nearer which temperature? (Neither: equal amounts.)",
