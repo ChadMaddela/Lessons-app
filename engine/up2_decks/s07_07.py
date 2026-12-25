@@ -14,7 +14,7 @@ def ink() -> dict:
     """Our example: F = |q|E on a charged ink drop, a = F/m."""
     o = data(7)["own"]
     f = abs(o["ink_q"]) * o["ink_E"]
-    return {"m": sci(o["ink_m"], 3), "q": sci(abs(o["ink_q"]), 3), "E": sci(o["ink_E"], 3), "F": sci(f, 3),
+    return {"m": sci(o["ink_m"], 3), "q": sci(abs(o["ink_q"]), 3), "qs": sci(o["ink_q"], 3), "E": sci(o["ink_E"], 3), "F": sci(f, 3),
             "a": sci(f / o["ink_m"], 3)}
 
 
@@ -65,7 +65,7 @@ def spec() -> dict:
               ("tiny ink drops are charged, then steered by plates.", "what decides where a drop lands? (Its "
                "charge and the field.)", "charge each drop, then steer it."),
               [T("Each ink drop gets a charge.", "c_ink"),
-               T("Charged plates steer the drop: $F = qE$.", "c_ink")], diagram="d_jet"),
+               T("Plates steer it with $F = qE$.", "c_ink")], diagram="d_jet"),
         slide("k04", "concepts", "Smokestack precipitators", 2,
               ("smoke particles are charged, then pulled onto collecting plates.", "why charge the smoke first? "
                "(A field only pushes charged things.)", "charge the dust, collect it."),
@@ -74,7 +74,7 @@ def spec() -> dict:
 
         slide("e1a", "example", "Example 1: steering an ink drop", 1,
               ("our own example.", "is the acceleration large? (Very.)", "F = qE, then a = F/m."),
-              [T(f"An ink drop of mass ${ik['m']}$ kg carries ${ik['q']}$ C of charge (size)."),
+              [T(f"An ink drop of mass ${ik['m']}$ kg carries ${ik['qs']}$ C."),
                T(f"Between the plates $E = {ik['E']}$ N/C. Find the force and the acceleration.")]),
         slide("e1b", "example", "Example 1: solution", 2,
               ("the drop is tiny, so even a small force gives a large acceleration.", "which way is the force on "
@@ -89,8 +89,9 @@ def spec() -> dict:
                T(f"The field is $E = {du['E']}$ N/C. Find the force on the grain.")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("count the charge first.", "toward which plate? (The + plate.)", "q = ne, F = qE."),
-              [EQ(f"q = ne = ({du['n']})({du['e']}) = {du['q']}\\;\\mathrm{{C}}"),
-               EQ(f"F = qE = ({du['q']})({du['E']}) = {du['F']}\\;\\mathrm{{N}}", answer=True)]),
+              [EQ(f"q = -ne = -({du['n']})({du['e']}) = -{du['q']}\\;\\mathrm{{C}}"),
+               EQ(f"F = |q|E = ({du['q']})({du['E']}) = {du['F']}\\;\\mathrm{{N}}", answer=True),
+               T("Toward the + plate (opposite to $\\vec{E}$).")]),
 
         slide("z01", "close", "Summary", 2,
               ("end of chapter 7.", "first step in every machine? (Give the particles a charge.)",

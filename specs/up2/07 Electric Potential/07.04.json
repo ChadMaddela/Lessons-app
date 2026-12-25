@@ -126,7 +126,11 @@
      "claim": "c_dip"
     },
     {
-     "text": "$\\theta$: angle from $\\vec{p}$ to the point.",
+     "text": "$r_+$, $r_-$: distances from $+q$ and $-q$ to $P$; $d$: their separation.",
+     "claim": "c_dip"
+    },
+    {
+     "text": "$r$, $\\theta$: distance and angle of $P$ from the dipole's centre and $\\vec{p}$.",
      "claim": "c_dip"
     }
    ]
@@ -161,7 +165,7 @@
    "notes": "• Discuss: the book's example.\n• Ask: will V be negative? (Yes: negative charge.)\n• Simply: like a point charge.",
    "body": [
     {
-     "text": "A small metal sphere carries −3.00 nC."
+     "text": "A small metal sphere of radius 5.00 mm carries −3.00 nC."
     },
     {
      "text": "Find the potential 5.00 cm from its centre."
@@ -233,7 +237,7 @@
      "text": "$+3.0$ nC and $-3.0$ nC sit 4.0 cm apart on the $z$-axis."
     },
     {
-     "text": "Find $V$ at $a$ (0, 1.0) cm, $b$ (0, -5.0) cm and $c$ (3.0, 2.0) cm (x, z)."
+     "text": "Find $V$ at (x, z) in cm: $a$ (0, 1.0), $b$ (0, -5.0), $c$ (3.0, 2.0)."
     }
    ],
    "diagram": "d_dipole"
@@ -321,8 +325,11 @@
      "eq": "V = k\\frac{q_1 + q_2}{r} = \\frac{(8.99 \\times 10^{9})(2.00 \\times 10^{-9} + (-3.00 \\times 10^{-9}))}{0.200}"
     },
     {
-     "eq": "V = 89.9 + (-135) = -45.0\\;\\mathrm{V}",
+     "eq": "V = -45.0\\;\\mathrm{V}",
      "answer": true
+    },
+    {
+     "text": "Each charge is 0.200 m from the midpoint."
     }
    ]
   },

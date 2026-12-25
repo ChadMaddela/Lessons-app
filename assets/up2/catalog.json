@@ -48,6 +48,11 @@
    "number": 7,
    "title": "Electric Potential",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/07%3A_Electric_Potential"
+  },
+  {
+   "number": 8,
+   "title": "Capacitance",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance"
   }
  ],
  "sections": [
@@ -290,6 +295,36 @@
    "chapter": 7,
    "title": "Applications of Electrostatics",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/07%3A_Electric_Potential/7.07%3A_Applications_of_Electrostatics"
+  },
+  {
+   "id": "08.02",
+   "chapter": 8,
+   "title": "Capacitors and Capacitance",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance/8.02%3A_Capacitors_and_Capacitance"
+  },
+  {
+   "id": "08.03",
+   "chapter": 8,
+   "title": "Capacitors in Series and in Parallel",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance/8.03%3A_Capacitors_in_Series_and_in_Parallel"
+  },
+  {
+   "id": "08.04",
+   "chapter": 8,
+   "title": "Energy Stored in a Capacitor",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance/8.04%3A_Energy_Stored_in_a_Capacitor"
+  },
+  {
+   "id": "08.05",
+   "chapter": 8,
+   "title": "Capacitor with a Dielectric",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance/8.05%3A_Capacitor_with_a_Dielectric"
+  },
+  {
+   "id": "08.06",
+   "chapter": 8,
+   "title": "Molecular Model of a Dielectric",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance/8.06%3A_Molecular_Model_of_a_Dielectric"
   }
  ]
 }

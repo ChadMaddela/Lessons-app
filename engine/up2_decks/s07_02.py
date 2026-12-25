@@ -34,7 +34,7 @@ def square() -> dict:
     w2 = k * q[0] * q[1] / a
     w3 = k * q[2] * (q[0] / d + q[1] / a)
     w4 = k * q[3] * (q[0] / a + q[1] / d + q[2] / a)
-    return {"q": [sf(v, 2) for v in s["q_uC"]], "a": sf(s["a_cm"], 2), "k": sci(k, 2),
+    return {"q": [sf(v, 2) for v in s["q_uC"]], "a": sf(s["a_cm"], 2), "k": sci(k, 2), "am": sf(a, 2),
             "W2": sf(w2, 2), "W3": sf(w3, 3), "W4": sf(w4, 3), "W": sf(w2 + w3 + w4, 3)}
 
 
@@ -62,7 +62,7 @@ def geometry() -> dict:
     return {"items": [[0, 0, "+", "$q$", "below"], [1.0, 0, "+", "$Q$ at $r_1$", "below"],
                       [1.5, 0, "", "$r_2$", "below"]],
             "arrows": [[1.12, 0.35, 1.5, 0.35, "red", "", "above"]],
-            "texts": [[0.5, -0.5, f"{p['r1']} cm", "grey"]],
+            "texts": [[0.75, -0.62, f"$r_1$ = {p['r1']} cm, $r_2$ = {p['r2']} cm", "grey"]],
             "bounds": [-0.4, 2.0, -0.8, 0.8]}
 
 
@@ -91,6 +91,7 @@ def spec() -> dict:
                "(Negative.)", "like charges +, unlike −."),
               [EQ("U = k\\frac{qQ}{r}"),
                T("$r$: distance between the charges; $U = 0$ when they are very far apart.", "c_pair"),
+               T("$k = 8.99\\times 10^{9}$ N·m²/C².", "c_pair"),
                T("Like charges: $U > 0$. Unlike charges: $U < 0$.", "c_pair")]),
         slide("k03", "concepts", "Several charges", 2,
               ("bring the charges in one at a time and add the work for each new pair.", "how many pairs do "
@@ -122,11 +123,18 @@ def spec() -> dict:
               [T(f"Charges of {sq['q'][0]}, {sq['q'][1]}, {sq['q'][2]} and {sq['q'][3]} μC go on the corners of "
                  f"a {sq['a']} cm square."),
                T("How much work does it take to bring them in from far away?")], diagram="d_square"),
-        slide("e2b", "example", "Example 2: solution", 3,
+        slide("e2b", "example", "Example 2: solution", 2,
               ("the first charge is free: nothing is there yet.", "which pair is farthest apart? (The "
                "diagonal ones.)", "add the steps."),
-              [T("First charge: no work. Diagonal distance: $\\sqrt{2}$ times the side."),
-               T(f"Second: {sq['W2']} J. Third: {sq['W3']} J. Fourth: {sq['W4']} J."),
+              [T(f"First charge: no work. Book's $k = {sq['k']}$; side $a$ = {sq['am']} m; diagonal $\\sqrt{{2}}a$."),
+               EQ(f"W_2 = k\\frac{{q_1q_2}}{{a}} = {sq['W2']}\\;\\mathrm{{J}}"),
+               EQ(f"W_3 = kq_3\\left(\\frac{{q_1}}{{\\sqrt{{2}}a}} + \\frac{{q_2}}{{a}}\\right) = {sq['W3']}"
+                  "\\;\\mathrm{J}")]),
+        slide("e2c", "example", "Example 2: solution (continued)", 2,
+              ("the last charge feels all three already there.", "why is the fourth step the biggest? (Three "
+               "charges push back.)", "add the steps."),
+              [EQ(f"W_4 = kq_4\\left(\\frac{{q_1}}{{a}} + \\frac{{q_2}}{{\\sqrt{{2}}a}} + \\frac{{q_3}}{{a}}"
+                  f"\\right) = {sq['W4']}\\;\\mathrm{{J}}"),
                EQ(f"W_{{\\mathrm{{total}}}} = {sq['W2']} + {sq['W3']} + {sq['W4']} = {sq['W']}\\;\\mathrm{{J}}",
                   answer=True)]),
 

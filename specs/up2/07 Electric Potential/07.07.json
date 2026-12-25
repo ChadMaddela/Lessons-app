@@ -119,7 +119,7 @@
      "claim": "c_ink"
     },
     {
-     "text": "Charged plates steer the drop: $F = qE$.",
+     "text": "Plates steer it with $F = qE$.",
      "claim": "c_ink"
     }
    ],
@@ -152,7 +152,7 @@
    "notes": "• Discuss: our own example.\n• Ask: is the acceleration large? (Very.)\n• Simply: F = qE, then a = F/m.",
    "body": [
     {
-     "text": "An ink drop of mass $1.00 \\times 10^{-10}$ kg carries $1.50 \\times 10^{-13}$ C of charge (size)."
+     "text": "An ink drop of mass $1.00 \\times 10^{-10}$ kg carries $-1.50 \\times 10^{-13}$ C."
     },
     {
      "text": "Between the plates $E = 1.20 \\times 10^{6}$ N/C. Find the force and the acceleration."
@@ -202,11 +202,14 @@
    "notes": "• Discuss: count the charge first.\n• Ask: toward which plate? (The + plate.)\n• Simply: q = ne, F = qE.",
    "body": [
     {
-     "eq": "q = ne = (5)(1.60 \\times 10^{-19}) = 8.00 \\times 10^{-19}\\;\\mathrm{C}"
+     "eq": "q = -ne = -(5)(1.60 \\times 10^{-19}) = -8.00 \\times 10^{-19}\\;\\mathrm{C}"
     },
     {
-     "eq": "F = qE = (8.00 \\times 10^{-19})(5.00 \\times 10^{5}) = 4.00 \\times 10^{-13}\\;\\mathrm{N}",
+     "eq": "F = |q|E = (8.00 \\times 10^{-19})(5.00 \\times 10^{5}) = 4.00 \\times 10^{-13}\\;\\mathrm{N}",
      "answer": true
+    },
+    {
+     "text": "Toward the + plate (opposite to $\\vec{E}$)."
     }
    ]
   },

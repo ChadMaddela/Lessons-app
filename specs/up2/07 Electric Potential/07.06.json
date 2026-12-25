@@ -85,7 +85,7 @@
      "claim": "c_eq"
     },
     {
-     "text": "Point charge: spheres of radius $r = kq/V$.",
+     "text": "Point charge: spheres, $r = kq/V$.",
      "claim": "c_eq"
     }
    ],
@@ -206,7 +206,7 @@
      "text": "Find $E$, the voltage, and how far apart planes 100 V apart are."
     }
    ],
-   "diagram": "d_plates"
+   "diagram": "d_plates_q"
   },
   {
    "id": "e2b",
@@ -217,11 +217,14 @@
    "notes": "• Discuss: a uniform field: equal steps in V are equal distances.\n• Ask: how many equal steps fit? (Five.)\n• Simply: σ/ε₀, then El.",
    "body": [
     {
+     "text": "From chapter 6: $E = \\sigma/\\varepsilon_0$, with $\\varepsilon_0 = 8.85\\times 10^{-12}$ C²/(N·m²)."
+    },
+    {
      "eq": "E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{6.81 \\times 10^{-7}}{8.85 \\times 10^{-12}} = 7.69 \\times 10^{4}\\;\\mathrm{V/m}",
      "answer": true
     },
     {
-     "eq": "\\Delta V = El = (7.69 \\times 10^{4})(6.50 \\times 10^{-3}) = 500\\;\\mathrm{V}",
+     "eq": "\\Delta V = Ed = (7.69 \\times 10^{4})(6.50 \\times 10^{-3}) = 500\\;\\mathrm{V}",
      "answer": true
     },
     {
@@ -254,7 +257,7 @@
    "notes": "• Discuss: charge splits in proportion to radius.\n• Ask: how many times bigger is σ on the small one? (Ratio of the radii.)\n• Simply: q ∝ R, σ ∝ 1/R.",
    "body": [
     {
-     "eq": "\\frac{q_1}{R_1} = \\frac{q_2}{R_2} \\;\\Rightarrow\\; q_1 = Q\\frac{R_1}{R_1 + R_2}"
+     "eq": "\\frac{q_1}{R_1} = \\frac{q_2}{R_2},\\; q_1 + q_2 = Q \\;\\Rightarrow\\; q_1 = Q\\frac{R_1}{R_1 + R_2}"
     },
     {
      "text": "$q_1$ = 5.00 nC, $q_2$ = 1.00 nC."
@@ -330,22 +333,43 @@
   {
    "id": "d_point",
    "kind": "concept:e_equip",
-   "caption": "A + charge: field lines (grey) and equipotentials (dashed); not to scale.",
+   "caption": "A + charge: field lines (grey) and equipotentials (dashed); radii in proportion.",
    "params": {
     "mode": "point",
     "labels": [
      "100 V",
      "50 V",
      "20 V"
+    ],
+    "radii": [
+     0.01,
+     0.02,
+     0.05
     ]
    }
   },
   {
    "id": "d_spheres",
    "kind": "concept:e_equip",
-   "caption": "Two metal spheres joined by a wire: same V, charge crowded on the small one.",
+   "caption": "Two metal spheres joined by a wire: same V; the big one holds more charge, the small one more per area.",
    "params": {
     "mode": "spheres"
+   }
+  },
+  {
+   "id": "d_plates_q",
+   "kind": "concept:e_equip",
+   "caption": "Example 2: equipotential planes between the plates.",
+   "params": {
+    "mode": "plates",
+    "labels": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "left": "+ plate",
+    "right": "− plate"
    }
   },
   {

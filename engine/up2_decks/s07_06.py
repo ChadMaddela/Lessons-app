@@ -57,7 +57,7 @@ def spec() -> dict:
                "(None.)", "same V everywhere on it."),
               [T("An equipotential surface has the same $V$ at every point.", "c_eq"),
                T("Moving a charge along it takes no work: $W = -q\\,\\Delta V = 0$.", "c_eq"),
-               T("Point charge: spheres of radius $r = kq/V$.", "c_eq")], diagram="d_point"),
+               T("Point charge: spheres, $r = kq/V$.", "c_eq")], diagram="d_point"),
         slide("k02", "concepts", "Field lines cross at right angles", 3,
               ("if E had a part along the surface, moving along it would take work.", "close equipotentials mean "
                "strong or weak E? (Strong.)", "E ⟂ equipotentials."),
@@ -93,13 +93,14 @@ def spec() -> dict:
                "E first, then ΔV."),
               [T(f"Two plates carry $\\pm{pl['s']}$ C/m² and are {pl['l']} mm apart."),
                T("Find $E$, the voltage, and how far apart planes "
-                 f"{pl['step']} V apart are.")], diagram="d_plates"),
+                 f"{pl['step']} V apart are.")], diagram="d_plates_q"),
         slide("e2b", "example", "Example 2: solution", 3,
               ("a uniform field: equal steps in V are equal distances.", "how many equal steps fit? (Five.)",
                "σ/ε₀, then El."),
-              [EQ(f"E = \\frac{{\\sigma}}{{\\varepsilon_0}} = \\frac{{{pl['s']}}}{{{pl['eps']}}} = {pl['E']}"
+              [T("From chapter 6: $E = \\sigma/\\varepsilon_0$, with $\\varepsilon_0 = 8.85\\times 10^{-12}$ C²/(N·m²)."),
+               EQ(f"E = \\frac{{\\sigma}}{{\\varepsilon_0}} = \\frac{{{pl['s']}}}{{{pl['eps']}}} = {pl['E']}"
                   "\\;\\mathrm{V/m}", answer=True),
-               EQ(f"\\Delta V = El = ({pl['E']})({pl['lm']}) = {pl['dV']}\\;\\mathrm{{V}}", answer=True),
+               EQ(f"\\Delta V = Ed = ({pl['E']})({pl['lm']}) = {pl['dV']}\\;\\mathrm{{V}}", answer=True),
                T(f"Planes {pl['step']} V apart: $\\Delta V/E$ = {pl['gap']} mm.")]),
 
         slide("y01", "example", "Your turn: two joined spheres", 2,
@@ -109,7 +110,8 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("charge splits in proportion to radius.", "how many times bigger is σ on the small one? (Ratio of "
                "the radii.)", "q ∝ R, σ ∝ 1/R."),
-              [EQ("\\frac{q_1}{R_1} = \\frac{q_2}{R_2} \\;\\Rightarrow\\; q_1 = Q\\frac{R_1}{R_1 + R_2}"),
+              [EQ("\\frac{q_1}{R_1} = \\frac{q_2}{R_2},\\; q_1 + q_2 = Q \\;\\Rightarrow\\; "
+                  "q_1 = Q\\frac{R_1}{R_1 + R_2}"),
                T(f"$q_1$ = {ty['q1']} nC, $q_2$ = {ty['q2']} nC."),
                T(f"The small sphere has {ty['ratio']} times the charge per area.")]),
 
@@ -142,8 +144,11 @@ def spec() -> dict:
                    claim("c_points", "Conductors joined by a wire reach equal potential, q1/R1 = q2/R2, so charge "
                                      "density and field are largest where the radius of curvature is smallest.")],
                   [drawing("d_point", "e_equip", "A + charge: field lines (grey) and equipotentials (dashed); "
-                           "not to scale.", mode="point", labels=[f"{v} V" for v in rd["V"][:3]]),
-                   drawing("d_spheres", "e_equip", "Two metal spheres joined by a wire: same V, charge crowded on "
-                           "the small one.", mode="spheres"),
+                           "radii in proportion.", mode="point", labels=[f"{v} V" for v in rd["V"][:3]],
+                           radii=[1 / float(v) for v in rd["V"][:3]]),
+                   drawing("d_spheres", "e_equip", "Two metal spheres joined by a wire: same V; the big one holds "
+                           "more charge, the small one more per area.", mode="spheres"),
+                   drawing("d_plates_q", "e_equip", "Example 2: equipotential planes between the plates.",
+                           mode="plates", labels=["", "", "", ""], left="+ plate", right="− plate"),
                    drawing("d_plates", "e_equip", f"Example 2: equipotential planes every {pl['step']} V between "
                            "the plates.", mode="plates", labels=pl["labels"], left=pl["top"], right="0 V")])

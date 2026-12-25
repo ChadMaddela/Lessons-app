@@ -18,7 +18,7 @@ def small() -> dict:
     c, s = data(7)["const"], data(7)["small_sphere"]
     q = s["q_nC"] * 1e-9
     return {"qn": sf(abs(s["q_nC"]), 3), "q": sci(q, 3), "r": sf(s["r"], 3), "rc": sf(s["r"] * 100, 3),
-            "R": sci(s["R"], 3), "k": sci(c["k"], 3), "V": sf(c["k"] * q / s["r"], 3),
+            "R": sci(s["R"], 3), "Rmm": sf(s["R"] * 1000, 3), "k": sci(c["k"], 3), "V": sf(c["k"] * q / s["r"], 3),
             "VR": sf(c["k"] * q / s["R"], 3)}
 
 
@@ -99,7 +99,8 @@ def spec() -> dict:
                "between: the middle plane.)", "+ side positive, − side negative."),
               [EQ("V_P = k\\left(\\frac{q}{r_+} - \\frac{q}{r_-}\\right)"),
                T("Far away ($r \\gg d$): $V = kp\\cos\\theta/r^2$, with $p = qd$.", "c_dip"),
-               T("$\\theta$: angle from $\\vec{p}$ to the point.", "c_dip")]),
+               T("$r_+$, $r_-$: distances from $+q$ and $-q$ to $P$; $d$: their separation.", "c_dip"),
+               T("$r$, $\\theta$: distance and angle of $P$ from the dipole's centre and $\\vec{p}$.", "c_dip")]),
         slide("k04", "concepts", "Spread-out charge", 3,
               ("cut the charge into small pieces, each like a point charge, and add.", "on a ring's axis, is every "
                "piece the same distance from P? (Yes.)", "add kdq/r."),
@@ -109,7 +110,7 @@ def spec() -> dict:
 
         slide("e1a", "example", "Example 1: a small charged sphere", 1,
               ("the book's example.", "will V be negative? (Yes: negative charge.)", "like a point charge."),
-              [T(f"A small metal sphere carries −{sm['qn']} nC."),
+              [T(f"A small metal sphere of radius {sm['Rmm']} mm carries −{sm['qn']} nC."),
                T(f"Find the potential {sm['rc']} cm from its centre.")]),
         slide("e1b", "example", "Example 1: solution", 2,
               ("treat the sphere as a point charge at its centre.", "at the surface, ten times closer, more or less? "
@@ -129,8 +130,8 @@ def spec() -> dict:
         slide("e3a", "example", "Example 3: a dipole", 2,
               ("the book's example.", "which point is nearer −q? (b.)", "distances first."),
               [T(f"$+{dp['qn']}$ nC and $-{dp['qn']}$ nC sit {dp['d']} cm apart on the $z$-axis."),
-               T(f"Find $V$ at $a$ ({pa['x']}, {pa['z']}) cm, $b$ ({pb['x']}, {pb['z']}) cm and "
-                 f"$c$ ({pc['x']}, {pc['z']}) cm (x, z).")], diagram="d_dipole"),
+               T(f"Find $V$ at (x, z) in cm: $a$ ({pa['x']}, {pa['z']}), $b$ ({pb['x']}, {pb['z']}), "
+                 f"$c$ ({pc['x']}, {pc['z']}).")], diagram="d_dipole"),
         slide("e3b", "example", "Example 3: solution", 3,
               ("same formula three times; only the distances change.", "why is b negative? (Nearer −q.)",
                "kq(1/r₊ − 1/r₋)."),
@@ -160,7 +161,8 @@ def spec() -> dict:
               ("each charge is half the distance away.", "is E zero there too? (No: E is a vector and both parts "
                "point the same way.)", "add numbers, with signs."),
               [EQ(f"V = k\\frac{{q_1 + q_2}}{{r}} = \\frac{{({ty['k']})({ty['q1s']} + ({ty['q2s']}))}}{{{ty['h']}}}"),
-               EQ(f"V = {ty['V1']} + ({ty['V2']}) = {ty['V']}\\;\\mathrm{{V}}", answer=True)]),
+               EQ(f"V = {ty['V']}\\;\\mathrm{{V}}", answer=True),
+               T(f"Each charge is {ty['h']} m from the midpoint.")]),
 
         slide("z01", "close", "Summary", 2,
               ("next: getting E back from V.", "how do potentials add? (As numbers, with signs.)",

@@ -100,11 +100,12 @@
      "eq": "E_x = -\\frac{\\partial V}{\\partial x}, \\quad E_y = -\\frac{\\partial V}{\\partial y}, \\quad E_z = -\\frac{\\partial V}{\\partial z}"
     },
     {
-     "text": "$\\partial V/\\partial x$: how fast $V$ changes along $x$, with $y$, $z$ held fixed.",
+     "text": "$\\partial V/\\partial x$: the slope of $V$ along $x$, with $y$, $z$ held fixed.",
      "claim": "c_grad"
     },
     {
-     "eq": "\\vec{E} = -\\vec{\\nabla} V"
+     "text": "Together: $\\vec{E} = -\\vec{\\nabla} V$, the slope in all directions at once.",
+     "claim": "c_grad"
     }
    ]
   },
@@ -153,7 +154,7 @@
    "notes": "• Discuss: convert mm to m.\n• Ask: which way does E point? (From the high-V plate to the low-V plate.)\n• Simply: ΔV/Δs.",
    "body": [
     {
-     "eq": "E = \\frac{\\Delta V}{\\Delta s} = \\frac{12.0}{4.00 \\times 10^{-3}}"
+     "eq": "|E| = \\frac{|\\Delta V|}{\\Delta s} = \\frac{12.0}{4.00 \\times 10^{-3}}"
     },
     {
      "eq": "E = 3.00 \\times 10^{3}\\;\\mathrm{V/m}\\;\\text{(high to low }V\\text{)}",

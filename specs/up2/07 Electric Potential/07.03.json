@@ -139,7 +139,7 @@
      "eq": "K_i + U_i = K_f + U_f"
     },
     {
-     "text": "From rest through a voltage $V$: $\\tfrac{1}{2}mv^2 = |q|V$.",
+     "text": "From rest through a voltage $\\Delta V$: $\\tfrac{1}{2}mv^2 = |q|\\Delta V$.",
      "claim": "c_cons"
     }
    ]
@@ -172,7 +172,7 @@
    "title": "Example 1: two batteries",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: the book's example.\n• Ask: which battery stores more energy? (The car's: more charge.)\n• Simply: E = qV.",
+   "notes": "• Discuss: the book's example.\n• Ask: which battery stores more energy? (The car's: more charge.)\n• Simply: energy = qΔV.",
    "body": [
     {
      "text": "A motorcycle battery moves $5\\,000$ C; a car battery moves $60\\,000$ C."
@@ -191,11 +191,11 @@
    "notes": "• Discuss: same voltage, so energy is in proportion to charge.\n• Ask: how many times more? (Twelve.)\n• Simply: multiply q by V.",
    "body": [
     {
-     "eq": "\\Delta U = q\\,\\Delta V = (5\\,000)(12.0) = 6.00 \\times 10^{4}\\;\\mathrm{J}",
+     "eq": "\\text{energy} = q\\,\\Delta V = (5\\,000)(12.0) = 6.00 \\times 10^{4}\\;\\mathrm{J}",
      "answer": true
     },
     {
-     "eq": "\\Delta U = (60\\,000)(12.0) = 7.20 \\times 10^{5}\\;\\mathrm{J}",
+     "eq": "\\text{energy} = (60\\,000)(12.0) = 7.20 \\times 10^{5}\\;\\mathrm{J}",
      "answer": true
     }
    ]
@@ -206,7 +206,7 @@
    "title": "Example 2: an electron through 100 V",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: the book's example.\n• Ask: does a heavier particle end up slower? (Yes.)\n• Simply: ½mv² = eV.",
+   "notes": "• Discuss: the book's example.\n• Ask: does a heavier particle end up slower? (Yes.)\n• Simply: ½mv² = eΔV.",
    "body": [
     {
      "text": "An electron starts at rest and moves through 100 V."
@@ -222,10 +222,10 @@
    "title": "Example 2: solution",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the electron climbs to higher V and gains kinetic energy.\n• Ask: how many eV did it gain? (A hundred.)\n• Simply: √(2eV/m).",
+   "notes": "• Discuss: the electron climbs to higher V and gains kinetic energy.\n• Ask: how many eV did it gain? (A hundred.)\n• Simply: √(2eΔV/m).",
    "body": [
     {
-     "eq": "v = \\sqrt{\\frac{2eV}{m}} = \\sqrt{\\frac{2(1.60 \\times 10^{-19})(100)}{9.11 \\times 10^{-31}}}"
+     "eq": "v = \\sqrt{\\frac{2e\\,\\Delta V}{m}} = \\sqrt{\\frac{2(1.60 \\times 10^{-19})(100)}{9.11 \\times 10^{-31}}}"
     },
     {
      "eq": "v = 5.93 \\times 10^{6}\\;\\mathrm{m/s}",

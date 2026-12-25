@@ -303,3 +303,6 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - Ch 6: e_gauss drawer gains "box" (closed cube) and "pillbox" modes. The book's examples in 6.4 are symbolic, so
   our numbers are used. We write sigma (not sigma0 or the book's delta) throughout; book gauss-case answers kept to
   2 s.f. as printed.
+- Ch 7: new drawers e_equip (point, plates, joined spheres) and e_distribution arrows=False for potential. 7.4's
+  dipole uses 3.0 nC (the book's text says uC; its figure and solution use nC). 7.2's square keeps the book's
+  k = 9.0e9 so its step answers match. 7.7 has no book examples; ours are marked.

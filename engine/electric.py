@@ -304,7 +304,7 @@ def distribution(box: d.Box, stem: Path, kind: str = "line", size: str = "$L$", 
                                     zorder=3))
             els = [(cx - rx, base), (cx + rx, base)]
         cv.line((cx, base), (cx + rx, base), d.GRAPHITE, 1.1)
-        cv.label((cx + 0.82 * rx, base - 0.25), size, SMALL, d.GRAPHITE)
+        cv.label((cx + 0.55 * rx, base + 0.18), size, SMALL, d.GRAPHITE)
     cv.line((cx, base), (cx, pz), d.GRAPHITE, 1.0, dashed=True)
     cv.label((cx - 0.15, (base + pz) / 2), height, LABEL_PT, d.GRAPHITE, ha="right")
     cv.ax.add_patch(Circle((cx, pz), 0.07, color=c(d.INK), zorder=6))
@@ -517,7 +517,7 @@ def gauss(box: d.Box, stem: Path, mode: str = "charges", items: list | None = No
 
 
 def equip(box: d.Box, stem: Path, mode: str = "point", labels: list | None = None, left: str = "",
-          right: str = "") -> tuple[Path, Path]:
+          right: str = "", radii: list | None = None) -> tuple[Path, Path]:
     """Equipotentials (dashed, blue) and field lines (grey). mode "point": a + charge with radial field lines and
     equipotential circles labelled labels (not to scale); "plates": a + plate (left) and a - plate (right) with
     vertical equipotential lines between, labelled labels, left and right naming the plates' potentials;
@@ -527,9 +527,12 @@ def equip(box: d.Box, stem: Path, mode: str = "point", labels: list | None = Non
     cx, cy = w / 2, h / 2
     labels = labels or []
     if mode == "point":
-        n = max(len(labels), 3)
         rmax = min(w, h) / 2 - 0.25
-        radii = [0.55 + (rmax - 0.55) * i / (n - 1) for i in range(n)]
+        if radii:  # in proportion, the largest drawn at rmax
+            radii = [rmax * r / max(radii) for r in radii]
+        else:
+            n = max(len(labels), 3)
+            radii = [0.55 + (rmax - 0.55) * i / (n - 1) for i in range(n)]
         for k in range(8):
             a = 2 * math.pi * (k + 0.5) / 8
             _arrow(cv, (cx + 0.3 * math.cos(a), cy + 0.3 * math.sin(a)),
@@ -538,7 +541,9 @@ def equip(box: d.Box, stem: Path, mode: str = "point", labels: list | None = Non
             cv.ax.add_patch(Circle((cx, cy), r, facecolor="none", edgecolor=c(d.BLUE), lw=1.4,
                                    linestyle=(0, (5, 3)), zorder=3))
             if i < len(labels):
-                cv.ax.text(cx, cy + r, labels[i], fontsize=SMALL, color=c(d.BLUE), ha="center", va="center",
+                spot = [(cx, cy + r + 0.13, "center"), (cx + r + 0.04, cy, "left"), (cx, cy - r - 0.13, "center"),
+                        (cx - r - 0.04, cy, "right")][i % 4]  # top, right, bottom, left: between field lines
+                cv.ax.text(spot[0], spot[1], labels[i], fontsize=SMALL, color=c(d.BLUE), ha=spot[2], va="center",
                            zorder=8, bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
         _charge(cv, (cx, cy), "+", 0.24)
     elif mode == "plates":
@@ -557,19 +562,112 @@ def equip(box: d.Box, stem: Path, mode: str = "point", labels: list | None = Non
         cv.label((xl, y1 + 0.3), left, SMALL, d.CARDINAL)
         cv.label((xr, y1 + 0.3), right, SMALL, d.BLUE)
     elif mode == "spheres":
-        x1, r1, x2, r2 = cx - 1.3, 1.0, cx + 1.7, 0.35
+        x1, r1, x2, r2 = cx - 1.3, 1.0, cx + 1.7, 0.25
         cv.line((x1 + r1, cy), (x2 - r2, cy), d.INK, 1.6)
         _sphere(cv, (x1, cy), r1)
         _sphere(cv, (x2, cy), r2)
-        _signs(cv, [(x1 + (r1 - 0.17) * math.cos(a), cy + (r1 - 0.17) * math.sin(a))
-                    for a in np.linspace(0.6, 2 * math.pi - 0.6, 6)], "+")
+        _signs(cv, [(x1 + (r1 + 0.15) * math.cos(a), cy + (r1 + 0.15) * math.sin(a))
+                    for a in np.linspace(0.5, 2 * math.pi - 0.5, 10)], "+")
         _signs(cv, [(x2 + (r2 + 0.14) * math.cos(a), cy + (r2 + 0.14) * math.sin(a))
-                    for a in np.linspace(0, 2 * math.pi, 9, endpoint=False) + 0.35], "+")
-        cv.label((x1, cy - r1 - 0.3), left or "$R_1$", LABEL_PT)
+                    for a in (math.pi / 3, 2 * math.pi / 3, 4 * math.pi / 3, 5 * math.pi / 3)], "+")
+        cv.label((x1, cy - r1 - 0.45), left or "$R_1$", LABEL_PT)
         cv.label((x2, cy - r2 - 0.5), right or "$R_2$", LABEL_PT)
+    return cv.save(stem)
+
+
+def _cap_h(cv: Canvas, x: float, y: float, label: str = "", below: bool = False) -> None:
+    """A capacitor on a horizontal wire at (x, y): two vertical plates; the wire must stop at x -/+ 0.09."""
+    for dx in (-0.09, 0.09):
+        cv.line((x + dx, y - 0.28), (x + dx, y + 0.28), d.INK, 2.4)
+    if label:
+        cv.label((x, y - 0.55 if below else y + 0.5), label, SMALL)
+
+
+def _cap_v(cv: Canvas, x: float, y: float, label: str = "") -> None:
+    """A capacitor on a vertical wire at (x, y): two horizontal plates; the wire must stop at y -/+ 0.09."""
+    for dy in (-0.09, 0.09):
+        cv.line((x - 0.28, y + dy), (x + 0.28, y + dy), d.INK, 2.4)
+    if label:
+        cv.label((x + 0.38, y), label, SMALL, ha="left")
+
+
+def _battery_v(cv: Canvas, x: float, y: float, label: str = "") -> None:
+    """A battery on a vertical wire at (x, y): long (+) plate on top, short (-) plate below."""
+    cv.line((x - 0.3, y + 0.09), (x + 0.3, y + 0.09), d.INK, 1.8)
+    cv.line((x - 0.15, y - 0.09), (x + 0.15, y - 0.09), d.INK, 3.2)
+    if label:
+        cv.label((x - 0.4, y), label, SMALL, ha="right")
+
+
+def _wire(cv: Canvas, pts) -> None:
+    for a, b in zip(pts, pts[1:]):
+        cv.line(a, b, d.INK, 1.4)
+
+
+def caps(box: d.Box, stem: Path, mode: str = "series", labels: list | None = None,
+         battery: str = "") -> tuple[Path, Path]:
+    """Capacitor circuits with a battery on the left. mode "series": the labelled capacitors in a row on the top
+    wire; "parallel": one capacitor in each vertical branch between the top and bottom wires; "network": the first
+    capacitor on the top wire, then the other two in parallel branches; "dielectric": a charged capacitor (edge
+    on) with a slab between its plates, induced charges on the slab's faces and a weaker field inside."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    labels = labels or []
+    x0, x1, yb, yt = 1.3, w - 0.6, 0.5, h - 0.7
+    ym = (yb + yt) / 2
+    if mode != "dielectric":
+        _battery_v(cv, x0, ym, battery)
+        _wire(cv, [(x0, ym + 0.09), (x0, yt)])
+        _wire(cv, [(x0, ym - 0.09), (x0, yb), (x1, yb)])
+    if mode == "series":
+        n = len(labels)
+        xs = [x0 + (x1 - x0) * (i + 1) / (n + 1) for i in range(n)]
+        stops = [x0] + [v for x in xs for v in (x - 0.09, x + 0.09)] + [x1]
+        for a, b in zip(stops[::2], stops[1::2]):
+            _wire(cv, [(a, yt), (b, yt)])
+        _wire(cv, [(x1, yt), (x1, yb)])
+        for x, text in zip(xs, labels):
+            _cap_h(cv, x, yt, text, below=True)
+    elif mode == "parallel":
+        n = len(labels)
+        xs = [x0 + (x1 - x0) * (i + 1) / n for i in range(n)]
+        _wire(cv, [(x0, yt), (xs[-1], yt)])
+        for x, text in zip(xs, labels):
+            _wire(cv, [(x, yt), (x, ym + 0.09)])
+            _wire(cv, [(x, ym - 0.09), (x, yb)])
+            _cap_v(cv, x, ym, text)
+    elif mode == "network":
+        xa = x0 + (x1 - x0) * 0.33
+        xn, xr = x0 + (x1 - x0) * 0.62, x1
+        _wire(cv, [(x0, yt), (xa - 0.09, yt)])
+        _wire(cv, [(xa + 0.09, yt), (xr, yt)])
+        _cap_h(cv, xa, yt, labels[0] if labels else "", below=True)
+        for x, text in zip((xn, xr), labels[1:3]):
+            _wire(cv, [(x, yt), (x, ym + 0.09)])
+            _wire(cv, [(x, ym - 0.09), (x, yb)])
+            _cap_v(cv, x, ym, text)
+        for x in (xn,):
+            cv.ax.add_patch(Circle((x, yt), 0.05, color=c(d.INK), zorder=6))
+            cv.ax.add_patch(Circle((x, yb), 0.05, color=c(d.INK), zorder=6))
+    elif mode == "dielectric":
+        xl, xr2, y0, y1 = w / 2 - 1.7, w / 2 + 1.7, 0.6, h - 0.8
+        for x, sign in ((xl, "+"), (xr2, "-")):
+            cv.ax.add_patch(Rectangle((x - 0.08, y0), 0.16, y1 - y0, facecolor=c(_sign_colour(sign)),
+                                      edgecolor="none", zorder=3))
+            _signs(cv, [(x + (-0.3 if sign == "+" else 0.3), y0 + 0.3 + i * (y1 - y0 - 0.6) / 4) for i in range(5)],
+                   sign)
+        sl, sr = xl + 0.55, xr2 - 0.55
+        cv.ax.add_patch(Rectangle((sl, y0 + 0.1), sr - sl, y1 - y0 - 0.2, facecolor=c(d.MIST), edgecolor=c(d.INK),
+                                  lw=1.2, zorder=2))
+        _signs(cv, [(sl + 0.18, y0 + 0.4 + i * (y1 - y0 - 0.8) / 3) for i in range(4)], "-")
+        _signs(cv, [(sr - 0.18, y0 + 0.4 + i * (y1 - y0 - 0.8) / 3) for i in range(4)], "+")
+        for i in range(3):
+            y = y0 + 0.55 + i * (y1 - y0 - 1.1) / 2
+            _arrow(cv, (sl + 0.45, y), (sr - 0.45, y), d.GRAPHITE, 1.3)
+        cv.label((w / 2, y1 + 0.35), labels[0] if labels else "dielectric", SMALL, d.GRAPHITE)
     return cv.save(stem)
 
 
 DRAWERS = {"e_charges": charges, "e_field_lines": field_lines, "e_induction": induction,
            "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole, "e_flux": flux,
-           "e_gauss": gauss, "e_equip": equip}
+           "e_gauss": gauss, "e_equip": equip, "e_caps": caps}

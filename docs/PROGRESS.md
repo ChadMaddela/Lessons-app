@@ -192,3 +192,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
 - 2026-12-25: Vol. 2 chapter 6 (6.02-6.05) built; all checks pass; renders viewed; lesson-reviewer run (all numbers
   confirmed). Fixes: eps0, k and A-vector defined, cube and pillbox pictures added, parallel-plate picture and the
   sigma/eps0 reason given, plate exercise says "face", five-surface solution shows the method. Pushed; awaits approval.
+- 2026-12-25: Vol. 2 chapter 7 (7.02-7.07) built; all checks pass; renders viewed; lesson-reviewer run (all numbers
+  confirmed). Fixes: equipotential radii drawn in proportion, joined-sphere picture matches the charges, example
+  pictures no longer show answers, eV vs e*Delta V, |E| = |Delta V|/Delta s, signs on the dust-grain charge, square
+  example shows each step. Pushed; awaits approval.
