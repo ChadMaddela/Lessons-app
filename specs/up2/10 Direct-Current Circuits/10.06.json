@@ -1,0 +1,475 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.6",
+ "title": "RC Circuits",
+ "minutes": 25,
+ "outcomes": [
+  "Describe the charging process of a capacitor.",
+  "Describe the discharging process of a capacitor.",
+  "List some applications of RC circuits."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "RC Circuits",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a capacitor charged through a resistor fills up gradually, not at once.\n• Ask: what makes a wiper pause between sweeps? (An RC timer.)\n• Simply: slow fill, slow empty."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one number, the time constant, sets how fast.\n• Ask: bigger R or C: faster or slower? (Slower.)\n• Simply: tau = RC.",
+   "body": [
+    {
+     "text": "Describe how a capacitor charges through a resistor."
+    },
+    {
+     "text": "Describe how it discharges."
+    },
+    {
+     "text": "Use the time constant $\\tau = RC$ in simple timers."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Charging",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: at first current flows easily; as charge builds, the capacitor pushes back and the current dies away.\n• Ask: after one time constant, how full? (About two thirds.)\n• Simply: fills to Q, slowly.",
+   "body": [
+    {
+     "text": "Charging through $R$ from emf ε, with $Q = C\\varepsilon$ and $\\tau = RC$:",
+     "claim": "charge"
+    },
+    {
+     "eq": "q = Q\\left(1 - e^{-t/\\tau}\\right), \\qquad I = \\frac{\\varepsilon}{R}e^{-t/\\tau}"
+    },
+    {
+     "text": "At $t = \\tau$: $q$ = 0.632 $Q$; $I$ = 0.368 $I_0$.",
+     "claim": "charge"
+    }
+   ],
+   "diagram": "d_rc"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Discharging",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: remove the battery and join the plates through R: the charge drains away the same slow way.\n• Ask: how much is left after one time constant? (About a third.)\n• Simply: empties slowly.",
+   "body": [
+    {
+     "text": "Discharging through $R$ from charge $Q$:",
+     "claim": "discharge"
+    },
+    {
+     "eq": "q = Qe^{-t/\\tau}, \\qquad V_C = \\frac{q}{C}"
+    },
+    {
+     "text": "The current flows the opposite way to charging.",
+     "claim": "discharge"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: charging",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: guess tau before calculating.\n• Simply: tau first.",
+   "body": [
+    {
+     "text": "$R$ = 2.00 kΩ, $C$ = 500 μF, ε = 9.00 V; the capacitor starts empty."
+    },
+    {
+     "text": "Find τ, $Q$, the charge after one τ, and the current at the start and after one τ."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: kilo-ohms times microfarads; then use the fractions at one tau.\n• Ask: why does the current fall? (The capacitor pushes back.)\n• Simply: tau, Q, then fractions.",
+   "body": [
+    {
+     "eq": "\\tau = RC = (2.00\\times 10^{3})(500\\times 10^{-6}) = 1.00\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "eq": "Q = C\\varepsilon = 4.50\\;\\mathrm{mC}, \\quad q(\\tau) = 2.84\\;\\mathrm{mC}",
+     "answer": true
+    },
+    {
+     "eq": "I_0 = \\frac{\\varepsilon}{R} = 4.50\\;\\mathrm{mA}, \\quad I(\\tau) = 1.66\\;\\mathrm{mA}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: wiper timer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: the wiper moves when the capacitor reaches a set voltage.\n• Ask: bigger R: longer or shorter pause? (Longer.)\n• Simply: solve the charging formula for R.",
+   "body": [
+    {
+     "text": "A 10.00 mF capacitor charges from 12.00 V; the wiper moves at 10.00 V."
+    },
+    {
+     "text": "Find $R$ for a 10.00 s pause, and the longest pause with $R$ = 10.00 kΩ."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: take the log of the charging formula and rearrange.\n• Ask: how many minutes is the longest pause? (About three.)\n• Simply: R from the log.",
+   "body": [
+    {
+     "eq": "V = V_0\\left(1 - e^{-t/RC}\\right) \\;\\Rightarrow\\; R = \\frac{-t}{C\\ln(1 - V/V_0)}"
+    },
+    {
+     "eq": "R = 558\\;\\Omega",
+     "answer": true
+    },
+    {
+     "eq": "t_{\\mathrm{max}} = -R_{\\mathrm{max}}C\\ln(1 - V/V_0) = 179\\;\\mathrm{s} \\approx 2.99\\;\\mathrm{min}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: flashing lamp",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a neon lamp fires when the capacitor reaches a set voltage, then drains it.\n• Ask: what sets the time between flashes? (The RC charging time.)\n• Simply: time to reach the firing voltage.",
+   "body": [
+    {
+     "text": "Emf 100 V with internal resistance 1 Ω charges 50 mF through 100 Ω."
+    },
+    {
+     "text": "The lamp flashes at 80 V and empties the capacitor at once. Find the period."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the internal resistance adds to R.\n• Ask: how many flashes per second? (Fewer than one.)\n• Simply: tau, then the log.",
+   "body": [
+    {
+     "eq": "\\tau = (R + r)C = 5.05\\;\\mathrm{s}"
+    },
+    {
+     "eq": "T = -\\tau\\ln\\left(1 - \\frac{80}{100}\\right) = 8.13\\;\\mathrm{s}, \\quad f = \\frac{1}{T} = 0.123\\;\\mathrm{Hz}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: discharging",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise, using Example 1's capacitor.\n• Ask: what fraction is left after two tau? (Use the formula.)\n• Simply: Q times e to the minus two.",
+   "body": [
+    {
+     "text": "The full capacitor from Example 1 ($Q$ = 4.50 mC) now discharges through the same $R$."
+    },
+    {
+     "text": "How much charge is left after 2τ?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: each tau multiplies by the same fraction.\n• Ask: after many tau? (Nearly empty.)\n• Simply: e to the minus two.",
+   "body": [
+    {
+     "eq": "q = Qe^{-2} = (4.50)(0.135) = 0.609\\;\\mathrm{mC}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: wiring in the home and electrical safety.\n• Ask: what is tau? (R times C.)\n• Simply: tau = RC sets the pace.",
+   "body": [
+    {
+     "text": "$\\tau = RC$; charging $q = Q(1 - e^{-t/\\tau})$."
+    },
+    {
+     "text": "Discharging $q = Qe^{-t/\\tau}$; the current dies away the same way."
+    },
+    {
+     "text": "Uses: timers, wipers, flashing lamps."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 2 and 3 are the book's; example 1 and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "charge",
+   "text": "A capacitor charged through R from emf gains q = Q(1 - e^(-t/RC)) with Q = C emf; the current is (emf/R) e^(-t/RC).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "discharge",
+   "text": "A capacitor discharging through R keeps q = Q e^(-t/RC); the current flows opposite to the charging current.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_rc",
+   "kind": "concept:graph",
+   "caption": "Charge against time while charging, in units of Q and tau.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       0.1,
+       0.2,
+       0.30000000000000004,
+       0.4,
+       0.5,
+       0.6000000000000001,
+       0.7000000000000001,
+       0.8,
+       0.9,
+       1.0,
+       1.1,
+       1.2000000000000002,
+       1.3,
+       1.4000000000000001,
+       1.5,
+       1.6,
+       1.7000000000000002,
+       1.8,
+       1.9000000000000001,
+       2.0,
+       2.1,
+       2.2,
+       2.3000000000000003,
+       2.4000000000000004,
+       2.5,
+       2.6,
+       2.7,
+       2.8000000000000003,
+       2.9000000000000004,
+       3.0,
+       3.1,
+       3.2,
+       3.3000000000000003,
+       3.4000000000000004,
+       3.5,
+       3.6,
+       3.7,
+       3.8000000000000003,
+       3.9000000000000004,
+       4.0,
+       4.1000000000000005,
+       4.2,
+       4.3,
+       4.4,
+       4.5,
+       4.6000000000000005,
+       4.7,
+       4.800000000000001,
+       4.9,
+       5.0
+      ],
+      [
+       0.0,
+       0.09516258196404048,
+       0.18126924692201818,
+       0.2591817793182821,
+       0.3296799539643607,
+       0.3934693402873666,
+       0.4511883639059736,
+       0.5034146962085906,
+       0.5506710358827784,
+       0.5934303402594009,
+       0.6321205588285577,
+       0.6671289163019205,
+       0.698805788087798,
+       0.7274682069659875,
+       0.7534030360583935,
+       0.7768698398515702,
+       0.7981034820053446,
+       0.8173164759472654,
+       0.8347011117784134,
+       0.8504313807773649,
+       0.8646647167633873,
+       0.8775435717470181,
+       0.8891968416376661,
+       0.8997411562771963,
+       0.9092820467105875,
+       0.9179150013761012,
+       0.9257264217856661,
+       0.9327944872602503,
+       0.9391899373747821,
+       0.9449767799435927,
+       0.950212931632136,
+       0.9549507976064422,
+       0.9592377960216338,
+       0.96311683259876,
+       0.9666267300396739,
+       0.9698026165776815,
+       0.9726762775527075,
+       0.9752764735296606,
+       0.9776292281438345,
+       0.9797580885541957,
+       0.9816843611112658,
+       0.9834273245982388,
+       0.9850044231795223,
+       0.9864314409877991,
+       0.9877226600969315,
+       0.9888910034617577,
+       0.9899481642553665,
+       0.9909047228983042,
+       0.99177025295098,
+       0.9925534169290756,
+       0.9932620530009145
+      ],
+      "red"
+     ]
+    ],
+    "xlabel": "$t$",
+    "ylabel": "$q/Q$",
+    "xticks": [
+     [
+      1.0,
+      "$\\tau$"
+     ]
+    ],
+    "yticks": [
+     [
+      0.6321205588285577,
+      "0.632"
+     ],
+     [
+      1.0,
+      "1"
+     ]
+    ],
+    "dashed": [
+     [
+      1.0,
+      0.0,
+      1.0,
+      0.6321205588285577
+     ],
+     [
+      0.0,
+      0.6321205588285577,
+      1.0,
+      0.6321205588285577
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 10.6, rc circuits",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.06%3A_RC_Circuits",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.5",
+ "title": "Electrical Measuring Instruments",
+ "minutes": 24,
+ "outcomes": [
+  "Describe how to connect a voltmeter in a circuit to measure voltage.",
+  "Describe how to connect an ammeter in a circuit to measure current.",
+  "Describe the use of an ohmmeter."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Electrical Measuring Instruments",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: to measure a circuit we must connect a meter without changing it much.\n• Ask: have you used a multimeter? (Most have.)\n• Simply: measure without disturbing."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: current meters go in the path; voltage meters go across.\n• Ask: which meter is in series? (The ammeter.)\n• Simply: series or across.",
+   "body": [
+    {
+     "text": "Connect an ammeter to measure current."
+    },
+    {
+     "text": "Connect a voltmeter to measure voltage."
+    },
+    {
+     "text": "Describe how an ohmmeter is used."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Ammeter",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the current must pass through the meter, so it goes in series.\n• Ask: why must its resistance be tiny? (Not to cut the current.)\n• Simply: in series, tiny R.",
+   "body": [
+    {
+     "text": "An ammeter measures current; connect it in series.",
+     "claim": "ammeter"
+    },
+    {
+     "text": "Its resistance is very small (a fraction of a milliohm), so it barely changes $I$.",
+     "claim": "ammeter"
+    },
+    {
+     "text": "Ammeters usually contain a fuse.",
+     "claim": "ammeter"
+    }
+   ],
+   "diagram": "d_meters"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Voltmeter",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a voltmeter compares two points, so it goes across the part.\n• Ask: why must its resistance be huge? (So it draws almost no current.)\n• Simply: across, huge R.",
+   "body": [
+    {
+     "text": "A voltmeter measures voltage; connect it in parallel, across the part.",
+     "claim": "voltmeter"
+    },
+    {
+     "text": "Its resistance is very large: about 10 MΩ (cheap) to 10 GΩ (precise).",
+     "claim": "voltmeter"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Ohmmeter",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the ohmmeter drives its own small current and uses R = V over I.\n• Ask: why never on a live circuit? (The circuit's current spoils the reading and can damage it.)\n• Simply: isolate the part first.",
+   "body": [
+    {
+     "text": "An ohmmeter finds $R = V/I$ using its own battery.",
+     "claim": "ohmmeter"
+    },
+    {
+     "text": "Take the part out of the circuit; never use it on a live circuit.",
+     "claim": "ohmmeter"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: ammeter effect",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: will the reading be a little high or a little low? (Low.)\n• Simply: meter adds a little R.",
+   "body": [
+    {
+     "text": "A 6.00 V battery drives a 10.0 Ω resistor."
+    },
+    {
+     "text": "An ammeter of 0.100 Ω is put in series. Compare the current with and without it."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the meter's resistance adds in series.\n• Ask: is the error worth worrying about? (Usually not.)\n• Simply: V over total R.",
+   "body": [
+    {
+     "eq": "I_0 = \\frac{6.00}{10.0} = 0.600\\;\\mathrm{A}, \\quad I = \\frac{6.00}{10.0 + 0.100} = 0.594\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "text": "The reading is about 0.99 % low.",
+     "claim": "ammeter"
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: voltmeter effect",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example: a voltmeter on very large resistors.\n• Ask: will it read the true half? (No, a bit less.)\n• Simply: meter in parallel.",
+   "body": [
+    {
+     "text": "Two 1.00 MΩ resistors in series across 10.0 V."
+    },
+    {
+     "text": "A 10.0 MΩ voltmeter is put across one. What does it read?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the meter in parallel lowers that part's resistance.\n• Ask: how could you fix it? (Use a meter with far larger R.)\n• Simply: parallel, then divide.",
+   "body": [
+    {
+     "eq": "R_P = \\left(\\frac{1}{1.00} + \\frac{1}{10.0}\\right)^{-1} = 0.909\\;\\mathrm{M}\\Omega"
+    },
+    {
+     "eq": "V = 10.0\\cdot\\frac{0.909}{0.909 + 1.00} = 4.76\\;\\mathrm{V}\\quad (\\text{true: } 5.00\\;\\mathrm{V})",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: ohmmeter",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which formula? (R = V over I.)\n• Simply: V over I.",
+   "body": [
+    {
+     "text": "An ohmmeter applies 1.50 V and measures 3.00 mA."
+    },
+    {
+     "text": "Find the resistance."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: milliamperes into amperes first.\n• Ask: check the unit: volts per ampere? (Ohms.)\n• Simply: V over I.",
+   "body": [
+    {
+     "eq": "R = \\frac{1.50}{3.00\\times 10^{-3}} = 500\\;\\Omega",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: circuits with a resistor and a capacitor.\n• Ask: ammeter: series or parallel? (Series.)\n• Simply: ammeter series; voltmeter across.",
+   "body": [
+    {
+     "text": "Ammeter: in series, very small resistance."
+    },
+    {
+     "text": "Voltmeter: in parallel, very large resistance."
+    },
+    {
+     "text": "Ohmmeter: $R = V/I$, part removed from the circuit."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the meter resistances are the book's; the examples and exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "ammeter",
+   "text": "An ammeter is connected in series and has a very small resistance so that it barely changes the current; it usually contains a fuse.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "voltmeter",
+   "text": "A voltmeter is connected in parallel and has a very large resistance, from megaohms for inexpensive meters to gigaohms for precise ones.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "ohmmeter",
+   "text": "An ohmmeter measures R = V/I with its own source; the component must be removed from the circuit and never measured live.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_meters",
+   "kind": "concept:e_circuit",
+   "caption": "An ammeter in series and a voltmeter across the resistor.",
+   "params": {
+    "mode": "meters",
+    "labels": [
+     "$R$"
+    ],
+    "battery": "$V$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 10.5, electrical measuring instruments",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.05%3A_Electrical_Measuring_Instruments",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

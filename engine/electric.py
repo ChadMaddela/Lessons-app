@@ -705,6 +705,16 @@ def _res_v(cv: Canvas, x: float, y: float, label: str = "") -> None:
         cv.label((x + 0.35, y), label, SMALL, ha="left")
 
 
+def _res_h(cv: Canvas, x: float, y: float, label: str = "") -> None:
+    """A resistor (zigzag) on a horizontal wire at (x, y); the wire must stop at x -/+ 0.45; label above."""
+    xs = np.linspace(x - 0.45, x + 0.45, 9)
+    ys = [y] + [y + (0.18 if i % 2 else -0.18) for i in range(1, 8)] + [y]
+    for a, b in zip(zip(xs, ys), list(zip(xs, ys))[1:]):
+        cv.line(a, b, d.INK, 1.8)
+    if label:
+        cv.label((x, y + 0.42), label, SMALL)
+
+
 def circuit(box: d.Box, stem: Path, mode: str = "resistor", labels: list | None = None,
             battery: str = "") -> tuple[Path, Path]:
     """mode "resistor": a battery on the left and one resistor on the right, with the conventional current I
@@ -725,6 +735,43 @@ def circuit(box: d.Box, stem: Path, mode: str = "resistor", labels: list | None 
         _arrow(cv, (xa - 0.5, yt + 0.25), (xa + 0.5, yt + 0.25), d.CARDINAL, 2.0)
         if len(labels) > 1:
             cv.label((xa, yt + 0.52), labels[1], SMALL, d.CARDINAL)
+    elif mode in ("chain", "bank", "combo"):
+        # "chain": resistors in a row on the top wire; "bank": one resistor per vertical branch; "combo": the first
+        # resistor on the top wire, the other two in parallel branches.
+        x0, x1, yb, yt = 1.3, w - 0.9, 0.5, h - 0.7
+        ym = (yb + yt) / 2
+        _battery_v(cv, x0, ym, battery)
+        _wire(cv, [(x0, ym + 0.09), (x0, yt)])
+        _wire(cv, [(x0, ym - 0.09), (x0, yb)])
+        if mode == "chain":
+            n = len(labels)
+            xs = [x0 + (x1 - x0) * (i + 1) / (n + 1) for i in range(n)]
+            stops = [x0] + [v for x in xs for v in (x - 0.45, x + 0.45)] + [x1]
+            for a, b in zip(stops[::2], stops[1::2]):
+                _wire(cv, [(a, yt), (b, yt)])
+            _wire(cv, [(x1, yt), (x1, yb), (x0, yb)])
+            for x, text in zip(xs, labels):
+                _res_h(cv, x, yt, text)
+        else:
+            branch = labels if mode == "bank" else labels[1:3]
+            n = len(branch)
+            xa = x0 + (x1 - x0) * 0.3
+            xs = ([x0 + (x1 - x0) * (i + 1) / n for i in range(n)] if mode == "bank"
+                  else [x0 + (x1 - x0) * 0.62, x1])
+            if mode == "combo":
+                _wire(cv, [(x0, yt), (xa - 0.45, yt)])
+                _wire(cv, [(xa + 0.45, yt), (xs[-1], yt)])
+                _res_h(cv, xa, yt, labels[0] if labels else "")
+            else:
+                _wire(cv, [(x0, yt), (xs[-1], yt)])
+            _wire(cv, [(x0, yb), (xs[-1], yb)])
+            for x, text in zip(xs, branch):
+                _wire(cv, [(x, yt), (x, ym + 0.45)])
+                _wire(cv, [(x, ym - 0.45), (x, yb)])
+                _res_v(cv, x, ym, text)
+            for x in xs[:-1]:
+                cv.ax.add_patch(Circle((x, yt), 0.05, color=c(d.INK), zorder=6))
+                cv.ax.add_patch(Circle((x, yb), 0.05, color=c(d.INK), zorder=6))
     elif mode == "twoloop":
         # labels = [eps1, R1, R3, R2, eps2, I1, I3, I2]; batteries on the outer verticals, R1 and R2 on the top wire,
         # R3 in the middle branch; the currents are drawn upward in the outer branches and downward in the middle.

@@ -1,0 +1,375 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.3",
+ "title": "Resistors in Series and Parallel",
+ "minutes": 27,
+ "outcomes": [
+  "Define the term equivalent resistance.",
+  "Calculate the equivalent resistance of resistors connected in series.",
+  "Calculate the equivalent resistance of resistors connected in parallel."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 15
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Resistors in Series and Parallel",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: circuits join resistors in a chain or side by side; we replace a group by one.\n• Ask: how are the lights in your house joined? (Side by side.)\n• Simply: one equal resistor."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the rules are the reverse of the capacitor rules.\n• Ask: which way adds the values directly? (Series.)\n• Simply: series or parallel.",
+   "body": [
+    {
+     "text": "Define the equivalent resistance."
+    },
+    {
+     "text": "Find the equivalent resistance of series and parallel groups."
+    },
+    {
+     "text": "Find each current and voltage in a simple network."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Series",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: one path: the same current through each; the voltages add.\n• Ask: add a resistor in series: more or less current? (Less.)\n• Simply: same I; add the R's.",
+   "body": [
+    {
+     "text": "Same current $I$ through each; voltages add.",
+     "claim": "series"
+    },
+    {
+     "eq": "R_S = R_1 + R_2 + R_3 + \\dots"
+    },
+    {
+     "text": "$R_S$ is larger than the largest resistor.",
+     "claim": "series"
+    }
+   ],
+   "diagram": "d_series"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Parallel",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: several paths: the same voltage on each; the currents add.\n• Ask: add a branch: more or less total current? (More.)\n• Simply: same V; add the 1/R's.",
+   "body": [
+    {
+     "text": "Same voltage $V$ on each; currents add (junction rule).",
+     "claim": "par"
+    },
+    {
+     "eq": "\\frac{1}{R_P} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3} + \\dots"
+    },
+    {
+     "text": "$R_P$ is smaller than the smallest resistor.",
+     "claim": "par"
+    }
+   ],
+   "diagram": "d_par"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: series",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: guess: what is the total? (Just add.)\n• Simply: add, then V over R.",
+   "body": [
+    {
+     "text": "Four 20 Ω resistors and one 10 Ω resistor in series on a 9 V battery."
+    },
+    {
+     "text": "Find $R_S$, the current, and the power in each resistor."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one current through all; power is I squared R.\n• Ask: do the powers add to I times V? (Yes.)\n• Simply: add, then I squared R.",
+   "body": [
+    {
+     "eq": "R_S = 90\\;\\Omega, \\qquad I = \\frac{V}{R_S} = 0.1\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "P_{20} = I^2R = 0.2\\;\\mathrm{W}\\ \\text{each}, \\qquad P_{10} = 0.1\\;\\mathrm{W}",
+     "answer": true
+    },
+    {
+     "eq": "P_{\\mathrm{total}} = IV = 0.9\\;\\mathrm{W}"
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: parallel",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: which branch takes the most current? (The smallest R.)\n• Simply: same V on each.",
+   "body": [
+    {
+     "text": "1.00 Ω, 2.00 Ω and 2.00 Ω in parallel on 3.00 V."
+    },
+    {
+     "text": "Find $R_P$, the total current, each current and each power."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: flip at the end; each branch sees the full voltage.\n• Ask: do the branch currents add to the total? (Yes.)\n• Simply: V over each R.",
+   "body": [
+    {
+     "eq": "\\frac{1}{R_P} = \\frac{1}{1.00} + \\frac{1}{2.00} + \\frac{1}{2.00} \\;\\Rightarrow\\; R_P = 0.500\\;\\Omega, \\quad I = 6.00\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "I_i = 3.00,\\ 1.50,\\ 1.50\\;\\mathrm{A}; \\quad P_i = 9.00,\\ 4.50,\\ 4.50\\;\\mathrm{W}",
+     "answer": true
+    },
+    {
+     "eq": "P = IV = 18.0\\;\\mathrm{W}"
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a combination",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own example: a series resistor feeding a parallel pair.\n• Ask: which pair is clearly parallel? (R₂ and R₃.)\n• Simply: pair first.",
+   "body": [
+    {
+     "text": "$R_1$ = 2.00 Ω in series with $R_2$ = 6.00 Ω and $R_3$ = 3.00 Ω in parallel, on 12.0 V."
+    },
+    {
+     "text": "Find $R_{\\mathrm{eq}}$, the current, and the current in $R_2$ and $R_3$."
+    }
+   ],
+   "diagram": "d_combo"
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: shrink the pair, add R₁, then work back.\n• Ask: do I₂ and I₃ add to I? (Yes.)\n• Simply: shrink, then work back.",
+   "body": [
+    {
+     "eq": "R_{23} = \\left(\\frac{1}{6.00} + \\frac{1}{3.00}\\right)^{-1} = 2.00\\;\\Omega, \\quad R_{\\mathrm{eq}} = 4.00\\;\\Omega"
+    },
+    {
+     "eq": "I = \\frac{12.0}{4.00} = 3.00\\;\\mathrm{A}, \\quad V_1 = 6.00\\;\\mathrm{V}, \\quad V_{23} = 6.00\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "I_2 = \\frac{V_{23}}{R_2} = 1.00\\;\\mathrm{A}, \\quad I_3 = 2.00\\;\\mathrm{A}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a combination",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise, same shape.\n• Ask: what do you combine first? (The parallel pair.)\n• Simply: same steps.",
+   "body": [
+    {
+     "text": "$R_1$ = 4.00 Ω in series with 12.0 Ω and 6.00 Ω in parallel, on 9.00 V."
+    },
+    {
+     "text": "Find $R_{\\mathrm{eq}}$, the current, and the voltage across the pair."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the pair is smaller than either resistor.\n• Ask: check: do the voltages add to the battery's? (Yes.)\n• Simply: pair, total, current.",
+   "body": [
+    {
+     "eq": "R_{23} = 4.00\\;\\Omega, \\quad R_{\\mathrm{eq}} = 8.00\\;\\Omega",
+     "answer": true
+    },
+    {
+     "eq": "I = 1.13\\;\\mathrm{A}, \\quad V_{23} = IR_{23} = 4.50\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: Kirchhoff's rules for circuits that do not reduce.\n• Ask: series: same what? (Current.) Parallel: same what? (Voltage.)\n• Simply: series add R; parallel add 1/R.",
+   "body": [
+    {
+     "text": "Series: same $I$; $R_S = \\sum R_i$."
+    },
+    {
+     "text": "Parallel: same $V$; $1/R_P = \\sum 1/R_i$."
+    },
+    {
+     "text": "Networks: reduce step by step, then work back."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; example 3 and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "series",
+   "text": "Resistors in series carry the same current; R_S is the sum of the R_i and is larger than the largest.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "par",
+   "text": "Resistors in parallel share the same voltage and their currents add; 1/R_P is the sum of the 1/R_i and R_P is smaller than the smallest.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_series",
+   "kind": "concept:e_circuit",
+   "caption": "Resistors in series with a battery.",
+   "params": {
+    "mode": "chain",
+    "labels": [
+     "$R_1$",
+     "$R_2$",
+     "$R_3$"
+    ],
+    "battery": "$V$"
+   }
+  },
+  {
+   "id": "d_par",
+   "kind": "concept:e_circuit",
+   "caption": "Resistors in parallel with a battery.",
+   "params": {
+    "mode": "bank",
+    "labels": [
+     "$R_1$",
+     "$R_2$",
+     "$R_3$"
+    ],
+    "battery": "$V$"
+   }
+  },
+  {
+   "id": "d_combo",
+   "kind": "concept:e_circuit",
+   "caption": "R1 in series with R2 and R3 in parallel.",
+   "params": {
+    "mode": "combo",
+    "labels": [
+     "$R_1$",
+     "$R_2$",
+     "$R_3$"
+    ],
+    "battery": "$V$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 10.3, resistors in series and parallel",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.03%3A_Resistors_in_Series_and_Parallel",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

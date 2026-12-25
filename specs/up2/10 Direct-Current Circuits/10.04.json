@@ -1,0 +1,350 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.4",
+ "title": "Kirchhoff's Rules",
+ "minutes": 28,
+ "outcomes": [
+  "State Kirchhoff's junction rule.",
+  "State Kirchhoff's loop rule.",
+  "Analyze complex circuits using Kirchhoff's rules."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 7
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 15
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Kirchhoff's Rules",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: some circuits cannot be reduced to series and parallel; two rules solve them all.\n• Ask: what is conserved in a circuit? (Charge and energy.)\n• Simply: two rules for any circuit."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: junction rule from charge, loop rule from energy.\n• Ask: where do currents split? (At junctions.)\n• Simply: junctions and loops.",
+   "body": [
+    {
+     "text": "State the junction rule and the loop rule."
+    },
+    {
+     "text": "Write loop equations with the right signs."
+    },
+    {
+     "text": "Solve a circuit with two loops."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Junction rule",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: charge does not pile up, so what flows in must flow out.\n• Ask: two amperes in, one out on one wire: the other? (One out.)\n• Simply: in equals out.",
+   "body": [
+    {
+     "text": "A junction is where three or more wires meet.",
+     "claim": "junction"
+    },
+    {
+     "eq": "\\sum I_{\\mathrm{in}} = \\sum I_{\\mathrm{out}}"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Loop rule",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: go round any closed loop and you return to the same potential.\n• Ask: what do the rises and drops add to? (Zero.)\n• Simply: round a loop, sum is zero.",
+   "body": [
+    {
+     "text": "Around any closed loop the changes in potential add to zero:",
+     "claim": "loop"
+    },
+    {
+     "eq": "\\sum V = 0"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Signs",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: choose a direction for each current, walk round the loop, and use these signs.\n• Ask: a current comes out negative: what does it mean? (It flows the other way.)\n• Simply: with I: minus IR.",
+   "body": [
+    {
+     "text": "Across a resistor in the direction of $I$: $-IR$; against $I$: $+IR$.",
+     "claim": "signs"
+    },
+    {
+     "text": "Through a source from − to +: $+\\varepsilon$; from + to −: $-\\varepsilon$.",
+     "claim": "signs"
+    },
+    {
+     "text": "A negative answer means the current flows the other way.",
+     "claim": "signs"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: one loop",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: two batteries facing each other.\n• Ask: which battery wins? (The larger one.)\n• Simply: one loop, one current.",
+   "body": [
+    {
+     "text": "A 24 V and a 12 V battery oppose each other in one loop with 10 Ω, 30 Ω and 20 Ω."
+    },
+    {
+     "text": "Find the current and the power in each part."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: walk round with the current; the smaller battery is being charged.\n• Ask: do power in and power out match? (Yes.)\n• Simply: net emf over total R.",
+   "body": [
+    {
+     "eq": "V_2 - IR_1 - V_1 - IR_2 - IR_3 = 0 \\;\\Rightarrow\\; I = \\frac{24 - 12}{10 + 30 + 20} = 0.20\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "P_R = 0.40,\\ 1.2,\\ 0.80\\;\\mathrm{W}; \\quad P_{V_1} = 2.4\\;\\mathrm{W}\\ (\\text{absorbed})",
+     "answer": true
+    },
+    {
+     "eq": "P_{V_2} = IV_2 = 4.8\\;\\mathrm{W}\\ (\\text{supplied})"
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: two loops",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own circuit: two batteries share the middle resistor.\n• Ask: how many unknown currents? (Three.)\n• Simply: three unknowns, three equations.",
+   "body": [
+    {
+     "text": "$\\varepsilon_1$ = 12.0 V, $\\varepsilon_2$ = 6.00 V; $R_1$ = 2.00 Ω, $R_2$ = 4.00 Ω, $R_3$ = 6.00 Ω."
+    },
+    {
+     "text": "Find $I_1$, $I_2$ and $I_3$ (directions as drawn)."
+    }
+   ],
+   "diagram": "d_two"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: equations",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: one junction equation and one equation for each small loop.\n• Ask: why only two loop equations? (A third adds nothing new.)\n• Simply: junction plus two loops.",
+   "body": [
+    {
+     "eq": "I_1 + I_2 = I_3"
+    },
+    {
+     "eq": "\\varepsilon_1 - I_1R_1 - I_3R_3 = 0"
+    },
+    {
+     "eq": "\\varepsilon_2 - I_2R_2 - I_3R_3 = 0"
+    }
+   ]
+  },
+  {
+   "id": "e2c",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: solve the three equations together.\n• Ask: what does the minus sign on I₂ tell you? (It flows down through ε₂, charging it.)\n• Simply: minus means reversed.",
+   "body": [
+    {
+     "eq": "I_1 = 1.91\\;\\mathrm{A}, \\quad I_2 = −0.545\\;\\mathrm{A}, \\quad I_3 = 1.36\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "text": "$I_2$ is negative: 0.545 A flows the other way through $\\varepsilon_2$.",
+     "claim": "signs"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: one loop",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which way does the current go? (Pushed by the bigger battery.)\n• Simply: loop rule.",
+   "body": [
+    {
+     "text": "A 9.0 V and a 3.0 V battery oppose each other with 2.0 Ω and 4.0 Ω in one loop."
+    },
+    {
+     "text": "Find the current and the voltage across the 4.0 Ω resistor."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: net emf over total resistance.\n• Ask: check: does the loop sum come to zero? (Yes.)\n• Simply: difference over sum.",
+   "body": [
+    {
+     "eq": "I = \\frac{9.0 - 3.0}{2.0 + 4.0} = 1.0\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "V = IR = 4.0\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: how meters measure current and voltage.\n• Ask: which rule comes from charge? (Junction.) From energy? (Loop.)\n• Simply: in equals out; loop sums to zero.",
+   "body": [
+    {
+     "text": "Junction: $\\sum I_{\\mathrm{in}} = \\sum I_{\\mathrm{out}}$."
+    },
+    {
+     "text": "Loop: $\\sum V = 0$; with $I$ across $R$: $-IR$."
+    },
+    {
+     "text": "A negative current flows the other way."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 is the book's; example 2 and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "junction",
+   "text": "At a junction of three or more wires the currents in equal the currents out (conservation of charge).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "loop",
+   "text": "Around any closed loop the changes in potential sum to zero (conservation of energy).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "signs",
+   "text": "Crossing a resistor along the chosen current gives -IR, against it +IR; crossing a source from - to + gives +emf; a negative result means the current flows the other way.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_two",
+   "kind": "concept:e_circuit",
+   "caption": "Two batteries sharing a middle resistor R3; currents as drawn.",
+   "params": {
+    "mode": "twoloop",
+    "labels": [
+     "$\\varepsilon_1$",
+     "$R_1$",
+     "$R_3$",
+     "$R_2$",
+     "$\\varepsilon_2$",
+     "$I_1$",
+     "$I_3$",
+     "$I_2$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 10.4, kirchhoff's rules",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.04%3A_Kirchhoff's_Rules",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

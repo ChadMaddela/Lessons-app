@@ -1,0 +1,282 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.2",
+ "title": "Electromotive Force",
+ "minutes": 22,
+ "outcomes": [
+  "Describe the electromotive force (emf) and the internal resistance of a battery.",
+  "Explain the basic operation of a battery."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Electromotive Force",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a battery is a charge pump; its push is called the emf.\n• Ask: why does a car's headlight dim when the engine starts? (The battery's voltage drops.)\n• Simply: the battery's push."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: a real battery has a little resistance inside it.\n• Ask: is a battery's voltage always the same? (No: it drops under load.)\n• Simply: emf minus Ir.",
+   "body": [
+    {
+     "text": "Describe the emf and internal resistance of a battery."
+    },
+    {
+     "text": "Find a battery's terminal voltage under load."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Emf",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: emf is the work done on each coulomb pushed through the battery.\n• Ask: is emf a force? (No: it is energy per charge, in volts.)\n• Simply: work per charge.",
+   "body": [
+    {
+     "text": "Emf ε is the work the source does per unit charge:",
+     "claim": "emf"
+    },
+    {
+     "eq": "\\varepsilon = \\frac{dW}{dq}, \\qquad 1\\ \\mathrm{V} = 1\\ \\mathrm{J/C}"
+    },
+    {
+     "text": "An ideal battery keeps its terminal voltage equal to ε.",
+     "claim": "emf"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Internal resistance",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the battery's own materials resist the current, so some voltage is lost inside.\n• Ask: what happens with a big current? (Bigger loss inside.)\n• Simply: terminal V = emf minus Ir.",
+   "body": [
+    {
+     "text": "A real battery has internal resistance $r$. With a load $R$:",
+     "claim": "internal"
+    },
+    {
+     "eq": "I = \\frac{\\varepsilon}{R + r}, \\qquad V_{\\mathrm{terminal}} = \\varepsilon - Ir"
+    },
+    {
+     "text": "Large current means a large drop $Ir$ inside.",
+     "claim": "internal"
+    }
+   ],
+   "diagram": "d_bat"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: a 12 V battery",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example in four parts.\n• Ask: which load draws more current? (The small one.)\n• Simply: I first, then V.",
+   "body": [
+    {
+     "text": "ε = 12.00 V, $r$ = 0.100 Ω. Find $V_{\\mathrm{terminal}}$ for $R$ = 10.00 Ω and for $R$ = 0.500 Ω."
+    },
+    {
+     "text": "Find the power in the 0.500 Ω load. Then repeat with $r$ = 0.500 Ω."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: the two loads",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same two formulas each time.\n• Ask: why is the drop so small for the big load? (Small current.)\n• Simply: I, then emf minus Ir.",
+   "body": [
+    {
+     "eq": "R = 10.00: \\quad I = \\frac{12.00}{10.00 + 0.100} = 1.188\\;\\mathrm{A}, \\quad V = 11.88\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "R = 0.500: \\quad I = 20.00\\;\\mathrm{A}, \\quad V = 10.00\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "P = I^2R = 2.00 \\times 10^{2}\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example: an older battery",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: an old battery has a larger internal resistance.\n• Ask: why do old batteries fail under heavy load? (Large Ir drop.)\n• Simply: bigger r, less power out.",
+   "body": [
+    {
+     "eq": "I = \\frac{12.00}{0.500 + 0.500} = 12.00\\;\\mathrm{A}, \\quad V = 6.00\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "P = I^2R = 72.00\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a 9 V battery",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: where else is power used? (Inside the battery.)\n• Simply: same steps.",
+   "body": [
+    {
+     "text": "ε = 9.00 V, $r$ = 0.500 Ω, load $R$ = 4.00 Ω."
+    },
+    {
+     "text": "Find $I$, the terminal voltage, the power in the load, and the power lost inside."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the battery warms because of the power lost inside.\n• Ask: do the two powers add to emf times I? (Yes.)\n• Simply: I, V, then the powers.",
+   "body": [
+    {
+     "eq": "I = \\frac{9.00}{4.00 + 0.500} = 2.00\\;\\mathrm{A}, \\quad V = 8.00\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "P_R = I^2R = 16.0\\;\\mathrm{W}, \\quad P_r = I^2r = 2.00\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: resistors in series and in parallel.\n• Ask: what lowers the terminal voltage? (Current through r.)\n• Simply: emf minus Ir.",
+   "body": [
+    {
+     "text": "Emf: work per charge, in volts."
+    },
+    {
+     "text": "$I = \\varepsilon/(R + r)$; $V_{\\mathrm{terminal}} = \\varepsilon - Ir$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example is the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "emf",
+   "text": "The emf of a source is the work it does per unit charge; an ideal source keeps its terminal voltage equal to its emf.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "internal",
+   "text": "A real source has internal resistance r; with load R the current is emf/(R + r) and the terminal voltage is emf - Ir.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_bat",
+   "kind": "concept:e_circuit",
+   "caption": "A battery with emf and internal resistance r driving a load R.",
+   "params": {
+    "mode": "resistor",
+    "labels": [
+     "$R$",
+     "$I$"
+    ],
+    "battery": "ε, $r$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 10.2, electromotive force",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.02%3A_Electromotive_Force",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

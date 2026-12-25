@@ -1,0 +1,23 @@
+{
+ "source": "University Physics Vol. 2, chapter 10 (LibreTexts copy, CC BY 4.0): values from sections 10.2-10.7 and their worked examples. Misprints and slips: 10.2's example (a) prints a terminal voltage of 11.90 V (12.00 - (1.188)(0.100) = 11.88 V); 10.6's relaxation oscillator prints f = 0.55 Hz (1/8.13 s = 0.123 Hz) and drops C in tau = (R + r)C; 10.6's wiper example gives 2.98 min for 179.18 s (2.99 min); 10.7 writes I = (120 V)(200 kOhm) for V/R. 10.4's multi-loop examples could not be read reliably, so only its single-loop example 2 is used; the two-loop circuit is ours. 10.3's combination circuit is ours. Values under 'own' are our assumed examples.",
+ "battery": {"emf": 12.0, "r": 0.1, "R_a": 10.0, "R_b": 0.5, "r_old": 0.5, "book": {"I_a": 1.188, "Vt_a": 11.9, "I_b": 20.0, "Vt_b": 10.0, "P_b": 200.0, "I_d": 12.0, "Vt_d": 6.0, "P_d": 72.0}},
+ "series": {"R": [20.0, 20.0, 20.0, 20.0, 10.0], "V": 9.0, "book": {"R": 90.0, "I": 0.1, "P": [0.2, 0.1], "P_tot": 0.9}},
+ "parallel": {"R": [1.0, 2.0, 2.0], "V": 3.0, "book": {"R": 0.5, "I": 6.0, "I_i": [3.0, 1.5, 1.5], "P_i": [9.0, 4.5, 4.5], "P": 18.0}},
+ "loop": {"emf2": 24.0, "emf1": 12.0, "R": [10.0, 30.0, 20.0], "book": {"I": 0.2, "P_R": [0.4, 1.2, 0.8]}},
+ "meters": {"ammeter_r": "a fraction of a milliohm", "voltmeter_R": [1.0e7, 1.0e10]},
+ "wiper": {"V": 12.0, "Vout": 10.0, "C_mF": 10.0, "t": 10.0, "Rmax": 10000.0, "book": {"R": 558.11, "tmax": 179.18}},
+ "flash": {"emf": 100.0, "r": 1.0, "R": 100.0, "C_mF": 50.0, "V": 80.0, "book": {"tau": 5.05, "T": 8.13}},
+ "shock": {"V": 120.0, "dry_k": 200.0, "wet_k": 10.0, "book": {"dry_mA": 0.6, "wet_mA": 12.0}, "feel_mA": 1.0, "safe_mA": 5.0, "fatal_mA": 300.0},
+ "own": {
+  "bat_emf": 9.0, "bat_r": 0.5, "bat_R": 4.0,
+  "combo_V": 12.0, "combo_R": [2.0, 6.0, 3.0],
+  "ser_par_V": 9.0, "ser_par_R": [4.0, 12.0, 6.0],
+  "two_emf": [12.0, 6.0], "two_R": [2.0, 4.0, 6.0],
+  "loop_emf": [9.0, 3.0], "loop_R": [2.0, 4.0],
+  "am_V": 6.0, "am_R": 10.0, "am_r": 0.1,
+  "vm_V": 10.0, "vm_R_M": 1.0, "vm_Rm_M": 10.0,
+  "ohm_V": 1.5, "ohm_I_mA": 3.0,
+  "rc_R_k": 2.0, "rc_C_uF": 500.0, "rc_emf": 9.0,
+  "home_V": 220.0, "home_wet_k": 10.0, "home_P": [1500.0, 2000.0], "home_breaker": 15.0
+ }
+}

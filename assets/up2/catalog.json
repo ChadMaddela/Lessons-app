@@ -58,6 +58,11 @@
    "number": 9,
    "title": "Current and Resistance",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance"
+  },
+  {
+   "number": 10,
+   "title": "Direct-Current Circuits",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits"
   }
  ],
  "sections": [
@@ -366,6 +371,42 @@
    "chapter": 9,
    "title": "Superconductors",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.07%3A_Superconductors"
+  },
+  {
+   "id": "10.02",
+   "chapter": 10,
+   "title": "Electromotive Force",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.02%3A_Electromotive_Force"
+  },
+  {
+   "id": "10.03",
+   "chapter": 10,
+   "title": "Resistors in Series and Parallel",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.03%3A_Resistors_in_Series_and_Parallel"
+  },
+  {
+   "id": "10.04",
+   "chapter": 10,
+   "title": "Kirchhoff's Rules",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.04%3A_Kirchhoff's_Rules"
+  },
+  {
+   "id": "10.05",
+   "chapter": 10,
+   "title": "Electrical Measuring Instruments",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.05%3A_Electrical_Measuring_Instruments"
+  },
+  {
+   "id": "10.06",
+   "chapter": 10,
+   "title": "RC Circuits",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.06%3A_RC_Circuits"
+  },
+  {
+   "id": "10.07",
+   "chapter": 10,
+   "title": "Household Wiring and Electrical Safety",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.07%3A_Household_Wiring_and_Electrical_Safety"
   }
  ]
 }

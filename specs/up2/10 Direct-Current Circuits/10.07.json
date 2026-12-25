@@ -1,0 +1,285 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 10,
+ "tag": "Section 10.7",
+ "title": "Household Wiring and Electrical Safety",
+ "minutes": 22,
+ "outcomes": [
+  "List the basic concepts involved in house wiring.",
+  "Define the terms thermal hazard and shock hazard.",
+  "Describe the effects of electrical shock on human physiology and their relationship to the amount of current through the body.",
+  "Explain the function of fuses and circuit breakers."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 7
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Household Wiring and Electrical Safety",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: household electricity can start fires and stop hearts; simple devices protect us.\n• Ask: what does a breaker do? (Cuts the current when it is too big.)\n• Simply: stay safe."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: two hazards: heat and shock.\n• Ask: which one can a fuse prevent? (Overheating.)\n• Simply: heat and shock.",
+   "body": [
+    {
+     "text": "Define thermal hazards and shock hazards."
+    },
+    {
+     "text": "Describe how current affects the body."
+    },
+    {
+     "text": "Explain fuses, circuit breakers and grounding."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Thermal hazard",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: too much current heats the wires; a fuse or breaker opens first.\n• Ask: why is the fuse on the live wire? (So it cuts off the dangerous side.)\n• Simply: too much current, too much heat.",
+   "body": [
+    {
+     "text": "Excess current heats wires and can start a fire.",
+     "claim": "thermal"
+    },
+    {
+     "text": "A fuse or circuit breaker, in series on the live wire, opens when the current is too large.",
+     "claim": "thermal"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Shock hazard",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the danger is the current through the body, set by voltage and skin resistance.\n• Ask: why is wet skin dangerous? (Lower resistance, more current.)\n• Simply: current through you.",
+   "body": [
+    {
+     "text": "About 1 mA: you just feel it. Below 5 mA: usually harmless.",
+     "claim": "shock"
+    },
+    {
+     "text": "Above 5 mA: muscles may lock, so you cannot let go.",
+     "claim": "shock"
+    },
+    {
+     "text": "Above 300 mA through the heart: it can stop or fibrillate.",
+     "claim": "shock"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Protection",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the ground wire gives fault current an easy path away from you.\n• Ask: what does a GFCI compare? (Current out on live and back on neutral.)\n• Simply: ground and GFCI.",
+   "body": [
+    {
+     "text": "Three wires: live (hot), neutral, and ground.",
+     "claim": "protect"
+    },
+    {
+     "text": "Grounding holds a metal case at zero volts, so a fault trips the breaker.",
+     "claim": "protect"
+    },
+    {
+     "text": "A GFCI cuts the power if live and neutral currents differ by about 5 mA.",
+     "claim": "protect"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: dry and wet skin",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: which is more dangerous? (Wet.)\n• Simply: I = V over R.",
+   "body": [
+    {
+     "text": "A person touches 120 V."
+    },
+    {
+     "text": "Find the current through dry skin (200 kΩ) and through wet skin (10.0 kΩ)."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: Ohm's law; volts over kilo-ohms gives milliamperes.\n• Ask: is the wet case safe? (No: above the can't-let-go level.)\n• Simply: V over R.",
+   "body": [
+    {
+     "eq": "I_{\\mathrm{dry}} = \\frac{120}{200\\times 10^{3}} = 0.600\\;\\mathrm{mA}",
+     "answer": true
+    },
+    {
+     "eq": "I_{\\mathrm{wet}} = \\frac{120}{10.0\\times 10^{3}} = 12.0\\;\\mathrm{mA}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: at home",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise, at Philippine household voltage.\n• Ask: what decides whether the breaker trips? (The total current.)\n• Simply: I = V/R; I = P/V.",
+   "body": [
+    {
+     "text": "(a) 220 V through wet skin (10.0 kΩ): find the current."
+    },
+    {
+     "text": "(b) A 1.50 kW kettle and a 2.00 kW heater share a 15 A breaker at 220 V. Does it trip?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: parallel appliances: their currents add.\n• Ask: what should you do instead? (Use another circuit.)\n• Simply: add the currents.",
+   "body": [
+    {
+     "eq": "I = \\frac{220}{10.0\\times 10^{3}} = 22.0\\;\\mathrm{mA}",
+     "answer": true
+    },
+    {
+     "eq": "I = \\frac{P}{V}: \\quad 6.82 + 9.09 = 15.9\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "text": "Above 15 A, so the breaker trips.",
+     "claim": "thermal"
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 10; next: magnetic forces and fields.\n• Ask: fuse protects against what? (Overheating.)\n• Simply: heat and shock hazards.",
+   "body": [
+    {
+     "text": "Thermal hazard: fuses and breakers limit the current."
+    },
+    {
+     "text": "Shock hazard: the current through the body matters."
+    },
+    {
+     "text": "Grounding and GFCIs protect against faults."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the shock example is the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "thermal",
+   "text": "Excess current overheats wiring; fuses and circuit breakers in series on the live wire open when the current is too large.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "shock",
+   "text": "The effect of a shock depends on the current through the body: about a milliampere is felt, a few milliamperes is the usual safety limit, larger currents cause muscle lock, and hundreds of milliamperes through the heart can be fatal.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "protect",
+   "text": "Household wiring uses live, neutral and ground wires; grounding and ground-fault interrupters protect against shocks from faults.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 10.7, household wiring and electrical safety",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.07%3A_Household_Wiring_and_Electrical_Safety",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
