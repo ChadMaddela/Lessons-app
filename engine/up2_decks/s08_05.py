@@ -15,8 +15,8 @@ def teflon() -> dict:
     p = data(8)["teflon"]
     c0, v0, k = p["C0_pF"], p["V0"], p["kappa"]
     u0 = 0.5 * c0 * v0 ** 2 / 1000  # pF x V^2 = pJ -> nJ
-    return {"C0": sf(c0, 2), "V0": sf(v0, 2), "k": sf(k, 2), "C": sf(k * c0, 2), "Q0": sf(c0 * v0 / 1000, 3),
-            "V": sf(v0 / k, 2), "U0": sf(u0, 3), "U": sf(u0 / k, 2)}
+    return {"C0": sf(c0, 2), "V0": sf(v0, 2), "k": sf(k, 2), "C": sf(k * c0, 2), "Q0": sf(c0 * v0 / 1000, 2),
+            "V": sf(v0 / k, 2), "U0": sf(u0, 2), "U": sf(u0 / k, 2)}
 
 
 def turn() -> dict:
@@ -41,7 +41,8 @@ def spec() -> dict:
                T("Find the new voltage and energy when a dielectric is put into an isolated capacitor.")]),
 
         slide("k01", "concepts", "Dielectric constant", 3,
-              ("an insulator in the gap is called a dielectric; kappa says how many times C grows.", "can kappa be "
+              ("an insulator in the gap is called a dielectric; kappa says how many times C grows; the charges "
+               "drawn on the slab are explained in the next section.", "can kappa be "
                "less than one? (No; vacuum is one.)", "C times kappa."),
               [T("A dielectric fills the gap; $\\kappa$ is its dielectric constant.", "kappa"),
                EQ("C = \\kappa C_0, \\qquad \\kappa \\ge 1"),
@@ -50,8 +51,9 @@ def spec() -> dict:
               ("disconnected, the charge has nowhere to go; so V and U drop by kappa.", "where does the lost energy "
                "go? (The slab is pulled in; work is done.)", "Q fixed; V and U divide by kappa."),
               [T("Charge it, disconnect it, then insert the dielectric: $Q_0$ stays the same.", "isolated"),
-               EQ("V = \\frac{V_0}{\\kappa}, \\qquad U = \\frac{U_0}{\\kappa}"),
-               T("The field between the plates is weaker, so the voltage drops.", "isolated")]),
+               EQ("V = \\frac{Q_0}{\\kappa C_0} = \\frac{V_0}{\\kappa}, \\qquad U = \\frac{Q_0^2}{2\\kappa C_0} = "
+                  "\\frac{U_0}{\\kappa}"),
+               T("The field between the plates is weaker (see the next section).", "isolated")]),
 
         slide("e1a", "example", "Example: Teflon", 1,
               ("the book's example.", "guess: does V go up or down? (Down.)", "Q fixed."),
@@ -69,17 +71,18 @@ def spec() -> dict:
                "kappa."),
               [EQ(f"V = \\frac{{V_0}}{{\\kappa}} = \\frac{{{tf['V0']}}}{{{tf['k']}}} = {tf['V']}\\;\\mathrm{{V}}",
                   answer=True),
-               EQ(f"U_0 = \\tfrac{{1}}{{2}}C_0V_0^2 = {tf['U0']}\\;\\mathrm{{nJ}}, \\qquad U = \\frac{{U_0}}{{\\kappa}}"
-                  f" = {tf['U']}\\;\\mathrm{{nJ}}", answer=True)]),
+               EQ(f"U_0 = \\tfrac{{1}}{{2}}C_0V_0^2 = \\tfrac{{1}}{{2}}({tf['C0']}\\times 10^{{-12}})({tf['V0']})^2 = "
+                  f"{tf['U0']}\\;\\mathrm{{nJ}}", answer=True),
+               EQ(f"U = \\frac{{U_0}}{{\\kappa}} = {tf['U']}\\;\\mathrm{{nJ}}", answer=True)]),
 
         slide("y01", "example", "Your turn: kappa of three", 2,
               ("our own exercise; same steps.", "which value does not change? (The charge.)", "same steps."),
               [T(f"A {ty['C0']} pF capacitor is charged to {ty['V0']} V and disconnected."),
-               T(f"A dielectric with $\\kappa$ = {ty['k']} fills the gap. Find $C$, $Q$, $V$, $U_0$ and $U$.")]),
+               T(f"A dielectric with $\\kappa$ = {ty['k']} fills the gap. Find $C$, $Q_0$, $V$, $U_0$ and $U$.")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("everything divides or multiplies by kappa except the charge.", "check: is Q = CV still true after? "
                "(Yes.)", "C up, V and U down."),
-              [EQ(f"C = {ty['C']}\\;\\mathrm{{pF}}, \\qquad Q = C_0V_0 = {ty['Q']}\\;\\mathrm{{pC}}", answer=True),
+              [EQ(f"C = {ty['C']}\\;\\mathrm{{pF}}, \\qquad Q_0 = C_0V_0 = {ty['Q']}\\;\\mathrm{{pC}}", answer=True),
                EQ(f"V = \\frac{{V_0}}{{\\kappa}} = {ty['V']}\\;\\mathrm{{V}}", answer=True),
                EQ(f"U_0 = {ty['U0']}\\;\\mathrm{{nJ}}, \\qquad U = \\frac{{U_0}}{{\\kappa}} = {ty['U']}"
                   "\\;\\mathrm{nJ}", answer=True)]),

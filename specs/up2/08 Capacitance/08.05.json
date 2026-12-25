@@ -68,7 +68,7 @@
    "title": "Dielectric constant",
    "minutes": 3,
    "layout": "content_diagram",
-   "notes": "• Discuss: an insulator in the gap is called a dielectric; kappa says how many times C grows.\n• Ask: can kappa be less than one? (No; vacuum is one.)\n• Simply: C times kappa.",
+   "notes": "• Discuss: an insulator in the gap is called a dielectric; kappa says how many times C grows; the charges drawn on the slab are explained in the next section.\n• Ask: can kappa be less than one? (No; vacuum is one.)\n• Simply: C times kappa.",
    "body": [
     {
      "text": "A dielectric fills the gap; $\\kappa$ is its dielectric constant.",
@@ -97,10 +97,10 @@
      "claim": "isolated"
     },
     {
-     "eq": "V = \\frac{V_0}{\\kappa}, \\qquad U = \\frac{U_0}{\\kappa}"
+     "eq": "V = \\frac{Q_0}{\\kappa C_0} = \\frac{V_0}{\\kappa}, \\qquad U = \\frac{Q_0^2}{2\\kappa C_0} = \\frac{U_0}{\\kappa}"
     },
     {
-     "text": "The field between the plates is weaker, so the voltage drops.",
+     "text": "The field between the plates is weaker (see the next section).",
      "claim": "isolated"
     }
    ]
@@ -137,7 +137,7 @@
      "answer": true
     },
     {
-     "eq": "Q_0 = C_0V_0 = (20\\;\\mathrm{pF})(40\\;\\mathrm{V}) = 0.800\\;\\mathrm{nC}",
+     "eq": "Q_0 = C_0V_0 = (20\\;\\mathrm{pF})(40\\;\\mathrm{V}) = 0.80\\;\\mathrm{nC}",
      "answer": true
     }
    ]
@@ -155,7 +155,11 @@
      "answer": true
     },
     {
-     "eq": "U_0 = \\tfrac{1}{2}C_0V_0^2 = 16.0\\;\\mathrm{nJ}, \\qquad U = \\frac{U_0}{\\kappa} = 7.6\\;\\mathrm{nJ}",
+     "eq": "U_0 = \\tfrac{1}{2}C_0V_0^2 = \\tfrac{1}{2}(20\\times 10^{-12})(40)^2 = 16\\;\\mathrm{nJ}",
+     "answer": true
+    },
+    {
+     "eq": "U = \\frac{U_0}{\\kappa} = 7.6\\;\\mathrm{nJ}",
      "answer": true
     }
    ]
@@ -172,7 +176,7 @@
      "text": "A 10.0 pF capacitor is charged to 60.0 V and disconnected."
     },
     {
-     "text": "A dielectric with $\\kappa$ = 3.00 fills the gap. Find $C$, $Q$, $V$, $U_0$ and $U$."
+     "text": "A dielectric with $\\kappa$ = 3.00 fills the gap. Find $C$, $Q_0$, $V$, $U_0$ and $U$."
     }
    ]
   },
@@ -185,7 +189,7 @@
    "notes": "• Discuss: everything divides or multiplies by kappa except the charge.\n• Ask: check: is Q = CV still true after? (Yes.)\n• Simply: C up, V and U down.",
    "body": [
     {
-     "eq": "C = 30.0\\;\\mathrm{pF}, \\qquad Q = C_0V_0 = 600\\;\\mathrm{pC}",
+     "eq": "C = 30.0\\;\\mathrm{pF}, \\qquad Q_0 = C_0V_0 = 600\\;\\mathrm{pC}",
      "answer": true
     },
     {

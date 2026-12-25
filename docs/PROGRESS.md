@@ -196,3 +196,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   confirmed). Fixes: equipotential radii drawn in proportion, joined-sphere picture matches the charges, example
   pictures no longer show answers, eV vs e*Delta V, |E| = |Delta V|/Delta s, signs on the dust-grain charge, square
   example shows each step. Pushed; awaits approval.
+- 2026-12-25: Vol. 2 chapter 8 (8.02-8.06) built; all checks pass; renders viewed; lesson-reviewer run (all numbers
+  confirmed). Fixes: 2 s.f. where the inputs have 2, battery-connected concept slide, E_i sign convention, polarized
+  molecule drawing, substitution steps shown, V_max upright, breakdown split into problem and answer. Pushed; awaits
+  approval.

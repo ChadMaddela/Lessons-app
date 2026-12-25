@@ -14,7 +14,7 @@ def trio() -> dict:
     """The book's examples 1-2: 1, 5, 8 uF in series and in parallel."""
     c = data(8)["trio_uF"]
     inv = sum(1 / x for x in c)
-    return {"c": [sf(x, 4) for x in c], "inv": sf(inv, 4), "S": sf(1 / inv, 3), "P": sf(sum(c), 3)}
+    return {"c": [sf(x, 4) for x in c], "inv": sf(inv, 4), "S": sf(1 / inv, 4), "P": sf(sum(c), 4)}
 
 
 def network() -> dict:
@@ -27,7 +27,7 @@ def network() -> dict:
     q = ceq * v
     v1, v23 = q / c1, q / c23
     return {"c1": sf(c1, 3), "c2": sf(c2, 2), "c3": sf(c3, 2), "V": sf(v, 3), "c23": sf(c23, 2), "C": sf(ceq, 2),
-            "Q1": sf(q, 3), "V1": sf(v1, 2), "V23": sf(v23, 2), "Q2": sf(c2 * v23, 3), "Q3": sf(c3 * v23, 3)}
+            "Q1": sf(q, 2), "V1": sf(v1, 2), "V23": sf(v23, 2), "Q2": sf(c2 * v23, 2), "Q3": sf(c3 * v23, 2)}
 
 
 def turn() -> dict:
@@ -90,7 +90,8 @@ def spec() -> dict:
                  "in parallel."),
                T(f"A {nw['V']} V battery is connected. Find $C$, and each $Q$ and $V$.")], diagram="d_net"),
         slide("e2b", "example", "Example 2: total", 2,
-              ("combine the parallel pair, then the series pair.", "is the total below C₁? (Yes: series.)",
+              ("combine the parallel pair, then the series pair; microfarads times volts give microcoulombs.",
+               "is the total below C₁? (Yes: series.)",
                "parallel, then series."),
               [EQ(f"C_{{23}} = {nw['c2']} + {nw['c3']} = {nw['c23']}\\;\\mu\\mathrm{{F}}"),
                EQ(f"\\frac{{1}}{{C}} = \\frac{{1}}{{{nw['c1']}}} + \\frac{{1}}{{{nw['c23']}}} \\;\\Rightarrow\\; "

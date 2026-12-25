@@ -155,11 +155,11 @@
      "eq": "\\frac{1}{C_S} = \\frac{1}{1.000} + \\frac{1}{5.000} + \\frac{1}{8.000} = 1.325\\;\\mu\\mathrm{F}^{-1}"
     },
     {
-     "eq": "C_S = 0.755\\;\\mu\\mathrm{F}",
+     "eq": "C_S = 0.7547\\;\\mu\\mathrm{F}",
      "answer": true
     },
     {
-     "eq": "C_P = 1.000 + 5.000 + 8.000 = 14.0\\;\\mu\\mathrm{F}",
+     "eq": "C_P = 1.000 + 5.000 + 8.000 = 14.00\\;\\mu\\mathrm{F}",
      "answer": true
     }
    ]
@@ -187,7 +187,7 @@
    "title": "Example 2: total",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: combine the parallel pair, then the series pair.\n• Ask: is the total below C₁? (Yes: series.)\n• Simply: parallel, then series.",
+   "notes": "• Discuss: combine the parallel pair, then the series pair; microfarads times volts give microcoulombs.\n• Ask: is the total below C₁? (Yes: series.)\n• Simply: parallel, then series.",
    "body": [
     {
      "eq": "C_{23} = 2.0 + 4.0 = 6.0\\;\\mu\\mathrm{F}"
@@ -197,7 +197,7 @@
      "answer": true
     },
     {
-     "eq": "Q_1 = CV = (4.0)(12.0) = 48.0\\;\\mu\\mathrm{C}"
+     "eq": "Q_1 = CV = (4.0)(12.0) = 48\\;\\mu\\mathrm{C}"
     }
    ]
   },
@@ -214,7 +214,7 @@
      "answer": true
     },
     {
-     "eq": "Q_2 = C_2V_2 = 16.0\\;\\mu\\mathrm{C}, \\qquad Q_3 = C_3V_3 = 32.0\\;\\mu\\mathrm{C}",
+     "eq": "Q_2 = C_2V_2 = 16\\;\\mu\\mathrm{C}, \\qquad Q_3 = C_3V_3 = 32\\;\\mu\\mathrm{C}",
      "answer": true
     }
    ]

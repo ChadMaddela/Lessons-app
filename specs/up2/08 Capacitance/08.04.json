@@ -104,6 +104,10 @@
     {
      "text": "$\\varepsilon_0$ is the permittivity of free space.",
      "claim": "u_density"
+    },
+    {
+     "text": "Check for plates: $u_E \\times Ad = \\tfrac{1}{2}\\varepsilon_0 (V/d)^2 Ad = \\tfrac{1}{2}CV^2$.",
+     "claim": "u_density"
     }
    ]
   },
@@ -116,7 +120,7 @@
    "notes": "• Discuss: the book's network from section 8.3.\n• Ask: which capacitor do you think stores the most? (Check after.)\n• Simply: use each V from 8.3.",
    "body": [
     {
-     "text": "$C_1$ = 12.0 μF in series with $C_2$ = 2.0 μF and $C_3$ = 4.0 μF in parallel, on 12.0 V."
+     "text": "$C_1$ = 12.0 μF in series with $C_2$ = 2.0 μF and $C_3$ = 4.0 μF in parallel, on 12.0 V."
     },
     {
      "text": "From 8.3: $V_1$ = 4.0 V, $V_2 = V_3$ = 8.0 V. Find each $U$."
@@ -130,17 +134,20 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: same formula for each; the total matches the one equivalent capacitor.\n• Ask: does the total equal half C V squared for the whole? (Yes.)\n• Simply: add the energies.",
+   "notes": "• Discuss: same formula for each; microfarads times volts squared give microjoules; the total matches the one equivalent capacitor.\n• Ask: does the total equal half C V squared for the whole? (Yes.)\n• Simply: add the energies.",
    "body": [
     {
-     "eq": "U_1 = \\tfrac{1}{2}(12.0)(4.0)^2 = 96.0\\;\\mu\\mathrm{J}"
+     "eq": "U_1 = \\tfrac{1}{2}(12.0)(4.0)^2 = 96\\;\\mu\\mathrm{J}"
     },
     {
-     "eq": "U_2 = \\tfrac{1}{2}(2.0)(8.0)^2 = 64.0\\;\\mu\\mathrm{J}, \\quad U_3 = \\tfrac{1}{2}(4.0)(8.0)^2 = 128\\;\\mu\\mathrm{J}"
+     "eq": "U_2 = \\tfrac{1}{2}(2.0)(8.0)^2 = 64\\;\\mu\\mathrm{J}, \\quad U_3 = \\tfrac{1}{2}(4.0)(8.0)^2 = 130\\;\\mu\\mathrm{J}"
     },
     {
-     "eq": "U = 288\\;\\mu\\mathrm{J} = \\tfrac{1}{2}(4.0)(12.0)^2",
+     "eq": "U = U_1 + U_2 + U_3 = 290\\;\\mu\\mathrm{J}",
      "answer": true
+    },
+    {
+     "eq": "\\text{Check: } \\tfrac{1}{2}CV^2 = \\tfrac{1}{2}(4.0)(12.0)^2 = 290\\;\\mu\\mathrm{J}"
     }
    ]
   },

@@ -10,7 +10,7 @@
  "week": 8,
  "tag": "Section 8.6",
  "title": "Molecular Model of a Dielectric",
- "minutes": 27,
+ "minutes": 30,
  "outcomes": [
   "Explain the polarization of a dielectric in a uniform electrical field.",
   "Describe the effect of a polarized dielectric on the electrical field between capacitor plates.",
@@ -25,12 +25,12 @@
   {
    "id": "concepts",
    "title": "Concepts",
-   "minutes": 7
+   "minutes": 9
   },
   {
    "id": "example",
    "title": "Worked examples and practice",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "id": "close",
@@ -84,9 +84,13 @@
     },
     {
      "eq": "E = \\frac{E_0}{\\kappa}, \\qquad E_i = \\left(\\frac{1}{\\kappa} - 1\\right)E_0"
+    },
+    {
+     "text": "With $E_0$'s direction positive: $E = E_0 + E_i$.",
+     "claim": "polar"
     }
    ],
-   "diagram": "d_diel"
+   "diagram": "d_pol"
   },
   {
    "id": "k02",
@@ -101,7 +105,28 @@
      "claim": "induced"
     },
     {
-     "eq": "Q_i = \\left(1 - \\frac{1}{\\kappa}\\right)Q"
+     "eq": "Q_i = \\left(1 - \\frac{1}{\\kappa}\\right)Q_0"
+    },
+    {
+     "text": "$Q_0$ is the charge on the plates.",
+     "claim": "induced"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Battery connected",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: with the battery on, the voltage cannot change, so the battery pushes more charge on.\n• Ask: isolated or connected: which keeps Q fixed? (Isolated.)\n• Simply: V fixed; Q and U times kappa.",
+   "body": [
+    {
+     "text": "Keep the battery connected: $V_0$ stays fixed while the dielectric goes in.",
+     "claim": "battery"
+    },
+    {
+     "eq": "Q = \\kappa C_0 V_0 = \\kappa Q_0, \\qquad U = \\tfrac{1}{2}\\kappa C_0 V_0^2 = \\kappa U_0"
     }
    ]
   },
@@ -118,7 +143,7 @@
      "claim": "breakdown"
     },
     {
-     "eq": "V_{\\max} = E_c\\, d"
+     "eq": "V_{\\mathrm{max}} = E_c\\, d"
     }
    ]
   },
@@ -131,7 +156,7 @@
    "notes": "• Discuss: the book's Teflon capacitor from section 8.5, still isolated.\n• Ask: will the field inside go up or down? (Down.)\n• Simply: E₀ is V over d.",
    "body": [
     {
-     "text": "Isolated capacitor at 40 V, gap 2.0 mm, charge 0.800 nC."
+     "text": "Isolated capacitor at 40 V, gap 2.0 mm, charge 0.80 nC."
     },
     {
      "text": "Teflon ($\\kappa$ = 2.1) fills the gap. Find $E_0$, $E$ and $Q_i$."
@@ -147,11 +172,15 @@
    "notes": "• Discuss: field from V over d, then divide by kappa; induced charge is a fraction of Q.\n• Ask: is the induced charge less than Q? (Yes.)\n• Simply: E over kappa.",
    "body": [
     {
-     "eq": "E_0 = \\frac{V_0}{d} = 2.0 \\times 10^{4}\\;\\mathrm{V/m}, \\qquad E = \\frac{E_0}{\\kappa} = 9.5 \\times 10^{3}\\;\\mathrm{V/m}",
+     "eq": "E_0 = \\frac{V_0}{d} = \\frac{40}{2.0\\times 10^{-3}} = 2.0 \\times 10^{4}\\;\\mathrm{V/m}",
      "answer": true
     },
     {
-     "eq": "Q_i = \\left(1 - \\frac{1}{2.1}\\right)(0.800) = 0.42\\;\\mathrm{nC}",
+     "eq": "E = \\frac{E_0}{\\kappa} = 9.5 \\times 10^{3}\\;\\mathrm{V/m}",
+     "answer": true
+    },
+    {
+     "eq": "Q_i = \\left(1 - \\frac{1}{2.1}\\right)(0.80) = 0.42\\;\\mathrm{nC}",
      "answer": true
     }
    ]
@@ -165,11 +194,10 @@
    "notes": "• Discuss: now the battery stays on, so V is fixed and the charge grows.\n• Ask: what stays fixed this time? (The voltage.)\n• Simply: V fixed; Q and U grow.",
    "body": [
     {
-     "text": "Same capacitor, but the battery stays connected at 40 V while the Teflon goes in."
+     "text": "Same capacitor ($C_0$ = 20 pF, $U_0$ = 16 nJ), but the battery stays connected at 40 V while the Teflon goes in."
     },
     {
-     "text": "$V$ is fixed, so $Q = \\kappa Q_0$ and $U = \\kappa U_0$.",
-     "claim": "battery"
+     "text": "Find $C$, $Q$ and $U$."
     }
    ]
   },
@@ -182,28 +210,41 @@
    "notes": "• Discuss: multiply by kappa; the battery supplies the extra charge.\n• Ask: compare with the isolated case: energy up or down? (Up here.)\n• Simply: Q and U times kappa.",
    "body": [
     {
-     "eq": "C = 42\\;\\mathrm{pF}, \\qquad Q = CV_0 = 1.7\\;\\mathrm{nC}",
+     "eq": "C = \\kappa C_0 = (2.1)(20) = 42\\;\\mathrm{pF}, \\qquad Q = CV_0 = 1.7\\;\\mathrm{nC}",
      "answer": true
     },
     {
-     "eq": "U = \\kappa U_0 = (2.1)(16.0) = 34\\;\\mathrm{nJ}",
+     "eq": "U = \\kappa U_0 = (2.1)(16) = 34\\;\\mathrm{nJ}",
      "answer": true
     }
    ]
   },
   {
-   "id": "e3",
+   "id": "e3a",
    "section": "example",
    "title": "Example 3: breakdown",
-   "minutes": 2,
+   "minutes": 1,
    "layout": "content",
    "notes": "• Discuss: the book's dielectric strengths across a one millimetre gap.\n• Ask: which gap takes more voltage? (Teflon.)\n• Simply: V is E_c times d.",
    "body": [
     {
-     "text": "Gap 1 mm: air $E_c = 3.0 \\times 10^{6}$ V/m, Teflon $E_c = 6.0 \\times 10^{7}$ V/m."
+     "text": "Gap 1.0 mm: air $E_c = 3.0 \\times 10^{6}$ V/m, Teflon $E_c = 6.0 \\times 10^{7}$ V/m."
     },
     {
-     "eq": "V_{\\max} = E_c d: \\quad 3.0\\;\\mathrm{kV}\\ (\\text{air}), \\quad 60\\;\\mathrm{kV}\\ (\\text{Teflon})",
+     "text": "Find the largest voltage across the gap for each."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: multiply; millimetres into metres first.\n• Ask: why use Teflon in high-voltage parts? (It takes far more voltage.)\n• Simply: E_c times d.",
+   "body": [
+    {
+     "eq": "V_{\\mathrm{max}} = E_c d: \\quad 3.0\\;\\mathrm{kV}\\ (\\text{air}), \\quad 60\\;\\mathrm{kV}\\ (\\text{Teflon})",
      "answer": true
     }
    ]
@@ -254,13 +295,13 @@
      "text": "Polarized molecules give induced charge; $E = E_0/\\kappa$."
     },
     {
-     "text": "$Q_i = (1 - 1/\\kappa)Q$; $E_i$ opposes $E_0$."
+     "text": "$Q_i = (1 - 1/\\kappa)Q_0$; $E_i$ opposes $E_0$."
     },
     {
      "text": "Battery connected: $V$ fixed, $Q$ and $U$ times $\\kappa$."
     },
     {
-     "text": "Breakdown: $V_{\\max} = E_c d$."
+     "text": "Breakdown: $V_{\\mathrm{max}} = E_c d$."
     }
    ]
   },
@@ -309,13 +350,15 @@
  ],
  "diagrams": [
   {
-   "id": "d_diel",
+   "id": "d_pol",
    "kind": "concept:e_caps",
-   "caption": "A polarized dielectric between charged plates: induced charges and a weaker field inside.",
+   "caption": "Polarized molecules in a dielectric between charged plates: the field E0 in the gaps and the weaker field E inside.",
    "params": {
-    "mode": "dielectric",
+    "mode": "polarized",
     "labels": [
-     "dielectric, $\\kappa$"
+     "dielectric, $\\kappa$",
+     "$E_0$",
+     "$E$"
     ]
    }
   }

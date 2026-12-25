@@ -615,7 +615,7 @@ def caps(box: d.Box, stem: Path, mode: str = "series", labels: list | None = Non
     labels = labels or []
     x0, x1, yb, yt = 1.3, w - 0.6, 0.5, h - 0.7
     ym = (yb + yt) / 2
-    if mode != "dielectric":
+    if mode not in ("dielectric", "polarized"):
         _battery_v(cv, x0, ym, battery)
         _wire(cv, [(x0, ym + 0.09), (x0, yt)])
         _wire(cv, [(x0, ym - 0.09), (x0, yb), (x1, yb)])
@@ -665,9 +665,88 @@ def caps(box: d.Box, stem: Path, mode: str = "series", labels: list | None = Non
             y = y0 + 0.55 + i * (y1 - y0 - 1.1) / 2
             _arrow(cv, (sl + 0.45, y), (sr - 0.45, y), d.GRAPHITE, 1.3)
         cv.label((w / 2, y1 + 0.35), labels[0] if labels else "dielectric", SMALL, d.GRAPHITE)
+    elif mode == "polarized":
+        xl, xr2, y0, y1 = w / 2 - 1.9, w / 2 + 1.9, 0.6, h - 0.8
+        for x, sign in ((xl, "+"), (xr2, "-")):
+            cv.ax.add_patch(Rectangle((x - 0.08, y0), 0.16, y1 - y0, facecolor=c(_sign_colour(sign)),
+                                      edgecolor="none", zorder=3))
+            _signs(cv, [(x + (-0.3 if sign == "+" else 0.3), y0 + 0.3 + i * (y1 - y0 - 0.6) / 4) for i in range(5)],
+                   sign)
+        sl, sr = xl + 0.95, xr2 - 0.95
+        cv.ax.add_patch(Rectangle((sl, y0 + 0.1), sr - sl, y1 - y0 - 0.2, facecolor=c(d.MIST), edgecolor=c(d.INK),
+                                  lw=1.2, zorder=2))
+        rows = [y0 + 0.55 + i * (y1 - y0 - 1.5) / 3 for i in range(4)]
+        for y in rows[1:]:
+            for x in (sl + 0.6, sr - 0.6):
+                cv.ax.add_patch(Ellipse((x, y), 0.5, 0.26, facecolor="white", edgecolor=c(d.INK), lw=1.0, zorder=4))
+                for dx, sign in ((-0.13, "-"), (0.13, "+")):
+                    cv.ax.text(x + dx, y, sign.replace("-", MINUS), fontsize=SMALL * 0.8, color=c(_sign_colour(sign)),
+                               ha="center", va="center", zorder=5, fontweight="bold")
+        _arrow(cv, (sl + 0.35, rows[0]), (sr - 0.35, rows[0]), d.INK, 1.3)
+        if len(labels) > 2:
+            cv.label((w / 2, rows[0] + 0.28), labels[2], SMALL)
+        for gx in ((xl + sl) / 2, (sr + xr2) / 2):
+            _arrow(cv, (gx - 0.3, (y0 + y1) / 2), (gx + 0.3, (y0 + y1) / 2), d.INK, 1.3)
+        if len(labels) > 1:
+            cv.label(((xl + sl) / 2, (y0 + y1) / 2 + 0.3), labels[1], SMALL)
+        cv.label((w / 2, y1 + 0.35), labels[0] if labels else "dielectric", SMALL, d.GRAPHITE)
+    return cv.save(stem)
+
+
+def _res_v(cv: Canvas, x: float, y: float, label: str = "") -> None:
+    """A resistor (zigzag) on a vertical wire at (x, y); the wire must stop at y -/+ 0.45."""
+    ys = np.linspace(y + 0.45, y - 0.45, 9)
+    xs = [x] + [x + (0.18 if i % 2 else -0.18) for i in range(1, 8)] + [x]
+    for a, b in zip(zip(xs, ys), list(zip(xs, ys))[1:]):
+        cv.line(a, b, d.INK, 1.8)
+    if label:
+        cv.label((x + 0.35, y), label, SMALL, ha="left")
+
+
+def circuit(box: d.Box, stem: Path, mode: str = "resistor", labels: list | None = None,
+            battery: str = "") -> tuple[Path, Path]:
+    """mode "resistor": a battery on the left and one resistor on the right, with the conventional current I
+    (cardinal arrow) running clockwise along the top wire; labels = [resistor label, current label].
+    mode "wire": a length of wire drawn as a cylinder, with its length L, end area A, the current I (cardinal)
+    and drifting electrons moving the other way (blue); labels = [L label, A label, I label, drift label]."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    labels = labels or []
+    if mode == "resistor":
+        x0, x1, yb, yt = 1.3, w - 1.4, 0.5, h - 0.7
+        ym = (yb + yt) / 2
+        _battery_v(cv, x0, ym, battery)
+        _wire(cv, [(x0, ym + 0.09), (x0, yt), (x1, yt), (x1, ym + 0.45)])
+        _wire(cv, [(x1, ym - 0.45), (x1, yb), (x0, yb), (x0, ym - 0.09)])
+        _res_v(cv, x1, ym, labels[0] if labels else "")
+        xa = (x0 + x1) / 2
+        _arrow(cv, (xa - 0.5, yt + 0.25), (xa + 0.5, yt + 0.25), d.CARDINAL, 2.0)
+        if len(labels) > 1:
+            cv.label((xa, yt + 0.52), labels[1], SMALL, d.CARDINAL)
+    elif mode == "wire":
+        xl, xr, yc, r = 1.0, w - 1.0, h / 2 - 0.1, 0.7
+        cv.ax.add_patch(Rectangle((xl, yc - r), xr - xl, 2 * r, facecolor=c(d.MIST), edgecolor="none", zorder=2))
+        cv.line((xl, yc + r), (xr, yc + r), d.INK, 1.5)
+        cv.line((xl, yc - r), (xr, yc - r), d.INK, 1.5)
+        cv.ax.add_patch(Ellipse((xl, yc), 0.5, 2 * r, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=3))
+        cv.ax.add_patch(Ellipse((xr, yc), 0.5, 2 * r, facecolor="white", edgecolor=c(d.INK), lw=1.5, zorder=3))
+        for i, x in enumerate(np.linspace(xl + 0.9, xr - 1.1, 4)):
+            y = yc + (0.3 if i % 2 else -0.3)
+            cv.ax.add_patch(Circle((x, y), 0.1, color=c(d.BLUE), zorder=5))
+            _arrow(cv, (x - 0.15, y), (x - 0.65, y), d.BLUE, 1.3)
+        _arrow(cv, (xr - 1.6, yc + r + 0.35), (xr - 0.6, yc + r + 0.35), d.CARDINAL, 2.0)
+        if len(labels) > 2:
+            cv.label((xr - 1.1, yc + r + 0.62), labels[2], SMALL, d.CARDINAL)
+        if len(labels) > 3:
+            cv.label((xl + 1.4, yc - r - 0.3), labels[3], SMALL, d.BLUE)
+        if labels and labels[0]:
+            _arrow(cv, (xl, yc - r - 0.7), (xr, yc - r - 0.7), d.INK, 1.0, BOTH)
+            cv.label(((xl + xr) / 2, yc - r - 0.95), labels[0], SMALL)
+        if len(labels) > 1:
+            cv.label((xr + 0.4, yc), labels[1], SMALL, ha="left")
     return cv.save(stem)
 
 
 DRAWERS = {"e_charges": charges, "e_field_lines": field_lines, "e_induction": induction,
            "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole, "e_flux": flux,
-           "e_gauss": gauss, "e_equip": equip, "e_caps": caps}
+           "e_gauss": gauss, "e_equip": equip, "e_caps": caps, "e_circuit": circuit}

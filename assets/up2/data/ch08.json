@@ -1,5 +1,5 @@
 {
- "source": "University Physics Vol. 2, chapter 8 (LibreTexts copy, CC BY 4.0): values from sections 8.2-8.6 and their worked examples. Misprints: 8.4's network example prints U3 = 130 uJ, but (1/2)(4.0 uF)(8.0 V)^2 = 128 uJ (its total 0.29 mJ is right); 8.2 writes 1 uC = 1e-6 F for 1 uF and drops the ln in the cylindrical V line; 8.4 writes dW = W dq for V dq; 8.3 exercise (a) prints Q3 = 6.8 pC (6.9 pC). Values under 'own' are our assumed examples.",
+ "source": "University Physics Vol. 2, chapter 8 (LibreTexts copy, CC BY 4.0): values from sections 8.2-8.6 and their worked examples. Misprints: 8.2 writes 1 uC = 1e-6 F for 1 uF and drops the ln in the cylindrical V line; 8.4 writes dW = W dq for V dq; 8.3 exercise (a) prints Q3 = 6.8 pC (6.9 pC). Values under 'own' are our assumed examples.",
  "const": {
   "eps0": 8.85e-12
  },

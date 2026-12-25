@@ -61,7 +61,7 @@
      "text": "Find the capacitance of parallel plates."
     },
     {
-     "text": "Find the capacitance of spheres and cylinders."
+     "text": "Find the capacitance of a lone sphere."
     }
    ]
   },
@@ -207,7 +207,7 @@
    "title": "Example 2: solution",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: that is a square about ten kilometres on a side: a farad is enormous.\n• Ask: how do real one-farad parts fit in your hand? (Tiny gaps and special materials.)\n• Simply: A = Cd/ε₀.",
+   "notes": "• Discuss: take the square root to see the side: a farad is enormous.\n• Ask: how do real one-farad parts fit in your hand? (Tiny gaps and special materials.)\n• Simply: A = Cd/ε₀.",
    "body": [
     {
      "eq": "A = \\frac{Cd}{\\varepsilon_0} = \\frac{(1.0)(1.0 \\times 10^{-3})}{8.85 \\times 10^{-12}}"

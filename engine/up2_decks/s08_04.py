@@ -21,7 +21,7 @@ def network() -> dict:
     v1, v23 = q / c1, q / c23
     u = [0.5 * c1 * v1 ** 2, 0.5 * c2 * v23 ** 2, 0.5 * c3 * v23 ** 2]
     return {"c1": sf(c1, 3), "c2": sf(c2, 2), "c3": sf(c3, 2), "V": sf(v, 3), "C": sf(ceq, 2), "V1": sf(v1, 2),
-            "V23": sf(v23, 2), "U": [sf(x, 3) for x in u], "Ut": sf(sum(u), 3), "Uc": sf(0.5 * ceq * v ** 2, 3)}
+            "V23": sf(v23, 2), "U": [sf(x, 2) for x in u], "Ut": sf(sum(u), 2), "Uc": sf(0.5 * ceq * v ** 2, 2)}
 
 
 def defib() -> dict:
@@ -62,22 +62,27 @@ def spec() -> dict:
                "field.)", "more field, more energy."),
               [T("Energy per unit volume (energy density) in a field $E$:", "u_density"),
                EQ("u_E = \\frac{1}{2}\\varepsilon_0 E^2"),
-               T("$\\varepsilon_0$ is the permittivity of free space.", "u_density")]),
+               T("$\\varepsilon_0$ is the permittivity of free space.", "u_density"),
+               T("Check for plates: $u_E \\times Ad = \\tfrac{1}{2}\\varepsilon_0 (V/d)^2 Ad = \\tfrac{1}{2}CV^2$.",
+                 "u_density")]),
 
         slide("e1a", "example", "Example 1: energy in a network", 1,
               ("the book's network from section 8.3.", "which capacitor do you think stores the most? (Check "
                "after.)", "use each V from 8.3."),
-              [T(f"$C_1$ = {nw['c1']} μF in series with $C_2$ = {nw['c2']} μF and $C_3$ = {nw['c3']} μF in "
-                 f"parallel, on {nw['V']} V."),
+              [T(f"$C_1$ = {nw['c1']}\u00a0μF in series with $C_2$ = {nw['c2']}\u00a0μF and $C_3$ = {nw['c3']}\u00a0μF "
+                 f"in parallel, on {nw['V']}\u00a0V."),
                T(f"From 8.3: $V_1$ = {nw['V1']} V, $V_2 = V_3$ = {nw['V23']} V. Find each $U$.")],
               diagram="d_net"),
         slide("e1b", "example", "Example 1: solution", 3,
-              ("same formula for each; the total matches the one equivalent capacitor.", "does the total equal "
+              ("same formula for each; microfarads times volts squared give microjoules; the total matches the one "
+               "equivalent capacitor.", "does the total equal "
                "half C V squared for the whole? (Yes.)", "add the energies."),
               [EQ(f"U_1 = \\tfrac{{1}}{{2}}({nw['c1']})({nw['V1']})^2 = {nw['U'][0]}\\;\\mu\\mathrm{{J}}"),
                EQ(f"U_2 = \\tfrac{{1}}{{2}}({nw['c2']})({nw['V23']})^2 = {nw['U'][1]}\\;\\mu\\mathrm{{J}}, \\quad "
                   f"U_3 = \\tfrac{{1}}{{2}}({nw['c3']})({nw['V23']})^2 = {nw['U'][2]}\\;\\mu\\mathrm{{J}}"),
-               EQ(f"U = {nw['Ut']}\\;\\mu\\mathrm{{J}} = \\tfrac{{1}}{{2}}({nw['C']})({nw['V']})^2", answer=True)]),
+               EQ(f"U = U_1 + U_2 + U_3 = {nw['Ut']}\\;\\mu\\mathrm{{J}}", answer=True),
+               EQ(f"\\text{{Check: }} \\tfrac{{1}}{{2}}CV^2 = \\tfrac{{1}}{{2}}({nw['C']})({nw['V']})^2 = {nw['Uc']}"
+                  "\\;\\mu\\mathrm{J}")]),
         slide("e2a", "example", "Example 2: a defibrillator", 1,
               ("the book's example: a big capacitor dumps its energy through the chest.", "which form of the "
                "formula fits? (U and V known: half C V squared.)", "solve for C."),

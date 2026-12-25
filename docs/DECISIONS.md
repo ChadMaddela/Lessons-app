@@ -306,3 +306,5 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - Ch 7: new drawers e_equip (point, plates, joined spheres) and e_distribution arrows=False for potential. 7.4's
   dipole uses 3.0 nC (the book's text says uC; its figure and solution use nC). 7.2's square keeps the book's
   k = 9.0e9 so its step answers match. 7.7 has no book examples; ours are marked.
+- Ch 8: new drawer e_caps (series, parallel, network, dielectric, polarized). Results from 2-s.f. inputs are given
+  to 2 s.f., which reproduces the book's 130 uJ and 0.29 mJ in 8.4. Reference slide format kept as in other chapters.

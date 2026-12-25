@@ -56,7 +56,7 @@ def spec() -> dict:
                "hold more charge at the same voltage? (Yes.)", "charge per volt."),
               [T("Explain what a capacitor and its capacitance are."),
                T("Find the capacitance of parallel plates."),
-               T("Find the capacitance of spheres and cylinders.")]),
+               T("Find the capacitance of a lone sphere.")]),
 
         slide("k01", "concepts", "What is a capacitor?", 3,
               ("two conductors, usually close together, with +Q on one and −Q on the other.", "what is the total "
@@ -99,7 +99,7 @@ def spec() -> dict:
               [T(f"A {fa['C']} F parallel-plate capacitor has a {fa['dmm']} mm gap."),
                T("How large must each plate be?")]),
         slide("e2b", "example", "Example 2: solution", 2,
-              ("that is a square about ten kilometres on a side: a farad is enormous.", "how do real one-farad "
+              ("take the square root to see the side: a farad is enormous.", "how do real one-farad "
                "parts fit in your hand? (Tiny gaps and special materials.)", "A = Cd/ε₀."),
               [EQ(f"A = \\frac{{Cd}}{{\\varepsilon_0}} = \\frac{{({fa['C']})({fa['d']})}}{{{fa['eps']}}}"),
                EQ(f"A = {fa['A']}\\;\\mathrm{{m^2}}", answer=True)]),
