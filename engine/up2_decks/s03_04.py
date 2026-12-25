@@ -20,8 +20,8 @@ def states() -> dict:
     work done on the gas gives Q' = Delta E + W'."""
     s = data(3)["states"]
     de = s["Q_AB"] - s["W_AB"]
-    return {"Q": g(s["Q_AB"]), "W": g(s["W_AB"]), "dE": g(de), "Won": g(s["W_on_BA"]), "Wp": g(-s["W_on_BA"]),
-            "Qp": g(de - s["W_on_BA"])}
+    return {"Q": g(s["Q_AB"]), "W": g(s["W_AB"]), "dE": g(de), "Won": g(s["W_on_second_path"]), "Wp": g(-s["W_on_second_path"]),
+            "Qp": g(de - s["W_on_second_path"])}
 
 
 def polish() -> dict:
@@ -58,7 +58,8 @@ def vaporize() -> dict:
     """The book's example: boiling 1.00 g of water at 1 atm. W = p dV, Q = m L_v, Delta E = Q - W."""
     v, p = data(3)["vaporize"], data(3)["const"]["atm"]
     w, q = p * v["dV"], v["m_g"] * v["Lv_Jg"]
-    return {"m": sf(v["m_g"], 3), "dV": sci(v["dV"], 3), "p": sci(p, 3), "Lv": sci(v["Lv_Jg"], 3),
+    return {"m": sf(v["m_g"], 3), "dV": sci(v["dV"], 3), "p": sci(p, 3), "Lv": sci(v["Lv_Jg"] * 1000, 3),
+            "mkg": sci(v["m_g"] / 1000, 3),
             "W": g(round(w)), "Q": sci(q, 3), "dE": sci(q - w, 3)}
 
 
@@ -110,16 +111,17 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 3,
               ("E_int depends only on the state, so every path from A to B has the same ΔE.", "what does Q′ < 0 mean? "
                "(Heat leaves the gas.)", "same states, same ΔE."),
-              [EQ(f"\\Delta E_{{AB}} = Q - W = {st['Q']} - {st['W']} = {st['dE']}\\;\\mathrm{{J}}", answer=True),
-               EQ(f"\\Delta E_{{BA}} = -{st['dE']}\\;\\mathrm{{J}}", answer=True),
-               EQ(f"Q' = \\Delta E_{{AB}} + W' = {st['dE']} + ({st['Wp']}) = {st['Qp']}\\;\\mathrm{{J}}",
+              [EQ(f"\\Delta E_{{\\mathrm{{int}},AB}} = Q - W = {st['Q']} - {st['W']} = {st['dE']}\\;\\mathrm{{J}}", answer=True),
+               EQ(f"\\Delta E_{{\\mathrm{{int}},BA}} = -{st['dE']}\\;\\mathrm{{J}}", answer=True),
+               EQ(f"Q' = \\Delta E_{{\\mathrm{{int}},AB}} + W' = {st['dE']} + ({st['Wp']}) = {st['Qp']}\\;\\mathrm{{J}}",
                   answer=True)]),
         slide("e2a", "example", "Example 2: polishing a fitting", 2,
               ("the book's example: friction does work on the metal; no heat is added.", "does it get warm? (Yes.)",
                "W on the fitting raises E_int."),
               [T(f"A {po['m']} kg brass fitting is polished for {po['tm']} min."),
                T(f"The cloth moves at {po['v']} m/s against a friction force of {po['F']} N."),
-               T(f"Brass: $c$ = {po['c']} J/(kg·°C). Find $\\Delta E_{{\\mathrm{{int}}}}$ and the rise in temperature.")]),
+               T(f"Brass: $c$ = {po['c']} J/(kg·°C). Find $\\Delta E_{{\\mathrm{{int}}}}$ and the rise in temperature."),
+               T("Assume no heat flows in or out ($Q = 0$).")]),
         slide("e2b", "example", "Example 2: solution", 3,
               ("work is done on the fitting, so W is negative; Q = 0.", "where did the energy come from? (Your arm.)",
                "W = −Fvt."),
@@ -130,8 +132,11 @@ def spec() -> dict:
         slide("e3a", "example", "Example 3: two paths", 2,
               (f"the book's example. Its text prints W = {tp['bW']} J and Q = {tp['bQ']} J; the numbers give "
                f"{tp['W1']} J and {tp['Q2']} J.", "which path needs more heat? (ABC.)", "work = area under the path."),
-              [T(f"Along ABC, {tp['Q']} J of heat goes into an ideal gas."),
-               T(f"$p_1 = {tp['p1']}$ Pa, $p_2 = {tp['p2']}$ Pa, $V_1 = {tp['V1']}$ m³, $V_2 = {tp['V2']}$ m³."),
+              [T(f"Along ABC, {tp['Q']} J of heat goes into a gas."),
+               T(f"$p_1 = {tp['p1']}$\u00a0Pa"),
+               T(f"$p_2 = {tp['p2']}$\u00a0Pa"),
+               T(f"$V_1 = {tp['V1']}$\u00a0m³"),
+               T(f"$V_2 = {tp['V2']}$\u00a0m³"),
                T("Find $\\Delta E_{\\mathrm{int}}$ from A to C, and the heat along ADC.")], diagram="d_paths"),
         slide("e3b", "example", "Example 3: solution", 3,
               ("only the horizontal parts do work; the vertical parts have no volume change.", "is ΔE the same on "
@@ -139,7 +144,8 @@ def spec() -> dict:
               [EQ(f"W_{{ABC}} = p_1(V_2 - V_1) = ({tp['p1']})({tp['dV']}) = {tp['W1']}\\;\\mathrm{{J}}"),
                EQ(f"\\Delta E_{{\\mathrm{{int}}}} = {tp['Q']} - {tp['W1']} = {tp['dE']}\\;\\mathrm{{J}}", answer=True),
                EQ(f"W_{{ADC}} = p_2(V_2 - V_1) = ({tp['p2']})({tp['dV']}) = {tp['W2']}\\;\\mathrm{{J}}"),
-               EQ(f"Q_{{ADC}} = {tp['dE']} + {tp['W2']} = {tp['Q2']}\\;\\mathrm{{J}}", answer=True)]),
+               EQ(f"Q_{{ADC}} = {tp['dE']} + {tp['W2']} = {tp['Q2']}\\;\\mathrm{{J}}", answer=True),
+               T(f"The book prints {tp['bW']} J and {tp['bQ']} J; the values give {tp['W1']} J and {tp['Q2']} J.")]),
         slide("e4a", "example", "Example 4: isothermal expansion", 2,
               ("the book's example: an ideal gas at constant T has constant E_int.", "Q bigger, smaller or equal to W? "
                "(Equal.)", "ΔE = 0."),
@@ -147,19 +153,19 @@ def spec() -> dict:
                T("The temperature stays constant. How much heat goes in?")]),
         slide("e4b", "example", "Example 4: solution", 2,
               ("the book takes R = 8.314 here.", "and if it were compressed? (Heat flows out.)", "Q = W."),
-              [EQ("\\Delta E_{\\mathrm{int}} = 0 \\;\\Rightarrow\\; Q = W = nRT\\ln 3"),
+              [EQ("\\Delta E_{\\mathrm{int}} = 0 \\;\\Rightarrow\\; Q = W = nRT\\,\\ln 3"),
                EQ(f"Q = ({iso['n']})({iso['R']})({iso['T']})({iso['ln']}) = {iso['W']}\\;\\mathrm{{J}}", answer=True)]),
         slide("e5a", "example", "Example 5: boiling water", 2,
               ("the book's example: most of the heat goes into pulling molecules apart, a little into pushing the air "
                "back.", "most of Q into W or E_int? (E_int.)", "Q = mL_v, W = pΔV."),
               [T(f"{va['m']} g of water at 100 °C and 1 atm boils into steam."),
-               T(f"Its volume grows by ${va['dV']}$ m³; $L_v = {va['Lv']}$ J/g."),
+               T(f"Its volume grows by ${va['dV']}$ m³; $L_v = {va['Lv']}$ J/kg."),
                T("Find the work done and $\\Delta E_{\\mathrm{int}}$.")]),
         slide("e5b", "example", "Example 5: solution", 3,
               ("steam takes far more room than water, so the gas pushes the atmosphere back.", "why is ΔE_int not zero "
                "at constant T? (Water is not an ideal gas; bonds break.)", "ΔE = mL_v − pΔV."),
               [EQ(f"W = p\\,\\Delta V = ({va['p']})({va['dV']}) = {va['W']}\\;\\mathrm{{J}}", answer=True),
-               EQ(f"Q = mL_v = ({va['m']})({va['Lv']}) = {va['Q']}\\;\\mathrm{{J}}"),
+               EQ(f"Q = mL_v = ({va['mkg']})({va['Lv']}) = {va['Q']}\\;\\mathrm{{J}}"),
                EQ(f"\\Delta E_{{\\mathrm{{int}}}} = {va['Q']} - {va['W']} = {va['dE']}\\;\\mathrm{{J}}", answer=True)]),
 
         slide("y01", "example", "Your turn: boiling ammonia", 2,
@@ -196,5 +202,5 @@ def spec() -> dict:
                                     "negative when work is done on it; a closed cycle has Delta E_int = 0.")],
                   [drawing("d_system", "system_box", "A system: heat Q in, work W out."),
                    drawing("d_paths", "graph", "Two paths from A to C: ABC (red) and ADC (blue).",
-                           curves=pa["curves"], points=pa["points"], dashed=pa["dashed"], xlabel="$V$",
+                           curves=pa["curves"], points=pa["points"], dashed=pa["dashed"], arrows=pa["arrows"], xlabel="$V$",
                            ylabel="$p$", xticks=pa["xt"], yticks=pa["yt"])])

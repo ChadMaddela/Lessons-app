@@ -92,7 +92,7 @@
    "title": "The adiabatic laws",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: combining ΔE = nC_VΔT, W = p dV and pV = nRT gives these (the derivation is in the book).\n• Ask: which form would you use with V and T given? (TV^(γ−1).)\n• Simply: pV^γ and TV^(γ−1) stay fixed.",
+   "notes": "• Discuss: combining ΔE = nC_VΔT, dW = p dV and pV = nRT gives these (the derivation is in the book).\n• Ask: which form would you use with V and T given? (TV^(γ−1).)\n• Simply: pV^γ and TV^(γ−1) stay fixed.",
    "body": [
     {
      "eq": "pV^{\\gamma} = \\text{constant}"
@@ -119,11 +119,11 @@
      "claim": "c_steep"
     },
     {
-     "text": "Adiabatic: $pV^\\gamma$ = constant, with $\\gamma > 1$.",
+     "text": "Adiabatic: $pV^\\gamma$ = constant.",
      "claim": "c_steep"
     },
     {
-     "text": "Through the same point, the adiabat is steeper.",
+     "text": "$\\gamma > 1$, so through the same point the adiabat is steeper.",
      "claim": "c_steep"
     }
    ],
@@ -195,6 +195,9 @@
    "notes": "• Discuss: kelvins in TV^(γ−1). The book writes 600 K as 328 °C; 600 − 273 = 327 °C.\n• Ask: why so hot? (All the work stays in the gas.)\n• Simply: V₁/V₂ = 6.",
    "body": [
     {
+     "eq": "T_1 = 20 + 273 = 293\\;\\mathrm{K},\\qquad \\frac{V_1}{V_2} = \\frac{240}{40} = 6"
+    },
+    {
      "eq": "p_2 = p_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma} = (1.00 \\times 10^{5})(6)^{1.40} = 1.23 \\times 10^{6}\\;\\mathrm{Pa}",
      "answer": true
     },
@@ -203,7 +206,7 @@
      "answer": true
     },
     {
-     "text": "That is 327 °C."
+     "text": "That is 327 °C (the book prints 328 °C)."
     }
    ]
   },
@@ -272,7 +275,7 @@
      "text": "$pV^\\gamma$ and $TV^{\\gamma - 1}$ stay constant; the adiabat is steeper than an isotherm."
     },
     {
-     "text": "$W = (p_1V_1 - p_2V_2)/(\\gamma - 1)$. Free expansion: $Q = W = 0$."
+     "text": "$W = (p_1V_1 - p_2V_2)/(\\gamma - 1)$. Free expansion: $Q = W = 0$."
     }
    ]
   },

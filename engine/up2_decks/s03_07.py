@@ -67,7 +67,7 @@ def spec() -> dict:
                EQ("\\Delta E_{\\mathrm{int}} = -W"),
                T("Compressed: $T$ rises. Expanded: $T$ falls.", "c_adia")]),
         slide("k02", "concepts", "The adiabatic laws", 3,
-              ("combining ΔE = nC_VΔT, W = p dV and pV = nRT gives these (the derivation is in the book).",
+              ("combining ΔE = nC_VΔT, dW = p dV and pV = nRT gives these (the derivation is in the book).",
                "which form would you use with V and T given? (TV^(γ−1).)", "pV^γ and TV^(γ−1) stay fixed."),
               [EQ("pV^{\\gamma} = \\text{constant}"),
                EQ("TV^{\\gamma - 1} = \\text{constant}"),
@@ -76,8 +76,8 @@ def spec() -> dict:
               ("on expansion the gas also cools, so its pressure falls faster than at constant T.", "which curve "
                "drops faster? (The adiabat.)", "γ > 1 → steeper."),
               [T("Isothermal: $pV$ = constant.", "c_steep"),
-               T("Adiabatic: $pV^\\gamma$ = constant, with $\\gamma > 1$.", "c_steep"),
-               T("Through the same point, the adiabat is steeper.", "c_steep")], diagram="d_steep"),
+               T("Adiabatic: $pV^\\gamma$ = constant.", "c_steep"),
+               T("$\\gamma > 1$, so through the same point the adiabat is steeper.", "c_steep")], diagram="d_steep"),
         slide("k04", "concepts", "Work in an adiabatic process", 2,
               ("W = −ΔE = −nC_VΔT; written with p and V it is this.", "compression: sign of W? (Negative.)",
                "W = (p₁V₁ − p₂V₂)/(γ − 1)."),
@@ -99,11 +99,13 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: pressure and temperature", 3,
               (f"kelvins in TV^(γ−1). The book writes {en['T2']} K as {en['bTC']} °C; {en['T2']} − 273 = {en['T2C']} °C.",
                "why so hot? (All the work stays in the gas.)", "V₁/V₂ = " + en["r"] + "."),
-              [EQ(f"p_2 = p_1\\left(\\frac{{V_1}}{{V_2}}\\right)^{{\\gamma}} = ({en['p1']})({en['r']})^{{{en['gam']}}}"
+              [EQ(f"T_1 = {en['TC']} + 273 = {en['T1']}\\;\\mathrm{{K}},\\qquad \\frac{{V_1}}{{V_2}} = "
+                  f"\\frac{{{en['V1']}}}{{{en['V2']}}} = {en['r']}"),
+               EQ(f"p_2 = p_1\\left(\\frac{{V_1}}{{V_2}}\\right)^{{\\gamma}} = ({en['p1']})({en['r']})^{{{en['gam']}}}"
                   f" = {en['p2']}\\;\\mathrm{{Pa}}", answer=True),
                EQ(f"T_2 = T_1\\left(\\frac{{V_1}}{{V_2}}\\right)^{{\\gamma - 1}} = ({en['T1']})({en['r']})^{{{en['gm1']}}}"
                   f" = {en['T2']}\\;\\mathrm{{K}}", answer=True),
-               T(f"That is {en['T2C']} °C.")]),
+               T(f"That is {en['T2C']} °C (the book prints {en['bTC']} °C).")]),
         slide("e1c", "example", "Example 1: work", 2,
               ("W is negative: the piston does work on the gas.", "where does that work go? (Into E_int: the gas "
                "heats up.)", "cm³ to m³ first."),
@@ -127,7 +129,7 @@ def spec() -> dict:
                "(pV^γ.)", "Q = 0."),
               [T("Adiabatic: $Q = 0$, so $\\Delta E_{\\mathrm{int}} = -W$."),
                T("$pV^\\gamma$ and $TV^{\\gamma - 1}$ stay constant; the adiabat is steeper than an isotherm."),
-               T("$W = (p_1V_1 - p_2V_2)/(\\gamma - 1)$. Free expansion: $Q = W = 0$.")], layout="summary"),
+               T("$W = (p_1V_1 - p_2V_2)/(\\gamma - 1)$. Free\u00a0expansion:\u00a0$Q = W = 0$.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example is the book's; the "
                "exercise is ours.", "where can you read more? (The section page.)",

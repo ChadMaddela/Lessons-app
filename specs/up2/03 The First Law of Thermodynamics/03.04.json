@@ -141,15 +141,15 @@
    "notes": "• Discuss: E_int depends only on the state, so every path from A to B has the same ΔE.\n• Ask: what does Q′ < 0 mean? (Heat leaves the gas.)\n• Simply: same states, same ΔE.",
    "body": [
     {
-     "eq": "\\Delta E_{AB} = Q - W = 400 - 100 = 300\\;\\mathrm{J}",
+     "eq": "\\Delta E_{\\mathrm{int},AB} = Q - W = 400 - 100 = 300\\;\\mathrm{J}",
      "answer": true
     },
     {
-     "eq": "\\Delta E_{BA} = -300\\;\\mathrm{J}",
+     "eq": "\\Delta E_{\\mathrm{int},BA} = -300\\;\\mathrm{J}",
      "answer": true
     },
     {
-     "eq": "Q' = \\Delta E_{AB} + W' = 300 + (-400) = -100\\;\\mathrm{J}",
+     "eq": "Q' = \\Delta E_{\\mathrm{int},AB} + W' = 300 + (-400) = -100\\;\\mathrm{J}",
      "answer": true
     }
    ]
@@ -170,6 +170,9 @@
     },
     {
      "text": "Brass: $c$ = 390 J/(kg·°C). Find $\\Delta E_{\\mathrm{int}}$ and the rise in temperature."
+    },
+    {
+     "text": "Assume no heat flows in or out ($Q = 0$)."
     }
    ]
   },
@@ -203,10 +206,19 @@
    "notes": "• Discuss: the book's example. Its text prints W = 373 J and Q = 278 J; the numbers give 472.5 J and 279 J.\n• Ask: which path needs more heat? (ABC.)\n• Simply: work = area under the path.",
    "body": [
     {
-     "text": "Along ABC, 515 J of heat goes into an ideal gas."
+     "text": "Along ABC, 515 J of heat goes into a gas."
     },
     {
-     "text": "$p_1 = 2.10 \\times 10^{5}$ Pa, $p_2 = 1.05 \\times 10^{5}$ Pa, $V_1 = 2.25 \\times 10^{-3}$ m³, $V_2 = 4.50 \\times 10^{-3}$ m³."
+     "text": "$p_1 = 2.10 \\times 10^{5}$ Pa"
+    },
+    {
+     "text": "$p_2 = 1.05 \\times 10^{5}$ Pa"
+    },
+    {
+     "text": "$V_1 = 2.25 \\times 10^{-3}$ m³"
+    },
+    {
+     "text": "$V_2 = 4.50 \\times 10^{-3}$ m³"
     },
     {
      "text": "Find $\\Delta E_{\\mathrm{int}}$ from A to C, and the heat along ADC."
@@ -235,6 +247,9 @@
     {
      "eq": "Q_{ADC} = 42.5 + 236.3 = 279\\;\\mathrm{J}",
      "answer": true
+    },
+    {
+     "text": "The book prints 373 J and 278 J; the values give 472.5 J and 279 J."
     }
    ]
   },
@@ -263,7 +278,7 @@
    "notes": "• Discuss: the book takes R = 8.314 here.\n• Ask: and if it were compressed? (Heat flows out.)\n• Simply: Q = W.",
    "body": [
     {
-     "eq": "\\Delta E_{\\mathrm{int}} = 0 \\;\\Rightarrow\\; Q = W = nRT\\ln 3"
+     "eq": "\\Delta E_{\\mathrm{int}} = 0 \\;\\Rightarrow\\; Q = W = nRT\\,\\ln 3"
     },
     {
      "eq": "Q = (1.00)(8.314)(300)(1.10) = 2.74 \\times 10^{3}\\;\\mathrm{J}",
@@ -283,7 +298,7 @@
      "text": "1.00 g of water at 100 °C and 1 atm boils into steam."
     },
     {
-     "text": "Its volume grows by $1.67 \\times 10^{-3}$ m³; $L_v = 2.26 \\times 10^{3}$ J/g."
+     "text": "Its volume grows by $1.67 \\times 10^{-3}$ m³; $L_v = 2.26 \\times 10^{6}$ J/kg."
     },
     {
      "text": "Find the work done and $\\Delta E_{\\mathrm{int}}$."
@@ -303,7 +318,7 @@
      "answer": true
     },
     {
-     "eq": "Q = mL_v = (1.00)(2.26 \\times 10^{3}) = 2.26 \\times 10^{3}\\;\\mathrm{J}"
+     "eq": "Q = mL_v = (1.00 \\times 10^{-3})(2.26 \\times 10^{6}) = 2.26 \\times 10^{3}\\;\\mathrm{J}"
     },
     {
      "eq": "\\Delta E_{\\mathrm{int}} = 2.26 \\times 10^{3} - 169 = 2.09 \\times 10^{3}\\;\\mathrm{J}",
@@ -480,6 +495,36 @@
       0,
       4.5,
       1.05
+     ]
+    ],
+    "arrows": [
+     [
+      3.325,
+      2.1,
+      3.425,
+      2.1,
+      "red"
+     ],
+     [
+      4.5,
+      1.6050000000000002,
+      4.5,
+      1.5450000000000002,
+      "red"
+     ],
+     [
+      2.25,
+      1.6050000000000002,
+      2.25,
+      1.5450000000000002,
+      "blue"
+     ],
+     [
+      3.325,
+      1.05,
+      3.425,
+      1.05,
+      "blue"
      ]
     ],
     "xlabel": "$V$",

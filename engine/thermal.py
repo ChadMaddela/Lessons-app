@@ -271,5 +271,42 @@ def system_box(box: d.Box, stem: Path, system: str = "system", boundary: str = "
     return cv.save(stem)
 
 
-DRAWERS = {"system_box": system_box, "gas_box": gas_box, "wall_hit": wall_hit, "thermal_contact": contact, "zeroth": zeroth, "scales": scales, "bar": bar, "calorimeter": calorimeter,
+def reservoirs(box: d.Box, stem: Path, mode: str = "engine", hot: str = "hot reservoir $T_h$",
+               cold: str = "cold reservoir $T_c$", device: str = "engine", qh: str = "$Q_h$", qc: str = "$Q_c$",
+               work: str = "$W$") -> tuple[Path, Path]:
+    """A device between a hot reservoir (top) and a cold one (bottom). mode "engine": Q_h flows down into the
+    device, Q_c flows down out of it and W leaves to the right. mode "fridge": Q_c flows up into the device,
+    Q_h flows up out of it and W comes in from the right."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    rw, rh = 3.6, 0.8
+    xr = w / 2 - rw / 2 - 0.5
+    xm = xr + rw / 2
+    _block(cv, xr, h - rh - 0.2, rw, rh, "F4D9DD", hot)
+    _block(cv, xr, 0.2, rw, rh, d.WATER, cold)
+    cy, r = h / 2, 0.6
+    cv.ax.add_patch(plt_circle((xm, cy), r))
+    cv.label((xm, cy), device, SMALL)
+    top, bot = h - rh - 0.25, rh + 0.25
+    if mode == "engine":
+        _arrow(cv, (xm, top), (xm, cy + r + 0.05), d.CARDINAL)
+        _arrow(cv, (xm, cy - r - 0.05), (xm, bot), d.BLUE)
+        _arrow(cv, (xm + r + 0.05, cy), (xm + r + 1.3, cy), d.GRAPHITE)
+    else:
+        _arrow(cv, (xm, cy + r + 0.05), (xm, top), d.CARDINAL)
+        _arrow(cv, (xm, bot), (xm, cy - r - 0.05), d.BLUE)
+        _arrow(cv, (xm + r + 1.3, cy), (xm + r + 0.05, cy), d.GRAPHITE)
+    cv.label((xm + 0.15, (top + cy + r) / 2), qh, LABEL_PT, d.CARDINAL, ha="left")
+    cv.label((xm + 0.15, (bot + cy - r) / 2), qc, LABEL_PT, d.BLUE, ha="left")
+    cv.label((xm + r + 0.7, cy + 0.3), work, LABEL_PT, d.GRAPHITE)
+    return cv.save(stem)
+
+
+def plt_circle(centre, r):
+    """A device circle in the house style (white fill, ink edge)."""
+    from matplotlib.patches import Circle
+    return Circle(centre, r, facecolor="white", edgecolor=c(d.INK), lw=1.6, zorder=4)
+
+
+DRAWERS = {"reservoirs": reservoirs, "system_box": system_box, "gas_box": gas_box, "wall_hit": wall_hit, "thermal_contact": contact, "zeroth": zeroth, "scales": scales, "bar": bar, "calorimeter": calorimeter,
            "phase_diagram": phase_diagram, "slab": slab, "rods": rods}

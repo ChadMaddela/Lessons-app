@@ -103,7 +103,7 @@
      "claim": "c_equil"
     },
     {
-     "text": "If $T_1 = T_2$ and $T_1 = T_3$, then $T_2 = T_3$ (zeroth law).",
+     "text": "Zeroth law: if A and B are each in equilibrium with C, they are in equilibrium with each other.",
      "claim": "c_equil"
     },
     {
@@ -239,7 +239,7 @@
   },
   {
    "id": "c_equil",
-   "text": "Systems in thermal equilibrium have the same temperature; the zeroth law: if T1 = T2 and T1 = T3 then T2 = T3.",
+   "text": "Systems in thermal equilibrium have the same temperature; the zeroth law: if A and B are each in thermal equilibrium with C, they are in equilibrium with each other.",
    "sources": [
     "up2_section"
    ],

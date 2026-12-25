@@ -31,12 +31,14 @@ def cycle() -> dict:
     w = (p1 - p2) * (v2 - v1)
     gr = {"curves": [["", [v1 * 1e3, v2 * 1e3, v2 * 1e3, v1 * 1e3, v1 * 1e3], [p1 / 1e5, p1 / 1e5, p2 / 1e5, p2 / 1e5,
                                                                                p1 / 1e5], "red"]],
-          "points": [[v1 * 1e3, p1 / 1e5, "1", "ink", "right"], [v2 * 1e3, p1 / 1e5, "2", "ink", "left"],
-                     [v2 * 1e3, p2 / 1e5, "3", "ink", "left"], [v1 * 1e3, p2 / 1e5, "4", "ink", "right"]],
+          "points": [[v1 * 1e3, p1 / 1e5, "A", "ink", "right"], [v2 * 1e3, p1 / 1e5, "B", "ink", "left"],
+                     [v2 * 1e3, p2 / 1e5, "C", "ink", "left"], [v1 * 1e3, p2 / 1e5, "D", "ink", "right"]],
+          "arrows": [[2 - 0.1, p1 / 1e5, 2 + 0.1, p1 / 1e5, "red"], [v2 * 1e3, 1.5 + 0.05, v2 * 1e3, 1.5 - 0.05, "red"],
+                     [2 + 0.1, p2 / 1e5, 2 - 0.1, p2 / 1e5, "red"], [v1 * 1e3, 1.5 - 0.05, v1 * 1e3, 1.5 + 0.05, "red"]],
           "dashed": [[v1 * 1e3, 0, v1 * 1e3, p2 / 1e5], [v2 * 1e3, 0, v2 * 1e3, p2 / 1e5]],
           "xt": [[v1 * 1e3, "$V_1$"], [v2 * 1e3, "$V_2$"]], "yt": [[p1 / 1e5, "$p_1$"], [p2 / 1e5, "$p_2$"]]}
     return {"p1": sci(p1, 2), "p2": sci(p2, 2), "V1": sci(v1, 2), "V2": sci(v2, 2), "dp": sci(p1 - p2, 2),
-            "dV": sci(v2 - v1, 2), "W12": g(round(p1 * (v2 - v1))), "W34": g(round(-p2 * (v2 - v1))),
+            "dV": sci(v2 - v1, 2), "mdV": sci(v1 - v2, 2), "W12": g(round(p1 * (v2 - v1))), "W34": g(round(-p2 * (v2 - v1))),
             "W": g(round(w)), "graph": gr}
 
 
@@ -93,14 +95,16 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: a rectangular cycle", 2,
               ("our own example: two isobaric and two isochoric steps, clockwise.", "positive or negative net work? "
                "(Positive: clockwise.)", "area of the rectangle."),
-              [T(f"A gas goes 1 → 2 → 3 → 4 → 1, with $p_1 = {cy['p1']}$ Pa, $p_2 = {cy['p2']}$ Pa,"),
-               T(f"$V_1 = {cy['V1']}$ m³ and $V_2 = {cy['V2']}$ m³."),
+              [T("A gas goes round the cycle A → B → C → D → A."),
+               T(f"$p_1 = {cy['p1']}$\u00a0Pa, $p_2 = {cy['p2']}$\u00a0Pa."),
+               T(f"$V_1 = {cy['V1']}$\u00a0m³."),
+               T(f"$V_2 = {cy['V2']}$\u00a0m³."),
                T("Find the net work and the net heat.")], diagram="d_cycle"),
         slide("e1b", "example", "Example 1: solution", 3,
               ("only the horizontal steps do work: + on the way out, − on the way back.", "what if it ran "
                "anticlockwise? (W and Q negative.)", "W = (Δp)(ΔV)."),
-              [EQ(f"W_{{12}} = p_1(V_2 - V_1) = {cy['W12']}\\;\\mathrm{{J}}"),
-               EQ(f"W_{{34}} = p_2(V_1 - V_2) = {cy['W34']}\\;\\mathrm{{J}}"),
+              [EQ(f"W_{{AB}} = p_1(V_2 - V_1) = ({cy['p1']})({cy['dV']}) = {cy['W12']}\\;\\mathrm{{J}}"),
+               EQ(f"W_{{CD}} = p_2(V_1 - V_2) = ({cy['p2']})({cy['mdV']}) = {cy['W34']}\\;\\mathrm{{J}}"),
                EQ(f"W = (p_1 - p_2)(V_2 - V_1) = ({cy['dp']})({cy['dV']}) = {cy['W']}\\;\\mathrm{{J}}", answer=True),
                EQ(f"\\Delta E_{{\\mathrm{{int}}}} = 0 \\;\\Rightarrow\\; Q = W = {cy['W']}\\;\\mathrm{{J}}",
                   answer=True)]),
@@ -119,7 +123,7 @@ def spec() -> dict:
                "cycle? (Equal to W.)", "four processes; cycle Q = W."),
               [T("Isobaric, isochoric ($W = 0$), isothermal, adiabatic ($Q = 0$)."),
                T("Each makes one term of $\\Delta E_{\\mathrm{int}} = Q - W$ simple."),
-               T("Cycle: $\\Delta E_{\\mathrm{int}} = 0$, $Q = W$ = enclosed area.")], layout="summary"),
+               T("Cycle: $\\Delta E_{\\mathrm{int}} = 0$, so $Q = W$ = the\u00a0enclosed\u00a0area.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example and the exercise are "
                "ours.", "where can you read more? (The section page.)",
@@ -143,5 +147,5 @@ def spec() -> dict:
                   [drawing("d_four", "graph", "Four processes from state A (not to scale).", curves=fo["curves"],
                            points=fo["points"], texts=fo["texts"], xlabel="$V$", ylabel="$p$"),
                    drawing("d_cycle", "graph", "A clockwise rectangular cycle.",
-                           curves=gr["curves"], points=gr["points"], dashed=gr["dashed"], xlabel="$V$",
+                           curves=gr["curves"], points=gr["points"], dashed=gr["dashed"], arrows=gr["arrows"], xlabel="$V$",
                            ylabel="$p$", xticks=gr["xt"], yticks=gr["yt"])])

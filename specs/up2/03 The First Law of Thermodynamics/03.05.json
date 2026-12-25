@@ -172,10 +172,16 @@
    "notes": "• Discuss: our own example: two isobaric and two isochoric steps, clockwise.\n• Ask: positive or negative net work? (Positive: clockwise.)\n• Simply: area of the rectangle.",
    "body": [
     {
-     "text": "A gas goes 1 → 2 → 3 → 4 → 1, with $p_1 = 2.0 \\times 10^{5}$ Pa, $p_2 = 1.0 \\times 10^{5}$ Pa,"
+     "text": "A gas goes round the cycle A → B → C → D → A."
     },
     {
-     "text": "$V_1 = 1.0 \\times 10^{-3}$ m³ and $V_2 = 3.0 \\times 10^{-3}$ m³."
+     "text": "$p_1 = 2.0 \\times 10^{5}$ Pa, $p_2 = 1.0 \\times 10^{5}$ Pa."
+    },
+    {
+     "text": "$V_1 = 1.0 \\times 10^{-3}$ m³."
+    },
+    {
+     "text": "$V_2 = 3.0 \\times 10^{-3}$ m³."
     },
     {
      "text": "Find the net work and the net heat."
@@ -192,10 +198,10 @@
    "notes": "• Discuss: only the horizontal steps do work: + on the way out, − on the way back.\n• Ask: what if it ran anticlockwise? (W and Q negative.)\n• Simply: W = (Δp)(ΔV).",
    "body": [
     {
-     "eq": "W_{12} = p_1(V_2 - V_1) = 400\\;\\mathrm{J}"
+     "eq": "W_{AB} = p_1(V_2 - V_1) = (2.0 \\times 10^{5})(2.0 \\times 10^{-3}) = 400\\;\\mathrm{J}"
     },
     {
-     "eq": "W_{34} = p_2(V_1 - V_2) = -200\\;\\mathrm{J}"
+     "eq": "W_{CD} = p_2(V_1 - V_2) = (1.0 \\times 10^{5})(-2.0 \\times 10^{-3}) = -200\\;\\mathrm{J}"
     },
     {
      "eq": "W = (p_1 - p_2)(V_2 - V_1) = (1.0 \\times 10^{5})(2.0 \\times 10^{-3}) = 200\\;\\mathrm{J}",
@@ -252,7 +258,7 @@
      "text": "Each makes one term of $\\Delta E_{\\mathrm{int}} = Q - W$ simple."
     },
     {
-     "text": "Cycle: $\\Delta E_{\\mathrm{int}} = 0$, $Q = W$ = enclosed area."
+     "text": "Cycle: $\\Delta E_{\\mathrm{int}} = 0$, so $Q = W$ = the enclosed area."
     }
    ]
   },
@@ -533,28 +539,28 @@
      [
       1.0,
       2.0,
-      "1",
+      "A",
       "ink",
       "right"
      ],
      [
       3.0,
       2.0,
-      "2",
+      "B",
       "ink",
       "left"
      ],
      [
       3.0,
       1.0,
-      "3",
+      "C",
       "ink",
       "left"
      ],
      [
       1.0,
       1.0,
-      "4",
+      "D",
       "ink",
       "right"
      ]
@@ -571,6 +577,36 @@
       0,
       3.0,
       1.0
+     ]
+    ],
+    "arrows": [
+     [
+      1.9,
+      2.0,
+      2.1,
+      2.0,
+      "red"
+     ],
+     [
+      3.0,
+      1.55,
+      3.0,
+      1.45,
+      "red"
+     ],
+     [
+      2.1,
+      1.0,
+      1.9,
+      1.0,
+      "red"
+     ],
+     [
+      1.0,
+      1.45,
+      1.0,
+      1.55,
+      "red"
      ]
     ],
     "xlabel": "$V$",

@@ -28,6 +28,11 @@
    "number": 3,
    "title": "The First Law of Thermodynamics",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics"
+  },
+  {
+   "number": 4,
+   "title": "The Second Law of Thermodynamics",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics"
   }
  ],
  "sections": [
@@ -126,6 +131,48 @@
    "chapter": 3,
    "title": "Adiabatic Processes for an Ideal Gas",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.07%3A_Adiabatic_Processes_for_an_Ideal_Gas"
+  },
+  {
+   "id": "04.02",
+   "chapter": 4,
+   "title": "Reversible and Irreversible Processes",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.02%3A_Reversible_and_Irreversible_Processes"
+  },
+  {
+   "id": "04.03",
+   "chapter": 4,
+   "title": "Heat Engines",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.03%3A_Heat_Engines"
+  },
+  {
+   "id": "04.04",
+   "chapter": 4,
+   "title": "Refrigerators and Heat Pumps",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.04%3A_Refrigerators_and_Heat_Pumps"
+  },
+  {
+   "id": "04.05",
+   "chapter": 4,
+   "title": "Statements of the Second Law of Thermodynamics",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.05%3A_Statements_of_the_Second_Law_of_Thermodynamics"
+  },
+  {
+   "id": "04.06",
+   "chapter": 4,
+   "title": "The Carnot Cycle",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.06%3A_The_Carnot_Cycle"
+  },
+  {
+   "id": "04.07",
+   "chapter": 4,
+   "title": "Entropy",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.07%3A_Entropy"
+  },
+  {
+   "id": "04.08",
+   "chapter": 4,
+   "title": "Entropy on a Microscopic Scale",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.08%3A_Entropy_on_a_Microscopic_Scale"
   }
  ]
 }

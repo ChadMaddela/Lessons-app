@@ -177,3 +177,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
 - 2026-12-25: Vol. 2 chapter 2 (2.02-2.05) built; all checks pass; renders viewed; lesson-reviewer run. Fixes:
   <v^2> notation for the mean square, wall drawing relabelled, CO2 reason (vibration, linear molecule), unit and
   sign steps in the gallium and air-density examples, RH as an equation, speed-graph key. Pushed; awaits approval.
+- 2026-12-25: Vol. 2 chapter 3 (3.02-3.07) built; all checks pass; renders viewed; lesson-reviewer run (all numbers
+  confirmed). Fixes: book misprints shown on the slides, zeroth law stated with equilibrium, Q = 0 stated, SI units
+  for L_v, van der Waals example split, states lettered A-D in the cycle, direction arrows on pV paths. Pushed;
+  awaits approval.

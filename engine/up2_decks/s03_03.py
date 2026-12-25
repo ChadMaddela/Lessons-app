@@ -19,6 +19,10 @@ def paths() -> dict:
     q = data(3)["paths"]
     v1, v2, p1, p2 = q["V1"] * 1e3, q["V2"] * 1e3, q["p1"] / 1e5, q["p2"] / 1e5
     return {"curves": [["", [v1, v2, v2], [p1, p1, p2], "red"], ["", [v1, v1, v2], [p1, p2, p2], "blue"]],
+            "arrows": [[(v1 + v2) / 2 - 0.05, p1, (v1 + v2) / 2 + 0.05, p1, "red"],
+                       [v2, (p1 + p2) / 2 + 0.03, v2, (p1 + p2) / 2 - 0.03, "red"],
+                       [v1, (p1 + p2) / 2 + 0.03, v1, (p1 + p2) / 2 - 0.03, "blue"],
+                       [(v1 + v2) / 2 - 0.05, p2, (v1 + v2) / 2 + 0.05, p2, "blue"]],
             "points": [[v1, p1, "A", "ink", "right"], [v2, p1, "B", "ink", "left"], [v2, p2, "C", "ink", "left"],
                        [v1, p2, "D", "ink", "right"]],
             "dashed": [[v1, 0, v1, p2], [v2, 0, v2, p2]],
@@ -65,7 +69,7 @@ def spec() -> dict:
                "compressed, is its work positive or negative? (Negative.)", "dW = p dV."),
               [EQ("dW = F\\,dx = pA\\,dx = p\\,dV"),
                EQ("W = \\int_{V_1}^{V_2} p\\,dV"),
-               T("Valid for slow (quasi-static) changes.", "c_work")]),
+               T("$A$: piston area. Valid for slow (quasi-static) changes.", "c_work")], diagram="d_system"),
         slide("k02", "concepts", "Work depends on the path", 3,
               ("the work is the area under the path on a pV diagram. ABC and ADC start and end at the same states but "
                "have different areas.", "which path does more work? (ABC: higher pressure while expanding.)",
@@ -79,7 +83,7 @@ def spec() -> dict:
               [T("Constant pressure: $W = p(V_2 - V_1)$.", "c_cases"),
                T("Constant volume: $W = 0$.", "c_cases"),
                T("Constant temperature (ideal gas):", "c_cases"),
-               EQ("W = nRT\\ln\\frac{V_2}{V_1}")]),
+               EQ("W = nRT\\,\\ln\\frac{V_2}{V_1}")]),
         slide("k04", "concepts", "Internal energy", 3,
               ("internal energy is the total kinetic and potential energy of all the molecules. For an ideal monatomic "
                "gas it is all kinetic.", "what does E_int depend on for an ideal gas? (Only T.)", "E_int = (3/2)nRT."),
@@ -109,12 +113,20 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: solution", 2,
               ("V₂/V₁ = 2, so the log is ln 2.", "what if it were compressed to half? (Same size, negative.)",
                "nRT ln 2."),
-              [EQ(f"W = nRT\\ln 2 = ({db['n']})({db['R']})({db['T']})({db['ln']})"),
+              [EQ(f"W = nRT\\,\\ln 2 = ({db['n']})({db['R']})({db['T']})({db['ln']})"),
                EQ(f"W = {db['W']}\\;\\mathrm{{J}}", answer=True)]),
-        slide("e3", "example", "Example 3: a van der Waals gas", 3,
-              ("the book's example, done with symbols: one mole of a van der Waals gas expanding at constant T.",
-               "what happens if a = b = 0? (It becomes the ideal gas result.)", "same method, harder p(V)."),
-              [EQ("p = \\frac{RT}{V - b} - \\frac{a}{V^2}"),
+        slide("e3a", "example", "Example 3: a van der Waals gas", 2,
+              ("the book's example, done with symbols. Real molecules take up room (b) and attract each other (a).",
+               "will a real gas do more or less work than an ideal one? (Depends on a and b.)", "same method, "
+               "harder p(V)."),
+              [T("One mole of a van der Waals gas expands slowly from $V_1$ to $V_2$ at constant $T$."),
+               T("$V$: volume of one mole; $a$, $b$: constants for the gas."),
+               EQ("p = \\frac{RT}{V - b} - \\frac{a}{V^2}"),
+               T("Find the work done by the gas.")]),
+        slide("e3b", "example", "Example 3: solution", 2,
+              ("integrate p dV term by term.", "what happens if a = b = 0? (It becomes the ideal gas result.)",
+               "W = ∫p dV."),
+              [EQ("W = \\int_{V_1}^{V_2}\\left(\\frac{RT}{V - b} - \\frac{a}{V^2}\\right)dV"),
                EQ("W = RT\\ln\\frac{V_2 - b}{V_1 - b} + a\\left(\\frac{1}{V_2} - \\frac{1}{V_1}\\right)"),
                T("With $a = b = 0$ it becomes $RT\\ln(V_2/V_1)$.", "c_vdw")]),
 
@@ -155,6 +167,7 @@ def spec() -> dict:
                                        "path; internal energy is a property of the state."),
                    claim("c_vdw", "For one mole of a van der Waals gas at constant T, W = RT ln((V2 - b)/(V1 - b)) "
                                   "+ a(1/V2 - 1/V1).")],
-                  [drawing("d_paths", "graph", "Two paths from A to C: ABC (red) and ADC (blue).",
-                           curves=pa["curves"], points=pa["points"], dashed=pa["dashed"], xlabel="$V$",
+                  [drawing("d_system", "system_box", "A gas pushing a piston of area A."),
+                   drawing("d_paths", "graph", "Two paths from A to C: ABC (red) and ADC (blue).",
+                           curves=pa["curves"], points=pa["points"], dashed=pa["dashed"], arrows=pa["arrows"], xlabel="$V$",
                            ylabel="$p$", xticks=pa["xt"], yticks=pa["yt"])])

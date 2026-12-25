@@ -83,7 +83,7 @@
      "claim": "c_cv"
     },
     {
-     "text": "This holds for any ideal-gas process, since $E_{\\mathrm{int}}$ depends only on $T$.",
+     "text": "$\\Delta E_{\\mathrm{int}} = nC_V\\Delta T$ holds for any ideal-gas process; $Q = nC_V\\Delta T$ only at constant $V$.",
      "claim": "c_cv"
     }
    ]
@@ -97,10 +97,15 @@
    "notes": "• Discuss: at constant pressure the gas expands and does work pΔV = nRΔT, so it needs R more per mole per kelvin.\n• Ask: what is C_p for helium? ((5/2)R.)\n• Simply: C_p = C_V + R.",
    "body": [
     {
+     "text": "First law, with $W = p\\Delta V$:",
+     "claim": "c_table"
+    },
+    {
      "eq": "Q = nC_p\\,\\Delta T = nC_V\\,\\Delta T + p\\,\\Delta V"
     },
     {
-     "eq": "p\\,\\Delta V = nR\\,\\Delta T"
+     "text": "Ideal gas at constant $p$: $p\\Delta V = nR\\Delta T$, so",
+     "claim": "c_table"
     },
     {
      "eq": "C_p = C_V + R"
@@ -109,23 +114,6 @@
   },
   {
    "id": "k03",
-   "section": "concepts",
-   "title": "The ratio γ",
-   "minutes": 2,
-   "layout": "content",
-   "notes": "• Discuss: γ is the ratio of the two; it sets how steep an adiabat is (next section).\n• Ask: is γ ever below 1? (No: C_p > C_V.)\n• Simply: γ = C_p/C_V.",
-   "body": [
-    {
-     "eq": "\\gamma = \\frac{C_p}{C_V}"
-    },
-    {
-     "text": "Monatomic: $\\gamma$ = 1.67; diatomic: 1.40; polyatomic: 1.33.",
-     "claim": "c_table"
-    }
-   ]
-  },
-  {
-   "id": "k04",
    "section": "concepts",
    "title": "Values for ideal gases",
    "minutes": 3,
@@ -145,7 +133,24 @@
      "claim": "c_table"
     },
     {
-     "text": "Values in J/(mol·K), with $R$ = 8.31 J/(mol·K).",
+     "text": "Values in J/(mol·K), with $R$ = 8.31 J/(mol·K). (The book's table prints 24.04 for the polyatomic $C_V$.)",
+     "claim": "c_table"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The ratio γ",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: γ is the ratio of the two; it sets how steep an adiabat is (next section).\n• Ask: is γ ever below 1? (No: C_p > C_V.)\n• Simply: γ = C_p/C_V.",
+   "body": [
+    {
+     "eq": "\\gamma = \\frac{C_p}{C_V}"
+    },
+    {
+     "text": "Monatomic: $\\gamma$ = 1.67; diatomic: 1.40; polyatomic: 1.33.",
      "claim": "c_table"
     }
    ]
@@ -230,7 +235,7 @@
      "text": "$Q = nC_V\\Delta T$ at constant volume; $Q = nC_p\\Delta T$ at constant pressure."
     },
     {
-     "text": "$C_p = C_V + R$; $\\Delta E_{\\mathrm{int}} = nC_V\\Delta T$ for any process."
+     "text": "$C_p = C_V + R$; $\\Delta E_{\\mathrm{int}} = nC_V\\Delta T$ for any ideal-gas process."
     },
     {
      "text": "$\\gamma = C_p/C_V$: 1.67, 1.40, 1.33 (mono-, di-, polyatomic)."

@@ -52,7 +52,7 @@ def spec() -> dict:
                "temperature: the zeroth law.", "how does a thermometer use this? (It reaches the same T as the body.)",
                "same T ⇔ equilibrium."),
               [T("Thermal equilibrium: no net heat flows between systems in contact.", "c_equil"),
-               T("If $T_1 = T_2$ and $T_1 = T_3$, then $T_2 = T_3$ (zeroth law).", "c_equil"),
+               T("Zeroth law: if A and B are each in equilibrium with C, they are in equilibrium with each other.", "c_equil"),
                T("Temperature is the property they share.", "c_equil")]),
         slide("k03", "concepts", "Equation of state", 3,
               ("for a fixed amount of a simple substance, p, V and T are not independent: fix two and the third follows.",
@@ -102,7 +102,8 @@ def spec() -> dict:
                   [claim("c_system", "A thermodynamic system is the object or region studied; everything else is its "
                                      "surroundings, separated by a boundary."),
                    claim("c_equil", "Systems in thermal equilibrium have the same temperature; the zeroth law: if "
-                                    "T1 = T2 and T1 = T3 then T2 = T3."),
+                                    "A and B are each in thermal equilibrium with C, they are in equilibrium with each "
+                                    "other."),
                    claim("c_state", "An equation of state f(p, V, T) = 0 relates the state variables; for an ideal gas "
                                     "it is pV - nRT = 0.")],
                   [drawing("d_system", "system_box", "A gas under a piston as the system: heat Q can enter and the gas "

@@ -1,24 +1,105 @@
 {
  "source": "University Physics Vol. 2, chapter 3 (LibreTexts copy, CC BY 4.0): values from sections 3.2-3.7 and their worked examples. Known misprints and slips: 3.3 the van der Waals state equation prints a/V_2 for a/V^2. 3.4 the two-path example prints W_ABC = 373 J (p1(V2 - V1) = 473 J), then subtracts 474 J and prints Q_ADC = 278 J (279 J); the isothermal example writes nRt ln 3v/V for nRT ln 3. 3.6 the table gives the polyatomic C_V as 24.04 J/mol K (3R = 24.94). 3.7 the engine example gives 600 K as 328 C (327 C). The book takes 1 atm = 1.01 x 10^5 Pa. Values under 'own' are our assumed examples.",
- "const": {"R": 8.31, "R_iso": 8.314, "atm": 1.01e5, "K_add": 273},
- "states": {"Q_AB": 400, "W_AB": 100, "W_on_BA": 400},
- "polish": {"m": 0.50, "t_min": 2.0, "v": 1.0, "F": 20, "c": 390, "book": 12},
- "paths": {"Q_ABC": 515, "p1": 2.10e5, "p2": 1.05e5, "V1": 2.25e-3, "V2": 4.50e-3, "book_W_ABC": 373, "book_Q": 278},
- "isothermal": {"n": 1.00, "T": 300, "ratio": 3, "book": 2.74e3},
- "vaporize": {"m_g": 1.00, "dV": 1.67e-3, "Lv_Jg": 2.26e3, "book_W": 169, "book_dE": 2.09e3},
- "ammonia": {"m_g": 1.00, "T_C": -33.0, "V1_cm3": 1.47, "V2_cm3": 1130, "Lv": 1.37e6, "book": 1.26e3},
- "table": {"mono": [2.5, 1.5], "di": [3.5, 2.5], "poly": [4.0, 3.0], "book_poly_CV": 24.04},
- "engine": {"T_C": 20, "p1": 1.00e5, "V1_cm3": 240, "V2_cm3": 40, "gamma": 1.40, "book_p2": 1.23e6, "book_T2": 600, "book_T2_C": 328, "book_W": -63},
+ "const": {
+  "R": 8.31,
+  "R_iso": 8.314,
+  "atm": 101000.0,
+  "K_add": 273
+ },
+ "states": {
+  "Q_AB": 400,
+  "W_AB": 100,
+  "W_on_second_path": 400
+ },
+ "polish": {
+  "m": 0.5,
+  "t_min": 2.0,
+  "v": 1.0,
+  "F": 20,
+  "c": 390,
+  "book": 12
+ },
+ "paths": {
+  "Q_ABC": 515,
+  "p1": 210000.0,
+  "p2": 105000.0,
+  "V1": 0.00225,
+  "V2": 0.0045,
+  "book_W_ABC": 373,
+  "book_Q": 278
+ },
+ "isothermal": {
+  "n": 1.0,
+  "T": 300,
+  "ratio": 3,
+  "book": 2740.0
+ },
+ "vaporize": {
+  "m_g": 1.0,
+  "dV": 0.00167,
+  "Lv_Jg": 2260.0,
+  "book_W": 169,
+  "book_dE": 2090.0
+ },
+ "ammonia": {
+  "m_g": 1.0,
+  "T_C": -33.0,
+  "V1_cm3": 1.47,
+  "V2_cm3": 1130,
+  "Lv": 1370000.0,
+  "book": 1260.0
+ },
+ "table": {
+  "mono": [
+   2.5,
+   1.5
+  ],
+  "di": [
+   3.5,
+   2.5
+  ],
+  "poly": [
+   4.0,
+   3.0
+  ],
+  "book_poly_CV": 24.04
+ },
+ "engine": {
+  "T_C": 20,
+  "p1": 100000.0,
+  "V1_cm3": 240,
+  "V2_cm3": 40,
+  "gamma": 1.4,
+  "book_p2": 1230000.0,
+  "book_T2": 600,
+  "book_T2_C": 328,
+  "book_W": -63
+ },
  "own": {
-  "state_n": 1.00, "state_T": 300, "state_V": 0.0249,
-  "y_n": 2.00, "y_T": 273,
-  "isobar_p": 1.01e5, "isobar_dV_L": 2.0,
-  "double_n": 1.00, "double_T": 300,
-  "eint_n": 2.00, "eint_T": 300,
-  "cycle_p1": 2.0e5, "cycle_p2": 1.0e5, "cycle_V1": 1.0e-3, "cycle_V2": 3.0e-3,
-  "isobar_n": 1.00, "isobar_T1": 300, "isobar_T2": 400,
-  "heat_n": 2.00, "heat_dT": 50.0,
-  "mono_n": 2.00, "mono_dT": 50.0,
-  "adia_T1": 300, "adia_ratio": 2, "adia_gamma": 1.40
+  "state_n": 1.0,
+  "state_T": 300,
+  "state_V": 0.0249,
+  "y_n": 2.0,
+  "y_T": 273,
+  "isobar_p": 101000.0,
+  "isobar_dV_L": 2.0,
+  "double_n": 1.0,
+  "double_T": 300,
+  "eint_n": 2.0,
+  "eint_T": 300,
+  "cycle_p1": 200000.0,
+  "cycle_p2": 100000.0,
+  "cycle_V1": 0.001,
+  "cycle_V2": 0.003,
+  "isobar_n": 1.0,
+  "isobar_T1": 300,
+  "isobar_T2": 400,
+  "heat_n": 2.0,
+  "heat_dT": 50.0,
+  "mono_n": 2.0,
+  "mono_dT": 50.0,
+  "adia_T1": 300,
+  "adia_ratio": 2,
+  "adia_gamma": 1.4
  }
 }

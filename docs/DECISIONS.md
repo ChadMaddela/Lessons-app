@@ -288,3 +288,6 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - Ch 2: the mean square speed is written <v^2> (a bar over v^2 renders like v-bar squared). 2.5 ratio example uses
   300 K (the book prints 273 C but solves with 300 K). Molar masses kept at 3 s.f. (N2 28.0, He 4.00).
   New drawers in engine/thermal.py: gas_box, wall_hit; ch 3 adds system_box.
+- Ch 3: book misprints corrected and noted on the slide itself (3.4 W_ABC 472.5 J and Q_ADC 279 J, book 373/278;
+  3.6 polyatomic C_V = 3R = 24.9, book 24.04; 3.7 600 K = 327 C, book 328). 3.4 isothermal example keeps the book's
+  R = 8.314. kinematics.graph takes optional `arrows` (direction heads on paths).
