@@ -10,7 +10,7 @@
  "week": 9,
  "tag": "Section 9.3",
  "title": "Model of Conduction in Metals",
- "minutes": 24,
+ "minutes": 26,
  "outcomes": [
   "Define the drift velocity of charges moving through a metal.",
   "Define the vector current density.",
@@ -25,7 +25,7 @@
   {
    "id": "concepts",
    "title": "Concepts",
-   "minutes": 7
+   "minutes": 9
   },
   {
    "id": "example",
@@ -62,7 +62,7 @@
      "text": "Define the current density."
     },
     {
-     "text": "Find the drift velocity in a copper wire."
+     "text": "Describe how an incandescent lamp works."
     }
    ]
   },
@@ -83,6 +83,10 @@
     },
     {
      "text": "$n$: free charges per m³; $q$: charge of each; $A$: cross-sectional area.",
+     "claim": "drift"
+    },
+    {
+     "text": "Electrons have $q = -e$, so they drift opposite to $I$.",
      "claim": "drift"
     }
    ],
@@ -123,6 +127,28 @@
     },
     {
      "eq": "J = \\frac{I}{A} = n|q|v_d"
+    },
+    {
+     "text": "As a vector, $\\vec{J} = nq\\vec{v}_d$: it points the way positive charge flows.",
+     "claim": "jdens"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Incandescent lamp",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a thin, long filament has high resistance; the current heats it until it glows.\n• Ask: where does most of the energy go? (Heat, not light.)\n• Simply: hot wire glows.",
+   "body": [
+    {
+     "text": "Current through a thin tungsten filament heats it white hot, so it glows.",
+     "claim": "lamp"
+    },
+    {
+     "text": "Most of the energy comes out as heat, not light.",
+     "claim": "lamp"
     }
    ]
   },
@@ -202,7 +228,7 @@
    "title": "Your turn: thinner wire",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: our own exercise.\n• Ask: thinner wire: does v_d go up? (Yes, for the same current.)\n• Simply: same steps.",
+   "notes": "• Discuss: our own exercise.\n• Ask: does v_d depend only on the wire's thickness? (No: on I over A.)\n• Simply: same steps.",
    "body": [
     {
      "text": "A 14-gauge copper wire (diameter 1.628 mm) carries 10.0 A."
@@ -218,14 +244,14 @@
    "title": "Your turn: answer",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: still very slow.\n• Ask: compare with Example 1: smaller area, smaller current; which wins? (Check the numbers.)\n• Simply: area, then v_d.",
+   "notes": "• Discuss: still very slow.\n• Ask: compare with Example 1: why is v_d smaller? (The current halved, but the area shrank less.)\n• Simply: area, then v_d.",
    "body": [
     {
      "eq": "A = 2.08 \\times 10^{-6}\\;\\mathrm{m^2}",
      "answer": true
     },
     {
-     "eq": "v_d = \\frac{I}{n|q|A} = 3.60 \\times 10^{-4}\\;\\mathrm{m/s}",
+     "eq": "v_d = \\frac{10.0}{(8.34 \\times 10^{28})(1.60 \\times 10^{-19})(2.08 \\times 10^{-6})} = 3.60 \\times 10^{-4}\\;\\mathrm{m/s}",
      "answer": true
     }
    ]
@@ -277,7 +303,15 @@
   },
   {
    "id": "jdens",
-   "text": "Current density is the current per unit area, J = I/A = n|q|v_d.",
+   "text": "Current density is the current per unit area, J = I/A = n|q|v_d; as a vector J = nq v_d, along the flow of positive charge.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "lamp",
+   "text": "An incandescent lamp passes current through a thin tungsten filament that heats until it glows; most of the energy is given off as heat.",
    "sources": [
     "up2_section"
    ],

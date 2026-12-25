@@ -89,7 +89,8 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("an enormous number of electrons, each with a tiny charge.", "why so many? (Each carries very "
                "little charge.)", "I t, then divide by e."),
-              [EQ(f"Q = I\\,\\Delta t = ({ty['I']})({ty['s']}) = {ty['Q']}\\;\\mathrm{{C}}", answer=True),
+              [EQ(f"\\Delta t = {ty['min']}\\;\\mathrm{{min}} = {ty['s']}\\;\\mathrm{{s}}"),
+               EQ(f"Q = I\\,\\Delta t = ({ty['I']})({ty['s']}) = {ty['Q']}\\;\\mathrm{{C}}", answer=True),
                EQ(f"N = \\frac{{Q}}{{e}} = {ty['N']}\\ \\text{{electrons}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,

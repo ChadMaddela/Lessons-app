@@ -595,6 +595,8 @@ def _battery_v(cv: Canvas, x: float, y: float, label: str = "") -> None:
     """A battery on a vertical wire at (x, y): long (+) plate on top, short (-) plate below."""
     cv.line((x - 0.3, y + 0.09), (x + 0.3, y + 0.09), d.INK, 1.8)
     cv.line((x - 0.15, y - 0.09), (x + 0.15, y - 0.09), d.INK, 3.2)
+    cv.ax.text(x + 0.42, y + 0.22, "+", fontsize=SMALL, color=c(d.INK), ha="center", va="center", zorder=7)
+    cv.ax.text(x + 0.42, y - 0.22, MINUS, fontsize=SMALL, color=c(d.INK), ha="center", va="center", zorder=7)
     if label:
         cv.label((x - 0.4, y), label, SMALL, ha="right")
 
@@ -723,6 +725,57 @@ def circuit(box: d.Box, stem: Path, mode: str = "resistor", labels: list | None 
         _arrow(cv, (xa - 0.5, yt + 0.25), (xa + 0.5, yt + 0.25), d.CARDINAL, 2.0)
         if len(labels) > 1:
             cv.label((xa, yt + 0.52), labels[1], SMALL, d.CARDINAL)
+    elif mode == "twoloop":
+        # labels = [eps1, R1, R3, R2, eps2, I1, I3, I2]; batteries on the outer verticals, R1 and R2 on the top wire,
+        # R3 in the middle branch; the currents are drawn upward in the outer branches and downward in the middle.
+        lb = (labels + [""] * 8)[:8]
+        x0, xm, x1, yb, yt = 1.2, w / 2, w - 1.2, 0.5, h - 0.7
+        ym = (yb + yt) / 2
+        _battery_v(cv, x0, ym, lb[0])
+        _battery_v(cv, x1, ym, "")
+        cv.label((x1 + 0.4, ym), lb[4], SMALL, ha="left")
+        for x in (x0, x1):
+            _wire(cv, [(x, ym + 0.09), (x, yt)])
+            _wire(cv, [(x, ym - 0.09), (x, yb)])
+        _wire(cv, [(x0, yb), (x1, yb)])
+        for xa, xb, text in ((x0, xm, lb[1]), (xm, x1, lb[3])):
+            xc = (xa + xb) / 2
+            _wire(cv, [(xa, yt), (xc - 0.45, yt)])
+            _wire(cv, [(xc + 0.45, yt), (xb, yt)])
+            xs = np.linspace(xc - 0.45, xc + 0.45, 9)
+            ys = [yt] + [yt + (0.18 if i % 2 else -0.18) for i in range(1, 8)] + [yt]
+            for a, b in zip(zip(xs, ys), list(zip(xs, ys))[1:]):
+                cv.line(a, b, d.INK, 1.8)
+            cv.label((xc, yt + 0.42), text, SMALL)
+        _wire(cv, [(xm, yt), (xm, ym + 0.45)])
+        _wire(cv, [(xm, ym - 0.45), (xm, yb)])
+        _res_v(cv, xm, ym, lb[2])
+        for x in (xm,):
+            cv.ax.add_patch(Circle((x, yt), 0.05, color=c(d.INK), zorder=6))
+            cv.ax.add_patch(Circle((x, yb), 0.05, color=c(d.INK), zorder=6))
+        for x, up, text in ((x0 + 0.35, True, lb[5]), (xm - 0.35, False, lb[6]), (x1 - 0.35, True, lb[7])):
+            y_a, y_b = (ym - 1.0, ym - 0.4) if up else (ym - 0.4, ym - 1.0)
+            _arrow(cv, (x, y_a), (x, y_b), d.CARDINAL, 1.8)
+            cv.label((x, ym - 1.25), text, SMALL, d.CARDINAL)
+    elif mode == "meters":
+        # A battery, an ammeter A in series on the top wire and a voltmeter V across the resistor (labels[0]).
+        x0, x1, yb, yt = 1.3, w - 2.2, 0.5, h - 0.7
+        ym = (yb + yt) / 2
+        xa = (x0 + x1) / 2
+        _battery_v(cv, x0, ym, battery)
+        _wire(cv, [(x0, ym + 0.09), (x0, yt), (xa - 0.3, yt)])
+        _wire(cv, [(xa + 0.3, yt), (x1, yt), (x1, ym + 0.45)])
+        _wire(cv, [(x1, ym - 0.45), (x1, yb), (x0, yb), (x0, ym - 0.09)])
+        _res_v(cv, x1, ym, "")
+        cv.label((x1 - 0.35, ym), labels[0] if labels else "", SMALL, ha="right")
+        xv = x1 + 1.1
+        _wire(cv, [(x1, ym + 0.9), (xv, ym + 0.9), (xv, ym + 0.3)])
+        _wire(cv, [(xv, ym - 0.3), (xv, ym - 0.9), (x1, ym - 0.9)])
+        for (x, y), text in (((xa, yt), "A"), ((xv, ym), "V")):
+            cv.ax.add_patch(Circle((x, y), 0.3, facecolor="white", edgecolor=c(d.INK), lw=1.5, zorder=5))
+            cv.ax.text(x, y, text, fontsize=LABEL_PT, color=c(d.INK), ha="center", va="center", zorder=6)
+        for y in (ym + 0.9, ym - 0.9):
+            cv.ax.add_patch(Circle((x1, y), 0.05, color=c(d.INK), zorder=6))
     elif mode == "wire":
         xl, xr, yc, r = 1.0, w - 1.0, h / 2 - 0.1, 0.7
         cv.ax.add_patch(Rectangle((xl, yc - r), xr - xl, 2 * r, facecolor=c(d.MIST), edgecolor="none", zorder=2))

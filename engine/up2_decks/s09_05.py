@@ -19,17 +19,16 @@ def carbon() -> dict:
     dt = p["T"] - p["T0"]
     r2 = r * (1 + a * dt)
     return {"V": sf(p["V"], 3), "I": sf(p["I_mA"], 3), "Rk": sf(r / 1000, 3), "T0": sf(p["T0"], 2),
-            "T": sf(p["T"], 2), "dT": sf(dt, 2), "a": sf(a, 1), "R2k": sf(r2 / 1000, 3),
+            "T": sf(p["T"], 2), "dT": sf(dt, 2), "a": sf(a, 1).replace("-", "−"), "R2k": sf(r2 / 1000, 3),
             "I2": sf(p["V"] / r2 * 1000, 3)}
 
 
 def curves() -> dict:
     """Schematic I-V curves: a straight line for a resistor, and a diode that conducts beyond about 0.7 V."""
     vd = data(9)["diode_V"]
-    xs = [-1.0, 1.0]
-    dx = [-1.0 + 0.05 * i for i in range(41)]
+    dx = [0.025 * i for i in range(41)]
     dy = [0.0 if v < 0.45 else min(1.0, 0.002 * (math.exp(12 * (v - 0.45)) - 1)) for v in dx]
-    return {"ohm": [["", xs, [-0.8, 0.8], "red"]], "diode": [["", dx, dy, "red"]],
+    return {"ohm": [["", [0.0, 1.0], [0.0, 0.8], "red"]], "diode": [["", dx, dy, "red"]],
             "vt": [[vd, f"{sf(vd, 1)} V"]]}
 
 
@@ -60,14 +59,14 @@ def spec() -> dict:
         slide("k02", "concepts", "Non-ohmic devices", 3,
               ("a diode lets current through one way only, and only beyond a small voltage.", "is R constant for "
                "a diode? (No.)", "not a straight line."),
-              [T("A diode conducts only one way (forward bias).", "diode"),
+              [T("A diode conducts only one way: forward bias (+ to its anode).", "diode"),
                T(f"Forward current rises steeply past about {cu['vt'][0][1]}.", "diode"),
                T("Its $I$–$V$ graph is curved: Ohm's law does not apply.", "diode")], diagram="d_diode"),
 
         slide("e1a", "example", "Example 1: a carbon resistor", 1,
               ("the book's example.", "carbon's alpha is negative: current up or down when warm? (Up.)",
                "R = V over I."),
-              [T(f"A carbon resistor at {cb['T0']} °C on a {cb['V']} V battery carries {cb['I']} mA."),
+              [T(f"A carbon resistor at {cb['T0']} °C on a {cb['V']} V battery carries {cb['I']} mA."),
                T(f"Find $R$; then the current at {cb['T']} °C ($\\alpha = {cb['a']}$ /°C).")], diagram="d_loop"),
         slide("e1b", "example", "Example 1: solution", 3,
               ("Ohm's law, then the temperature rule, then Ohm's law again.", "is the change big? (Small.)",

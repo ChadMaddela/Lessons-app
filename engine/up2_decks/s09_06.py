@@ -16,7 +16,7 @@ def winch() -> dict:
     pin = p["I"] * p["V"]
     v = p["h"] / p["t"]
     pout = p["F"] * v
-    return {"I": sf(p["I"], 4), "V": sf(p["V"], 3), "F": sf(p["F"], 2), "h": sf(p["h"], 4), "t": sf(p["t"], 4),
+    return {"I": sf(p["I"], 4), "V": sf(p["V"], 3), "F": f"{p['F']:.2f}", "eta": sf(100 * pout / pin, 3), "h": sf(p["h"], 4), "t": sf(p["t"], 4),
             "Pin": sci(pin, 3), "v": sf(v, 3), "Pout": sci(pout, 3), "loss": sf(pin - pout, 3),
             "R": sf((pin - pout) / p["I"] ** 2, 3)}
 
@@ -26,7 +26,7 @@ def led() -> dict:
     p = data(9)["led"]
     hours = p["h_day"] * p["days"]
     e_inc, e_led = p["P_inc"] / 1000 * hours, p["P_led"] / 1000 * hours
-    return {"Pi": sf(p["P_inc"], 3), "Pl": sf(p["P_led"], 2), "h": sf(p["h_day"], 1), "days": p["days"],
+    return {"Pi": sf(p["P_inc"], 3), "Pl": sf(p["P_led"], 3), "h": sf(p["h_day"], 3), "days": p["days"],
             "rate": f"{p['rate']:.2f}", "Ei": sf(e_inc, 4), "El": sf(e_led, 3), "Ci": f"{e_inc * p['rate']:.2f}",
             "Cl": f"{e_led * p['rate']:.2f}", "save": f"{(e_inc - e_led) * p['rate']:.2f}",
             "kwh": sci(1000 * 3600, 2)}
@@ -76,15 +76,17 @@ def spec() -> dict:
                "motor.)", "power in, power out."),
               [T(f"A motor draws {wn['I']} A at {wn['V']} V."),
                T(f"It lifts {wn['F']} N by {wn['h']} m in {wn['t']} s at steady speed."),
-               T("Find the power in, the lifting power, and the motor's resistance.")]),
+               T("Find the power in, the lifting power, the efficiency, and the motor's resistance (the lost "
+                 "power heats its wires).")]),
         slide("e1b", "example", "Example 1: solution", 3,
-              ("P in from IV; P out from force times speed; the difference is heat.", "is the motor efficient? "
-               "(About two thirds.)", "difference is I squared R."),
+              ("P in from IV; P out from force times speed; the difference heats the motor's wires.", "is all the "
+               "power used for lifting? (No: some is lost as heat.)", "difference is I squared R."),
               [EQ(f"P_{{\\mathrm{{in}}}} = IV = ({wn['I']})({wn['V']}) = {wn['Pin']}\\;\\mathrm{{W}}", answer=True),
                EQ(f"P_{{\\mathrm{{out}}}} = Fv = ({wn['F']})\\left(\\frac{{{wn['h']}}}{{{wn['t']}}}\\right) = "
                   f"{wn['Pout']}\\;\\mathrm{{W}}", answer=True),
                EQ(f"R = \\frac{{P_{{\\mathrm{{in}}}} - P_{{\\mathrm{{out}}}}}}{{I^2}} = \\frac{{{wn['loss']}}}"
-                  f"{{({wn['I']})^2}} = {wn['R']}\\;\\Omega", answer=True)]),
+                  f"{{({wn['I']})^2}} = {wn['R']}\\;\\Omega", answer=True),
+               EQ(f"\\eta = \\frac{{P_{{\\mathrm{{out}}}}}}{{P_{{\\mathrm{{in}}}}}} = {wn['eta']}\\,\\%", answer=True)]),
         slide("e2a", "example", "Example 2: LED or incandescent", 1,
               ("the book's example: same light, less power.", "guess the yearly saving.", "E = P t for each."),
               [T(f"A {ld['Pl']} W LED replaces a {ld['Pi']} W bulb; each is on {ld['h']} h a day for {ld['days']} "
@@ -102,7 +104,7 @@ def spec() -> dict:
         slide("y01", "example", "Your turn: a heater", 2,
               ("our own exercise, with the rate in pesos.", "which formula gives R from P and V? (V squared over "
                "P.)", "I, R, energy, cost."),
-              [T(f"A {ty['P']} W heater runs on {ty['V']} V for {ty['h']} h."),
+              [T(f"A {ty['Pk']} kW heater runs on {ty['V']} V for {ty['h']} h."),
                T(f"Find $I$, $R$, the energy in kW·h, and the cost at {ty['rate']} pesos per kW·h.")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("four short steps.", "check: does I squared R give the power back? (Yes.)", "P over V, V squared "
@@ -131,5 +133,7 @@ def spec() -> dict:
                   [claim("power", "The electric power delivered to a device is P = IV; one watt is one joule per "
                                   "second."),
                    claim("pres", "A resistor dissipates power P = I^2 R = V^2 / R as heat."),
-                   claim("kwh", "Energy used at constant power is E = P t; electric bills count kilowatt-hours.")],
+                   claim("kwh", "Energy used at constant power is E = P t; electric bills count kilowatt-hours."),
+                   claim("eff", "Efficiency is useful output power over input power; the rest is lost, mostly as "
+                                "heat.")],
                   [])

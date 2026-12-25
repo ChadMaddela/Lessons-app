@@ -16,7 +16,8 @@ TITLE = "Resistivity and Resistance"
 def table() -> dict:
     """A few rows of the book's resistivity table at 20 degrees C."""
     t = data(9)["table"]
-    return {k: {"rho": sci(t[k][0], 3), "a": sf(t[k][1], 2)} for k in ("silver", "copper", "aluminum", "nichrome",
+    return {k: {"rho": sci(t[k][0], 2 if k == "carbon" else 3),
+                "a": sf(t[k][1], 1 if k == "carbon" else 2).replace("-", "−")} for k in ("silver", "copper", "aluminum", "nichrome",
                                                                       "carbon")}
 
 
@@ -27,7 +28,7 @@ def cuwire() -> dict:
     i = p["I_mA"] / 1000
     j = i / a
     r = rho * p["L"] / a
-    return {"L": sf(p["L"], 3), "d": sf(p["d_mm"], 4), "I": sf(p["I_mA"], 2), "rho": sci(rho, 3), "A": sci(a, 3),
+    return {"L": sf(p["L"], 3), "d": sf(p["d_mm"], 4), "I": sf(p["I_mA"], 3), "rho": sci(rho, 3), "A": sci(a, 3),
             "J": sci(j, 3), "R": sf(r, 3), "E": sci(rho * j, 3)}
 
 
@@ -66,7 +67,7 @@ def spec() -> dict:
                "rho? (Small.)", "rho: the material's opposition."),
               [T("In a conductor the current density follows the field:", "resist"),
                EQ("E = \\rho J, \\qquad \\sigma = \\frac{1}{\\rho}"),
-               T("$\\rho$: resistivity (Ω·m); $\\sigma$: conductivity.", "resist")]),
+               T("$E$: electric field (V/m); $\\rho$: resistivity (Ω·m); $\\sigma$: conductivity.", "resist")]),
         slide("k02", "concepts", "Resistance", 3,
               ("longer wire: more opposition; thicker wire: less.", "double the length? (Double R.)",
                "R = rho L over A."),
@@ -88,7 +89,7 @@ def spec() -> dict:
 
         slide("e1a", "example", "Example 1: a copper wire", 1,
               ("the book's example.", "guess: is the resistance big or small? (Small.)", "J, R, then E."),
-              [T(f"A copper wire is {cw['L']} m long, {cw['d']} mm across, and carries {cw['I']} mA."),
+              [T(f"A copper wire is {cw['L']} m long, diameter {cw['d']} mm, and carries {cw['I']} mA."),
                T(f"$\\rho = {cw['rho']}$ Ω·m. Find $J$, $R$ and $E$.")]),
         slide("e1b", "example", "Example 1: solution", 3,
               ("area first; then three short formulas.", "why is E so small? (Copper conducts very well.)",
@@ -112,8 +113,8 @@ def spec() -> dict:
         slide("y01", "example", "Your turn: aluminum wire", 2,
               ("our own exercise; table values for aluminum.", "what do you find first? (The area.)",
                "same two formulas."),
-              [T(f"An aluminum wire is {ty['L']} m long and {ty['d']} mm across ($\\rho = {ty['rho']}$ Ω·m, "
-                 f"α = {ty['a']} /°C)."),
+              [T(f"An aluminum wire is {ty['L']} m long, diameter {ty['d']} mm."),
+               T(f"$\\rho = {ty['rho']}$ Ω·m, $\\alpha = {ty['a']}$ /°C."),
                T(f"Find $R$ at 20 °C, then at {ty['T']} °C.")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("warmer wire, more resistance.", "is the rise big? (Noticeable.)", "area, R, then heat it."),

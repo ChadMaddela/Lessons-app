@@ -199,6 +199,9 @@
    "notes": "• Discuss: an enormous number of electrons, each with a tiny charge.\n• Ask: why so many? (Each carries very little charge.)\n• Simply: I t, then divide by e.",
    "body": [
     {
+     "eq": "\\Delta t = 30.0\\;\\mathrm{min} = 1800\\;\\mathrm{s}"
+    },
+    {
      "eq": "Q = I\\,\\Delta t = (2.00)(1800) = 3.60 \\times 10^{3}\\;\\mathrm{C}",
      "answer": true
     },

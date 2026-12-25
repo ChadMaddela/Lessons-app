@@ -33,7 +33,7 @@ def turn() -> dict:
     """Our exercise: two Tc values in degrees Celsius, and the margin above liquid nitrogen."""
     tc, ln2, k0 = data(9)["tc_K"], data(9)["own"]["LN2_K"], data(9)["const"]["K0"]
     y, h = tc["YBa2Cu3O7"], tc["HgBa2CaCu2O8"]
-    return {"y": sf(y, 2), "h": sf(h, 3), "k0": f"{k0:.2f}", "yc": sf(y - k0, 3), "hc": sf(h - k0, 3), "ln2": sf(ln2, 2),
+    return {"y": sf(y, 3), "h": sf(h, 3), "k0": f"{k0:.2f}", "yc": sf(y - k0, 3), "hc": sf(h - k0, 3), "ln2": sf(ln2, 2),
             "my": sf(y - ln2, 2), "mh": sf(h - ln2, 2), "Y": NAMES["YBa2Cu3O7"], "H": NAMES["HgBa2CaCu2O8"]}
 
 
@@ -63,8 +63,11 @@ def spec() -> dict:
         slide("k03", "concepts", "How it works", 2,
               ("electrons pair up through the vibrating lattice and move without scattering.", "who explained it? "
                "(Bardeen, Cooper and Schrieffer.)", "electron pairs."),
-              [T("BCS theory: electrons form Cooper pairs that move without losing energy.", "bcs"),
-               T("Type I: pure metals. Type II: alloys and ceramics, with higher $T_c$.", "bcs")]),
+              [T("Bardeen–Cooper–Schrieffer (BCS) theory: electrons form Cooper pairs that move without "
+                 "losing energy.", "bcs"),
+               T("BCS explains type I (pure metals, low field limit).", "bcs"),
+               T("Type II (alloys, ceramics) take strong fields; the high-$T_c$ ceramics are not fully explained.",
+                 "bcs")]),
         slide("k04", "concepts", "Uses", 2,
               ("strong magnets with no heating loss.", "where have you seen one? (Hospital MRI.)",
                "strong magnets."),
@@ -83,7 +86,7 @@ def spec() -> dict:
               ("only the ceramics have T_c above it.", "why does that matter? (Cheap cooling.)",
                "T_c must be higher."),
               [T(f"Only {tc['above'][0]} and {tc['above'][1]} have $T_c$ above {tc['ln2']} K.", "bcs"),
-               T("The metals need liquid helium, which is far colder and costly.", "bcs")]),
+               T("The metals need liquid helium, which is far colder and costly.", "helium")]),
 
         slide("y01", "example", "Your turn: in Celsius", 2,
               ("our own exercise.", "how do you turn kelvin into Celsius? (Subtract the offset.)",
@@ -93,16 +96,15 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("still very cold, but warmer than liquid nitrogen.", "which gives more room? (The mercury "
                "compound.)", "T minus offset."),
-              [EQ(f"T_C = T - {ty['k0']}: \\quad {{{ty['yc']}}}\\;^\\circ\\mathrm{{C}}, \\quad {{{ty['hc']}}}"
-                  "\\;^\\circ\\mathrm{C}", answer=True),
-               EQ(f"\\text{{Margin: }} {ty['my']}\\;\\mathrm{{K}} \\text{{ and }} {ty['mh']}\\;\\mathrm{{K}}",
-                  answer=True)]),
+              [T(f"°C = K − {ty['k0']}: {ty['Y']} {ty['yc'].replace('-', '−')} °C; {ty['H']} "
+                 f"{ty['hc'].replace('-', '−')} °C.", "zero"),
+               T(f"Above liquid nitrogen: {ty['my']} K and {ty['mh']} K.", "zero")]),
 
         slide("z01", "close", "Summary", 2,
               ("end of chapter 9; next: direct-current circuits.", "what happens below T_c? (R is zero, field is "
                "pushed out.)", "zero R when cold."),
               [T("Below $T_c$: zero resistance and the Meissner effect."),
-               T("Cooper pairs (BCS); ceramics have the highest $T_c$."),
+               T("BCS: Cooper pairs explain type I; ceramics have the highest $T_c$."),
                T("Uses: MRI, maglev, SQUIDs.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text is our own, from the LibreTexts copy (CC BY 4.0); the critical temperatures are the book's; "
@@ -119,6 +121,8 @@ def spec() -> dict:
                                      "interior (Meissner effect), so a magnet can levitate above it."),
                    claim("bcs", "BCS theory explains type I superconductors by Cooper pairs; type II ceramics have the "
                                 "highest critical temperatures, some above that of liquid nitrogen."),
+                   claim("helium", "Superconductors with critical temperatures below that of liquid nitrogen "
+                                   "must be cooled with liquid helium, which is colder and more costly."),
                    claim("uses", "Superconducting magnets are used in MRI, maglev trains and SQUID magnetometers.")],
                   [drawing("d_rt", "graph", "Resistance of mercury against temperature (schematic).",
                            curves=gr["curve"], xlabel="$T$", ylabel="$R$", xticks=gr["xt"], yticks=[])])

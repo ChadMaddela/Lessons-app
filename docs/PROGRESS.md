@@ -200,3 +200,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   confirmed). Fixes: 2 s.f. where the inputs have 2, battery-connected concept slide, E_i sign convention, polarized
   molecule drawing, substitution steps shown, V_max upright, breakdown split into problem and answer. Pushed; awaits
   approval.
+- 2026-12-25: Vol. 2 chapter 9 (9.02-9.07) built; all checks pass; renders viewed; lesson-reviewer run (all numbers
+  confirmed). Fixes: I-V graphs start at the origin, teacher notes corrected, motor efficiency shown, incandescent
+  lamp and vector J added (9.3 outcomes), battery + and - marks, BCS and type I/II wording, significant figures.
+  Pushed; awaits approval.

@@ -42,7 +42,7 @@ def turn() -> dict:
     o, g, e, n = data(9)["own"], data(9)["gauges_mm"], data(9)["const"]["e"], density()["nv"]
     dmm = g[o["dr_gauge"]]
     a = area(dmm)
-    return {"g": o["dr_gauge"], "d": sf(dmm, 4), "I": sf(o["dr_I"], 3), "A": sci(a, 3),
+    return {"g": o["dr_gauge"], "d": sf(dmm, 4), "I": sf(o["dr_I"], 3), "A": sci(a, 3), "e": sci(e, 3),
             "v": sci(o["dr_I"] / (n * e * a), 3)}
 
 
@@ -57,14 +57,15 @@ def spec() -> dict:
                "(Free electrons.)", "how electrons carry current."),
               [T("Define the drift velocity of charges in a metal."),
                T("Define the current density."),
-               T("Find the drift velocity in a copper wire.")]),
+               T("Describe how an incandescent lamp works.")]),
 
         slide("k01", "concepts", "Drift velocity", 3,
               ("electrons bounce around fast at random; the field adds a slow average drift.", "is the drift fast "
                "or slow? (Very slow: fractions of a millimetre per second.)", "slow average motion."),
               [T("Free electrons move at random; a field gives them a small average velocity $v_d$.", "drift"),
                EQ("I = nqAv_d"),
-               T("$n$: free charges per m³; $q$: charge of each; $A$: cross-sectional area.", "drift")],
+               T("$n$: free charges per m³; $q$: charge of each; $A$: cross-sectional area.", "drift"),
+               T("Electrons have $q = -e$, so they drift opposite to $I$.", "drift")],
               diagram="d_wire"),
         slide("k02", "concepts", "Free electrons in copper", 2,
               ("count the atoms in a cubic metre; copper gives one free electron each.", "what do you need? "
@@ -77,7 +78,13 @@ def spec() -> dict:
               ("current per square metre of cross-section.", "same current in a thinner wire: J bigger or "
                "smaller? (Bigger.)", "current per area."),
               [T("Current density $J$ is current per unit area:", "jdens"),
-               EQ("J = \\frac{I}{A} = n|q|v_d")]),
+               EQ("J = \\frac{I}{A} = n|q|v_d"),
+               T("As a vector, $\\vec{J} = nq\\vec{v}_d$: it points the way positive charge flows.", "jdens")]),
+        slide("k04", "concepts", "Incandescent lamp", 2,
+              ("a thin, long filament has high resistance; the current heats it until it glows.", "where does most "
+               "of the energy go? (Heat, not light.)", "hot wire glows."),
+              [T("Current through a thin tungsten filament heats it white hot, so it glows.", "lamp"),
+               T("Most of the energy comes out as heat, not light.", "lamp")]),
 
         slide("e1a", "example", "Example 1: drift velocity", 1,
               ("the book's example: ordinary house wire.", "guess the drift speed: fast or slow? (Slow.)",
@@ -102,15 +109,16 @@ def spec() -> dict:
                EQ(f"J = \\frac{{I}}{{A}} = {lp['J']}\\;\\mathrm{{A/m^2}}", answer=True)]),
 
         slide("y01", "example", "Your turn: thinner wire", 2,
-              ("our own exercise.", "thinner wire: does v_d go up? (Yes, for the same current.)",
+              ("our own exercise.", "does v_d depend only on the wire's thickness? (No: on I over A.)",
                "same steps."),
               [T(f"A {ty['g']}-gauge copper wire (diameter {ty['d']} mm) carries {ty['I']} A."),
                T("Find its area and the drift speed.")]),
         slide("y02", "example", "Your turn: answer", 2,
-              ("still very slow.", "compare with Example 1: smaller area, smaller current; which wins? (Check "
-               "the numbers.)", "area, then v_d."),
+              ("still very slow.", "compare with Example 1: why is v_d smaller? (The current halved, but the "
+               "area shrank less.)", "area, then v_d."),
               [EQ(f"A = {ty['A']}\\;\\mathrm{{m^2}}", answer=True),
-               EQ(f"v_d = \\frac{{I}}{{n|q|A}} = {ty['v']}\\;\\mathrm{{m/s}}", answer=True)]),
+               EQ(f"v_d = \\frac{{{ty['I']}}}{{({nd['n']})({ty['e']})({ty['A']})}} = {ty['v']}\\;\\mathrm{{m/s}}",
+                  answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: why some materials resist current more than others.", "what is v_d? (The slow average "
@@ -133,6 +141,9 @@ def spec() -> dict:
                                   "I = nqAv_d, and electrons drift opposite to the conventional current."),
                    claim("ncu", "Copper has one free electron per atom, so n equals the number of atoms per cubic "
                                 "metre, (mass density / molar mass) N_A."),
-                   claim("jdens", "Current density is the current per unit area, J = I/A = n|q|v_d.")],
+                   claim("jdens", "Current density is the current per unit area, J = I/A = n|q|v_d; as a vector "
+                                  "J = nq v_d, along the flow of positive charge."),
+                   claim("lamp", "An incandescent lamp passes current through a thin tungsten filament that heats "
+                                 "until it glows; most of the energy is given off as heat.")],
                   [drawing("d_wire", "e_circuit", "A wire carrying current I; electrons drift the other way.",
                            mode="wire", labels=["", "$A$", "$I$", "$v_d$"])])

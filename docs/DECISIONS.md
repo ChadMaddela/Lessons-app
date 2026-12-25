@@ -308,3 +308,5 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   k = 9.0e9 so its step answers match. 7.7 has no book examples; ours are marked.
 - Ch 8: new drawer e_caps (series, parallel, network, dielectric, polarized). Results from 2-s.f. inputs are given
   to 2 s.f., which reproduces the book's 130 uJ and 0.29 mJ in 8.4. Reference slide format kept as in other chapters.
+- Ch 9: new drawer e_circuit (resistor loop, wire segment); batteries now show + and -. 9.6's heater uses pesos;
+  9.7's liquid-nitrogen 77 K and the 273.15 offset are ours (standard values). Italic ohm in equations kept (OMML).

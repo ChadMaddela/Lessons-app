@@ -133,10 +133,10 @@
      "text": "A motor draws 20.00 A at 115 V."
     },
     {
-     "text": "It lifts 4900 N by 10.00 m in 30.00 s at steady speed."
+     "text": "It lifts 4900.00 N by 10.00 m in 30.00 s at steady speed."
     },
     {
-     "text": "Find the power in, the lifting power, and the motor's resistance."
+     "text": "Find the power in, the lifting power, the efficiency, and the motor's resistance (the lost power heats its wires)."
     }
    ]
   },
@@ -146,18 +146,22 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: P in from IV; P out from force times speed; the difference is heat.\n• Ask: is the motor efficient? (About two thirds.)\n• Simply: difference is I squared R.",
+   "notes": "• Discuss: P in from IV; P out from force times speed; the difference heats the motor's wires.\n• Ask: is all the power used for lifting? (No: some is lost as heat.)\n• Simply: difference is I squared R.",
    "body": [
     {
      "eq": "P_{\\mathrm{in}} = IV = (20.00)(115) = 2.30 \\times 10^{3}\\;\\mathrm{W}",
      "answer": true
     },
     {
-     "eq": "P_{\\mathrm{out}} = Fv = (4900)\\left(\\frac{10.00}{30.00}\\right) = 1.63 \\times 10^{3}\\;\\mathrm{W}",
+     "eq": "P_{\\mathrm{out}} = Fv = (4900.00)\\left(\\frac{10.00}{30.00}\\right) = 1.63 \\times 10^{3}\\;\\mathrm{W}",
      "answer": true
     },
     {
      "eq": "R = \\frac{P_{\\mathrm{in}} - P_{\\mathrm{out}}}{I^2} = \\frac{667}{(20.00)^2} = 1.67\\;\\Omega",
+     "answer": true
+    },
+    {
+     "eq": "\\eta = \\frac{P_{\\mathrm{out}}}{P_{\\mathrm{in}}} = 71.0\\,\\%",
      "answer": true
     }
    ]
@@ -171,7 +175,7 @@
    "notes": "• Discuss: the book's example: same light, less power.\n• Ask: guess the yearly saving.\n• Simply: E = P t for each.",
    "body": [
     {
-     "text": "A 20 W LED replaces a 100 W bulb; each is on 3 h a day for 365 days."
+     "text": "A 20.0 W LED replaces a 100 W bulb; each is on 3.00 h a day for 365 days."
     },
     {
      "text": "Energy costs 0.10 dollars per kW·h. Find the yearly saving."
@@ -187,10 +191,10 @@
    "notes": "• Discuss: watts to kilowatts, times hours, times the rate.\n• Ask: what else matters when buying a bulb? (Price and lifetime.)\n• Simply: kW times hours.",
    "body": [
     {
-     "eq": "E_{\\mathrm{bulb}} = (100\\times 10^{-3})(3)(365) = 109.5\\;\\mathrm{kW}\\cdot\\mathrm{h}"
+     "eq": "E_{\\mathrm{bulb}} = (100\\times 10^{-3})(3.00)(365) = 109.5\\;\\mathrm{kW}\\cdot\\mathrm{h}"
     },
     {
-     "eq": "E_{\\mathrm{LED}} = (20\\times 10^{-3})(3)(365) = 21.9\\;\\mathrm{kW}\\cdot\\mathrm{h}"
+     "eq": "E_{\\mathrm{LED}} = (20.0\\times 10^{-3})(3.00)(365) = 21.9\\;\\mathrm{kW}\\cdot\\mathrm{h}"
     },
     {
      "text": "Costs: 10.95 and 2.19 dollars; saving 8.76 dollars a year.",
@@ -207,7 +211,7 @@
    "notes": "• Discuss: our own exercise, with the rate in pesos.\n• Ask: which formula gives R from P and V? (V squared over P.)\n• Simply: I, R, energy, cost.",
    "body": [
     {
-     "text": "A 1500 W heater runs on 220 V for 2.00 h."
+     "text": "A 1.50 kW heater runs on 220 V for 2.00 h."
     },
     {
      "text": "Find $I$, $R$, the energy in kW·h, and the cost at 12.0 pesos per kW·h."
@@ -281,6 +285,14 @@
   {
    "id": "kwh",
    "text": "Energy used at constant power is E = P t; electric bills count kilowatt-hours.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "eff",
+   "text": "Efficiency is useful output power over input power; the rest is lost, mostly as heat.",
    "sources": [
     "up2_section"
    ],

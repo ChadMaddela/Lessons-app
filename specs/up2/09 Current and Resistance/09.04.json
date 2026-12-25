@@ -83,7 +83,7 @@
      "eq": "E = \\rho J, \\qquad \\sigma = \\frac{1}{\\rho}"
     },
     {
-     "text": "$\\rho$: resistivity (Ω·m); $\\sigma$: conductivity.",
+     "text": "$E$: electric field (V/m); $\\rho$: resistivity (Ω·m); $\\sigma$: conductivity.",
      "claim": "resist"
     }
    ]
@@ -123,7 +123,7 @@
      "claim": "table"
     },
     {
-     "text": "Nichrome $1.00 \\times 10^{-6}$, carbon $3.50 \\times 10^{-5}$ Ω·m.",
+     "text": "Nichrome $1.00 \\times 10^{-6}$, carbon $3.5 \\times 10^{-5}$ Ω·m.",
      "claim": "table"
     }
    ]
@@ -144,7 +144,7 @@
      "eq": "R = R_0(1 + \\alpha\\,\\Delta T)"
     },
     {
-     "text": "Copper α = 0.0039 /°C; carbon α = -0.00050 /°C.",
+     "text": "Copper α = 0.0039 /°C; carbon α = −0.0005 /°C.",
      "claim": "temp"
     }
    ]
@@ -158,7 +158,7 @@
    "notes": "• Discuss: the book's example.\n• Ask: guess: is the resistance big or small? (Small.)\n• Simply: J, R, then E.",
    "body": [
     {
-     "text": "A copper wire is 5.00 m long, 2.053 mm across, and carries 10 mA."
+     "text": "A copper wire is 5.00 m long, diameter 2.053 mm, and carries 10.0 mA."
     },
     {
      "text": "$\\rho = 1.68 \\times 10^{-8}$ Ω·m. Find $J$, $R$ and $E$."
@@ -229,7 +229,10 @@
    "notes": "• Discuss: our own exercise; table values for aluminum.\n• Ask: what do you find first? (The area.)\n• Simply: same two formulas.",
    "body": [
     {
-     "text": "An aluminum wire is 100 m long and 2.00 mm across ($\\rho = 2.65 \\times 10^{-8}$ Ω·m, α = 0.0039 /°C)."
+     "text": "An aluminum wire is 100 m long, diameter 2.00 mm."
+    },
+    {
+     "text": "$\\rho = 2.65 \\times 10^{-8}$ Ω·m, $\\alpha = 0.0039$ /°C."
     },
     {
      "text": "Find $R$ at 20 °C, then at 120 °C."

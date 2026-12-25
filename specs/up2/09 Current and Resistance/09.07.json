@@ -108,11 +108,15 @@
    "notes": "• Discuss: electrons pair up through the vibrating lattice and move without scattering.\n• Ask: who explained it? (Bardeen, Cooper and Schrieffer.)\n• Simply: electron pairs.",
    "body": [
     {
-     "text": "BCS theory: electrons form Cooper pairs that move without losing energy.",
+     "text": "Bardeen–Cooper–Schrieffer (BCS) theory: electrons form Cooper pairs that move without losing energy.",
      "claim": "bcs"
     },
     {
-     "text": "Type I: pure metals. Type II: alloys and ceramics, with higher $T_c$.",
+     "text": "BCS explains type I (pure metals, low field limit).",
+     "claim": "bcs"
+    },
+    {
+     "text": "Type II (alloys, ceramics) take strong fields; the high-$T_c$ ceramics are not fully explained.",
      "claim": "bcs"
     }
    ]
@@ -172,7 +176,7 @@
     },
     {
      "text": "The metals need liquid helium, which is far colder and costly.",
-     "claim": "bcs"
+     "claim": "helium"
     }
    ]
   },
@@ -185,7 +189,7 @@
    "notes": "• Discuss: our own exercise.\n• Ask: how do you turn kelvin into Celsius? (Subtract the offset.)\n• Simply: kelvin minus offset.",
    "body": [
     {
-     "text": "YBa₂Cu₃O₇: $T_c$ = 92 K. HgBa₂CaCu₂O₈: $T_c$ = 134 K."
+     "text": "YBa₂Cu₃O₇: $T_c$ = 92.0 K. HgBa₂CaCu₂O₈: $T_c$ = 134 K."
     },
     {
      "text": "Give each in °C, and how far each is above 77 K."
@@ -201,12 +205,12 @@
    "notes": "• Discuss: still very cold, but warmer than liquid nitrogen.\n• Ask: which gives more room? (The mercury compound.)\n• Simply: T minus offset.",
    "body": [
     {
-     "eq": "T_C = T - 273.15: \\quad {-181}\\;^\\circ\\mathrm{C}, \\quad {-139}\\;^\\circ\\mathrm{C}",
-     "answer": true
+     "text": "°C = K − 273.15: YBa₂Cu₃O₇ −181 °C; HgBa₂CaCu₂O₈ −139 °C.",
+     "claim": "zero"
     },
     {
-     "eq": "\\text{Margin: } 15\\;\\mathrm{K} \\text{ and } 57\\;\\mathrm{K}",
-     "answer": true
+     "text": "Above liquid nitrogen: 15 K and 57 K.",
+     "claim": "zero"
     }
    ]
   },
@@ -222,7 +226,7 @@
      "text": "Below $T_c$: zero resistance and the Meissner effect."
     },
     {
-     "text": "Cooper pairs (BCS); ceramics have the highest $T_c$."
+     "text": "BCS: Cooper pairs explain type I; ceramics have the highest $T_c$."
     },
     {
      "text": "Uses: MRI, maglev, SQUIDs."
@@ -258,6 +262,14 @@
   {
    "id": "bcs",
    "text": "BCS theory explains type I superconductors by Cooper pairs; type II ceramics have the highest critical temperatures, some above that of liquid nitrogen.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "helium",
+   "text": "Superconductors with critical temperatures below that of liquid nitrogen must be cooled with liquid helium, which is colder and more costly.",
    "sources": [
     "up2_section"
    ],
