@@ -1,0 +1,388 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 8,
+ "tag": "Section 8.2",
+ "title": "Capacitors and Capacitance",
+ "minutes": 32,
+ "outcomes": [
+  "Explain the concepts of a capacitor and its capacitance.",
+  "Describe how to evaluate the capacitance of a system of conductors."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 12
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Capacitors and Capacitance",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a camera flash charges up, then dumps its energy in a moment: a capacitor stores the charge.\n• Ask: where have you seen a flash charge up? (Phone or camera.)\n• Simply: two conductors that hold opposite charge."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: capacitance says how much charge a pair of conductors holds per volt.\n• Ask: does a bigger capacitor hold more charge at the same voltage? (Yes.)\n• Simply: charge per volt.",
+   "body": [
+    {
+     "text": "Explain what a capacitor and its capacitance are."
+    },
+    {
+     "text": "Find the capacitance of parallel plates."
+    },
+    {
+     "text": "Find the capacitance of spheres and cylinders."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What is a capacitor?",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: two conductors, usually close together, with +Q on one and −Q on the other.\n• Ask: what is the total charge of a charged capacitor? (Zero.)\n• Simply: +Q and −Q, kept apart.",
+   "body": [
+    {
+     "text": "A capacitor: two conductors holding equal and opposite charges $\\pm Q$.",
+     "claim": "c_cap"
+    },
+    {
+     "text": "A battery moves charge from one conductor to the other.",
+     "claim": "c_cap"
+    },
+    {
+     "text": "The field between them stores energy.",
+     "claim": "c_cap"
+    }
+   ],
+   "diagram": "d_plates"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Capacitance",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: C depends only on the shape, size and what is between the conductors, not on Q or V.\n• Ask: double the voltage: what happens to Q? (Doubles.)\n• Simply: C = Q/V.",
+   "body": [
+    {
+     "eq": "C = \\frac{Q}{V}, \\qquad 1\\;\\mathrm{F} = 1\\;\\mathrm{C/V}"
+    },
+    {
+     "text": "$Q$: charge on each conductor; $V$: voltage between them.",
+     "claim": "c_c"
+    },
+    {
+     "text": "A farad is huge; we usually see μF, nF or pF.",
+     "claim": "c_c"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Parallel plates",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: bigger plates hold more charge; closer plates hold more charge.\n• Ask: move the plates apart: C up or down? (Down.)\n• Simply: C = ε₀A/d.",
+   "body": [
+    {
+     "eq": "C = \\frac{\\varepsilon_0 A}{d}"
+    },
+    {
+     "text": "$A$: area of each plate; $d$: gap between them.",
+     "claim": "c_pp"
+    },
+    {
+     "text": "$\\varepsilon_0 = 8.85\\times 10^{-12}$ F/m.",
+     "claim": "c_pp"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Spheres and cylinders",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same recipe: assume Q, find E, find V, divide.\n• Ask: a lone sphere: where is the other conductor? (Very far away.)\n• Simply: Q, then E, then V, then C.",
+   "body": [
+    {
+     "text": "Recipe: assume $Q$, find $E$ (Gauss), find $V$, then $C = Q/V$.",
+     "claim": "c_shapes"
+    },
+    {
+     "eq": "C_{\\mathrm{sphere}} = 4\\pi\\varepsilon_0 R, \\qquad C_{\\mathrm{cyl}} = \\frac{2\\pi\\varepsilon_0 l}{\\ln(R_2/R_1)}"
+    },
+    {
+     "text": "$R$: sphere's radius; $l$: cylinder length; $R_1$, $R_2$: inner and outer radii.",
+     "claim": "c_shapes"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a parallel-plate capacitor",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: will C be large or small? (Small: nanofarads.)\n• Simply: ε₀A/d, then Q = CV.",
+   "body": [
+    {
+     "text": "Plates of area 1.00 m² are 1.00 mm apart, with nothing between."
+    },
+    {
+     "text": "Find $C$, and the charge stored at $3.00 \\times 10^{3}$ V."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: convert mm to m.\n• Ask: even a square metre of plate gives only nanofarads: why? (ε₀ is tiny.)\n• Simply: C first, then Q.",
+   "body": [
+    {
+     "eq": "C = \\frac{\\varepsilon_0 A}{d} = \\frac{(8.85 \\times 10^{-12})(1.00)}{1.00 \\times 10^{-3}} = 8.85 \\times 10^{-9}\\;\\mathrm{F}",
+     "answer": true
+    },
+    {
+     "eq": "Q = CV = (8.85 \\times 10^{-9})(3.00 \\times 10^{3}) = 2.66 \\times 10^{-5}\\;\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a one-farad capacitor",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: guess the plate size first. (Kilometres.)\n• Simply: solve for A.",
+   "body": [
+    {
+     "text": "A 1.0 F parallel-plate capacitor has a 1.0 mm gap."
+    },
+    {
+     "text": "How large must each plate be?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: that is a square about ten kilometres on a side: a farad is enormous.\n• Ask: how do real one-farad parts fit in your hand? (Tiny gaps and special materials.)\n• Simply: A = Cd/ε₀.",
+   "body": [
+    {
+     "eq": "A = \\frac{Cd}{\\varepsilon_0} = \\frac{(1.0)(1.0 \\times 10^{-3})}{8.85 \\times 10^{-12}}"
+    },
+    {
+     "eq": "A = 1.1 \\times 10^{8}\\;\\mathrm{m^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a lone sphere",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our numbers for the book's isolated sphere.\n• Ask: bigger sphere: more or less C? (More.)\n• Simply: 4πε₀R.",
+   "body": [
+    {
+     "text": "A metal sphere of radius 0.100 m stands alone."
+    },
+    {
+     "text": "Find its capacitance."
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the other conductor is imagined very far away.\n• Ask: is this big or small? (Small: picofarads.)\n• Simply: 4πε₀R.",
+   "body": [
+    {
+     "eq": "C = 4\\pi\\varepsilon_0 R = 4\\pi(8.85 \\times 10^{-12})(0.100)"
+    },
+    {
+     "eq": "C = 1.11 \\times 10^{-11}\\;\\mathrm{F} = 11.1\\;\\mathrm{pF}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: find the gap",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: how do you turn cm² into m²? (Divide by ten thousand.)\n• Simply: solve ε₀A/d for d.",
+   "body": [
+    {
+     "text": "A 2.00 pF parallel-plate capacitor has plates of area 4.00 cm²."
+    },
+    {
+     "text": "How far apart are the plates?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: rearrange C = ε₀A/d.\n• Ask: smaller gap: more or less C? (More.)\n• Simply: d = ε₀A/C.",
+   "body": [
+    {
+     "eq": "d = \\frac{\\varepsilon_0 A}{C} = \\frac{(8.85 \\times 10^{-12})(4.00 \\times 10^{-4})}{2.00 \\times 10^{-12}}"
+    },
+    {
+     "eq": "d = 1.77 \\times 10^{-3}\\;\\mathrm{m} = 1.77\\;\\mathrm{mm}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: joining capacitors together.\n• Ask: what sets C? (Shape, size and what is between.)\n• Simply: C = Q/V; plates ε₀A/d.",
+   "body": [
+    {
+     "text": "$C = Q/V$, in farads; it depends only on shape, size and what is between."
+    },
+    {
+     "text": "Parallel plates: $C = \\varepsilon_0 A/d$."
+    },
+    {
+     "text": "Lone sphere: $C = 4\\pi\\varepsilon_0 R$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; example 3's numbers and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_cap",
+   "text": "A capacitor is two conductors carrying equal and opposite charge; energy is stored in the field between them.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_c",
+   "text": "Capacitance C = Q/V, in farads (1 F = 1 C/V); it depends only on geometry and the material between the conductors.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_pp",
+   "text": "A parallel-plate capacitor has C = eps0 A / d, with eps0 = 8.85e-12 F/m.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_shapes",
+   "text": "Capacitance is found by assuming Q, finding E and V; an isolated sphere has C = 4 pi eps0 R and a cylindrical capacitor C = 2 pi eps0 l / ln(R2/R1).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_plates",
+   "kind": "concept:e_plates",
+   "caption": "A charged parallel-plate capacitor: +Q and −Q, field between.",
+   "params": {
+    "left": "$+Q$",
+    "right": "$-Q$",
+    "inside": "$E$",
+    "outside": ""
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 8.2, capacitors and capacitance",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance/8.02%3A_Capacitors_and_Capacitance",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

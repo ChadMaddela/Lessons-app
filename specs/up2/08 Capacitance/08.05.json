@@ -1,0 +1,283 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 8,
+ "tag": "Section 8.5",
+ "title": "Capacitor with a Dielectric",
+ "minutes": 22,
+ "outcomes": [
+  "Describe the effects a dielectric in a capacitor has on capacitance and other properties.",
+  "Calculate the capacitance of a capacitor containing a dielectric."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Capacitor with a Dielectric",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: filling the gap with an insulator raises the capacitance.\n• Ask: why put plastic between the plates? (More capacitance, and it keeps them apart.)\n• Simply: an insulator helps."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one number, kappa, tells how much the insulator helps.\n• Ask: what stays fixed if the capacitor is disconnected? (The charge.)\n• Simply: kappa multiplies C.",
+   "body": [
+    {
+     "text": "Describe the effect of a dielectric on capacitance."
+    },
+    {
+     "text": "Find the new voltage and energy when a dielectric is put into an isolated capacitor."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Dielectric constant",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: an insulator in the gap is called a dielectric; kappa says how many times C grows.\n• Ask: can kappa be less than one? (No; vacuum is one.)\n• Simply: C times kappa.",
+   "body": [
+    {
+     "text": "A dielectric fills the gap; $\\kappa$ is its dielectric constant.",
+     "claim": "kappa"
+    },
+    {
+     "eq": "C = \\kappa C_0, \\qquad \\kappa \\ge 1"
+    },
+    {
+     "text": "$C_0$ is the capacitance with vacuum (air is very close).",
+     "claim": "kappa"
+    }
+   ],
+   "diagram": "d_diel"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Isolated capacitor",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: disconnected, the charge has nowhere to go; so V and U drop by kappa.\n• Ask: where does the lost energy go? (The slab is pulled in; work is done.)\n• Simply: Q fixed; V and U divide by kappa.",
+   "body": [
+    {
+     "text": "Charge it, disconnect it, then insert the dielectric: $Q_0$ stays the same.",
+     "claim": "isolated"
+    },
+    {
+     "eq": "V = \\frac{V_0}{\\kappa}, \\qquad U = \\frac{U_0}{\\kappa}"
+    },
+    {
+     "text": "The field between the plates is weaker, so the voltage drops.",
+     "claim": "isolated"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example: Teflon",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: guess: does V go up or down? (Down.)\n• Simply: Q fixed.",
+   "body": [
+    {
+     "text": "A 20 pF capacitor is charged to 40 V and disconnected."
+    },
+    {
+     "text": "Teflon ($\\kappa$ = 2.1) then fills the gap."
+    },
+    {
+     "text": "Find $C$, $Q_0$, the new $V$, and the energy before and after."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example: C and charge",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: multiply by kappa; the charge comes from before the slab went in.\n• Ask: does the charge change? (No, it is isolated.)\n• Simply: C times kappa; Q is C₀V₀.",
+   "body": [
+    {
+     "eq": "C = \\kappa C_0 = (2.1)(20) = 42\\;\\mathrm{pF}",
+     "answer": true
+    },
+    {
+     "eq": "Q_0 = C_0V_0 = (20\\;\\mathrm{pF})(40\\;\\mathrm{V}) = 0.800\\;\\mathrm{nC}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example: voltage and energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: divide by kappa for both.\n• Ask: is the new energy bigger or smaller? (Smaller.)\n• Simply: V and U divide by kappa.",
+   "body": [
+    {
+     "eq": "V = \\frac{V_0}{\\kappa} = \\frac{40}{2.1} = 19\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "U_0 = \\tfrac{1}{2}C_0V_0^2 = 16.0\\;\\mathrm{nJ}, \\qquad U = \\frac{U_0}{\\kappa} = 7.6\\;\\mathrm{nJ}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: kappa of three",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise; same steps.\n• Ask: which value does not change? (The charge.)\n• Simply: same steps.",
+   "body": [
+    {
+     "text": "A 10.0 pF capacitor is charged to 60.0 V and disconnected."
+    },
+    {
+     "text": "A dielectric with $\\kappa$ = 3.00 fills the gap. Find $C$, $Q$, $V$, $U_0$ and $U$."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: everything divides or multiplies by kappa except the charge.\n• Ask: check: is Q = CV still true after? (Yes.)\n• Simply: C up, V and U down.",
+   "body": [
+    {
+     "eq": "C = 30.0\\;\\mathrm{pF}, \\qquad Q = C_0V_0 = 600\\;\\mathrm{pC}",
+     "answer": true
+    },
+    {
+     "eq": "V = \\frac{V_0}{\\kappa} = 20.0\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "U_0 = 18.0\\;\\mathrm{nJ}, \\qquad U = \\frac{U_0}{\\kappa} = 6.00\\;\\mathrm{nJ}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: why the dielectric weakens the field, molecule by molecule.\n• Ask: isolated capacitor: what stays the same? (Charge.)\n• Simply: C up by kappa.",
+   "body": [
+    {
+     "text": "A dielectric raises the capacitance: $C = \\kappa C_0$."
+    },
+    {
+     "text": "Isolated capacitor: $Q$ fixed; $V$ and $U$ divide by $\\kappa$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the Teflon example is the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "kappa",
+   "text": "Filling the gap with a dielectric multiplies the capacitance by its dielectric constant kappa, which is at least one.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "isolated",
+   "text": "For an isolated capacitor the charge stays fixed, so inserting a dielectric divides the voltage and the stored energy by kappa.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_diel",
+   "kind": "concept:e_caps",
+   "caption": "A charged capacitor with a dielectric slab between its plates.",
+   "params": {
+    "mode": "dielectric",
+    "labels": [
+     "dielectric, $\\kappa$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 8.5, capacitor with a dielectric",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance/8.05%3A_Capacitor_with_a_Dielectric",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

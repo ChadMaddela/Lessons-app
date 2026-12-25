@@ -1,0 +1,97 @@
+{
+ "source": "University Physics Vol. 2, chapter 8 (LibreTexts copy, CC BY 4.0): values from sections 8.2-8.6 and their worked examples. Misprints: 8.4's network example prints U3 = 130 uJ, but (1/2)(4.0 uF)(8.0 V)^2 = 128 uJ (its total 0.29 mJ is right); 8.2 writes 1 uC = 1e-6 F for 1 uF and drops the ln in the cylindrical V line; 8.4 writes dW = W dq for V dq; 8.3 exercise (a) prints Q3 = 6.8 pC (6.9 pC). Values under 'own' are our assumed examples.",
+ "const": {
+  "eps0": 8.85e-12
+ },
+ "pp": {
+  "A": 1.0,
+  "d_mm": 1.0,
+  "V": 3000.0,
+  "book": [
+   8.85e-09,
+   2.66e-05
+  ]
+ },
+ "onefarad": {
+  "C": 1.0,
+  "d_mm": 1.0,
+  "book_A": 110000000.0
+ },
+ "trio_uF": [
+  1.0,
+  5.0,
+  8.0
+ ],
+ "trio_book": {
+  "series": 0.755,
+  "parallel": 14.0
+ },
+ "net": {
+  "C_uF": [
+   12.0,
+   2.0,
+   4.0
+  ],
+  "V": 12.0,
+  "book": {
+   "C": 4.0,
+   "Q1": 48.0,
+   "V1": 4.0,
+   "V23": 8.0,
+   "Q2": 16.0,
+   "Q3": 32.0,
+   "U": [
+    96,
+    64,
+    130
+   ],
+   "U_total_mJ": 0.29
+  }
+ },
+ "defib": {
+  "U": 400.0,
+  "V": 10000.0,
+  "book_C_uF": 8.0
+ },
+ "teflon": {
+  "C0_pF": 20.0,
+  "V0": 40.0,
+  "kappa": 2.1,
+  "d_mm": 2.0,
+  "A": 0.0045,
+  "book": {
+   "C": 42.0,
+   "Q0_nC": 0.8,
+   "V": 19.0,
+   "U0_nJ": 16.0,
+   "U_nJ": 7.6,
+   "E0": 20000.0,
+   "E": 9500.0,
+   "Qi": 4.2e-10,
+   "Q_batt_nC": 1.7,
+   "U_batt_nJ": 34
+  }
+ },
+ "breakdown": {
+  "air_Ec": 3000000.0,
+  "teflon_Ec": 60000000.0,
+  "d_mm": 1.0
+ },
+ "own": {
+  "sph_R": 0.1,
+  "y_C_pF": 2.0,
+  "y_A_cm2": 4.0,
+  "ser_uF": [
+   3.0,
+   6.0
+  ],
+  "ser_V": 9.0,
+  "en_C_uF": 10.0,
+  "en_V": 50.0,
+  "di_kappa": 3.0,
+  "di_C0_pF": 10.0,
+  "di_V0": 60.0,
+  "pol_kappa": 4.0,
+  "pol_E0": 80000.0
+ }
+}

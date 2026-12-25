@@ -1,0 +1,349 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 8,
+ "tag": "Section 8.6",
+ "title": "Molecular Model of a Dielectric",
+ "minutes": 27,
+ "outcomes": [
+  "Explain the polarization of a dielectric in a uniform electrical field.",
+  "Describe the effect of a polarized dielectric on the electrical field between capacitor plates.",
+  "Explain dielectric breakdown."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 7
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 14
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Molecular Model of a Dielectric",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: why does a dielectric weaken the field? Look at its molecules.\n• Ask: what does a field do to a molecule? (Pulls its charges apart a little.)\n• Simply: molecules line up."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the slab's own charges fight the plates' field.\n• Ask: what is the largest voltage a gap can take? (Set by breakdown.)\n• Simply: induced charge weakens E.",
+   "body": [
+    {
+     "text": "Explain polarization and induced charge in a dielectric."
+    },
+    {
+     "text": "Find the field inside a dielectric and the induced charge."
+    },
+    {
+     "text": "Find the largest voltage before breakdown."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Polarization",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the field turns and stretches the molecules; their ends make a thin layer of charge on each face.\n• Ask: which sign gathers on the face next to the positive plate? (Negative.)\n• Simply: slab charges oppose the field.",
+   "body": [
+    {
+     "text": "The field lines up the molecules: the dielectric is polarized.",
+     "claim": "polar"
+    },
+    {
+     "text": "Induced charges on its faces make a field $E_i$ opposite to $E_0$.",
+     "claim": "polar"
+    },
+    {
+     "eq": "E = \\frac{E_0}{\\kappa}, \\qquad E_i = \\left(\\frac{1}{\\kappa} - 1\\right)E_0"
+    }
+   ],
+   "diagram": "d_diel"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Induced charge",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the induced charge is smaller than the plate charge, so some field is left.\n• Ask: could the induced charge equal the plate charge? (Only for a conductor.)\n• Simply: a fraction of Q.",
+   "body": [
+    {
+     "text": "Each face of the dielectric carries induced charge $Q_i$:",
+     "claim": "induced"
+    },
+    {
+     "eq": "Q_i = \\left(1 - \\frac{1}{\\kappa}\\right)Q"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Breakdown",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: too strong a field tears electrons free and a spark jumps.\n• Ask: why use a dielectric with a high strength? (The gap takes more voltage.)\n• Simply: spark above E_c.",
+   "body": [
+    {
+     "text": "Above the dielectric strength $E_c$, the insulator conducts (a spark).",
+     "claim": "breakdown"
+    },
+    {
+     "eq": "V_{\\max} = E_c\\, d"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: Teflon fields",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's Teflon capacitor from section 8.5, still isolated.\n• Ask: will the field inside go up or down? (Down.)\n• Simply: E₀ is V over d.",
+   "body": [
+    {
+     "text": "Isolated capacitor at 40 V, gap 2.0 mm, charge 0.800 nC."
+    },
+    {
+     "text": "Teflon ($\\kappa$ = 2.1) fills the gap. Find $E_0$, $E$ and $Q_i$."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: field from V over d, then divide by kappa; induced charge is a fraction of Q.\n• Ask: is the induced charge less than Q? (Yes.)\n• Simply: E over kappa.",
+   "body": [
+    {
+     "eq": "E_0 = \\frac{V_0}{d} = 2.0 \\times 10^{4}\\;\\mathrm{V/m}, \\qquad E = \\frac{E_0}{\\kappa} = 9.5 \\times 10^{3}\\;\\mathrm{V/m}",
+     "answer": true
+    },
+    {
+     "eq": "Q_i = \\left(1 - \\frac{1}{2.1}\\right)(0.800) = 0.42\\;\\mathrm{nC}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: battery connected",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: now the battery stays on, so V is fixed and the charge grows.\n• Ask: what stays fixed this time? (The voltage.)\n• Simply: V fixed; Q and U grow.",
+   "body": [
+    {
+     "text": "Same capacitor, but the battery stays connected at 40 V while the Teflon goes in."
+    },
+    {
+     "text": "$V$ is fixed, so $Q = \\kappa Q_0$ and $U = \\kappa U_0$.",
+     "claim": "battery"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: multiply by kappa; the battery supplies the extra charge.\n• Ask: compare with the isolated case: energy up or down? (Up here.)\n• Simply: Q and U times kappa.",
+   "body": [
+    {
+     "eq": "C = 42\\;\\mathrm{pF}, \\qquad Q = CV_0 = 1.7\\;\\mathrm{nC}",
+     "answer": true
+    },
+    {
+     "eq": "U = \\kappa U_0 = (2.1)(16.0) = 34\\;\\mathrm{nJ}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "section": "example",
+   "title": "Example 3: breakdown",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's dielectric strengths across a one millimetre gap.\n• Ask: which gap takes more voltage? (Teflon.)\n• Simply: V is E_c times d.",
+   "body": [
+    {
+     "text": "Gap 1 mm: air $E_c = 3.0 \\times 10^{6}$ V/m, Teflon $E_c = 6.0 \\times 10^{7}$ V/m."
+    },
+    {
+     "eq": "V_{\\max} = E_c d: \\quad 3.0\\;\\mathrm{kV}\\ (\\text{air}), \\quad 60\\;\\mathrm{kV}\\ (\\text{Teflon})",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: fields",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: what sign will E_i have? (Negative: it opposes.)\n• Simply: E over kappa.",
+   "body": [
+    {
+     "text": "A field $E_0 = 8.00 \\times 10^{4}$ V/m acts on a dielectric with $\\kappa$ = 4.00."
+    },
+    {
+     "text": "Find the field inside, $E$, and the field of the induced charges, $E_i$."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the induced field is opposite, so it is negative.\n• Ask: check: does E₀ plus E_i give E? (Yes.)\n• Simply: E plus E_i.",
+   "body": [
+    {
+     "eq": "E = \\frac{E_0}{\\kappa} = 2.00 \\times 10^{4}\\;\\mathrm{V/m}",
+     "answer": true
+    },
+    {
+     "eq": "E_i = \\left(\\frac{1}{\\kappa} - 1\\right)E_0 = -6.00 \\times 10^{4}\\;\\mathrm{V/m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 8; next: current and resistance.\n• Ask: isolated vs connected: what is fixed in each? (Q; V.)\n• Simply: molecules line up and weaken E.",
+   "body": [
+    {
+     "text": "Polarized molecules give induced charge; $E = E_0/\\kappa$."
+    },
+    {
+     "text": "$Q_i = (1 - 1/\\kappa)Q$; $E_i$ opposes $E_0$."
+    },
+    {
+     "text": "Battery connected: $V$ fixed, $Q$ and $U$ times $\\kappa$."
+    },
+    {
+     "text": "Breakdown: $V_{\\max} = E_c d$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "polar",
+   "text": "A field polarizes a dielectric; the induced surface charges make a field opposite to the applied one, so E = E0/kappa.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "induced",
+   "text": "The induced charge on each face of the dielectric is Q_i = (1 - 1/kappa) Q.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "battery",
+   "text": "With the battery connected the voltage is fixed, so inserting a dielectric multiplies the charge and the stored energy by kappa.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "breakdown",
+   "text": "Above its dielectric strength E_c an insulator breaks down and conducts; the largest voltage across a gap d is E_c d.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_diel",
+   "kind": "concept:e_caps",
+   "caption": "A polarized dielectric between charged plates: induced charges and a weaker field inside.",
+   "params": {
+    "mode": "dielectric",
+    "labels": [
+     "dielectric, $\\kappa$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 8.6, molecular model of a dielectric",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance/8.06%3A_Molecular_Model_of_a_Dielectric",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

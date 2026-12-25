@@ -1,0 +1,302 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 8,
+ "tag": "Section 8.4",
+ "title": "Energy Stored in a Capacitor",
+ "minutes": 22,
+ "outcomes": [
+  "Explain how energy is stored in a capacitor.",
+  "Use energy relations to determine the energy stored in a capacitor network."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Energy Stored in a Capacitor",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: charging a capacitor takes work; that work is stored as energy.\n• Ask: where does a camera flash get its burst? (A charged capacitor.)\n• Simply: a capacitor stores energy."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one formula in three forms, plus energy per volume.\n• Ask: what do you need to know? (Any two of Q, C and V.)\n• Simply: U from C and V.",
+   "body": [
+    {
+     "text": "Find the energy stored in a capacitor."
+    },
+    {
+     "text": "Find the energy stored in a network of capacitors."
+    },
+    {
+     "text": "Relate the energy to the electric field between the plates."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Stored energy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each bit of charge is pushed against the voltage already there; adding it all up gives one half.\n• Ask: if V doubles, what happens to U? (Four times.)\n• Simply: U is half C V squared.",
+   "body": [
+    {
+     "text": "Work done while charging is stored as energy $U$:",
+     "claim": "u_cap"
+    },
+    {
+     "eq": "U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C} = \\frac{1}{2}QV"
+    },
+    {
+     "text": "Use whichever form matches what you know.",
+     "claim": "u_cap"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Energy in the field",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the energy sits in the field between the plates.\n• Ask: where is the energy stored? (In the field.)\n• Simply: more field, more energy.",
+   "body": [
+    {
+     "text": "Energy per unit volume (energy density) in a field $E$:",
+     "claim": "u_density"
+    },
+    {
+     "eq": "u_E = \\frac{1}{2}\\varepsilon_0 E^2"
+    },
+    {
+     "text": "$\\varepsilon_0$ is the permittivity of free space.",
+     "claim": "u_density"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: energy in a network",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's network from section 8.3.\n• Ask: which capacitor do you think stores the most? (Check after.)\n• Simply: use each V from 8.3.",
+   "body": [
+    {
+     "text": "$C_1$ = 12.0 μF in series with $C_2$ = 2.0 μF and $C_3$ = 4.0 μF in parallel, on 12.0 V."
+    },
+    {
+     "text": "From 8.3: $V_1$ = 4.0 V, $V_2 = V_3$ = 8.0 V. Find each $U$."
+    }
+   ],
+   "diagram": "d_net"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same formula for each; the total matches the one equivalent capacitor.\n• Ask: does the total equal half C V squared for the whole? (Yes.)\n• Simply: add the energies.",
+   "body": [
+    {
+     "eq": "U_1 = \\tfrac{1}{2}(12.0)(4.0)^2 = 96.0\\;\\mu\\mathrm{J}"
+    },
+    {
+     "eq": "U_2 = \\tfrac{1}{2}(2.0)(8.0)^2 = 64.0\\;\\mu\\mathrm{J}, \\quad U_3 = \\tfrac{1}{2}(4.0)(8.0)^2 = 128\\;\\mu\\mathrm{J}"
+    },
+    {
+     "eq": "U = 288\\;\\mu\\mathrm{J} = \\tfrac{1}{2}(4.0)(12.0)^2",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a defibrillator",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a big capacitor dumps its energy through the chest.\n• Ask: which form of the formula fits? (U and V known: half C V squared.)\n• Simply: solve for C.",
+   "body": [
+    {
+     "text": "A defibrillator stores 400 J at 10.0 kV."
+    },
+    {
+     "text": "Find its capacitance."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: rearrange, then put in the numbers in base units.\n• Ask: is that a big capacitor? (Yes, microfarads at kilovolts.)\n• Simply: C is two U over V squared.",
+   "body": [
+    {
+     "eq": "C = \\frac{2U}{V^2}"
+    },
+    {
+     "eq": "C = \\frac{2(400)}{(10.0\\times 10^{3})^2} = 8.00\\;\\mu\\mathrm{F}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: one capacitor",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which two forms do you need? (Half C V squared, and Q = CV.)\n• Simply: U and Q from C and V.",
+   "body": [
+    {
+     "text": "A 10.0 μF capacitor is charged by a 50.0 V battery."
+    },
+    {
+     "text": "Find the stored energy and the charge."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: put microfarads in as farads.\n• Ask: check with half Q V: same? (Yes.)\n• Simply: half C V squared.",
+   "body": [
+    {
+     "eq": "U = \\tfrac{1}{2}(10.0\\times 10^{-6})(50.0)^2 = 12.5\\;\\mathrm{mJ}",
+     "answer": true
+    },
+    {
+     "eq": "Q = CV = 500\\;\\mu\\mathrm{C}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: what happens when we fill the gap with an insulator.\n• Ask: three forms of U? (Half C V squared, Q squared over two C, half Q V.)\n• Simply: energy lives in the field.",
+   "body": [
+    {
+     "text": "$U = \\tfrac{1}{2}CV^2 = Q^2/2C = \\tfrac{1}{2}QV$."
+    },
+    {
+     "text": "Energy density in a field: $u_E = \\tfrac{1}{2}\\varepsilon_0 E^2$."
+    },
+    {
+     "text": "A network's energy is the sum over its capacitors."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "u_cap",
+   "text": "The energy stored in a capacitor equals the work done charging it: U = CV^2/2 = Q^2/(2C) = QV/2.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "u_density",
+   "text": "The energy density of an electric field in vacuum is u_E = eps0 E^2 / 2.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_net",
+   "kind": "concept:e_caps",
+   "caption": "Example 1: C1 in series with C2 and C3 in parallel.",
+   "params": {
+    "mode": "network",
+    "labels": [
+     "$C_1$",
+     "$C_2$",
+     "$C_3$"
+    ],
+    "battery": "$V$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 8.4, energy stored in a capacitor",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/08%3A_Capacitance/8.04%3A_Energy_Stored_in_a_Capacitor",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
