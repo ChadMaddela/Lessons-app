@@ -1,0 +1,89 @@
+{
+ "source": "University Physics Vol. 2, chapter 4 (LibreTexts copy, CC BY 4.0): values from sections 4.2-4.8 and their worked examples. Known misprints and slips: 4.6 the in-text exercise writes Q_h = eW = 9.1 J (it is W/e) and lists -273 C and 400 C as minimum and maximum efficiency (reversed); the heat-pump example rounds 2.05 kJ to 2 kJ. 4.7 the isobaric example says Delta S < 0 because T_c > T_h (T_c < T_h); the Stirling engine example has inconsistent steps, signs and efficiency, so we do not use it. 4.7 ice example uses Q rounded to 16.8 kJ (61.5 J/K; 61.4 unrounded). 4.8 ice example says warmed 'from 9 C' (0 C), and rounds Q to 2.10 x 10^4 J (2.09 x 10^4), giving 76.3, -71.7 and 4.6 J/K (76.2, -71.5, 4.7). The book adds 273 for kelvins. Values under 'own' are our assumed examples.",
+ "const": {
+  "K_add": 273,
+  "R": 8.31
+ },
+ "mower": {
+  "e": 0.25,
+  "P_kW": 3.0,
+  "t_s": 60
+ },
+ "carnot": {
+  "e": 0.6,
+  "Tc": 300,
+  "W": 300
+ },
+ "pump": {
+  "Tc_C": 0,
+  "Th_C": 20.0,
+  "Qh_kJ": 30.0,
+  "book_W": 2
+ },
+ "engine_ex": {
+  "Th_C": 400,
+  "Tc_C": 30,
+  "W": 5.0,
+  "book_Qh": 9.1
+ },
+ "fridge_ex": {
+  "Tc_C": 0,
+  "Th_C": 25,
+  "W": 200
+ },
+ "melt": {
+  "m_g": 50,
+  "Lf": 335,
+  "T": 273,
+  "book": 61.5
+ },
+ "universe": {
+  "m_g": 50,
+  "Lf": 335,
+  "c": 4.19,
+  "TA": 273,
+  "TB": 293,
+  "book_ice": 76.3,
+  "book_res": -71.7,
+  "book_uni": 4.6
+ },
+ "steel": {
+  "m": 4.0,
+  "c": 450,
+  "Th": 400,
+  "Tc": 300,
+  "Tf": 350
+ },
+ "copper": {
+  "book": [
+   4.71,
+   -4.18,
+   0.53
+  ]
+ },
+ "text_dS": {
+  "Q1": 10,
+  "T1": 300,
+  "Q2": -5.0,
+  "T2": 200
+ },
+ "own": {
+  "free_n": 1.0,
+  "free_ratio": 2,
+  "free_T": 300,
+  "engine_Qh": 1000,
+  "engine_Qc": 650,
+  "fridge_Qc": 300,
+  "fridge_W": 100,
+  "pump_Qh": 1200,
+  "pump_W": 400,
+  "water_m": 1.0,
+  "water_c": 4186,
+  "water_T1": 293,
+  "water_T2": 353,
+  "rev_Q": 1000.0,
+  "rev_Th": 500,
+  "rev_Tc": 300,
+  "free_p0": 100000.0
+ }
+}

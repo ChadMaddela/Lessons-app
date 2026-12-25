@@ -1,0 +1,324 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 4,
+ "tag": "Section 4.5",
+ "title": "Statements of the Second Law of Thermodynamics",
+ "minutes": 25,
+ "outcomes": [
+  "Contrast the second law of thermodynamics statements according to Kelvin and Clausius formulations.",
+  "Interpret the second law of thermodynamics via irreversibility."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Statements of the Second Law of Thermodynamics",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: why can't a ship run on the heat in the ocean, with no exhaust at all?\n• Ask: the ocean holds a huge amount of energy; what is missing? (A colder place to dump heat.)\n• Simply: you need a cold side."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: two statements that look different but are equivalent.\n• Ask: which one is about engines? (Kelvin.)\n• Simply: Kelvin and Clausius.",
+   "body": [
+    {
+     "text": "State the second law in the Kelvin and Clausius forms."
+    },
+    {
+     "text": "Explain why the two forms are equivalent."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Kelvin statement",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: no engine can turn heat from one source completely into work: some heat must go to a colder place.\n• Ask: what would e be for such an engine? (1.)\n• Simply: Q_c can never be zero.",
+   "body": [
+    {
+     "text": "It is impossible to turn heat from a single source completely into work, with no other effect.",
+     "claim": "c_kelvin"
+    },
+    {
+     "text": "So every engine has $Q_c > 0$: its efficiency is below 1.",
+     "claim": "c_kelvin"
+    }
+   ],
+   "diagram": "d_perfect_engine"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Clausius statement",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a refrigerator always needs work: heat will not move from cold to hot by itself.\n• Ask: what would K_R be for a fridge with W = 0? (Infinite.)\n• Simply: W can never be zero.",
+   "body": [
+    {
+     "text": "Heat never flows on its own from a colder object to a hotter one.",
+     "claim": "c_clausius"
+    },
+    {
+     "text": "So every refrigerator needs $W > 0$.",
+     "claim": "c_clausius"
+    }
+   ],
+   "diagram": "d_perfect_fridge"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The two statements are the same",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: join a perfect fridge to a real engine: together they would be a perfect engine. So breaking one statement breaks the other.\n• Ask: if someone builds a perfect fridge, what else could they build? (A perfect engine.)\n• Simply: break one, break both.",
+   "body": [
+    {
+     "text": "A perfect refrigerator + a real engine = a perfect engine.",
+     "claim": "c_same"
+    },
+    {
+     "text": "A perfect engine + a real refrigerator = a perfect refrigerator.",
+     "claim": "c_same"
+    },
+    {
+     "text": "So the Kelvin and Clausius statements stand or fall together.",
+     "claim": "c_same"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Reversible engines are best",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book shows this with the same pairing trick.\n• Ask: do two reversible engines between the same reservoirs differ in efficiency? (No.)\n• Simply: reversible = the limit.",
+   "body": [
+    {
+     "text": "No engine between two reservoirs beats a reversible engine.",
+     "claim": "c_best"
+    },
+    {
+     "text": "All reversible engines between the same two reservoirs have the same efficiency.",
+     "claim": "c_best"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: perfect devices",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: what would a perfect engine's Q_c be? (Zero.)\n• Simply: put Q_c = 0 and W = 0.",
+   "body": [
+    {
+     "text": "What is the efficiency of a perfect heat engine?"
+    },
+    {
+     "text": "What is the coefficient of performance of a perfect refrigerator?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: both values are forbidden by the second law.\n• Ask: is a fridge with a large K_R forbidden? (No: only W = 0 is.)\n• Simply: e = 1 and K_R → ∞ are impossible.",
+   "body": [
+    {
+     "eq": "Q_c = 0:\\quad e = 1 - \\frac{Q_c}{Q_h} = 1",
+     "answer": true
+    },
+    {
+     "eq": "W = 0:\\quad K_R = \\frac{Q_c}{W} \\to \\infty",
+     "answer": true
+    },
+    {
+     "text": "Both break the second law."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: check a claim",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which statement does it break? (Kelvin.)\n• Simply: look at Q_c.",
+   "body": [
+    {
+     "text": "An inventor says an engine takes 1000 J per cycle from a hot reservoir"
+    },
+    {
+     "text": "and gives out 1000 J of work, with no heat to a cold reservoir. Possible?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a real engine with the same Q_h must reject some heat.\n• Ask: what would a believable claim look like? (Some Q_c, e below 1.)\n• Simply: Q_c = 0 is forbidden.",
+   "body": [
+    {
+     "eq": "e = \\frac{W}{Q_h} = \\frac{1000}{1000} = 1"
+    },
+    {
+     "text": "No: $Q_c = 0$ breaks the Kelvin statement."
+    },
+    {
+     "text": "Believable: $Q_c$ = 650 J, $W$ = 350 J, $e$ = 0.350."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the Carnot cycle, the best possible engine.\n• Ask: what does Kelvin forbid? (e = 1.)\n• Simply: no perfect engine, no perfect fridge.",
+   "body": [
+    {
+     "text": "Kelvin: no engine turns heat from one source fully into work."
+    },
+    {
+     "text": "Clausius: heat never flows on its own from cold to hot."
+    },
+    {
+     "text": "The two are equivalent; reversible engines are the most efficient."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); example 1 is the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_kelvin",
+   "text": "Kelvin statement: it is impossible to convert the heat from a single source into work without any other effect.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_clausius",
+   "text": "Clausius statement: heat never flows spontaneously from a colder object to a hotter object.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_same",
+   "text": "A perfect refrigerator combined with a real engine would make a perfect engine, so the Kelvin and Clausius statements are equivalent.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_best",
+   "text": "No engine between two reservoirs is more efficient than a reversible one, and all reversible engines between the same reservoirs have the same efficiency.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_perfect_engine",
+   "kind": "concept:reservoirs",
+   "caption": "A perfect engine (impossible): all of Q_h becomes W.",
+   "params": {
+    "qc": "$Q_c = 0$?",
+    "device": "perfect\nengine"
+   }
+  },
+  {
+   "id": "d_perfect_fridge",
+   "kind": "concept:reservoirs",
+   "caption": "A perfect refrigerator (impossible): no work needed.",
+   "params": {
+    "mode": "fridge",
+    "work": "$W = 0$?",
+    "device": "perfect\nfridge"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 4.5, statements of the second law of thermodynamics",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.05%3A_Statements_of_the_Second_Law_of_Thermodynamics",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

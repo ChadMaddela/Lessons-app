@@ -1,0 +1,308 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 4,
+ "tag": "Section 4.2",
+ "title": "Reversible and Irreversible Processes",
+ "minutes": 24,
+ "outcomes": [
+  "Define reversible and irreversible processes.",
+  "State the second law of thermodynamics via an irreversible process."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Reversible and Irreversible Processes",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a dropped egg never jumps back together; a hot drink never gets hotter on its own.\n• Ask: can you name a process that only runs one way? (Ice melting in a warm room.)\n• Simply: nature has a direction."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: this chapter is about why processes go one way.\n• Ask: is energy lost when an egg breaks? (No: it spreads out.)\n• Simply: reversible vs irreversible.",
+   "body": [
+    {
+     "text": "Tell reversible from irreversible processes."
+    },
+    {
+     "text": "State the second law in terms of heat flow."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Reversible processes",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a reversible process can be run backward so that the system and its surroundings both return exactly to where they started.\n• Ask: what does it need? (No friction, very slow, tiny temperature differences.)\n• Simply: an ideal, never quite reached.",
+   "body": [
+    {
+     "text": "Reversible: system and surroundings can both be returned exactly to their start.",
+     "claim": "c_rev"
+    },
+    {
+     "text": "It must be quasi-static, with no friction or other losses.",
+     "claim": "c_rev"
+    },
+    {
+     "text": "Real processes only come close.",
+     "claim": "c_rev"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Irreversible processes",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: friction, heat flow across a temperature difference and free expansion all run one way only.\n• Ask: a car brakes to a stop: can the warm brakes push it back up to speed? (No.)\n• Simply: one way only.",
+   "body": [
+    {
+     "text": "Irreversible: cannot be undone without some change left in the surroundings.",
+     "claim": "c_irrev"
+    },
+    {
+     "text": "Examples: friction, heat flowing from hot to cold, a gas rushing into a vacuum.",
+     "claim": "c_irrev"
+    },
+    {
+     "text": "Every real process is irreversible.",
+     "claim": "c_irrev"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "The second law: heat flow",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: this is the Clausius form of the second law; we meet other forms later in the chapter.\n• Ask: how does a fridge get away with it? (It is not spontaneous: it uses work.)\n• Simply: hot → cold on its own.",
+   "body": [
+    {
+     "text": "Heat never flows on its own from a colder object to a hotter one.",
+     "claim": "c_clausius"
+    },
+    {
+     "text": "This is one statement of the second law of thermodynamics.",
+     "claim": "c_clausius"
+    },
+    {
+     "text": "It sets the direction of natural processes.",
+     "claim": "c_clausius"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a free expansion",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own example. A partition holds the gas on one side; the other side is empty. The partition is removed.\n• Ask: does the gas cool? (Not an ideal gas: no work, no heat.)\n• Simply: Q = W = 0.",
+   "body": [
+    {
+     "text": "1.00 mol of an ideal gas at 300 K and $1.00 \\times 10^{5}$ Pa fills half of an insulated box."
+    },
+    {
+     "text": "The other half is empty. The wall between them is removed."
+    },
+    {
+     "text": "Find $Q$, $W$, $\\Delta E_{\\mathrm{int}}$, and the final $T$ and $p$."
+    }
+   ],
+   "diagram": "d_free"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: nothing pushes back, so no work; the box is insulated, so no heat. The gas will never go back into one half by itself.\n• Ask: is this reversible? (No.)\n• Simply: same T, half the pressure.",
+   "body": [
+    {
+     "text": "Insulated: $Q = 0$. Nothing to push on: $W = 0$."
+    },
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = Q - W = 0"
+    },
+    {
+     "text": "Ideal gas, so $T$ stays at 300 K."
+    },
+    {
+     "eq": "p = \\frac{p_0}{2} = \\frac{1.00 \\times 10^{5}}{2} = 5.00 \\times 10^{4}\\;\\mathrm{Pa}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: one way or both?",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which one is closest to reversible? (The slow, frictionless piston.)\n• Simply: look for friction, heat flow across ΔT, or rushing gas.",
+   "body": [
+    {
+     "text": "Reversible or irreversible?"
+    },
+    {
+     "text": "(a) Ice melting in a glass of warm water."
+    },
+    {
+     "text": "(b) Gas compressed very slowly by a frictionless piston, kept at constant $T$."
+    },
+    {
+     "text": "(c) A sliding box stopped by friction."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: only (b) is close to reversible.\n• Ask: why is (a) irreversible? (Heat flows across a temperature difference.)\n• Simply: (a) and (c) are one-way.",
+   "body": [
+    {
+     "text": "(a) Irreversible: heat flows from warm water to colder ice."
+    },
+    {
+     "text": "(b) Nearly reversible: slow, no friction, no temperature difference."
+    },
+    {
+     "text": "(c) Irreversible: friction turns motion into internal energy."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: heat engines, which turn heat into work.\n• Ask: which way does heat flow by itself? (Hot to cold.)\n• Simply: real processes are irreversible.",
+   "body": [
+    {
+     "text": "Reversible: can be undone exactly; an ideal limit."
+    },
+    {
+     "text": "Irreversible: friction, heat flow across $\\Delta T$, free expansion."
+    },
+    {
+     "text": "Second law (Clausius): heat never flows on its own from cold to hot."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_rev",
+   "text": "A reversible process can be reversed so that system and environment both return to their initial states; it must be quasi-static and free of losses.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_irrev",
+   "text": "Irreversible processes, such as friction, heat flow across a finite temperature difference and free expansion, cannot be undone without a change elsewhere.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_clausius",
+   "text": "Second law (Clausius): heat never flows spontaneously from a colder object to a hotter object.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_free",
+   "kind": "concept:gas_box",
+   "caption": "Gas in one half of an insulated box; the other half is empty.",
+   "params": {
+    "labels": "left: gas; right: vacuum",
+    "piston": false,
+    "half": true,
+    "n": 24
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 4.2, reversible and irreversible processes",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.02%3A_Reversible_and_Irreversible_Processes",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

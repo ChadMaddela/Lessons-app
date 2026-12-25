@@ -200,9 +200,10 @@ def rods(box: d.Box, stem: Path, left: str = "steel", right: str = "aluminum", h
 
 
 def gas_box(box: d.Box, stem: Path, labels: str = "$p$, $V$, $T$, $N$", n: int = 40, piston: bool = True,
-            arrows: bool = True) -> tuple[Path, Path]:
+            arrows: bool = True, half: bool = False) -> tuple[Path, Path]:
     """A gas in a container: n molecules scattered at random (fixed seed), a few with velocity arrows, an
-    optional piston on top, and one label line under the box."""
+    optional piston on top, and one label line under the box. With half=True a wall splits the box and the gas
+    fills only the left half (the right half is empty)."""
     w, h = box.width, box.height
     cv = Canvas(w, h, origin=(0, 0))
     bw, bh = min(3.6, w - 1.0), min(2.6, h - 1.4)
@@ -214,7 +215,11 @@ def gas_box(box: d.Box, stem: Path, labels: str = "$p$, $V$, $T$, $N$", n: int =
         cv.line((w / 2, y0 + bh), (w / 2, y0 + bh + 0.45), d.INK, 2.4, z=4)
     rng = np.random.default_rng(7)
     top = bh - (0.45 if piston else 0.2)
-    xs, ys = x0 + 0.2 + rng.random(n) * (bw - 0.4), y0 + 0.2 + rng.random(n) * (top - 0.2)
+    gw = bw / 2 if half else bw
+    if half:
+        cv.line((x0 + gw, y0), (x0 + gw, y0 + bh), d.INK, 3.0, z=4)
+    n = int(n)
+    xs, ys = x0 + 0.2 + rng.random(n) * (gw - 0.4), y0 + 0.2 + rng.random(n) * (top - 0.2)
     cv.ax.plot(xs, ys, "o", color=c(d.CARDINAL), ms=5, zorder=5)
     if arrows:
         for i in range(0, n, 6):

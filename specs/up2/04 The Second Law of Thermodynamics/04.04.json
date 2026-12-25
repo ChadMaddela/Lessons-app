@@ -1,0 +1,302 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 4,
+ "tag": "Section 4.4",
+ "title": "Refrigerators and Heat Pumps",
+ "minutes": 23,
+ "outcomes": [
+  "Describe a refrigerator and a heat pump and list their differences.",
+  "Calculate the performance coefficients of simple refrigerators and heat pumps."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Refrigerators and Heat Pumps",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a fridge moves heat out of cold food into the warmer kitchen; the back of a fridge feels warm.\n• Ask: does heat flow from cold to hot here on its own? (No: the motor does work.)\n• Simply: an engine run backward."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: same device, two uses: keep something cold, or keep something warm.\n• Ask: which one heats a house? (A heat pump.)\n• Simply: K_R and K_P.",
+   "body": [
+    {
+     "text": "Describe a refrigerator and a heat pump, and how they differ."
+    },
+    {
+     "text": "Calculate their coefficients of performance."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "An engine run backward",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: work goes in, heat is taken from the cold side and more heat is given to the hot side.\n• Ask: which is bigger, Q_h or Q_c? (Q_h: it includes W.)\n• Simply: Q_h = Q_c + W.",
+   "body": [
+    {
+     "text": "Work $W$ goes in; heat $Q_c$ is taken from the cold reservoir.",
+     "claim": "c_back"
+    },
+    {
+     "text": "Heat $Q_h$ is given to the hot reservoir:",
+     "claim": "c_back"
+    },
+    {
+     "eq": "Q_h = Q_c + W"
+    }
+   ],
+   "diagram": "d_fridge"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Refrigerator",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: for a fridge, what we want is Q_c, the heat taken from inside.\n• Ask: is K_R bigger or smaller than 1 for a good fridge? (Bigger.)\n• Simply: K_R = Q_c/W.",
+   "body": [
+    {
+     "text": "Goal: remove heat $Q_c$ from the cold space.",
+     "claim": "c_kr"
+    },
+    {
+     "eq": "K_R = \\frac{Q_c}{W} = \\frac{Q_c}{Q_h - Q_c}"
+    },
+    {
+     "text": "$K_R$ can be larger than 1.",
+     "claim": "c_kr"
+    }
+   ],
+   "diagram": "d_fridge"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Heat pump",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: for a heat pump, what we want is Q_h, the heat delivered to the warm room.\n• Ask: why is K_P always more than 1? (Q_h > W.)\n• Simply: K_P = Q_h/W.",
+   "body": [
+    {
+     "text": "Goal: deliver heat $Q_h$ to the warm space.",
+     "claim": "c_kp"
+    },
+    {
+     "eq": "K_P = \\frac{Q_h}{W} = \\frac{Q_h}{Q_h - Q_c}"
+    },
+    {
+     "eq": "K_P = K_R + 1"
+    }
+   ],
+   "diagram": "d_pump"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a refrigerator",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own example.\n• Ask: will more heat go out the back than comes from inside? (Yes.)\n• Simply: K_R, then Q_h.",
+   "body": [
+    {
+     "text": "Each cycle, a refrigerator uses 100 J of work to remove 300 J from inside."
+    },
+    {
+     "text": "Find $K_R$ and the heat given to the kitchen."
+    }
+   ],
+   "diagram": "d_fridge"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the kitchen gets both the heat from the food and the motor's work.\n• Ask: what if you leave the fridge door open? (The kitchen warms: Q_h > Q_c.)\n• Simply: Q_h = Q_c + W.",
+   "body": [
+    {
+     "eq": "K_R = \\frac{Q_c}{W} = \\frac{300}{100} = 3.00",
+     "answer": true
+    },
+    {
+     "eq": "Q_h = Q_c + W = 300 + 100 = 400\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a heat pump",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own exercise.\n• Ask: where does Q_c come from? (The cold outdoors.)\n• Simply: K_P = Q_h/W.",
+   "body": [
+    {
+     "text": "Each cycle, a heat pump delivers 1200 J to a house using 400 J of work."
+    },
+    {
+     "text": "Find $K_P$ and the heat taken from outside."
+    }
+   ],
+   "diagram": "d_pump"
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: most of the heat comes from outside for free; you pay only for W.\n• Ask: why is this better than an electric heater? (A heater gives only W as heat.)\n• Simply: Q_c = Q_h − W.",
+   "body": [
+    {
+     "eq": "K_P = \\frac{Q_h}{W} = \\frac{1200}{400} = 3.00",
+     "answer": true
+    },
+    {
+     "eq": "Q_c = Q_h - W = 1200 - 400 = 800\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the second law stated two ways, and why they say the same thing.\n• Ask: which K is always more than 1? (K_P.)\n• Simply: K_R = Q_c/W; K_P = Q_h/W.",
+   "body": [
+    {
+     "text": "Refrigerators and heat pumps use work to move heat from cold to hot."
+    },
+    {
+     "text": "$Q_h = Q_c + W$."
+    },
+    {
+     "text": "$K_R = Q_c/W$; $K_P = Q_h/W = K_R + 1$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); the example and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_back",
+   "text": "A refrigerator or heat pump is a heat engine run in reverse: work W moves heat Q_c from the cold reservoir and delivers Q_h = Q_c + W to the hot one.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_kr",
+   "text": "Refrigerator coefficient of performance K_R = Q_c/W = Q_c/(Q_h - Q_c).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_kp",
+   "text": "Heat pump coefficient of performance K_P = Q_h/W = Q_h/(Q_h - Q_c).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_fridge",
+   "kind": "concept:reservoirs",
+   "caption": "A refrigerator: work moves heat from cold to hot.",
+   "params": {
+    "mode": "fridge",
+    "device": "fridge"
+   }
+  },
+  {
+   "id": "d_pump",
+   "kind": "concept:reservoirs",
+   "caption": "A heat pump: the same device, used to heat the warm side.",
+   "params": {
+    "mode": "fridge",
+    "device": "heat pump",
+    "hot": "house $T_h$",
+    "cold": "outside $T_c$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 4.4, refrigerators and heat pumps",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.04%3A_Refrigerators_and_Heat_Pumps",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

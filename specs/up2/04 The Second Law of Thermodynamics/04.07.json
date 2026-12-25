@@ -1,0 +1,340 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 4,
+ "tag": "Section 4.7",
+ "title": "Entropy",
+ "minutes": 30,
+ "outcomes": [
+  "Describe the meaning of entropy.",
+  "Calculate the change of entropy for some simple processes."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 12
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Entropy",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: energy is conserved, yet something is used up when heat flows from hot to cold: that something is measured by entropy.\n• Ask: a cup of coffee cools; does the universe lose energy? (No.)\n• Simply: entropy measures spreading."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: a new state quantity with units J/K.\n• Ask: do you know another quantity in J/K? (Heat capacity.)\n• Simply: ΔS = Q/T.",
+   "body": [
+    {
+     "text": "Describe what entropy is."
+    },
+    {
+     "text": "Calculate the entropy change in simple processes."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Entropy change",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: for heat added reversibly at a steady temperature, divide Q by the kelvin temperature.\n• Ask: same Q at a lower T: bigger or smaller ΔS? (Bigger.)\n• Simply: ΔS = Q/T.",
+   "body": [
+    {
+     "eq": "\\Delta S = \\frac{Q}{T}"
+    },
+    {
+     "text": "Reversible heat flow at constant $T$ (in kelvins). Unit: J/K.",
+     "claim": "c_def"
+    },
+    {
+     "text": "Heat in: $\\Delta S > 0$. Heat out: $\\Delta S < 0$.",
+     "claim": "c_def"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "When T changes",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: add up small pieces dQ/T along a reversible path.\n• Ask: what is dQ for heating a mass m? (mc dT.)\n• Simply: integrate dQ/T.",
+   "body": [
+    {
+     "eq": "\\Delta S = \\int_A^B \\frac{dQ}{T}"
+    },
+    {
+     "text": "Heating mass $m$ with $dQ = mc\\,dT$:",
+     "claim": "c_int"
+    },
+    {
+     "eq": "\\Delta S = mc\\ln\\frac{T_2}{T_1}"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Entropy is a state quantity",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: around any reversible cycle the total ΔS is zero, so S depends only on the state. For an irreversible process, find ΔS along any reversible path with the same ends.\n• Ask: a full cycle: ΔS of the gas? (Zero.)\n• Simply: like E_int, not like Q.",
+   "body": [
+    {
+     "eq": "\\oint \\frac{dQ}{T} = 0"
+    },
+    {
+     "text": "$S$ depends only on the state, like $E_{\\mathrm{int}}$.",
+     "claim": "c_state"
+    },
+    {
+     "text": "For any process, use a reversible path between the same states.",
+     "claim": "c_state"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The second law: entropy",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: this is the most general form of the second law.\n• Ask: the ice in your drink melts: does the universe's entropy go up? (Yes.)\n• Simply: ΔS of the universe ≥ 0.",
+   "body": [
+    {
+     "text": "The entropy of a closed system and of the universe never decreases.",
+     "claim": "c_law"
+    },
+    {
+     "eq": "\\Delta S_{\\mathrm{universe}} \\geq 0"
+    },
+    {
+     "text": "Equal to zero only for reversible processes.",
+     "claim": "c_law"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: melting ice",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: positive or negative ΔS? (Positive: heat goes in.)\n• Simply: Q = mL_f, then Q/T.",
+   "body": [
+    {
+     "text": "50 g of ice at 0 °C melts slowly at constant temperature."
+    },
+    {
+     "text": "$L_f$ = 335 J/g. Find the entropy change of the ice."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book gets 61.5 J/K because it rounds Q first.\n• Ask: what if the water froze again? (Same size, negative.)\n• Simply: kelvins in Q/T.",
+   "body": [
+    {
+     "eq": "Q = mL_f = (50)(335) = 1.68 \\times 10^{4}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\Delta S = \\frac{Q}{T} = \\frac{1.68 \\times 10^{4}}{273} = 61.4\\;\\mathrm{J/K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: heating water",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own example; the temperature changes, so use the integral.\n• Ask: bigger or smaller than Q/T₁? (Smaller.)\n• Simply: mc ln(T₂/T₁).",
+   "body": [
+    {
+     "text": "1.00 kg of water ($c$ = 4186 J/(kg·K)) is heated from 20 °C to 80 °C."
+    },
+    {
+     "text": "Find its entropy change."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: kelvins inside the log.\n• Ask: and cooling back down? (Same size, negative.)\n• Simply: ΔS = mc ln(T₂/T₁).",
+   "body": [
+    {
+     "eq": "\\Delta S = mc\\ln\\frac{T_2}{T_1} = (1.00)(4186)\\ln\\frac{353}{293}"
+    },
+    {
+     "eq": "\\Delta S = (1.00)(4186)(0.186) = 780\\;\\mathrm{J/K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: heat in, heat out",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: from the book's text.\n• Ask: which sign for heat leaving? (Negative.)\n• Simply: ΔS = Q/T.",
+   "body": [
+    {
+     "text": "(a) 10 J of heat flows into a system at 300 K."
+    },
+    {
+     "text": "(b) 5.0 J of heat flows out of a system at 200 K."
+    },
+    {
+     "text": "Find $\\Delta S$ in each case (reversible, constant $T$)."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: heat out means Q is negative.\n• Ask: which is bigger in size? (b.)\n• Simply: sign of Q = sign of ΔS.",
+   "body": [
+    {
+     "eq": "\\Delta S_a = \\frac{10}{300} = 0.0333\\;\\mathrm{J/K}",
+     "answer": true
+    },
+    {
+     "eq": "\\Delta S_b = \\frac{-5.0}{200} = -0.025\\;\\mathrm{J/K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: what entropy means for molecules.\n• Ask: what does the second law say about S? (It never decreases for the universe.)\n• Simply: ΔS = ∫dQ/T.",
+   "body": [
+    {
+     "text": "$\\Delta S = Q/T$ at constant $T$; $\\Delta S = \\int dQ/T$ in general (reversible path)."
+    },
+    {
+     "text": "$S$ is a state quantity; heating a mass gives $mc\\ln(T_2/T_1)$."
+    },
+    {
+     "text": "$\\Delta S_{\\mathrm{universe}} \\geq 0$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 and the exercise values are the book's; example 2 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_def",
+   "text": "For reversible heat flow Q at constant temperature T, Delta S = Q/T, in J/K.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_int",
+   "text": "In general Delta S = integral of dQ/T along a reversible path; heating a mass m gives m c ln(T2/T1).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_state",
+   "text": "The integral of dQ/T around a reversible cycle is zero, so entropy is a state function.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_law",
+   "text": "The entropy of a closed system and of the universe never decreases; it stays constant only for reversible processes.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 4.7, entropy",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.07%3A_Entropy",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 4,
+ "tag": "Section 4.8",
+ "title": "Entropy on a Microscopic Scale",
+ "minutes": 33,
+ "outcomes": [
+  "Interpret the meaning of entropy at a microscopic scale.",
+  "Calculate a change in entropy for an irreversible process of a system and contrast with the change in entropy of the universe.",
+  "Explain the third law of thermodynamics."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 19
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Entropy on a Microscopic Scale",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: shuffle a sorted deck of cards and it gets mixed up; shuffle a mixed deck and it almost never comes out sorted.\n• Ask: why? (Far more mixed orders than sorted ones.)\n• Simply: disorder is more likely."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: entropy is a measure of disorder: the number of ways molecules can be arranged.\n• Ask: which has more entropy, ice or water? (Water.)\n• Simply: ΔS of the universe > 0.",
+   "body": [
+    {
+     "text": "Explain entropy as disorder at the molecular scale."
+    },
+    {
+     "text": "Find the entropy change of a system and of the universe."
+    },
+    {
+     "text": "State the third law of thermodynamics."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Entropy as disorder",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a gas spread through a room has far more possible arrangements than a gas packed into a corner.\n• Ask: melting ice: more order or less? (Less.)\n• Simply: more ways = more entropy.",
+   "body": [
+    {
+     "text": "Entropy measures disorder: how many ways the molecules can be arranged.",
+     "claim": "c_disorder"
+    },
+    {
+     "text": "In any irreversible process the universe becomes more disordered.",
+     "claim": "c_disorder"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Free expansion",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Q = 0, but ΔS is not Q/T: the expansion is irreversible. Use a reversible isothermal path between the same states.\n• Ask: why does the gas never go back? (Too unlikely.)\n• Simply: ΔS = nR ln(V₂/V₁).",
+   "body": [
+    {
+     "text": "A gas expands into a vacuum: $Q = W = 0$, same $T$.",
+     "claim": "c_free"
+    },
+    {
+     "text": "Use a reversible isothermal path with the same ends:",
+     "claim": "c_free"
+    },
+    {
+     "eq": "\\Delta S = nR\\ln\\frac{V_2}{V_1} > 0"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Third law",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the entropy of a perfect crystal goes to zero at absolute zero; each cooling step gets harder.\n• Ask: can a fridge reach 0 K? (No.)\n• Simply: 0 K is out of reach.",
+   "body": [
+    {
+     "text": "Absolute zero cannot be reached in a finite number of steps.",
+     "claim": "c_third"
+    },
+    {
+     "text": "As $T \\to 0$, entropy changes go to zero.",
+     "claim": "c_third"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: ice in a warm room",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example. The ice melts, then the water warms to the room's temperature.\n• Ask: which gains more entropy, the ice or the room? (The ice.)\n• Simply: two steps for the ice.",
+   "body": [
+    {
+     "text": "50 g of ice at 0 °C sits in a large room (a reservoir) at 20 °C."
+    },
+    {
+     "text": "$L_f$ = 335 J/g, $c$ = 4.19 J/(g·K)."
+    },
+    {
+     "text": "Find the entropy change of the ice and of the universe."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: the ice",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: melting at T_A, then warming from T_A to T_B.\n• Ask: why is the log term smaller? (Smaller heat.)\n• Simply: mL_f/T + mc ln.",
+   "body": [
+    {
+     "eq": "\\Delta S_{\\mathrm{ice}} = \\frac{mL_f}{T_A} + mc\\ln\\frac{T_B}{T_A}"
+    },
+    {
+     "eq": "= \\frac{1.68 \\times 10^{4}}{273} + (209.5)\\ln\\frac{293}{273} = 61.4 + 14.8"
+    },
+    {
+     "eq": "\\Delta S_{\\mathrm{ice}} = 76.2\\;\\mathrm{J/K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: the universe",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the book rounds Q and gets 76.3, -71.7 and 4.6 J/K.\n• Ask: is the total positive? (Yes: irreversible.)\n• Simply: the room loses less than the ice gains.",
+   "body": [
+    {
+     "eq": "Q = mL_f + mc(T_B - T_A) = 2.09 \\times 10^{4}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\Delta S_{\\mathrm{room}} = -\\frac{Q}{T_B} = -71.5\\;\\mathrm{J/K}"
+    },
+    {
+     "eq": "\\Delta S_{\\mathrm{universe}} = 76.2 + (-71.5) = 4.7\\;\\mathrm{J/K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: two steel blocks",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: which block's entropy goes down? (The hot one.)\n• Simply: mc ln(T_f/T) for each.",
+   "body": [
+    {
+     "text": "Two 4.00 kg steel blocks ($c$ = 450 J/(kg·K)), at 400 K and 300 K,"
+    },
+    {
+     "text": "touch and reach 350 K. Find the net entropy change."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the cold block gains more entropy than the hot one loses.\n• Ask: could the blocks go back to 400 K and 300 K by themselves? (No.)\n• Simply: net > 0.",
+   "body": [
+    {
+     "eq": "\\Delta S_h = (4.00)(450)\\ln\\frac{350}{400} = -240\\;\\mathrm{J/K}"
+    },
+    {
+     "eq": "\\Delta S_c = (4.00)(450)\\ln\\frac{350}{300} = 277\\;\\mathrm{J/K}"
+    },
+    {
+     "eq": "\\Delta S = -240 + 277 = 37\\;\\mathrm{J/K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "section": "example",
+   "title": "Example 3: free expansion",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our numbers for the book's result.\n• Ask: does it depend on the temperature? (No.)\n• Simply: nR ln 2.",
+   "body": [
+    {
+     "text": "1.00 mol of an ideal gas expands freely to 2 times its volume."
+    },
+    {
+     "eq": "\\Delta S = nR\\ln2 = (1.00)(8.31)(0.693) = 5.76\\;\\mathrm{J/K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: heat between reservoirs",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which reservoir's entropy goes up? (The cold one.)\n• Simply: −Q/T_h + Q/T_c.",
+   "body": [
+    {
+     "text": "$1.00 \\times 10^{3}$ J of heat flows from a reservoir at 500 K to one at 300 K."
+    },
+    {
+     "text": "Find the entropy change of each reservoir and of the universe."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the cold reservoir gains more entropy because its T is lower.\n• Ask: what if T_h = T_c? (Zero: reversible.)\n• Simply: ΔS_universe > 0.",
+   "body": [
+    {
+     "eq": "\\Delta S_h = -\\frac{1.00 \\times 10^{3}}{500} = -2.00\\;\\mathrm{J/K}"
+    },
+    {
+     "eq": "\\Delta S_c = \\frac{1.00 \\times 10^{3}}{300} = 3.33\\;\\mathrm{J/K}"
+    },
+    {
+     "eq": "\\Delta S_{\\mathrm{universe}} = 1.33\\;\\mathrm{J/K}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 4.\n• Ask: what does entropy measure? (Disorder.)\n• Simply: irreversible: ΔS_universe > 0.",
+   "body": [
+    {
+     "text": "Entropy measures molecular disorder; irreversible processes increase it."
+    },
+    {
+     "text": "Free expansion: $\\Delta S = nR\\ln(V_2/V_1)$."
+    },
+    {
+     "text": "Third law: absolute zero cannot be reached in finitely many steps."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; example 3's numbers and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_disorder",
+   "text": "Entropy is a measure of disorder; in any irreversible process the universe becomes more disordered.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_free",
+   "text": "For the free expansion of an ideal gas Delta S = nR ln(V2/V1), found along a reversible isothermal path between the same states.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_third",
+   "text": "Third law: absolute zero cannot be reached through any finite number of cooling steps; entropy changes go to zero as T goes to zero.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 4.8, entropy on a microscopic scale",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.08%3A_Entropy_on_a_Microscopic_Scale",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

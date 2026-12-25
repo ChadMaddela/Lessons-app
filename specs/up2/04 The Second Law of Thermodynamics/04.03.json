@@ -1,0 +1,289 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 4,
+ "tag": "Section 4.3",
+ "title": "Heat Engines",
+ "minutes": 24,
+ "outcomes": [
+  "Describe the function and components of a heat engine.",
+  "Explain the efficiency of an engine.",
+  "Calculate the efficiency of an engine for a given cycle of an ideal gas."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Heat Engines",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: car engines, power stations and steam trains all turn heat into work, and all of them throw some heat away.\n• Ask: why does a car need a radiator? (To dump the heat it cannot use.)\n• Simply: heat in, work out, heat out."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: an engine works in a cycle between a hot and a cold place.\n• Ask: can an engine turn all its heat into work? (No: next sections explain why.)\n• Simply: W = Q_h − Q_c.",
+   "body": [
+    {
+     "text": "Describe the parts of a heat engine."
+    },
+    {
+     "text": "Define the efficiency of an engine."
+    },
+    {
+     "text": "Calculate the efficiency from the heat flows."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Parts of a heat engine",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the working substance (a gas) takes heat from the hot reservoir, does work, and gives heat to the cold reservoir, then repeats.\n• Ask: in a car, what is the hot reservoir? (The burning fuel.)\n• Simply: hot → engine → cold, with W out.",
+   "body": [
+    {
+     "text": "Hot reservoir at $T_h$: gives heat $Q_h$ to the engine.",
+     "claim": "c_parts"
+    },
+    {
+     "text": "Cold reservoir at $T_c$: takes heat $Q_c$ from it.",
+     "claim": "c_parts"
+    },
+    {
+     "text": "The engine works in a cycle and does work $W$.",
+     "claim": "c_parts"
+    }
+   ],
+   "diagram": "d_engine"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Energy in one cycle",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: after one cycle the gas is back where it started, so its internal energy has not changed.\n• Ask: same Q_h but bigger Q_c: more or less work? (Less.)\n• Simply: W = Q_h − Q_c.",
+   "body": [
+    {
+     "eq": "\\Delta E_{\\mathrm{int}} = 0 \\;\\Rightarrow\\; W = Q_h - Q_c"
+    },
+    {
+     "text": "Here $Q_h$, $Q_c$ and $W$ are all sizes (positive numbers).",
+     "claim": "c_cycle"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Efficiency",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: efficiency is what you get (work) divided by what you pay for (heat in).\n• Ask: can e be 1? (Not for a real engine: Q_c is never zero.)\n• Simply: e = W/Q_h.",
+   "body": [
+    {
+     "eq": "e = \\frac{W}{Q_h} = 1 - \\frac{Q_c}{Q_h}"
+    },
+    {
+     "text": "$e$ is between 0 and 1; the lawn mower below has $e$ = 0.25.",
+     "claim": "c_eff"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a lawn mower",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example.\n• Ask: more heat to the air, or more work? (More heat.)\n• Simply: W = Pt, then Q_c.",
+   "body": [
+    {
+     "text": "A lawn mower engine has efficiency 25 % and average power $3.00 \\times 10^{3}$ W."
+    },
+    {
+     "text": "In 60 s, how much work does it do, and how much heat does it give to the air?"
+    }
+   ],
+   "diagram": "d_engine"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: Q_h = W/e, then Q_c = Q_h − W, which is W(1/e − 1).\n• Ask: where does all that heat go? (Into the air around the mower.)\n• Simply: e = 0.25: Q_c is 3 times W.",
+   "body": [
+    {
+     "eq": "W = Pt = (3.00 \\times 10^{3})(60) = 1.80 \\times 10^{5}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "Q_c = Q_h - W = W\\left(\\frac{1}{e} - 1\\right)"
+    },
+    {
+     "eq": "Q_c = (1.80 \\times 10^{5})(4 - 1) = 5.40 \\times 10^{5}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: engine efficiency",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: more or less than one half? (Guess.)\n• Simply: W first, then e.",
+   "body": [
+    {
+     "text": "In each cycle an engine takes 1000 J from the hot reservoir and gives 650 J to the cold one."
+    },
+    {
+     "text": "Find the work per cycle and the efficiency."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: W is what is left of Q_h.\n• Ask: what would raise e? (Smaller Q_c.)\n• Simply: W = Q_h − Q_c.",
+   "body": [
+    {
+     "eq": "W = Q_h - Q_c = 1000 - 650 = 350\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "e = \\frac{W}{Q_h} = \\frac{350}{1000} = 0.350",
+     "answer": true
+    },
+    {
+     "text": "That is 35 %."
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: engines run backward, refrigerators and heat pumps.\n• Ask: what is e if Q_c = 0? (1: impossible.)\n• Simply: e = W/Q_h.",
+   "body": [
+    {
+     "text": "A heat engine takes $Q_h$ from a hot reservoir, does $W$, and gives $Q_c$ to a cold one."
+    },
+    {
+     "text": "One cycle: $W = Q_h - Q_c$."
+    },
+    {
+     "text": "Efficiency $e = W/Q_h = 1 - Q_c/Q_h$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text and drawings are our own, from the LibreTexts copy (CC BY 4.0); example 1 is the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_parts",
+   "text": "A heat engine takes heat Q_h from a hot reservoir, does work W, and discards heat Q_c to a cold reservoir, operating in a cycle.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_cycle",
+   "text": "Over one cycle Delta E_int = 0, so W = Q_h - Q_c, with all three taken as magnitudes.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "c_eff",
+   "text": "Efficiency e = W/Q_h = 1 - Q_c/Q_h.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_engine",
+   "kind": "concept:reservoirs",
+   "caption": "A heat engine between a hot and a cold reservoir.",
+   "params": {}
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 4.3, heat engines",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/04%3A_The_Second_Law_of_Thermodynamics/4.03%3A_Heat_Engines",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
