@@ -24,14 +24,14 @@ def drop() -> dict:
     """The book's proton falling through a west-to-east field: force and weight compared."""
     p, k = data(11)["proton_drop"], data(11)["const"]
     f = k["e"] * p["v"] * p["B"]
-    return {"B": sf(p["B"], 2), "v": sci(p["v"], 1), "e": sci(k["e"], 4), "mp": sci(k["mp"], 3), "g": sf(k["g"], 2),
+    return {"B": sf(p["B"], 2), "v": sci(p["v"], 2), "e": sci(k["e"], 4), "mp": sci(k["mp"], 3), "g": sf(k["g"], 2),
             "F": sci(f, 2), "r": sci(k["mp"] * k["g"] / f, 2)}
 
 
 def helix() -> dict:
     """The book's helix: the angle at which the pitch equals the radius (tan theta = 2 pi)."""
     p = data(11)["helix"]
-    return {"B": sci(p["B"], 2), "v": sci(p["v"], 1), "th": sf(math.degrees(math.atan(2 * math.pi)), 3)}
+    return {"B": sci(p["B"], 2), "v": sci(p["v"], 2), "th": sf(math.degrees(math.atan(2 * math.pi)), 3)}
 
 
 def turn() -> dict:
@@ -94,6 +94,7 @@ def spec() -> dict:
                "ratio."),
               [EQ(f"F = evB = ({dr['e']})({dr['v']})({dr['B']}) = {dr['F']}\\;\\mathrm{{N}}\\ \\text{{(south)}}",
                   answer=True),
+               T("With $x$ east, $y$ north, $z$ up: $(-\\hat{k})\\times\\hat{i} = -\\hat{j}$, which is south.", "circle"),
                EQ(f"\\frac{{m_pg}}{{F}} = \\frac{{({dr['mp']})({dr['g']})}}{{{dr['F']}}} = {dr['r']}", answer=True)]),
         slide("e3a", "example", "Example 3: helix", 1,
               ("the book's example.", "does the answer depend on B or v? (No.)", "set pitch equal to radius."),

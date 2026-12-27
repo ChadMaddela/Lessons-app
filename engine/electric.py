@@ -1140,7 +1140,140 @@ def plt_polygon(xy: np.ndarray):
     return Polygon(xy, closed=True, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=2)
 
 
+def _circ_arrow(cv: Canvas, cx: float, cy: float, r: float, deg: float, ccw: bool, colour: str = d.GRAPHITE) -> None:
+    """A small arrowhead on a circle of radius r at angle deg, pointing counter-clockwise (ccw) or clockwise."""
+    a = math.radians(deg)
+    s = 0.12 / r * (1 if ccw else -1)
+    p0 = (cx + r * math.cos(a - s), cy + r * math.sin(a - s))
+    p1 = (cx + r * math.cos(a + s), cy + r * math.sin(a + s))
+    _arrow(cv, p0, p1, colour, 1.4, "-|>,head_length=8,head_width=3.2", 4)
+
+
+def sources(box: d.Box, stem: Path, mode: str = "wirefield", labels: list | None = None) -> tuple[Path, Path]:
+    """Fields made by currents (chapter 12). "segment": a short current element and a point P, with r-hat and the
+    angle theta; labels = [I dl, r, theta, P]. "wirefield": a wire carrying I out of the page, circular field lines
+    (counter-clockwise) and B tangent at distance R; labels = [I, B, R]. "amperian": the same wire with a dashed
+    circular path and dl along it; labels = [I, r, dl]. "pair": two parallel wires with currents in the same
+    direction, the field of wire 1 at wire 2 and the attracting forces; labels = [I1, I2, r, F]. "ring": a loop seen
+    in perspective, its axis and B at a point a distance y along it; labels = [I, R, y, B]. "solenoid": a row of
+    turns with the uniform field inside; labels = [B, I]. "toroid": a ring-shaped coil with the field circling
+    inside it; labels = [B, r]."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    lb = (labels or []) + [""] * 6
+    if mode == "segment":
+        x0, y0 = 1.3, h / 2 - 0.6
+        cv.line((x0, y0 - 0.5), (x0, y0 + 0.5), d.CARDINAL, 5.0, z=5)
+        _arrow(cv, (x0, y0 + 0.3), (x0, y0 + 0.9), d.CARDINAL, 2.2)
+        cv.label((x0 - 0.2, y0 + 0.6), lb[0], LABEL_PT, d.CARDINAL, ha="right")
+        px, py = w - 1.1, y0 + 1.6
+        cv.line((x0, y0 - 1.6), (x0, y0 + 2.2), d.GRAPHITE, 1.0, dashed=True, z=2)
+        cv.line((x0, y0), (px, py), d.INK, 1.3, z=3)
+        cv.ax.add_patch(Circle((px, py), 0.08, color=c(d.INK), zorder=6))
+        cv.label((px + 0.2, py), lb[3], LABEL_PT, ha="left")
+        cv.label(((x0 + px) / 2 + 0.1, (y0 + py) / 2 - 0.25), lb[1], LABEL_PT, ha="left")
+        ang = math.degrees(math.atan2(py - y0, px - x0))
+        cv.angle((x0, y0), ang, 90, lb[2])
+    elif mode in ("wirefield", "amperian"):
+        cx, cy = w / 2 - 0.3, h / 2
+        _in_out(cv, cx, cy, True, 0.2)
+        cv.label((cx - 0.3, cy - 0.35), lb[0], LABEL_PT, ha="right")
+        if mode == "wirefield":
+            for r in (0.8, 1.4, 2.0):
+                cv.ax.add_patch(Circle((cx, cy), r, fill=False, edgecolor=c(d.GRAPHITE), lw=1.3, zorder=3))
+                _circ_arrow(cv, cx, cy, r, 135, True)
+            r = 1.4
+            cv.line((cx, cy), (cx + r, cy), d.INK, 1.0, dashed=True)
+            cv.label((cx + r / 2, cy - 0.22), lb[2], LABEL_PT)
+            _arrow(cv, (cx + r, cy), (cx + r, cy + 1.0), d.BLUE, 2.4, z=6)
+            cv.label((cx + r + 0.2, cy + 0.8), lb[1], LABEL_PT, d.BLUE, ha="left")
+        else:
+            r = 1.6
+            cv.ax.add_patch(Circle((cx, cy), r, fill=False, edgecolor=c(d.GRAPHITE), lw=1.5, ls=(0, (5, 3)),
+                                   zorder=3))
+            cv.line((cx, cy), (cx + r * 0.71, cy - r * 0.71), d.INK, 1.0)
+            cv.label((cx + r * 0.45, cy - r * 0.2), lb[1], LABEL_PT, ha="left")
+            _arrow(cv, (cx + r, cy - 0.1), (cx + r, cy + 0.9), d.BLUE, 2.4, z=6)
+            cv.label((cx + r + 0.2, cy + 0.5), lb[2], LABEL_PT, d.BLUE, ha="left")
+    elif mode == "pair":
+        x1, x2, yb, yt = w / 2 - 1.0, w / 2 + 1.0, 0.4, h - 0.4
+        for x, text in ((x1, lb[0]), (x2, lb[1])):
+            cv.line((x, yb), (x, yt), d.INK, 3.5, z=5)
+            _arrow(cv, (x, yt - 1.2), (x, yt - 0.4), d.CARDINAL, 2.2, z=6)
+            cv.label((x - 0.2, yt - 0.7), text, LABEL_PT, d.CARDINAL, ha="right")
+        for y in np.linspace(yb + 0.5, yt - 1.6, 4):
+            _cross(cv, x2 + 0.35, y, 0.09, d.BLUE, 1.3)
+        cv.label((x2 + 0.6, yb + 0.6), "$\\vec{B}_1$", LABEL_PT, d.BLUE, ha="left")
+        ym = (yb + yt) / 2 - 0.4
+        _arrow(cv, (x2, ym), (x2 - 0.8, ym), d.CARDINAL, 2.4, z=6)
+        _arrow(cv, (x1, ym), (x1 + 0.8, ym), d.CARDINAL, 2.4, z=6)
+        cv.label((w / 2, ym + 0.3), lb[3], LABEL_PT, d.CARDINAL)
+        _arrow(cv, (x1, yb + 0.2), (x2, yb + 0.2), d.INK, 1.0, BOTH)
+        cv.label((w / 2, yb + 0.45), lb[2], LABEL_PT)
+    elif mode == "ring":
+        cx, cy, R = 1.6, h / 2, 1.5
+        cv.line((0.3, cy), (w - 0.3, cy), d.GRAPHITE, 1.0, dashed=True)
+        cv.ax.add_patch(Ellipse((cx, cy), 0.9, 2 * R, fill=False, edgecolor=c(d.INK), lw=2.4, zorder=4))
+        _arrow(cv, (cx - 0.35, cy + 0.75), (cx - 0.42, cy + 0.35), d.CARDINAL, 2.0, z=6)
+        cv.label((cx - 0.6, cy + 0.65), lb[0], LABEL_PT, d.CARDINAL, ha="right")
+        cv.line((cx, cy), (cx, cy + R), d.INK, 1.0)
+        cv.label((cx + 0.15, cy + R / 2), lb[1], LABEL_PT, ha="left")
+        px = w - 1.6
+        cv.ax.add_patch(Circle((px, cy), 0.07, color=c(d.INK), zorder=6))
+        _arrow(cv, (cx, cy - 0.45), (px, cy - 0.45), d.INK, 1.0, BOTH)
+        cv.label(((cx + px) / 2, cy - 0.7), lb[2], LABEL_PT)
+        _arrow(cv, (px, cy), (px + 1.0, cy), d.BLUE, 2.4, z=6)
+        cv.label((px + 0.6, cy + 0.3), lb[3], LABEL_PT, d.BLUE)
+    elif mode == "solenoid":
+        x0, x1, cy, R = 0.9, w - 0.9, h / 2, 1.1
+        for x in np.linspace(x0, x1, 11):
+            cv.ax.add_patch(Ellipse((x, cy), 0.35, 2 * R, fill=False, edgecolor=c(d.INK), lw=1.6, zorder=4))
+        for y in (cy - 0.5, cy, cy + 0.5):
+            _arrow(cv, (x0 - 0.3, y), (x1 + 0.4, y), d.BLUE, 1.6, z=5)
+        cv.label((x1 + 0.2, cy + 0.85), lb[0], LABEL_PT, d.BLUE, ha="left")
+        # the near side of each turn carries the current downward when B points right (right-hand rule)
+        _arrow(cv, (x0 - 0.17, cy + 0.9), (x0 - 0.17, cy + 0.2), d.CARDINAL, 2.2, z=6)
+        cv.label((x0 - 0.35, cy + 0.6), lb[1], LABEL_PT, d.CARDINAL, ha="right")
+    elif mode == "square":
+        # Wires 1 (top left), 2 (bottom left) and 3 (bottom right) carry current into the page; P is the top-right
+        # corner, with the field of each wire there (each circles its wire clockwise); labels = [a, P].
+        x0, y0, a = 1.0, 0.9, min(w - 2.6, h - 1.8)
+        corners = {"1": (x0, y0 + a), "2": (x0, y0), "3": (x0 + a, y0)}
+        for name, (x, y) in corners.items():
+            _in_out(cv, x, y, False, 0.2)
+            cv.label((x - 0.3, y - 0.3), name, LABEL_PT, ha="right")
+        px, py = x0 + a, y0 + a
+        cv.ax.add_patch(Circle((px, py), 0.08, color=c(d.INK), zorder=6))
+        cv.label((px + 0.2, py + 0.25), lb[1], LABEL_PT, ha="left")
+        for p_, q_ in (((x0, y0), (x0 + a, y0)), ((x0, y0), (x0, y0 + a)), ((x0, y0 + a), (px, py)),
+                       ((x0 + a, y0), (px, py))):
+            cv.line(p_, q_, d.STEEL, 1.0, dashed=True, z=1)
+        cv.label((x0 + a / 2, y0 - 0.3), lb[0], LABEL_PT)
+        L = 1.0
+        for (dx, dy), text in (((0, -1), "$\\vec{B}_1$"), ((1, 0), "$\\vec{B}_3$"),
+                               ((0.7071, -0.7071), "$\\vec{B}_2$")):
+            k = 0.75 if text.endswith("2}$") else 1.0
+            _arrow(cv, (px, py), (px + L * k * dx, py + L * k * dy), d.BLUE, 2.2, z=6)
+            cv.label((px + (L * k + 0.3) * dx, py + (L * k + 0.3) * dy), text, LABEL_PT, d.BLUE)
+    elif mode == "toroid":
+        cx, cy, ro, ri = w / 2, h / 2, min(w, h) / 2 - 0.3, min(w, h) / 2 - 1.1
+        cv.ax.add_patch(Circle((cx, cy), ro, fill=False, edgecolor=c(d.INK), lw=1.5, zorder=3))
+        cv.ax.add_patch(Circle((cx, cy), ri, fill=False, edgecolor=c(d.INK), lw=1.5, zorder=3))
+        for k in range(24):
+            a = 2 * math.pi * k / 24
+            cv.line((cx + ri * math.cos(a), cy + ri * math.sin(a)), (cx + ro * math.cos(a), cy + ro * math.sin(a)),
+                    d.STEEL, 1.2, z=2)
+        rm = (ro + ri) / 2
+        cv.ax.add_patch(Circle((cx, cy), rm, fill=False, edgecolor=c(d.BLUE), lw=1.6, ls=(0, (5, 3)), zorder=4))
+        for deg in (45, 165, 285):
+            _circ_arrow(cv, cx, cy, rm, deg, True, d.BLUE)
+        cv.label((cx + rm * 0.75, cy + rm * 0.75), lb[0], LABEL_PT, d.BLUE, ha="left")
+        cv.line((cx, cy), (cx - rm * 0.71, cy - rm * 0.71), d.INK, 1.0)
+        cv.label((cx - rm * 0.25, cy - rm * 0.5), lb[1], LABEL_PT)
+    return cv.save(stem)
+
+
 DRAWERS = {"e_charges": charges, "e_field_lines": field_lines, "e_induction": induction,
            "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole, "e_flux": flux,
            "e_gauss": gauss, "e_equip": equip, "e_caps": caps, "e_circuit": circuit,
-           "m_field": magnet}
+           "m_field": magnet, "m_source": sources}

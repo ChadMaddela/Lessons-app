@@ -55,9 +55,10 @@ def spec() -> dict:
         slide("k01", "concepts", "Force on a moving charge", 3,
               ("the force is perpendicular to both the velocity and the field.", "when is the force zero? (Charge at "
                "rest, or moving along B.)", "q v cross B."),
-              [T("A charge $q$ moving with $\\vec{v}$ in a field $\\vec{B}$ feels", "force"),
+              [T("A charge $q$ moving with $\\vec{v}$ in field $\\vec{B}$ feels:", "force"),
                EQ("\\vec{F} = q\\vec{v}\\times\\vec{B}, \\qquad F = qvB\\sin\\theta"),
-               T("θ is the angle between $\\vec{v}$ and $\\vec{B}$.", "force")], diagram="d_rhr"),
+               T("θ is the angle between $\\vec{v}$ and $\\vec{B}$.", "force"),
+               T("Symbols: ⊙ out of the page; ⊗ or × into the page.", "force")], diagram="d_rhr"),
         slide("k02", "concepts", "Units and sizes", 2,
               ("the SI unit is the tesla; the gauss is a smaller unit still in use.", "is Earth's field strong or "
                "weak? (Very weak.)", "tesla; gauss is tiny."),
@@ -77,7 +78,7 @@ def spec() -> dict:
                "direction at each point.)", "direction and strength."),
               [T("$\\vec{B}$ is tangent to the line; closer lines mean a stronger field.", "lines"),
                T("Lines never cross.", "lines"),
-               T("They form closed loops: N to S outside the magnet, S to N inside.", "lines")], diagram="d_bar"),
+               T("Outside a magnet they run from N to S.", "lines")], diagram="d_bar"),
 
         slide("e1a", "example", "Example 1: an alpha particle", 1,
               ("the book's example.", "which case gives no force? (Velocity along B.)", "cross product, four "
@@ -90,7 +91,9 @@ def spec() -> dict:
               [EQ(f"F = qvB = ({al['q']})({al['v']})({al['B']}) = {al['F']}\\;\\mathrm{{N}}", answer=True),
                EQ("(a)\\ \\hat{i}\\times\\hat{k} = -\\hat{j}, \\qquad (b)\\ (-\\hat{j})\\times\\hat{k} = -\\hat{i}, "
                   "\\qquad (c)\\ \\hat{k}\\times\\hat{k} = 0"),
-               T("(a) along $-y$; (b) along $-x$; (c) zero.", "force")]),
+               T("(a) along $-y$; (b) along $-x$; (c) zero.", "force"),
+               EQ("\\hat{i}\\times\\hat{j} = \\hat{k},\\ \\ \\hat{j}\\times\\hat{k} = \\hat{i},\\ \\ \\hat{k}\\times\\hat{i} = "
+                  "\\hat{j}\\ \\ (\\text{reversed order: minus})")]),
         slide("e1c", "example", "Example 1: any velocity", 3,
               ("only the parts of v perpendicular to B matter.", "why does the z-part drop out? (It is along B.)",
                "components."),
@@ -128,7 +131,8 @@ def spec() -> dict:
                    "Draw magnetic field lines to show the direction and strength of a field."],
                   slides,
                   [claim("force", "A charge q moving with velocity v in a magnetic field B feels F = q v x B, of size "
-                                  "qvB sin(theta); there is no force on a charge at rest or moving along B."),
+                                  "qvB sin(theta); there is no force on a charge at rest or moving along B. Diagrams "
+                                  "mark vectors out of the page with a dot and into the page with a cross."),
                    claim("sizes", "The SI unit is the tesla, 1 T = 1 N/(A m); the gauss is a ten-thousandth of a "
                                   "tesla; Earth's surface field is about half a gauss, strong permanent magnets about "
                                   "two teslas and superconducting magnets ten teslas or more."),

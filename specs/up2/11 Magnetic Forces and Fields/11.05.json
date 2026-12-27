@@ -78,7 +78,7 @@
      "eq": "\\vec{F} = I\\vec{l}\\times\\vec{B}, \\qquad F = IlB\\sin\\theta"
     },
     {
-     "text": "$\\vec{l}$ points along the current.",
+     "text": "$\\vec{l}$ points along the current; θ is the angle between the current and $\\vec{B}$.",
      "claim": "wire"
     }
    ],
@@ -111,7 +111,7 @@
    "notes": "• Discuss: the book's example: the magnetic force holds up the wire.\n• Ask: which way must the force point? (Up.)\n• Simply: magnetic force equals weight.",
    "body": [
     {
-     "text": "A horizontal wire 50 cm long with mass 10 g hangs in a 0.50 T field."
+     "text": "A horizontal wire 50 cm long with mass 10 g hangs in a 0.50 T horizontal field perpendicular to the wire."
     },
     {
      "text": "What current removes the tension in its supports?"
@@ -162,6 +162,10 @@
     {
      "eq": "(a)\\ \\frac{F}{l} = IB = (5.0)(0.30) = 1.5\\;\\mathrm{N/m}, \\ \\text{along } -z",
      "answer": true
+    },
+    {
+     "text": "(b) The angle between $I$ and $\\vec{B}$ is now 60°.",
+     "claim": "wire"
     },
     {
      "eq": "(b)\\ \\frac{F}{l} = IB\\sin 60^{\\circ} = 1.3\\;\\mathrm{N/m}, \\ \\text{along } -z",

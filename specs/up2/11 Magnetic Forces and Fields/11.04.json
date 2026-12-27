@@ -164,7 +164,7 @@
    "notes": "• Discuss: the book's example: compare the magnetic force with gravity.\n• Ask: guess: which is bigger? (The magnetic force, by far.)\n• Simply: qvB against mg.",
    "body": [
     {
-     "text": "A proton falls straight down at $4 \\times 10^{7}$ m/s through a 1.5 T field pointing east."
+     "text": "A proton falls straight down at $4.0 \\times 10^{7}$ m/s through a 1.5 T field pointing east."
     },
     {
      "text": "Find the magnetic force and compare it with the proton's weight."
@@ -180,8 +180,12 @@
    "notes": "• Discuss: down crossed with east points south.\n• Ask: can we ignore gravity here? (Yes.)\n• Simply: qvB, then the ratio.",
    "body": [
     {
-     "eq": "F = evB = (1.602 \\times 10^{-19})(4 \\times 10^{7})(1.5) = 9.6 \\times 10^{-12}\\;\\mathrm{N}\\ \\text{(south)}",
+     "eq": "F = evB = (1.602 \\times 10^{-19})(4.0 \\times 10^{7})(1.5) = 9.6 \\times 10^{-12}\\;\\mathrm{N}\\ \\text{(south)}",
      "answer": true
+    },
+    {
+     "text": "With $x$ east, $y$ north, $z$ up: $(-\\hat{k})\\times\\hat{i} = -\\hat{j}$, which is south.",
+     "claim": "circle"
     },
     {
      "eq": "\\frac{m_pg}{F} = \\frac{(1.67 \\times 10^{-27})(9.8)}{9.6 \\times 10^{-12}} = 1.7 \\times 10^{-15}",
@@ -198,7 +202,7 @@
    "notes": "• Discuss: the book's example.\n• Ask: does the answer depend on B or v? (No.)\n• Simply: set pitch equal to radius.",
    "body": [
     {
-     "text": "A proton moves at $5 \\times 10^{5}$ m/s in a $1.0 \\times 10^{-4}$ T field."
+     "text": "A proton moves at $5.0 \\times 10^{5}$ m/s in a $1.0 \\times 10^{-4}$ T field."
     },
     {
      "text": "At what angle θ to $\\vec{B}$ does the pitch equal the radius?"

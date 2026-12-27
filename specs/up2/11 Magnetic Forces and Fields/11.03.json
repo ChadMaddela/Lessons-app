@@ -75,7 +75,7 @@
    "notes": "• Discuss: the force is perpendicular to both the velocity and the field.\n• Ask: when is the force zero? (Charge at rest, or moving along B.)\n• Simply: q v cross B.",
    "body": [
     {
-     "text": "A charge $q$ moving with $\\vec{v}$ in a field $\\vec{B}$ feels",
+     "text": "A charge $q$ moving with $\\vec{v}$ in field $\\vec{B}$ feels:",
      "claim": "force"
     },
     {
@@ -83,6 +83,10 @@
     },
     {
      "text": "θ is the angle between $\\vec{v}$ and $\\vec{B}$.",
+     "claim": "force"
+    },
+    {
+     "text": "Symbols: ⊙ out of the page; ⊗ or × into the page.",
      "claim": "force"
     }
    ],
@@ -145,7 +149,7 @@
      "claim": "lines"
     },
     {
-     "text": "They form closed loops: N to S outside the magnet, S to N inside.",
+     "text": "Outside a magnet they run from N to S.",
      "claim": "lines"
     }
    ],
@@ -185,6 +189,9 @@
     {
      "text": "(a) along $-y$; (b) along $-x$; (c) zero.",
      "claim": "force"
+    },
+    {
+     "eq": "\\hat{i}\\times\\hat{j} = \\hat{k},\\ \\ \\hat{j}\\times\\hat{k} = \\hat{i},\\ \\ \\hat{k}\\times\\hat{i} = \\hat{j}\\ \\ (\\text{reversed order: minus})"
     }
    ]
   },
@@ -270,7 +277,7 @@
  "claims": [
   {
    "id": "force",
-   "text": "A charge q moving with velocity v in a magnetic field B feels F = q v x B, of size qvB sin(theta); there is no force on a charge at rest or moving along B.",
+   "text": "A charge q moving with velocity v in a magnetic field B feels F = q v x B, of size qvB sin(theta); there is no force on a charge at rest or moving along B. Diagrams mark vectors out of the page with a dot and into the page with a cross.",
    "sources": [
     "up2_section"
    ],

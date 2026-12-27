@@ -68,6 +68,11 @@
    "number": 11,
    "title": "Magnetic Forces and Fields",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields"
+  },
+  {
+   "number": 12,
+   "title": "Sources of Magnetic Fields",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields"
   }
  ],
  "sections": [
@@ -454,6 +459,48 @@
    "chapter": 11,
    "title": "Applications of Magnetic Forces and Fields",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.08%3A_Applications_of_Magnetic_Forces_and_Fields"
+  },
+  {
+   "id": "12.02",
+   "chapter": 12,
+   "title": "The Biot-Savart Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.02%3A_The_Biot-Savart_Law"
+  },
+  {
+   "id": "12.03",
+   "chapter": 12,
+   "title": "Magnetic Field Due to a Thin Straight Wire",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.03%3A_Magnetic_Field_Due_to_a_Thin_Straight_Wire"
+  },
+  {
+   "id": "12.04",
+   "chapter": 12,
+   "title": "Magnetic Force between Two Parallel Currents",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.04%3A__Magnetic_Force_between_Two_Parallel_Currents"
+  },
+  {
+   "id": "12.05",
+   "chapter": 12,
+   "title": "Magnetic Field of a Current Loop",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.05%3A_Magnetic_Field_of_a_Current_Loop"
+  },
+  {
+   "id": "12.06",
+   "chapter": 12,
+   "title": "Ampère's Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.06%3A_Amperes_Law"
+  },
+  {
+   "id": "12.07",
+   "chapter": 12,
+   "title": "Solenoids and Toroids",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.07%3A_Solenoids_and_Toroids"
+  },
+  {
+   "id": "12.08",
+   "chapter": 12,
+   "title": "Magnetism in Matter",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.08%3A_Magnetism_in_Matter"
   }
  ]
 }

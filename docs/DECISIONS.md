@@ -313,3 +313,6 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - Ch 10: e_circuit gains chain/bank/combo, twoloop, oneloop, meters, rc/rcdis, divider and internal-r modes.
   10.7 shock levels follow the LibreTexts text (5-30 mA muscle contraction, above 300 mA heart and breathing stop),
   not the reviewer's 100-300 mA fibrillation figure. Our 10.7 breaker exercise uses a clear overload (20.5 A on 15 A).
+- Ch 11: new drawer m_field (bar magnet, right-hand rule, circle, wire, loop, Hall strip, spectrometer, cyclotron).
+  Book misprints are listed in ch11.json "source". Reviewer's extra velocity-selector and helix diagrams and minor
+  label touch-ups were skipped (the slides read clearly without them).

@@ -78,7 +78,7 @@
      "eq": "r = \\frac{mv}{qB_0}"
     },
     {
-     "text": "Heavier ions travel larger semicircles and land farther away.",
+     "text": "Heavier ions travel larger semicircles and land farther away ($m_2 > m_1$).",
      "claim": "spectro"
     }
    ],
@@ -93,7 +93,7 @@
    "notes": "• Discuss: each half-turn takes the same time, so a fixed-frequency voltage across the gap pushes the particle every crossing.\n• Ask: why does the path spiral out? (Faster means a bigger radius.)\n• Simply: kick at the gap, spiral out.",
    "body": [
     {
-     "text": "Two D-shaped electrodes (dees) in a field; a voltage across the gap speeds the particle each crossing.",
+     "text": "Two D-shaped electrodes (dees) in a field; an alternating voltage of fixed frequency across the gap speeds a positive ion at each crossing.",
      "claim": "cyclotron"
     },
     {
@@ -114,7 +114,7 @@
    "notes": "• Discuss: our own example.\n• Ask: which isotope makes the bigger circle? (The heavier one.)\n• Simply: r for each.",
    "body": [
     {
-     "text": "Singly charged carbon-12 and carbon-14 ions enter a 0.50 T field at $1.0 \\times 10^{5}$ m/s."
+     "text": "Singly charged carbon-12 and carbon-14 ions enter a field $B_0$ = 0.50 T at $1.0 \\times 10^{5}$ m/s."
     },
     {
      "text": "Find each radius and how far apart they land ($u$ = $1.6605 \\times 10^{-27}$ kg)."
@@ -130,11 +130,11 @@
    "notes": "• Discuss: mass in kilograms is the mass number times u.\n• Ask: why twice the difference? (They land a diameter away.)\n• Simply: r each, then two times the gap.",
    "body": [
     {
-     "eq": "r_{12} = \\frac{(1.993 \\times 10^{-26})(1.0 \\times 10^{5})}{(1.602 \\times 10^{-19})(0.50)} = 2.5\\;\\mathrm{cm}",
+     "eq": "r_{12} = \\frac{mv}{qB_0} = \\frac{(1.993 \\times 10^{-26})(1.0 \\times 10^{5})}{(1.602 \\times 10^{-19})(0.50)} = 2.49\\;\\mathrm{cm}",
      "answer": true
     },
     {
-     "eq": "r_{14} = 2.9\\;\\mathrm{cm}, \\qquad d = 2(r_{14} - r_{12}) = 8.3\\;\\mathrm{mm}",
+     "eq": "r_{14} = 2.90\\;\\mathrm{cm}, \\qquad d = 2(r_{14} - r_{12}) = 8.3\\;\\mathrm{mm}",
      "answer": true
     }
    ]
@@ -164,11 +164,15 @@
    "notes": "• Discuss: joules into mega-electron-volts at the end.\n• Ask: what limits the energy? (The size of the dees.)\n• Simply: T, then K max.",
    "body": [
     {
-     "eq": "T = \\frac{2\\pi m}{qB} = 7.2 \\times 10^{-8}\\;\\mathrm{s}",
+     "eq": "T = \\frac{2\\pi m}{qB} = \\frac{2\\pi(6.64 \\times 10^{-27})}{(3.2 \\times 10^{-19})(1.8)} = 7.2 \\times 10^{-8}\\;\\mathrm{s}",
      "answer": true
     },
     {
-     "eq": "K_{\\mathrm{max}} = \\frac{q^2B^2R^2}{2m} = 6.2 \\times 10^{-12}\\;\\mathrm{J} = 39\\;\\mathrm{MeV}",
+     "eq": "K_{\\mathrm{max}} = \\frac{q^2B^2R^2}{2m} = \\frac{(3.2 \\times 10^{-19})^2(1.8)^2(0.50)^2}{2(6.64 \\times 10^{-27})} = 6.2 \\times 10^{-12}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "1\\;\\mathrm{eV} = 1.602 \\times 10^{-19}\\;\\mathrm{J} \\;\\Rightarrow\\; K_{\\mathrm{max}} = 39\\;\\mathrm{MeV}",
      "answer": true
     }
    ]
@@ -201,7 +205,7 @@
      "eq": "K = 20\\;\\mathrm{MeV} = 3.20 \\times 10^{-12}\\;\\mathrm{J}"
     },
     {
-     "eq": "R = \\frac{\\sqrt{2m_pK}}{eB} = 0.32\\;\\mathrm{m}",
+     "eq": "R = \\frac{\\sqrt{2m_pK}}{eB} = \\frac{\\sqrt{2(1.67 \\times 10^{-27})(3.20 \\times 10^{-12})}}{(1.602 \\times 10^{-19})(2.0)} = 0.32\\;\\mathrm{m}",
      "answer": true
     }
    ]
@@ -257,7 +261,7 @@
    "params": {
     "mode": "spectro",
     "labels": [
-     "$\\vec{B}$ into page",
+     "$\\vec{B}_0$ into page",
      "$v$",
      "$m_1$",
      "$m_2$"
@@ -267,7 +271,7 @@
   {
    "id": "d_cyc",
    "kind": "concept:m_field",
-   "caption": "A cyclotron: two dees, the gap between them and the spiral path.",
+   "caption": "A cyclotron: two dees, the gap between them and the spiral path of a positive ion.",
    "params": {
     "mode": "cyclotron",
     "labels": [

@@ -92,7 +92,7 @@
    "notes": "• Discuss: charges pile up on one edge until their electric field balances the magnetic force.\n• Ask: which edge do the electrons reach here? (The top.)\n• Simply: pile-up until balance.",
    "body": [
     {
-     "text": "Carriers drifting at $v_d$ are pushed sideways until $eE = ev_dB$.",
+     "text": "Carriers drifting at $v_d$ are pushed sideways until $eE = ev_dB$ ($E$: the Hall electric field).",
      "claim": "hall"
     },
     {
@@ -132,7 +132,7 @@
    "notes": "• Discuss: the book's example, for electrons.\n• Ask: what happens when E is switched off? (A circle.)\n• Simply: v = E/B, then circle.",
    "body": [
     {
-     "text": "$B$ = 2.0 mT and $E$ = $6.0 \\times 10^{3}$ N/C, crossed."
+     "text": "Electrons ($m_e$ = $9.11 \\times 10^{-31}$ kg) pass through crossed fields $B$ = 2.0 mT and $E$ = $6.0 \\times 10^{3}$ N/C."
     },
     {
      "text": "Find (a) the speed that passes straight, (b) the acceleration if $E$ is switched off, (c) the radius of the circle."
@@ -170,7 +170,7 @@
    "notes": "• Discuss: the book's example.\n• Ask: big or small voltage? (Tiny: many carriers.)\n• Simply: V = IB/(net).",
    "body": [
     {
-     "text": "A silver ribbon 1.0 cm wide and 0.20 cm thick carries 100 A in a 1.5 T field."
+     "text": "A silver ribbon 1.0 cm wide and 0.20 cm thick carries 100 A in a 1.5 T field perpendicular to its flat face."
     },
     {
      "text": "$n$ = $5.9 \\times 10^{28}$ electrons per m³. Find the Hall voltage."
@@ -200,7 +200,7 @@
    "notes": "• Discuss: the book's exercise: run the formula backward.\n• Ask: which quantity is unknown now? (B.)\n• Simply: B = V n e t / I.",
    "body": [
     {
-     "text": "A copper strip ($n$ = $8.5 \\times 10^{28}$ m⁻³) is 2.0 cm wide and 0.10 cm thick and carries 50 A."
+     "text": "A copper strip ($n$ = $8.5 \\times 10^{28}$ m⁻³) is 2.0 cm wide and 0.10 cm thick and carries 50 A, with $B$ perpendicular to its flat face."
     },
     {
      "text": "Find $B$ when the Hall voltage is (a) 4.0 μV, (b) 6.0 μV."
@@ -216,7 +216,7 @@
    "notes": "• Discuss: microvolts into volts, centimetres into metres.\n• Ask: does B grow with V? (Yes, in proportion.)\n• Simply: solve for B.",
    "body": [
     {
-     "eq": "B = \\frac{Vnet}{I}"
+     "eq": "B = \\frac{Vnet}{I} = \\frac{(4.0\\times 10^{-6})(8.5 \\times 10^{28})(1.602 \\times 10^{-19})(1.0 \\times 10^{-3})}{50}"
     },
     {
      "eq": "(a)\\ B = 1.1\\;\\mathrm{T}, \\qquad (b)\\ B = 1.6\\;\\mathrm{T}",

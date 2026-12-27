@@ -82,6 +82,10 @@
      "eq": "\\vec{\\mu} = NIA\\,\\hat{n}"
     },
     {
+     "text": "$N$: number of turns; $A$: loop area; $\\hat{n}$: unit vector along the thumb.",
+     "claim": "moment"
+    },
+    {
      "text": "In a uniform field the forces on the sides cancel: no net force.",
      "claim": "moment"
     }
@@ -97,6 +101,10 @@
    "body": [
     {
      "eq": "\\vec{\\tau} = \\vec{\\mu}\\times\\vec{B}, \\qquad \\tau = \\mu B\\sin\\theta"
+    },
+    {
+     "text": "θ: the angle between $\\vec{\\mu}$ and $\\vec{B}$; ⊙ out of the page, ⊗ into it.",
+     "claim": "torque"
     },
     {
      "text": "The torque turns $\\vec{\\mu}$ toward $\\vec{B}$; it is largest when $\\vec{\\mu} \\perp \\vec{B}$, zero when aligned.",
@@ -151,11 +159,11 @@
      "answer": true
     },
     {
-     "eq": "\\tau = \\mu B\\sin 30^{\\circ} = 6.3 \\times 10^{-7}\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "eq": "\\tau = \\mu B\\sin\\theta = (2.5 \\times 10^{-6})(0.50)\\sin 30^{\\circ} = 6.3 \\times 10^{-7}\\;\\mathrm{N}\\cdot\\mathrm{m}",
      "answer": true
     },
     {
-     "eq": "U = -\\mu B\\cos 30^{\\circ} = {-1.1 \\times 10^{-6}}\\;\\mathrm{J}",
+     "eq": "U = -\\mu B\\cos\\theta = -(2.5 \\times 10^{-6})(0.50)\\cos 30^{\\circ} = {-1.1 \\times 10^{-6}}\\;\\mathrm{J}",
      "answer": true
     }
    ]

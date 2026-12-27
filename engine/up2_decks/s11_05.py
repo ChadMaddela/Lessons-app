@@ -52,7 +52,8 @@ def spec() -> dict:
                "I L cross B."),
               [T("A straight wire of length $l$ carrying $I$ in a uniform field:", "wire"),
                EQ("\\vec{F} = I\\vec{l}\\times\\vec{B}, \\qquad F = IlB\\sin\\theta"),
-               T("$\\vec{l}$ points along the current.", "wire")], diagram="d_wire"),
+               T("$\\vec{l}$ points along the current; θ is the angle between the current and $\\vec{B}$.", "wire")],
+              diagram="d_wire"),
         slide("k02", "concepts", "Direction and loops", 2,
               ("fingers along I, curl to B, thumb gives F.", "a closed loop in a uniform field: net force? "
                "(Zero.)", "right-hand rule again."),
@@ -63,7 +64,8 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: a floating wire", 1,
               ("the book's example: the magnetic force holds up the wire.", "which way must the force point? "
                "(Up.)", "magnetic force equals weight."),
-              [T(f"A horizontal wire {hg['Lcm']} cm long with mass {hg['mg']} g hangs in a {hg['B']} T field."),
+              [T(f"A horizontal wire {hg['Lcm']} cm long with mass {hg['mg']} g hangs in a {hg['B']} T horizontal "
+                 "field perpendicular to the wire."),
                T("What current removes the tension in its supports?")]),
         slide("e1b", "example", "Example 1: solution", 2,
               ("set the upward magnetic force equal to the weight.", "would a bigger current lift it? (Yes.)",
@@ -82,6 +84,7 @@ def spec() -> dict:
                "IB sin theta, then direction."),
               [EQ(f"(a)\\ \\frac{{F}}{{l}} = IB = ({pl['I']})({pl['B']}) = {pl['Fa']}\\;\\mathrm{{N/m}}, "
                   "\\ \\text{along } -z", answer=True),
+               T(f"(b) The angle between $I$ and $\\vec{{B}}$ is now {pl['bt']}°.", "wire"),
                EQ(f"(b)\\ \\frac{{F}}{{l}} = IB\\sin {pl['bt']}^{{\\circ}} = {pl['Fb']}\\;\\mathrm{{N/m}}, "
                   "\\ \\text{along } -z", answer=True)]),
 

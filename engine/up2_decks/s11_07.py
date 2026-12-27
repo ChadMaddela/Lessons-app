@@ -58,7 +58,8 @@ def spec() -> dict:
         slide("k02", "concepts", "Hall effect", 3,
               ("charges pile up on one edge until their electric field balances the magnetic force.",
                "which edge do the electrons reach here? (The top.)", "pile-up until balance."),
-              [T("Carriers drifting at $v_d$ are pushed sideways until $eE = ev_dB$.", "hall"),
+              [T("Carriers drifting at $v_d$ are pushed sideways until $eE = ev_dB$ ($E$: the Hall electric "
+                 "field).", "hall"),
                EQ("V = Blv_d = \\frac{IB}{net}"),
                T("$l$: strip width; $t$: thickness along $\\vec{B}$; $n$: carriers per m³.", "hall")],
               diagram="d_hall"),
@@ -71,7 +72,8 @@ def spec() -> dict:
         slide("e1a", "example", "Example 1: velocity selector", 1,
               ("the book's example, for electrons.", "what happens when E is switched off? (A circle.)",
                "v = E/B, then circle."),
-              [T(f"$B$ = {sl['B']} mT and $E$ = ${sl['E']}$ N/C, crossed."),
+              [T(f"Electrons ($m_e$ = ${sl['me']}$ kg) pass through crossed fields $B$ = {sl['B']} mT and "
+                 f"$E$ = ${sl['E']}$ N/C."),
                T("Find (a) the speed that passes straight, (b) the acceleration if $E$ is switched off, "
                  "(c) the radius of the circle.")]),
         slide("e1b", "example", "Example 1: solution", 3,
@@ -84,7 +86,7 @@ def spec() -> dict:
         slide("e2a", "example", "Example 2: silver ribbon", 1,
               ("the book's example.", "big or small voltage? (Tiny: many carriers.)", "V = IB/(net)."),
               [T(f"A silver ribbon {ag['w']} cm wide and {ag['t']} cm thick carries {ag['I']} A in a {ag['B']} T "
-                 "field."),
+                 "field perpendicular to its flat face."),
                T(f"$n$ = ${ag['n']}$ electrons per m³. Find the Hall voltage.")]),
         slide("e2b", "example", "Example 2: solution", 2,
               ("only the thickness along B appears; the width cancels.", "why so small? (n is enormous.)",
@@ -96,12 +98,13 @@ def spec() -> dict:
               ("the book's exercise: run the formula backward.", "which quantity is unknown now? (B.)",
                "B = V n e t / I."),
               [T(f"A copper strip ($n$ = ${pr['n']}$ m⁻³) is {pr['w']} cm wide and {pr['t']} cm thick and carries "
-                 f"{pr['I']} A."),
+                 f"{pr['I']} A, with $B$ perpendicular to its flat face."),
                T(f"Find $B$ when the Hall voltage is (a) {pr['V1']} μV, (b) {pr['V2']} μV.")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("microvolts into volts, centimetres into metres.", "does B grow with V? (Yes, in proportion.)",
                "solve for B."),
-              [EQ("B = \\frac{Vnet}{I}"),
+              [EQ(f"B = \\frac{{Vnet}}{{I}} = \\frac{{({pr['V1']}\\times 10^{{-6}})({pr['n']})({pr['e']})({pr['ts']})}}"
+                  f"{{{pr['I']}}}"),
                EQ(f"(a)\\ B = {pr['B1']}\\;\\mathrm{{T}}, \\qquad (b)\\ B = {pr['B2']}\\;\\mathrm{{T}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
