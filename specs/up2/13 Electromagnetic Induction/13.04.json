@@ -1,0 +1,303 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.4",
+ "title": "Motional Emf",
+ "minutes": 21,
+ "outcomes": [
+  "Determine the magnitude of an induced emf in a wire moving at a constant speed through a magnetic field.",
+  "Discuss examples that use motional emf, such as a rail gun and a tethered satellite."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Motional Emf",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: moving a wire through a field makes an emf, even when the field is steady.\n• Ask: can you make a voltage by just moving a wire near a magnet? (Yes.)\n• Simply: move the wire, get an emf."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one formula for a moving rod, one for a spinning rod.\n• Ask: does the speed matter? (Yes: faster, more emf.)\n• Simply: B l v.",
+   "body": [
+    {
+     "text": "Find the emf in a rod moving through a magnetic field."
+    },
+    {
+     "text": "Find the current, the force needed and the power in a sliding-rod circuit."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "A rod on rails",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the loop's area grows as the rod moves, so the flux grows.\n• Ask: what happens if the rod stops? (No emf.)\n• Simply: length times speed times field.",
+   "body": [
+    {
+     "eq": "\\varepsilon = Blv, \\qquad I = \\frac{Blv}{R}"
+    },
+    {
+     "text": "$l$: rod length between the rails; $v$: speed, perpendicular to $\\vec{B}$ and the rod.",
+     "claim": "rod"
+    },
+    {
+     "text": "Lenz: the current makes a force $IlB$ that opposes the motion.",
+     "claim": "rod"
+    }
+   ],
+   "diagram": "d_rails"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "A spinning rod",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: points far from the pivot move faster; the average speed is half the tip speed.\n• Ask: where does the rod move fastest? (At the tip.)\n• Simply: half B omega l squared.",
+   "body": [
+    {
+     "eq": "\\varepsilon = \\tfrac{1}{2}B\\omega l^2"
+    },
+    {
+     "text": "A rod of length $l$ turning at ω about one end, in a field along the axis of turning.",
+     "claim": "spin"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a wire in orbit",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a long conductor hanging from a satellite.\n• Ask: is Earth's field strong? (No, but the wire is long and fast.)\n• Simply: huge l and v.",
+   "body": [
+    {
+     "text": "A 20.0 km conductor moves at 7.80 km/s through Earth's field, $5.00 \\times 10^{-5}$ T, perpendicular to both."
+    },
+    {
+     "text": "Find the emf between its ends."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: convert kilometres to metres first.\n• Ask: could this power something? (Yes, it has been tried.)\n• Simply: B l v.",
+   "body": [
+    {
+     "eq": "\\varepsilon = Blv = (5.00 \\times 10^{-5})(2.00 \\times 10^{4})(7.80 \\times 10^{3}) = 7.80 \\times 10^{3}\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: rod on rails",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own example.\n• Ask: which way does the current run in the rod? (Up, in the picture.)\n• Simply: emf, current, force.",
+   "body": [
+    {
+     "text": "A 0.50 m rod slides at 3.0 m/s on rails joined by a 2.0 Ω resistor, in a 0.40 T field into the page."
+    },
+    {
+     "text": "Find the emf, the current, the force needed to keep it moving and the power."
+    }
+   ],
+   "diagram": "d_rails"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: your pulling power becomes heat in the resistor: energy is conserved.\n• Ask: what if you let go? (The rod slows down.)\n• Simply: power in equals power out.",
+   "body": [
+    {
+     "eq": "\\varepsilon = Blv = (0.40)(0.50)(3.0) = 0.60\\;\\mathrm{V}, \\qquad I = \\frac{0.60}{2.0} = 0.30\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "F = IlB = (0.30)(0.50)(0.40) = 0.060\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "P = Fv = 0.18\\;\\mathrm{W} = I^2 R",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: a spinning rod",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: which formula? (Half B omega l squared.)\n• Simply: spinning, not sliding.",
+   "body": [
+    {
+     "text": "A 0.40 m rod turns at 20 rad/s about one end, in a 0.50 T field along the turning axis. Find the emf between its ends."
+    },
+    {
+     "eq": "\\varepsilon = \\tfrac{1}{2}B\\omega l^2 = \\tfrac{1}{2}(0.50)(20)(0.40)^2 = 0.80\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a short rod",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: which formula? (B l v.)\n• Simply: one line.",
+   "body": [
+    {
+     "text": "A 10 cm rod moves at 10 m/s perpendicular to a 1.5 T field. Find the emf."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: centimetres to metres.\n• Ask: and at half the speed? (Half the emf.)\n• Simply: B l v.",
+   "body": [
+    {
+     "eq": "\\varepsilon = Blv = (1.5)(0.10)(10) = 1.5\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the electric field that a changing flux creates.\n• Ask: emf of a sliding rod? (B l v.)\n• Simply: moving conductors make emf.",
+   "body": [
+    {
+     "text": "Sliding rod: $\\varepsilon = Blv$; the induced current's force opposes the motion."
+    },
+    {
+     "text": "Spinning rod: $\\varepsilon = \\frac{1}{2}B\\omega l^2$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 and the exercise are the book's; examples 2 and 3 are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "rod",
+   "text": "A rod of length l moving at speed v perpendicular to B has emf B l v; the induced current I gives a force I l B opposing the motion.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "spin",
+   "text": "A rod of length l turning at omega about one end in a field along the axis has emf B omega l^2 / 2.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_rails",
+   "kind": "concept:m_induct",
+   "caption": "A rod sliding right on rails joined by a resistor, in a field into the page; the induced current runs up the rod.",
+   "params": {
+    "mode": "rails",
+    "labels": [
+     "$\\vec{B}$",
+     "$\\vec{v}$",
+     "$l$",
+     "$R$",
+     "$I$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 13.4, motional emf",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.04%3A_Motional_Emf",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

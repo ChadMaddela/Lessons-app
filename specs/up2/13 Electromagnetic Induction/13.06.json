@@ -1,0 +1,231 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.6",
+ "title": "Eddy Currents",
+ "minutes": 17,
+ "outcomes": [
+  "Explain how eddy currents are created in metals.",
+  "Describe situations where eddy currents are beneficial and where they are not helpful."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 7
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 4
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Eddy Currents",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: currents swirl inside solid metal when the flux through it changes.\n• Ask: why does a magnet slow down near a copper plate? (Swirling currents push back.)\n• Simply: swirls of current in metal."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: where they come from, where they help, where they hurt.\n• Ask: are eddy currents good or bad? (Both.)\n• Simply: cause, uses, problems.",
+   "body": [
+    {
+     "text": "Explain how eddy currents form in a metal."
+    },
+    {
+     "text": "Describe where eddy currents are useful and where they waste energy."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "What they are",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a solid metal is like many small loops; changing flux drives a current in each.\n• Ask: which way do they push? (Against the motion, by Lenz's law.)\n• Simply: many small loops.",
+   "body": [
+    {
+     "text": "When the flux through a piece of metal changes, the induced E drives loops of current inside it.",
+     "claim": "eddy"
+    },
+    {
+     "text": "By Lenz's law they oppose the change: a metal moving through a field is slowed (magnetic damping).",
+     "claim": "eddy"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Where they help",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: damping without touching.\n• Ask: name one place you meet them. (Induction cooktops, train brakes.)\n• Simply: brakes, detectors, cooking.",
+   "body": [
+    {
+     "text": "Brakes on trains and roller coasters, and damping in balances.",
+     "claim": "uses"
+    },
+    {
+     "text": "Metal detectors, coin and recycling sorters, induction cooktops.",
+     "claim": "uses"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Where they hurt",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: in motors and transformers they turn energy into heat.\n• Ask: how do engineers stop them? (Thin, insulated layers.)\n• Simply: cut the loops.",
+   "body": [
+    {
+     "text": "In motor and transformer cores they heat the iron and waste energy.",
+     "claim": "loss"
+    },
+    {
+     "text": "Fix: build the core from thin insulated sheets (laminations) or slotted plates, which break up the loops.",
+     "claim": "loss"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: two swinging plates",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own reasoning exercise.\n• Ask: which plate has room for large current loops? (The solid one.)\n• Simply: think about the loops.",
+   "body": [
+    {
+     "text": "A solid copper plate and a copper plate with deep slots swing on pendulums through the gap of a strong magnet."
+    },
+    {
+     "text": "Which one stops quickly, and why?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the slots cut the paths, so the currents are small.\n• Ask: what would plastic do? (Swing freely: no currents.)\n• Simply: no loops, no braking.",
+   "body": [
+    {
+     "text": "The solid plate stops quickly: large eddy currents oppose its motion.",
+     "claim": "eddy"
+    },
+    {
+     "text": "The slotted plate swings on: the slots break the current loops, so the braking is weak.",
+     "claim": "loss"
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: generators and back emf.\n• Ask: what do eddy currents oppose? (The change in flux.)\n• Simply: useful brakes, wasted heat.",
+   "body": [
+    {
+     "text": "Changing flux in metal drives eddy currents that oppose the change."
+    },
+    {
+     "text": "Useful for braking, detecting and heating; laminations cut losses in cores."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "eddy",
+   "text": "A changing flux through a metal induces loops of current (eddy currents) that, by Lenz's law, oppose the change, damping the motion.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "uses",
+   "text": "Eddy currents are used in magnetic brakes, damping, metal detectors, sorting and induction cooking.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "loss",
+   "text": "In motor and transformer cores eddy currents waste energy as heat; laminated or slotted cores break up the current loops.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 13.6, eddy currents",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.06%3A_Eddy_Currents",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

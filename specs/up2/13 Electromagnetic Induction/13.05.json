@@ -1,0 +1,274 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.5",
+ "title": "Induced Electric Fields",
+ "minutes": 20,
+ "outcomes": [
+  "Connect the relationship between an induced emf from Faraday's law to an electric field, thereby showing that a changing magnetic flux creates an electric field.",
+  "Solve for the electric field based on a changing magnetic flux in time."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Induced Electric Fields",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: what pushes the charges in a loop with changing flux? An electric field made by the changing magnetic field.\n• Ask: is there a battery in the loop? (No.)\n• Simply: changing B makes E."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the emf is the work per charge of an electric field around the loop.\n• Ask: do these E field lines start on charges? (No: they close on themselves.)\n• Simply: emf as an E field.",
+   "body": [
+    {
+     "text": "Connect Faraday's emf to an induced electric field."
+    },
+    {
+     "text": "Find the induced field around a coil and around a solenoid."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The induced field",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the emf equals E added up around the loop.\n• Ask: is this field like the field of a charge? (No: its lines form closed loops.)\n• Simply: E around the loop.",
+   "body": [
+    {
+     "eq": "\\oint \\vec{E}\\cdot d\\vec{l} = -\\frac{d\\Phi_m}{dt}"
+    },
+    {
+     "text": "Its field lines are closed loops, so it is not a conservative field.",
+     "claim": "ind"
+    },
+    {
+     "text": "On a circle of radius $r$ with symmetry: $E = \\varepsilon/(2\\pi r)$.",
+     "claim": "ind"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Around a solenoid",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: inside, E grows with r; outside it falls as one over r.\n• Ask: where is E largest? (At the solenoid's surface.)\n• Simply: rises, then falls.",
+   "body": [
+    {
+     "eq": "r < R:\\; E = \\frac{r}{2}\\frac{dB}{dt}, \\qquad r > R:\\; E = \\frac{R^2}{2r}\\frac{dB}{dt}"
+    },
+    {
+     "text": "$R$: solenoid radius; $dB/dt = \\mu_0 n\\, dI/dt$.",
+     "claim": "sol"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: the fading coil",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example, the coil from Lenz's law.\n• Ask: what is the path length? (Two pi r.)\n• Simply: emf over circumference.",
+   "body": [
+    {
+     "text": "The coil of radius 0.50 m from section 13.3 has emfs 5.9, 4.6 and 0.040 V at $t$ = 0, 0.050 and 1.0 s."
+    },
+    {
+     "text": "Find the induced electric field in the coil at each time."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: divide each emf by the circumference.\n• Ask: which way does E point? (Counter-clockwise, with the current.)\n• Simply: emf over two pi r.",
+   "body": [
+    {
+     "eq": "E = \\frac{\\varepsilon}{2\\pi r} = 1.9,\\ 1.5,\\ 0.013\\;\\mathrm{V/m}",
+     "answer": true
+    },
+    {
+     "text": "Counter-clockwise, the same way as the induced current.",
+     "claim": "ind"
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: outside a solenoid",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: inside or outside formula? (Outside.)\n• Simply: dB/dt first.",
+   "body": [
+    {
+     "text": "A long solenoid of radius 2.0 cm has 2000 turns/m and current $I = I_0 e^{-\\alpha t}$, with $I_0$ = 2.0 A and α = 200 s⁻¹."
+    },
+    {
+     "text": "Find $E$ at $t$ = 0, 6.0 cm from the axis."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: at the start the rate of change of I is alpha times I0.\n• Ask: and later? (Smaller, as the current fades.)\n• Simply: rate, then outside formula.",
+   "body": [
+    {
+     "eq": "\\left|\\frac{dB}{dt}\\right| = \\mu_0 n \\alpha I_0 = (4\\pi\\times 10^{-7})(2000)(200)(2.0) = 1.01\\;\\mathrm{T/s}"
+    },
+    {
+     "eq": "E = \\frac{R^2}{2r}\\left|\\frac{dB}{dt}\\right| = \\frac{(0.020)^2}{2(0.060)}(1.01) = 3.4 \\times 10^{-3}\\;\\mathrm{V/m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a coil round a solenoid",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: does the coil's size change the emf? (No: only the solenoid's flux.)\n• Simply: flux is inside the solenoid only.",
+   "body": [
+    {
+     "text": "A long solenoid of cross-section 5.0 cm² and 25 turns/cm carries a current falling at 0.20 A/s."
+    },
+    {
+     "text": "A 10-turn coil of radius 25 cm surrounds it. Find the emf in the coil and the induced field in its wire."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the field per turn is the emf of one turn over its circumference.\n• Ask: why so small? (A weak, slow change.)\n• Simply: emf, then E.",
+   "body": [
+    {
+     "eq": "\\varepsilon = \\mu_0 n A N \\left|\\frac{dI}{dt}\\right| = (4\\pi\\times 10^{-7})(2.5 \\times 10^{3})(5.0 \\times 10^{-4})(10)(0.20) = 3.1 \\times 10^{-6}\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "E = \\frac{\\varepsilon}{N \\cdot 2\\pi r} = 2.0 \\times 10^{-7}\\;\\mathrm{V/m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: eddy currents in solid metal.\n• Ask: what makes the induced E? (A changing magnetic field.)\n• Simply: changing B makes looping E.",
+   "body": [
+    {
+     "text": "$\\oint \\vec{E}\\cdot d\\vec{l} = -d\\Phi_m/dt$: closed E-field loops, no charges needed."
+    },
+    {
+     "text": "Solenoid: $E$ grows as $r$ inside, falls as $1/r$ outside."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples and exercise are the book's; the coil's field is found along the whole wire, N turns long.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "ind",
+   "text": "A changing magnetic flux induces an electric field whose line integral around a path equals the emf; its field lines close on themselves, so it is non-conservative.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "sol",
+   "text": "Around a long solenoid with changing field, the induced E is (r/2) dB/dt inside and (R^2/2r) dB/dt outside.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 13.5, induced electric fields",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.05%3A_Induced_Electric_Fields",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1296,7 +1296,11 @@ def inductions(box: d.Box, stem: Path, mode: str = "rails", labels: list | None 
     lb = (labels or []) + [""] * 6
     if mode == "rails":
         x0, x1, yb, yt = 0.7, w - 0.4, 0.8, h - 0.8
-        _xgrid(cv, x0 + 0.3, x1 - 0.1, yb + 0.3, yt - 0.3)
+        xr = x0 + 0.62 * (x1 - x0)
+        for gx in np.arange(x0 + 0.3, x1 - 0.1 + 1e-6, 0.6):
+            if abs(gx - xr) > 0.45 and not (xr < gx < xr + 1.2):
+                for gy in np.arange(yb + 0.3, yt - 0.3 + 1e-6, 0.6):
+                    _cross(cv, gx, gy)
         cv.label((x1 - 0.1, yt + 0.35), lb[0] + " into page", LABEL_PT, d.BLUE, ha="right")
         cv.line((x0, yb), (x1, yb), d.INK, 2.6, z=4)
         cv.line((x0, yt), (x1, yt), d.INK, 2.6, z=4)
@@ -1308,7 +1312,6 @@ def inductions(box: d.Box, stem: Path, mode: str = "rails", labels: list | None 
         for a, b in zip(zip(xs, ys), list(zip(xs, ys))[1:]):
             cv.line(a, b, d.INK, 1.8, z=5)
         cv.label((x0 - 0.3, ym), lb[3], LABEL_PT, ha="right")
-        xr = x0 + 0.62 * (x1 - x0)
         cv.line((xr, yb - 0.15), (xr, yt + 0.15), d.CARDINAL, 4.5, z=6)
         _arrow(cv, (xr + 0.1, ym + 0.6), (xr + 1.0, ym + 0.6), d.INK, 2.4, z=7)
         cv.label((xr + 0.6, ym + 0.9), lb[1], LABEL_PT)
@@ -1316,6 +1319,8 @@ def inductions(box: d.Box, stem: Path, mode: str = "rails", labels: list | None 
         cv.label((xr - 0.4, ym - 0.1), lb[4], LABEL_PT, d.CARDINAL, ha="right")
         _arrow(cv, (xr + 0.35, yb), (xr + 0.35, yt), d.INK, 1.0, BOTH, z=7)
         cv.label((xr + 0.5, ym - 0.6), lb[2], LABEL_PT, ha="left")
+        for t in cv.ax.texts:
+            t.set_bbox({"facecolor": "white", "edgecolor": "none", "pad": 1.0})
     elif mode == "lenz":
         cy = h / 2
         mx, half, thick = 1.5, 0.9, 0.3
@@ -1334,7 +1339,7 @@ def inductions(box: d.Box, stem: Path, mode: str = "rails", labels: list | None 
         _arrow(cv, (lx - 0.4, cy + 0.2), (lx - 0.34, cy + 0.65), d.CARDINAL, 2.2, z=6)
         cv.label((lx - 0.55, cy + 0.55), lb[1], LABEL_PT, d.CARDINAL, ha="right")
         _arrow(cv, (lx + 0.9, cy - 0.45), (lx - 0.1, cy - 0.45), d.BLUE, 2.2, z=6)
-        cv.label((lx + 0.45, cy - 0.8), lb[2], LABEL_PT, d.BLUE)
+        cv.label((lx + 1.0, cy - 0.45), lb[2], LABEL_PT, d.BLUE, ha="left")
     elif mode == "generator":
         cy, pw = h / 2, 0.8
         cv.ax.add_patch(Rectangle((0.3, cy - 1.3), pw, 2.6, facecolor=c(d.CARDINAL), edgecolor=c(d.INK), lw=1.5,

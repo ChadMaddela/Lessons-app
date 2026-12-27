@@ -1,0 +1,22 @@
+{
+ "source": "University Physics Vol. 2, chapter 13 (LibreTexts copy, CC BY 4.0): values from sections 13.2-13.7 and their worked examples and exercises. Misprints and slips: 13.2 writes Phi = Bt^2 for Bl^2; 13.3's decaying-field example prints B = 1.5 e^(+5.0t) (the solution uses e^(-5.0t)), prints '0040 V' for 0.040 V, and rounds the flux to 1.2 Wb before differentiating (giving 6.0 V and 4.7 V; unrounded 5.9 V and 4.6 V, which we show); 13.3 gives mu0 in T m/s (T m/A); 13.4 writes P = IR^2 and dW = r d(theta); 13.7's generator example calls NBA(pi/2)/(15.0 ms) = 131 V an average over a quarter turn, but it is the peak emf NBA omega for that rotation rate (132 V unrounded; the quarter-turn average is about 84 V); 13.7's series-motor solution writes RE_a for R_a. Values under 'own' are our assumed examples.",
+ "const": {"k_mu": 1e-7},
+ "square": {"l": 0.25, "N": 200, "R": 5.0, "dBdt": 0.040, "book": {"emf": 0.50, "I": 0.10}},
+ "heat": {"r": 0.040, "N": 50, "R": 40.0, "P": 2.0e-3, "book": {"dBdt": 1.1}},
+ "decay": {"r": 0.50, "B0": 1.5, "alpha": 5.0, "R": 10.0, "t": [0.0, 0.05, 1.0],
+           "book": {"Phi0": 1.2, "emf": [6.0, 4.7, 0.040], "I": [0.60, 0.47, 4.0e-3], "E": [1.9, 1.5, 0.013]}},
+ "sol_coil": {"n": 2000, "dIdt": 3.0, "N": 20, "d": 0.010, "book": {"emf": 1.2e-5}},
+ "tether": {"l": 2.00e4, "v": 7.80e3, "B": 5.00e-5, "book": {"emf": 7.80e3}},
+ "rod": {"l": 0.10, "v": 10.0, "B": 1.5, "book": {"emf": 1.5}},
+ "sol_E": {"n": 2000, "R": 0.020, "r": 0.060, "I0": 2.0, "alpha": 200.0, "book": {"E": 3.4e-3}},
+ "sol_ring": {"A": 5.0e-4, "n_cm": 25, "N": 10, "r": 0.25, "dIdt": 0.20, "book": {"emf": 3.1e-6, "E": 2.0e-7}},
+ "generator": {"N": 200, "r": 0.0500, "B": 0.80, "dt": 15.0e-3, "book": {"A": 7.85e-3, "emf": 131}},
+ "motor": {"R": 0.400, "V": 48.0, "back": 40.0, "book": {"I0": 120, "P0": 5760, "I": 20, "P": 160}},
+ "series": {"R": 2.0, "V": 120.0, "I": [10.0, 20.0],
+            "book": {"emf": [100, 80], "Pm": [1.0e3, 1.6e3], "PR": [2.0e2, 8.0e2], "PS": [1.2e3, 2.4e3]}},
+ "own": {
+  "flux_B": 0.50, "flux_A": 0.020, "flux_deg": 60.0,
+  "spin_B": 0.50, "spin_l": 0.40, "spin_w": 20.0,
+  "slide_B": 0.40, "slide_l": 0.50, "slide_v": 3.0, "slide_R": 2.0
+ }
+}

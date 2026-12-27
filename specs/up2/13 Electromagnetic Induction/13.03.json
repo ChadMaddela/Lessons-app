@@ -1,0 +1,288 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.3",
+ "title": "Lenz's Law",
+ "minutes": 22,
+ "outcomes": [
+  "Use Lenz's law to determine the direction of induced emf whenever a magnetic flux changes.",
+  "Use Faraday's law with Lenz's law to determine the induced emf in a coil and in a solenoid."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Lenz's Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: nature resists change: an induced current always fights the change that made it.\n• Ask: why does a magnet fall slowly through a copper tube? (Induced currents push back.)\n• Simply: induced currents oppose change."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: direction first, then size.\n• Ask: does the induced current help or fight the change? (Fight.)\n• Simply: direction and size.",
+   "body": [
+    {
+     "text": "Find the direction of an induced current with Lenz's law."
+    },
+    {
+     "text": "Combine Faraday's and Lenz's laws for coils and solenoids."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Lenz's law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the induced current makes its own field that opposes the change in flux.\n• Ask: if the flux grows, which way does the induced field point? (Against the original field.)\n• Simply: oppose the change.",
+   "body": [
+    {
+     "text": "The induced current flows so that its own magnetic field opposes the change in flux.",
+     "claim": "lenz"
+    },
+    {
+     "text": "Flux growing: induced field opposite to $\\vec{B}$. Flux shrinking: induced field along $\\vec{B}$.",
+     "claim": "lenz"
+    }
+   ],
+   "diagram": "d_lenz"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Using it",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: three steps every time.\n• Ask: what does the right hand tell you in step three? (The current's direction.)\n• Simply: change, oppose, right hand.",
+   "body": [
+    {
+     "text": "1. Which way does $\\vec{B}$ point through the loop, and is the flux growing or shrinking?",
+     "claim": "lenz"
+    },
+    {
+     "text": "2. Choose the induced field that opposes that change.",
+     "claim": "lenz"
+    },
+    {
+     "text": "3. Right hand: thumb along the induced field; fingers give the current.",
+     "claim": "lenz"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a magnet and a loop",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: our own reasoning example; use the picture.\n• Ask: is the flux through the loop growing? (Yes.)\n• Simply: follow the three steps.",
+   "body": [
+    {
+     "text": "A bar magnet moves toward a loop, N pole first (as in the picture)."
+    },
+    {
+     "text": "Which way does the induced current flow, seen from the magnet? And when the magnet moves away?"
+    }
+   ],
+   "diagram": "d_lenz"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: approaching: the loop acts like a magnet facing N back at the magnet, so it repels.\n• Ask: which case attracts the magnet? (Moving away.)\n• Simply: oppose the motion.",
+   "body": [
+    {
+     "text": "Approaching: flux toward the loop grows, so the induced field points back at the magnet: counter-clockwise, seen from the magnet.",
+     "claim": "lenz"
+    },
+    {
+     "text": "Moving away: the flux shrinks, so the induced field points along the magnet's field: clockwise.",
+     "claim": "lenz"
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a fading field",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: is the flux growing or shrinking? (Shrinking.)\n• Simply: fading B.",
+   "body": [
+    {
+     "text": "A coil of radius 0.50 m and resistance 10 Ω lies in a field out of the page, $B = B_0 e^{-\\alpha t}$, with $B_0$ = 1.5 T and α = 5.0 s⁻¹."
+    },
+    {
+     "text": "Find the emf and current at $t$ = 0, 0.050 and 1.0 s, and the current's direction."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: differentiate the exponential: the emf fades the same way.\n• Ask: why counter-clockwise? (The induced field must point out of the page, to oppose the loss.)\n• Simply: emf follows the field.",
+   "body": [
+    {
+     "eq": "\\Phi_m = B\\pi r^2 = 1.18\\,e^{-5.0t}\\;\\mathrm{Wb}, \\qquad |\\varepsilon| = 5.89\\,e^{-5.0t}\\;\\mathrm{V}"
+    },
+    {
+     "eq": "\\varepsilon = 5.9,\\ 4.6,\\ 0.040\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "I = \\frac{\\varepsilon}{R} = 0.59,\\ 0.46,\\ 4.0 \\times 10^{-3}\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "text": "Counter-clockwise at all times.",
+     "claim": "lenz"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a coil in a solenoid",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: what field is inside the solenoid? (mu0 n I.)\n• Simply: solenoid field changes.",
+   "body": [
+    {
+     "text": "A long solenoid has 2000 turns/m; its current grows at 3.0 A/s."
+    },
+    {
+     "text": "A small coil of 20 turns and diameter 1.0 cm sits inside, facing along the axis. Find the emf in the coil."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the flux through the small coil is the solenoid field times the coil's area.\n• Ask: would a bigger solenoid change the answer? (No: only n matters.)\n• Simply: mu0 n times rate times area.",
+   "body": [
+    {
+     "eq": "|\\varepsilon| = N\\mu_0 n\\,\\frac{\\pi d^2}{4}\\,\\frac{dI}{dt} = (20)(4\\pi\\times 10^{-7})(2000)\\frac{\\pi(0.010)^2}{4}(3.0) = 1.2 \\times 10^{-5}\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: emf from a conductor moving through a field.\n• Ask: what does the induced current oppose? (The change in flux.)\n• Simply: oppose the change.",
+   "body": [
+    {
+     "text": "Lenz: the induced current opposes the change in flux."
+    },
+    {
+     "text": "Size from Faraday's law; direction from Lenz and the right hand."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 2 and the exercise are the book's (the book rounds the flux before differentiating); example 1 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "lenz",
+   "text": "Lenz's law: the induced current flows so that its magnetic field opposes the change in flux that produced it.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_lenz",
+   "kind": "concept:m_induct",
+   "caption": "A bar magnet moving N pole first toward a loop; the induced current makes a field pointing back at the magnet.",
+   "params": {
+    "mode": "lenz",
+    "labels": [
+     "$\\vec{v}$",
+     "$I$",
+     "$\\vec{B}_{\\mathrm{ind}}$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 13.3, lenz's law",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.03%3A_Lenz's_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

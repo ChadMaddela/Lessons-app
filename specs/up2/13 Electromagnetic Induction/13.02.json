@@ -1,0 +1,288 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.2",
+ "title": "Faraday's Law",
+ "minutes": 21,
+ "outcomes": [
+  "Determine the magnetic flux through a surface, knowing the strength of the magnetic field, the surface area, and the angle between the normal to the surface and the magnetic field.",
+  "Use Faraday's law to determine the magnitude of induced emf in a closed loop due to changing magnetic flux through the loop."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Faraday's Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a changing magnetic field makes a voltage: this is how power stations work.\n• Ask: how does a generator make electricity? (By changing the magnetic field through coils.)\n• Simply: change the field, get a voltage."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: two ideas: flux, then its rate of change.\n• Ask: can a steady magnet make a current in a still loop? (No.)\n• Simply: flux and its change.",
+   "body": [
+    {
+     "text": "Find the magnetic flux through a surface."
+    },
+    {
+     "text": "Use Faraday's law to find the emf made by a changing flux."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Magnetic flux",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: flux counts how much field passes through a loop.\n• Ask: when is the flux zero? (When B lies along the surface.)\n• Simply: field times area, tilted.",
+   "body": [
+    {
+     "eq": "\\Phi_m = BA\\cos\\theta"
+    },
+    {
+     "text": "θ: angle between $\\vec{B}$ and the normal $\\hat{n}$ to the surface.",
+     "claim": "flux"
+    },
+    {
+     "text": "Unit: weber, 1 Wb = 1 T·m².",
+     "claim": "flux"
+    }
+   ],
+   "diagram": "d_flux"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Faraday's law",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a changing flux makes an emf; more turns, more emf.\n• Ask: name three ways to change the flux. (Change B, A or the angle.)\n• Simply: faster change, bigger emf.",
+   "body": [
+    {
+     "eq": "\\varepsilon = -N\\,\\frac{d\\Phi_m}{dt}"
+    },
+    {
+     "text": "$N$: number of turns. The flux can change through $B$, $A$ or θ.",
+     "claim": "law"
+    },
+    {
+     "text": "The minus sign gives the direction (Lenz's law, next section).",
+     "claim": "law"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: flux through a loop",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: will the flux be more or less than B times A? (Less.)\n• Simply: tilted loop.",
+   "body": [
+    {
+     "text": "A flat loop of area 0.020 m² sits in a 0.50 T field. Its normal is at 60° to the field."
+    },
+    {
+     "text": "Find the flux through it."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: cos of the angle between B and the normal.\n• Ask: what angle would give the most flux? (Zero.)\n• Simply: B A cos theta.",
+   "body": [
+    {
+     "eq": "\\Phi_m = BA\\cos\\theta = (0.50)(0.020)\\cos 60^{\\circ} = 5.0 \\times 10^{-3}\\;\\mathrm{Wb}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a square coil",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: is the flux changing? (Yes: B shrinks.)\n• Simply: changing B.",
+   "body": [
+    {
+     "text": "A square coil of side 0.25 m has 200 turns and resistance 5.0 Ω."
+    },
+    {
+     "text": "$B$ is perpendicular to the coil and decreases at 0.040 T/s. Find the emf and the current."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: flux is B times l squared; only B changes.\n• Ask: what if B stopped changing? (No emf.)\n• Simply: turns times area times rate.",
+   "body": [
+    {
+     "eq": "|\\varepsilon| = N l^2 \\left|\\frac{dB}{dt}\\right| = (200)(0.25)^2(0.040) = 0.50\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "I = \\frac{|\\varepsilon|}{R} = \\frac{0.50}{5.0} = 0.10\\;\\mathrm{A}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a warm coil",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: what do you find first? (The emf, from the power.)\n• Simply: power gives emf.",
+   "body": [
+    {
+     "text": "A circular coil of radius 4.0 cm has 50 turns and resistance 40 Ω."
+    },
+    {
+     "text": "$B$ is perpendicular to it. How fast must $B$ change to heat the coil at 2.0 mW?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: P equals emf squared over R; then Faraday's law.\n• Ask: double the rate: what happens to the power? (Four times.)\n• Simply: emf, then the rate.",
+   "body": [
+    {
+     "eq": "\\varepsilon = \\sqrt{PR} = \\sqrt{(2.0 \\times 10^{-3})(40)} = 0.283\\;\\mathrm{V}"
+    },
+    {
+     "eq": "\\frac{dB}{dt} = \\frac{\\varepsilon}{N\\pi r^2} = \\frac{0.283}{(50)(5.03 \\times 10^{-3})} = 1.1\\;\\mathrm{T/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: Lenz's law, the direction of the induced current.\n• Ask: what makes an emf? (Changing flux.)\n• Simply: change the flux, get an emf.",
+   "body": [
+    {
+     "text": "$\\Phi_m = BA\\cos\\theta$, in webers."
+    },
+    {
+     "text": "$\\varepsilon = -N\\,d\\Phi_m/dt$: only a changing flux makes an emf."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 2 and the exercise are the book's; example 1 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "flux",
+   "text": "The magnetic flux through a flat surface in a uniform field is B A cos theta, theta measured from the normal; its unit is the weber (T m^2).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "law",
+   "text": "Faraday's law: the emf in a coil of N turns is -N times the rate of change of the magnetic flux; the flux can change through B, A or the angle.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_flux",
+   "kind": "concept:e_flux",
+   "caption": "A flat loop of area A in a field to the right; its normal makes the angle theta with B.",
+   "params": {
+    "angle": 60.0,
+    "field": "$\\vec{B}$",
+    "normal": "$\\hat{n}$",
+    "theta": "$\\theta$",
+    "area": "$A$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 13.2, faraday's law",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.02%3A_Faradays_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

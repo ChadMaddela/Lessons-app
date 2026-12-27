@@ -1,0 +1,213 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.8",
+ "title": "Applications of Electromagnetic Induction",
+ "minutes": 16,
+ "outcomes": [
+  "Explain how computer hard drives and graphic tablets operate using magnetic induction.",
+  "Explain how hybrid/electric vehicles and transcranial magnetic stimulation use magnetic induction to their advantage."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 4
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Applications of\nElectromagnetic Induction",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: induction is inside phones, cars, hospitals and guitars.\n• Ask: where have you used induction today? (Charging, cards, speakers.)\n• Simply: induction is everywhere."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: four short case studies.\n• Ask: can a changing field read stored data? (Yes.)\n• Simply: real devices.",
+   "body": [
+    {
+     "text": "Explain how hard drives and graphics tablets use induction."
+    },
+    {
+     "text": "Explain how hybrid cars and magnetic brain stimulation use induction."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Reading data",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: tiny magnetized regions pass under a coil and change its flux.\n• Ask: why must the disk spin? (No change, no emf.)\n• Simply: moving magnets, small emfs.",
+   "body": [
+    {
+     "text": "Hard drive: magnetized spots on a spinning disk pass a small coil; each change of flux gives an emf pulse that is read as data.",
+     "claim": "data"
+    },
+    {
+     "text": "Graphics tablet: coils in the pad and the pen sense each other by induction, giving the pen's position.",
+     "claim": "data"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Cars and medicine",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the same machine can be a motor or a generator.\n• Ask: where does braking energy go in a hybrid? (Back into the battery.)\n• Simply: brake by generating.",
+   "body": [
+    {
+     "text": "Hybrid and electric cars: when braking, the motor runs as a generator and recharges the battery (regenerative braking).",
+     "claim": "car"
+    },
+    {
+     "text": "Transcranial magnetic stimulation: a rapidly changing field from a coil induces currents in the brain to treat some conditions.",
+     "claim": "tms"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a guitar pickup",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own reasoning exercise.\n• Ask: what changes the flux? (The moving steel string.)\n• Simply: moving string, changing flux.",
+   "body": [
+    {
+     "text": "An electric guitar pickup is a coil around a small magnet, under a steel string."
+    },
+    {
+     "text": "Why does it give a voltage only while the string vibrates?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the vibrating string changes the field through the coil.\n• Ask: would a nylon string work? (No: it is not magnetic.)\n• Simply: no change, no emf.",
+   "body": [
+    {
+     "text": "The magnetized steel string moves, so the flux through the coil changes and induces an emf.",
+     "claim": "data"
+    },
+    {
+     "text": "A still string gives a steady flux and therefore no emf (Faraday's law).",
+     "claim": "data"
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 13.\n• Ask: what do all these devices need? (A changing flux.)\n• Simply: change makes emf.",
+   "body": [
+    {
+     "text": "Data reading, tablets, regenerative braking and brain stimulation all use induction."
+    },
+    {
+     "text": "Each one relies on a changing flux."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "data",
+   "text": "Hard drives and pickups read changing flux from moving magnetized material as induced emf; graphics tablets locate the pen by induction between coils.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "car",
+   "text": "In regenerative braking the motor of a hybrid or electric car acts as a generator and recharges the battery.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "tms",
+   "text": "Transcranial magnetic stimulation uses a rapidly changing magnetic field to induce currents in the brain.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 13.8, applications of electromagnetic induction",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.08%3A_Applications_of_Electromagnetic_Induction",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

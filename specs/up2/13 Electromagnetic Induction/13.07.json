@@ -1,0 +1,293 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 13,
+ "tag": "Section 13.7",
+ "title": "Electric Generators and Back Emf",
+ "minutes": 22,
+ "outcomes": [
+  "Explain how an electric generator works.",
+  "Determine the induced emf in a loop at any time interval, rotating at a constant rate in a magnetic field.",
+  "Show that rotating coils have an induced emf; in motors this is called back emf because it opposes the emf input to the motor."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Electric Generators\nand Back Emf",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a coil turning in a field makes alternating voltage; a motor is the same machine run backwards.\n• Ask: where does mains electricity come from? (Turning generators.)\n• Simply: spin a coil, get AC."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: generator first, then the motor's back emf.\n• Ask: does a running motor also make an emf? (Yes.)\n• Simply: generators and motors.",
+   "body": [
+    {
+     "text": "Explain how a generator works and find its emf at any time."
+    },
+    {
+     "text": "Explain back emf and use it to find a motor's current."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Generator",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: as the coil turns, the flux through it rises and falls, so the emf alternates.\n• Ask: when is the emf largest? (When the coil's plane is along B and the flux changes fastest.)\n• Simply: turning coil, sine emf.",
+   "body": [
+    {
+     "eq": "\\Phi_m = BA\\cos\\omega t \\;\\Rightarrow\\; \\varepsilon = NBA\\omega\\sin\\omega t"
+    },
+    {
+     "eq": "\\varepsilon_0 = NBA\\omega, \\qquad f = \\frac{\\omega}{2\\pi}"
+    },
+    {
+     "text": "$\\varepsilon_0$: peak emf; the emf changes sign each half turn (alternating).",
+     "claim": "gen"
+    }
+   ],
+   "diagram": "d_gen"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Back emf",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a turning motor coil is also a generator; its emf pushes against the supply.\n• Ask: why does a motor draw a big current at start-up? (No back emf yet.)\n• Simply: back emf limits the current.",
+   "body": [
+    {
+     "eq": "I = \\frac{V - \\varepsilon_b}{R}"
+    },
+    {
+     "text": "$\\varepsilon_b$: back emf, which grows with speed; $R$: coil resistance.",
+     "claim": "back"
+    },
+    {
+     "text": "At start-up $\\varepsilon_b$ = 0, so the current is largest.",
+     "claim": "back"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a generator coil",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: what is omega? (A quarter turn in the given time.)\n• Simply: peak emf.",
+   "body": [
+    {
+     "text": "A coil of 200 turns and radius 5.00 cm turns in a 0.80 T field, a quarter turn in 15.0 ms."
+    },
+    {
+     "text": "Find the peak emf for this rate of turning."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: area, angular speed, then N B A omega.\n• Ask: how could you get more emf? (More turns, stronger field, faster turning.)\n• Simply: N B A omega.",
+   "body": [
+    {
+     "eq": "A = \\pi r^2 = 7.85 \\times 10^{-3}\\;\\mathrm{m^2}, \\qquad \\omega = \\frac{\\pi/2}{1.50 \\times 10^{-2}} = 105\\;\\mathrm{rad/s}"
+    },
+    {
+     "eq": "\\varepsilon_0 = NBA\\omega = (200)(0.80)(7.85 \\times 10^{-3})(105) = 132\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a motor coil",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: which case has the bigger current? (Start-up.)\n• Simply: two cases.",
+   "body": [
+    {
+     "text": "A motor coil of resistance 0.400 Ω runs on 48.0 V. At full speed the back emf is 40.0 V."
+    },
+    {
+     "text": "Find the current and the heating power in the coil at start-up and at full speed."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: at full speed only the difference drives the current.\n• Ask: why do motors burn out when jammed? (Huge current, no back emf.)\n• Simply: back emf protects the coil.",
+   "body": [
+    {
+     "eq": "\\text{start: } I = \\frac{48.0}{0.400} = 120\\;\\mathrm{A}, \\qquad I^2R = 5.76 \\times 10^{3}\\;\\mathrm{W}",
+     "answer": true
+    },
+    {
+     "eq": "\\text{running: } I = \\frac{8.0}{0.400} = 20.0\\;\\mathrm{A}, \\qquad I^2R = 160\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a series motor",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: where does the supply's power go? (Into work and heat.)\n• Simply: back emf, then powers.",
+   "body": [
+    {
+     "text": "A motor with total resistance 2.0 Ω runs on 120 V and draws 10 A at steady speed."
+    },
+    {
+     "text": "Find the back emf, the mechanical power, the heating power and the power from the source."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: power out as work is back emf times current.\n• Ask: do the powers add up? (Yes: work plus heat equals the supply.)\n• Simply: energy balance.",
+   "body": [
+    {
+     "eq": "\\varepsilon_b = V - IR = 100\\;\\mathrm{V}, \\qquad P_m = \\varepsilon_b I = 1.0 \\times 10^{3}\\;\\mathrm{W}",
+     "answer": true
+    },
+    {
+     "eq": "P_R = I^2 R = 2.0 \\times 10^{2}\\;\\mathrm{W}, \\qquad P_S = VI = 1.2 \\times 10^{3}\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: everyday uses of induction.\n• Ask: peak emf of a generator? (N B A omega.)\n• Simply: generators make AC; motors make back emf.",
+   "body": [
+    {
+     "text": "Generator: $\\varepsilon = NBA\\omega\\sin\\omega t$, peak $NBA\\omega$."
+    },
+    {
+     "text": "Motor: $I = (V - \\varepsilon_b)/R$; the back emf grows with speed."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples are the book's (it calls the generator's peak emf an average and rounds it down).\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "gen",
+   "text": "A coil of N turns and area A turning at omega in a field B has emf N B A omega sin(omega t), alternating, with peak N B A omega.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "back",
+   "text": "A running motor's coil makes a back emf that opposes the supply and grows with speed; the current is (V - back emf)/R, largest at start-up.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_gen",
+   "kind": "concept:m_induct",
+   "caption": "A rectangular coil turning about a vertical axis between N and S pole faces.",
+   "params": {
+    "mode": "generator",
+    "labels": [
+     "$\\vec{B}$",
+     "$\\omega$",
+     "coil"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 13.7, electric generators and back emf",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.07%3A_Electric_Generators_and_Back_Emf",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
