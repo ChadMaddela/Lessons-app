@@ -236,3 +236,4 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   equations, omega, f, m, nm), V/m throughout, average energy density and the Poynting vector form, momentum U/c,
   gravity-to-light force ratio, 0.0612 m = 6.12 cm with the book slip noted, band overlap. Pushed; awaits approval.
 - 2026-12-28: Chad approved Vol. 2 chapters 13-16. Vol. 2 chapters 1-12 still await approval.
+- 2026-12-28: Chad approved Vol. 2 chapters 1-12. University Physics Vol. 2 is complete and approved (chapters 1-16).
