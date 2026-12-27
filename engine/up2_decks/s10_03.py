@@ -50,7 +50,7 @@ def turn() -> dict:
     r23 = 1 / (1 / r2 + 1 / r3)
     i = v / (r1 + r23)
     return {"V": sf(v, 3), "R1": sf(r1, 3), "R2": sf(r2, 3), "R3": sf(r3, 3), "R23": sf(r23, 3),
-            "Req": sf(r1 + r23, 3), "I": sf(i, 3), "V23": sf(i * r23, 3)}
+            "Req": sf(r1 + r23, 3), "I4": sf(i, 4), "I": sf(i, 3), "V23": sf(i * r23, 3)}
 
 
 def spec() -> dict:
@@ -130,7 +130,7 @@ def spec() -> dict:
                "pair, total, current."),
               [EQ(f"R_{{23}} = {ty['R23']}\\;\\Omega, \\quad R_{{\\mathrm{{eq}}}} = {ty['Req']}\\;\\Omega",
                   answer=True),
-               EQ(f"I = {ty['I']}\\;\\mathrm{{A}}, \\quad V_{{23}} = IR_{{23}} = {ty['V23']}\\;\\mathrm{{V}}",
+               EQ(f"I = \\frac{{{ty['V']}}}{{{ty['Req']}}} = {ty['I4']} \\approx {ty['I']}\\;\\mathrm{{A}}, \\quad V_{{23}} = ({ty['I4']})({ty['R23']}) = {ty['V23']}\\;\\mathrm{{V}}",
                   answer=True)]),
 
         slide("z01", "close", "Summary", 2,
@@ -155,7 +155,7 @@ def spec() -> dict:
                    claim("par", "Resistors in parallel share the same voltage and their currents add; 1/R_P is the "
                                 "sum of the 1/R_i and R_P is smaller than the smallest.")],
                   [drawing("d_series", "e_circuit", "Resistors in series with a battery.", mode="chain",
-                           labels=["$R_1$", "$R_2$", "$R_3$"], battery="$V$"),
+                           labels=["$R_1$", "$R_2$", "$R_3$"], battery="$V$", current="$I$"),
                    drawing("d_par", "e_circuit", "Resistors in parallel with a battery.", mode="bank",
                            labels=["$R_1$", "$R_2$", "$R_3$"], battery="$V$"),
                    drawing("d_combo", "e_circuit", "R1 in series with R2 and R3 in parallel.", mode="combo",

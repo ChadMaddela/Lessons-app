@@ -94,7 +94,7 @@
    "section": "concepts",
    "title": "Voltmeter",
    "minutes": 3,
-   "layout": "content",
+   "layout": "content_diagram",
    "notes": "• Discuss: a voltmeter compares two points, so it goes across the part.\n• Ask: why must its resistance be huge? (So it draws almost no current.)\n• Simply: across, huge R.",
    "body": [
     {
@@ -105,7 +105,8 @@
      "text": "Its resistance is very large: about 10 MΩ (cheap) to 10 GΩ (precise).",
      "claim": "voltmeter"
     }
-   ]
+   ],
+   "diagram": "d_meters"
   },
   {
    "id": "k03",
@@ -131,13 +132,13 @@
    "title": "Example 1: ammeter effect",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: our own example.\n• Ask: will the reading be a little high or a little low? (Low.)\n• Simply: meter adds a little R.",
+   "notes": "• Discuss: our own example, with a cheap meter; good meters are far smaller.\n• Ask: will the reading be a little high or a little low? (Low.)\n• Simply: meter adds a little R.",
    "body": [
     {
      "text": "A 6.00 V battery drives a 10.0 Ω resistor."
     },
     {
-     "text": "An ammeter of 0.100 Ω is put in series. Compare the current with and without it."
+     "text": "A cheap ammeter of 0.100 Ω is put in series. Compare the current with and without it."
     }
    ]
   },
@@ -154,7 +155,7 @@
      "answer": true
     },
     {
-     "text": "The reading is about 0.99 % low.",
+     "text": "The reading is about 1.0 % low.",
      "claim": "ammeter"
     }
    ]
@@ -164,7 +165,7 @@
    "section": "example",
    "title": "Example 2: voltmeter effect",
    "minutes": 1,
-   "layout": "content",
+   "layout": "content_diagram",
    "notes": "• Discuss: our own example: a voltmeter on very large resistors.\n• Ask: will it read the true half? (No, a bit less.)\n• Simply: meter in parallel.",
    "body": [
     {
@@ -173,7 +174,8 @@
     {
      "text": "A 10.0 MΩ voltmeter is put across one. What does it read?"
     }
-   ]
+   ],
+   "diagram": "d_div"
   },
   {
    "id": "e2b",
@@ -284,6 +286,19 @@
    "params": {
     "mode": "meters",
     "labels": [
+     "$R$"
+    ],
+    "battery": "$V$"
+   }
+  },
+  {
+   "id": "d_div",
+   "kind": "concept:e_circuit",
+   "caption": "Two equal resistors in series, a voltmeter across the lower one.",
+   "params": {
+    "mode": "divider",
+    "labels": [
+     "$R$",
      "$R$"
     ],
     "battery": "$V$"

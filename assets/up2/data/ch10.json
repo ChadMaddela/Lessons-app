@@ -7,7 +7,7 @@
  "meters": {"ammeter_r": "a fraction of a milliohm", "voltmeter_R": [1.0e7, 1.0e10]},
  "wiper": {"V": 12.0, "Vout": 10.0, "C_mF": 10.0, "t": 10.0, "Rmax": 10000.0, "book": {"R": 558.11, "tmax": 179.18}},
  "flash": {"emf": 100.0, "r": 1.0, "R": 100.0, "C_mF": 50.0, "V": 80.0, "book": {"tau": 5.05, "T": 8.13}},
- "shock": {"V": 120.0, "dry_k": 200.0, "wet_k": 10.0, "book": {"dry_mA": 0.6, "wet_mA": 12.0}, "feel_mA": 1.0, "safe_mA": 5.0, "fatal_mA": 300.0},
+ "shock": {"V": 120.0, "dry_k": 200.0, "wet_k": 10.0, "book": {"dry_mA": 0.6, "wet_mA": 12.0}, "feel_mA": 1.0, "safe_mA": 5.0, "fatal_mA": 300.0, "muscle_mA": [5.0, 30.0]},
  "own": {
   "bat_emf": 9.0, "bat_r": 0.5, "bat_R": 4.0,
   "combo_V": 12.0, "combo_R": [2.0, 6.0, 3.0],
@@ -18,6 +18,6 @@
   "vm_V": 10.0, "vm_R_M": 1.0, "vm_Rm_M": 10.0,
   "ohm_V": 1.5, "ohm_I_mA": 3.0,
   "rc_R_k": 2.0, "rc_C_uF": 500.0, "rc_emf": 9.0,
-  "home_V": 220.0, "home_wet_k": 10.0, "home_P": [1500.0, 2000.0], "home_breaker": 15.0
+  "home_V": 220.0, "home_wet_k": 10.0, "home_P": [2000.0, 2500.0], "home_breaker": 15.0
  }
 }

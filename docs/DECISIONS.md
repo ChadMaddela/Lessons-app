@@ -310,3 +310,6 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   to 2 s.f., which reproduces the book's 130 uJ and 0.29 mJ in 8.4. Reference slide format kept as in other chapters.
 - Ch 9: new drawer e_circuit (resistor loop, wire segment); batteries now show + and -. 9.6's heater uses pesos;
   9.7's liquid-nitrogen 77 K and the 273.15 offset are ours (standard values). Italic ohm in equations kept (OMML).
+- Ch 10: e_circuit gains chain/bank/combo, twoloop, oneloop, meters, rc/rcdis, divider and internal-r modes.
+  10.7 shock levels follow the LibreTexts text (5-30 mA muscle contraction, above 300 mA heart and breathing stop),
+  not the reviewer's 100-300 mA fibrillation figure. Our 10.7 breaker exercise uses a clear overload (20.5 A on 15 A).

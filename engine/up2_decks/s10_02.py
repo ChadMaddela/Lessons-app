@@ -16,9 +16,9 @@ def battery() -> dict:
     e, r = p["emf"], p["r"]
     ia, ib, idd = e / (p["R_a"] + r), e / (p["R_b"] + r), e / (p["R_b"] + p["r_old"])
     return {"e": sf(e, 4), "r": sf(r, 3), "Ra": sf(p["R_a"], 4), "Rb": sf(p["R_b"], 3), "ro": sf(p["r_old"], 3),
-            "Ia": sf(ia, 4), "Va": sf(e - ia * r, 4), "Ib": sf(ib, 4), "Vb": sf(e - ib * r, 4),
-            "Pb": sci(ib ** 2 * p["R_b"], 3), "Id": sf(idd, 4), "Vd": sf(e - idd * p["r_old"], 3),
-            "Pd": sf(idd ** 2 * p["R_b"], 4)}
+            "Ia": sf(ia, 4), "Va": sf(e - ia * r, 4), "Ib": sf(ib, 3), "Vb": sf(e - ib * r, 3),
+            "Pb": sf(ib ** 2 * p["R_b"], 3), "Id": sf(idd, 3), "Vd": sf(e - idd * p["r_old"], 3),
+            "Pd": sf(idd ** 2 * p["R_b"], 3)}
 
 
 def turn() -> dict:
@@ -60,13 +60,13 @@ def spec() -> dict:
                "I first, then V."),
               [T(f"ε = {bt['e']} V, $r$ = {bt['r']} Ω. Find $V_{{\\mathrm{{terminal}}}}$ for $R$ = {bt['Ra']} Ω and "
                  f"for $R$ = {bt['Rb']} Ω."),
-               T(f"Find the power in the {bt['Rb']} Ω load. Then repeat with $r$ = {bt['ro']} Ω.")]),
+               T(f"Find the power in the {bt['Rb']} Ω load. Then repeat that load with an older battery whose $r$ = {bt['ro']} Ω.")]),
         slide("e1b", "example", "Example: the two loads", 3,
               ("same two formulas each time.", "why is the drop so small for the big load? (Small current.)",
                "I, then emf minus Ir."),
-              [EQ(f"R = {bt['Ra']}: \\quad I = \\frac{{{bt['e']}}}{{{bt['Ra']} + {bt['r']}}} = {bt['Ia']}\\;\\mathrm{{A}},"
+              [EQ(f"R = {bt['Ra']}\\;\\Omega: \\quad I = \\frac{{{bt['e']}}}{{{bt['Ra']} + {bt['r']}}} = {bt['Ia']}\\;\\mathrm{{A}},"
                   f" \\quad V = {bt['Va']}\\;\\mathrm{{V}}", answer=True),
-               EQ(f"R = {bt['Rb']}: \\quad I = {bt['Ib']}\\;\\mathrm{{A}}, \\quad V = {bt['Vb']}\\;\\mathrm{{V}}",
+               EQ(f"R = {bt['Rb']}\\;\\Omega: \\quad I = \\frac{{{bt['e']}}}{{{bt['Rb']} + {bt['r']}}} = {bt['Ib']}\\;\\mathrm{{A}}, \\quad V = {bt['Vb']}\\;\\mathrm{{V}}",
                   answer=True),
                EQ(f"P = I^2R = {bt['Pb']}\\;\\mathrm{{W}}", answer=True)]),
         slide("e1c", "example", "Example: an older battery", 2,
@@ -107,5 +107,5 @@ def spec() -> dict:
                                 "terminal voltage equal to its emf."),
                    claim("internal", "A real source has internal resistance r; with load R the current is "
                                      "emf/(R + r) and the terminal voltage is emf - Ir.")],
-                  [drawing("d_bat", "e_circuit", "A battery with emf and internal resistance r driving a load R.",
-                           mode="resistor", labels=["$R$", "$I$"], battery="ε, $r$")])
+                  [drawing("d_bat", "e_circuit", "A battery (dashed box) with emf and internal resistance r driving a load R.",
+                           mode="resistor", labels=["$R$", "$I$", "$r$"], battery="ε")])

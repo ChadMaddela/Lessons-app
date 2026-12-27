@@ -29,7 +29,7 @@ def own() -> dict:
     tau, q, i0 = r * c, c * e, e / r
     return {"R": sf(o["rc_R_k"], 3), "C": sf(o["rc_C_uF"], 3), "e": sf(e, 3), "tau": sf(tau, 3),
             "Q": sf(q * 1e3, 3), "q1": sf(q * (1 - math.exp(-1)) * 1e3, 3), "I0": sf(i0 * 1e3, 3),
-            "I1": sf(i0 * math.exp(-1) * 1e3, 3), "q2": sf(q * math.exp(-2) * 1e3, 3), "f2": sf(math.exp(-2), 3)}
+            "I1": sf(i0 * math.exp(-1) * 1e3, 3), "q2": sf(q * math.exp(-2) * 1e3, 3), "f2": sf(math.exp(-2), 4)}
 
 
 def wiper() -> dict:
@@ -39,7 +39,7 @@ def wiper() -> dict:
     lnf = math.log(1 - p["Vout"] / p["V"])
     tmax = -p["Rmax"] * c * lnf
     return {"V": sf(p["V"], 4), "Vo": sf(p["Vout"], 4), "C": sf(p["C_mF"], 4), "t": sf(p["t"], 4),
-            "R": sf(-p["t"] / (c * lnf), 3), "Rmax": sf(p["Rmax"] / 1e3, 4), "tmax": sf(tmax, 3),
+            "R": sf(-p["t"] / (c * lnf), 4), "Rmax": sf(p["Rmax"] / 1e3, 4), "tmax": sf(tmax, 4),
             "min": sf(tmax / 60, 3)}
 
 
@@ -48,7 +48,8 @@ def flash() -> dict:
     p = data(10)["flash"]
     tau = (p["R"] + p["r"]) * p["C_mF"] * 1e-3
     t = -tau * math.log(1 - p["V"] / p["emf"])
-    return {"e": sf(p["emf"], 3), "r": sf(p["r"], 1), "R": sf(p["R"], 3), "C": sf(p["C_mF"], 2), "V": sf(p["V"], 2),
+    return {"e": sf(p["emf"], 3), "r": sf(p["r"], 3), "R": sf(p["R"], 3), "C": sf(p["C_mF"], 3), "V": sf(p["V"], 3),
+            "Rr": sf(p["R"] + p["r"], 3),
             "tau": sf(tau, 3), "T": sf(t, 3), "f": sf(1 / t, 3)}
 
 
@@ -67,15 +68,23 @@ def spec() -> dict:
         slide("k01", "concepts", "Charging", 3,
               ("at first current flows easily; as charge builds, the capacitor pushes back and the current dies "
                "away.", "after one time constant, how full? (About two thirds.)", "fills to Q, slowly."),
-              [T("Charging through $R$ from emf ε, with $Q = C\\varepsilon$ and $\\tau = RC$:", "charge"),
-               EQ("q = Q\\left(1 - e^{-t/\\tau}\\right), \\qquad I = \\frac{\\varepsilon}{R}e^{-t/\\tau}"),
-               T(f"At $t = \\tau$: $q$ = {cv['at1']} $Q$; $I$ = {cv['rest']} $I_0$.", "charge")], diagram="d_rc"),
-        slide("k02", "concepts", "Discharging", 2,
+              [T("Close switch S: the battery charges $C$ through $R$.", "charge"),
+               T("$Q = C\\varepsilon$ is the final charge; $\\tau = RC$ is the time constant.", "charge"),
+               EQ("q = Q\\left(1 - e^{-t/\\tau}\\right)"),
+               EQ("I = I_0e^{-t/\\tau}, \\qquad I_0 = \\frac{\\varepsilon}{R}")],
+              diagram="d_rcc"),
+        slide("k02", "concepts", "The charging curve", 2,
+              ("the curve rises fast at first, then levels off at Q.", "does it ever quite reach Q? (Only after a "
+               "long time.)", "fast, then slower."),
+              [T(f"At $t = \\tau$: $q$ = {cv['at1']} $Q$.", "charge"),
+               T(f"At $t = \\tau$: $I$ = {cv['rest']} $I_0$.", "charge"),
+               T("After about five τ the capacitor is nearly full.", "charge")], diagram="d_rc"),
+        slide("k03", "concepts", "Discharging", 2,
               ("remove the battery and join the plates through R: the charge drains away the same slow way.",
                "how much is left after one time constant? (About a third.)", "empties slowly."),
               [T("Discharging through $R$ from charge $Q$:", "discharge"),
                EQ("q = Qe^{-t/\\tau}, \\qquad V_C = \\frac{q}{C}"),
-               T("The current flows the opposite way to charging.", "discharge")]),
+               T("The current flows the opposite way to charging.", "discharge")], diagram="d_rcd"),
 
         slide("e1a", "example", "Example 1: charging", 1,
               ("our own example.", "guess tau before calculating.", "tau first."),
@@ -93,14 +102,14 @@ def spec() -> dict:
         slide("e2a", "example", "Example 2: wiper timer", 1,
               ("the book's example: the wiper moves when the capacitor reaches a set voltage.", "bigger R: longer "
                "or shorter pause? (Longer.)", "solve the charging formula for R."),
-              [T(f"A {wp['C']} mF capacitor charges from {wp['V']} V; the wiper moves at {wp['Vo']} V."),
+              [T(f"A {wp['C']} mF capacitor charges through $R$ from a {wp['V']} V source; the wiper moves when it reaches {wp['Vo']} V."),
                T(f"Find $R$ for a {wp['t']} s pause, and the longest pause with $R$ = {wp['Rmax']} kΩ.")]),
         slide("e2b", "example", "Example 2: solution", 3,
               ("take the log of the charging formula and rearrange.", "how many minutes is the longest pause? "
                "(About three.)", "R from the log."),
-              [EQ("V = V_0\\left(1 - e^{-t/RC}\\right) \\;\\Rightarrow\\; R = \\frac{-t}{C\\ln(1 - V/V_0)}"),
-               EQ(f"R = {wp['R']}\\;\\Omega", answer=True),
-               EQ(f"t_{{\\mathrm{{max}}}} = -R_{{\\mathrm{{max}}}}C\\ln(1 - V/V_0) = {wp['tmax']}\\;\\mathrm{{s}} \\approx {wp['min']}"
+              [EQ("V = \\varepsilon\\left(1 - e^{-t/RC}\\right) \\;\\Rightarrow\\; R = \\frac{-t}{C\\ln(1 - V/\\varepsilon)}"),
+               EQ(f"R = \\frac{{-{wp['t']}}}{{({wp['C']}\\times 10^{{-3}})\\ln(1 - {wp['Vo']}/{wp['V']})}} = {wp['R']}\\;\\Omega", answer=True),
+               EQ(f"t_{{\\mathrm{{max}}}} = -R_{{\\mathrm{{max}}}}C\\ln(1 - V/\\varepsilon) = {wp['tmax']}\\;\\mathrm{{s}} \\approx {wp['min']}"
                   "\\;\\mathrm{min}", answer=True)]),
         slide("e3a", "example", "Example 3: flashing lamp", 1,
               ("the book's example: a neon lamp fires when the capacitor reaches a set voltage, then drains it.",
@@ -110,7 +119,7 @@ def spec() -> dict:
         slide("e3b", "example", "Example 3: solution", 2,
               ("the internal resistance adds to R.", "how many flashes per second? (Fewer than one.)",
                "tau, then the log."),
-              [EQ(f"\\tau = (R + r)C = {fl['tau']}\\;\\mathrm{{s}}"),
+              [EQ(f"\\tau = (R + r)C = ({fl['Rr']})({fl['C']}\\times 10^{{-3}}) = {fl['tau']}\\;\\mathrm{{s}}"),
                EQ(f"T = -\\tau\\ln\\left(1 - \\frac{{{fl['V']}}}{{{fl['e']}}}\\right) = {fl['T']}\\;\\mathrm{{s}}, "
                   f"\\quad f = \\frac{{1}}{{T}} = {fl['f']}\\;\\mathrm{{Hz}}", answer=True)]),
 
@@ -144,6 +153,10 @@ def spec() -> dict:
                                    "the current is (emf/R) e^(-t/RC)."),
                    claim("discharge", "A capacitor discharging through R keeps q = Q e^(-t/RC); the current flows "
                                       "opposite to the charging current.")],
-                  [drawing("d_rc", "graph", "Charge against time while charging, in units of Q and tau.",
+                  [drawing("d_rcc", "e_circuit", "Charging: a battery, switch S, resistor R and capacitor C.",
+                           mode="rc", labels=["S", "$R$", "$C$"], battery="ε"),
+                   drawing("d_rcd", "e_circuit", "Discharging: a charged capacitor C, switch S and resistor R.",
+                           mode="rcdis", labels=["S", "$R$", "$C$"]),
+                   drawing("d_rc", "graph", "Charge against time while charging, in units of Q and tau.",
                            curves=cv["curve"], xlabel="$t$", ylabel="$q/Q$", xticks=cv["xt"], yticks=cv["yt"],
                            dashed=cv["dashed"])])

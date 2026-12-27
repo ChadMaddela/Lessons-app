@@ -31,7 +31,8 @@ def two() -> dict:
     i1 = (e1 * d_ - b * e2) / det
     i2 = (a * e2 - c_ * e1) / det
     return {"e1": sf(e1, 3), "e2": sf(e2, 3), "R1": sf(r1, 3), "R2": sf(r2, 3), "R3": sf(r3, 3),
-            "I1": sf(i1, 3), "I2": sf(i2, 3).replace("-", "−"), "I2a": sf(abs(i2), 3), "I3": sf(i1 + i2, 3)}
+            "a": sf(a, 3), "b": sf(b, 3), "d": sf(d_, 3), "det": sf(det, 3),
+            "I1": sf(i1, 4), "I2": sf(i2, 4).replace("-", "−"), "I2a": sf(abs(i2), 4), "I3": sf(i1 + i2, 4)}
 
 
 def turn() -> dict:
@@ -78,15 +79,15 @@ def spec() -> dict:
                "one loop, one current."),
               [T(f"A {sg['V2']} V and a {sg['V1']} V battery oppose each other in one loop with {sg['R1']} Ω, "
                  f"{sg['R2']} Ω and {sg['R3']} Ω."),
-               T("Find the current and the power in each part.")]),
+               T("Find the current and the power in each part.")], diagram="d_one"),
         slide("e1b", "example", "Example 1: solution", 3,
               ("walk round with the current; the smaller battery is being charged.", "do power in and power out "
                "match? (Yes.)", "net emf over total R."),
-              [EQ(f"V_2 - IR_1 - V_1 - IR_2 - IR_3 = 0 \\;\\Rightarrow\\; I = \\frac{{{sg['V2']} - {sg['V1']}}}"
+              [EQ(f"\\varepsilon_2 - IR_1 - \\varepsilon_1 - IR_2 - IR_3 = 0 \\;\\Rightarrow\\; I = \\frac{{{sg['V2']} - {sg['V1']}}}"
                   f"{{{sg['R1']} + {sg['R2']} + {sg['R3']}}} = {sg['I']}\\;\\mathrm{{A}}", answer=True),
-               EQ(f"P_R = {sg['P1']},\\ {sg['P2']},\\ {sg['P3']}\\;\\mathrm{{W}}; \\quad P_{{V_1}} = {sg['PV1']}"
+               EQ(f"P_R = {sg['P1']},\\ {sg['P2']},\\ {sg['P3']}\\;\\mathrm{{W}}; \\quad P_{{\\varepsilon_1}} = {sg['PV1']}"
                   f"\\;\\mathrm{{W}}\\ (\\text{{absorbed}})", answer=True),
-               EQ(f"P_{{V_2}} = IV_2 = {sg['PV2']}\\;\\mathrm{{W}}\\ (\\text{{supplied}})")]),
+               EQ(f"P_{{\\varepsilon_2}} = I\\varepsilon_2 = {sg['PV2']}\\;\\mathrm{{W}}\\ (\\text{{supplied}})")]),
         slide("e2a", "example", "Example 2: two loops", 2,
               ("our own circuit: two batteries share the middle resistor.", "how many unknown currents? (Three.)",
                "three unknowns, three equations."),
@@ -96,10 +97,20 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: equations", 3,
               ("one junction equation and one equation for each small loop.", "why only two loop equations? (A "
                "third adds nothing new.)", "junction plus two loops."),
-              [EQ("I_1 + I_2 = I_3"),
+              [T("Junction:"),
+               EQ("I_1 + I_2 = I_3"),
+               T("Left loop, walking clockwise with $I_1$:"),
                EQ("\\varepsilon_1 - I_1R_1 - I_3R_3 = 0"),
+               T("Right loop, walking counter-clockwise with $I_2$:"),
                EQ("\\varepsilon_2 - I_2R_2 - I_3R_3 = 0")]),
-        slide("e2c", "example", "Example 2: solution", 2,
+        slide("e2c", "example", "Example 2: solving", 3,
+              ("put the junction equation into both loop equations, leaving two unknowns.", "what do we substitute "
+               "for I₃? (I₁ plus I₂.)", "substitute, then solve two equations."),
+              [T("Put $I_3 = I_1 + I_2$ into both loop equations:"),
+               EQ(f"{tw['a']}I_1 + {tw['b']}I_2 = {tw['e1']}, \\qquad {tw['b']}I_1 + {tw['d']}I_2 = {tw['e2']}"),
+               T("Solve the pair (elimination or Cramer's rule):"),
+               EQ(f"D = ({tw['a']})({tw['d']}) - ({tw['b']})({tw['b']}) = {tw['det']}")]),
+        slide("e2d", "example", "Example 2: solution", 2,
               ("solve the three equations together.", "what does the minus sign on I₂ tell you? (It flows "
                "down through ε₂, charging it.)", "minus means reversed."),
               [EQ(f"I_1 = {tw['I1']}\\;\\mathrm{{A}}, \\quad I_2 = {tw['I2']}\\;\\mathrm{{A}}, \\quad I_3 = {tw['I3']}"
@@ -142,6 +153,9 @@ def spec() -> dict:
                    claim("signs", "Crossing a resistor along the chosen current gives -IR, against it +IR; crossing a "
                                   "source from - to + gives +emf; a negative result means the current flows the other "
                                   "way.")],
-                  [drawing("d_two", "e_circuit", "Two batteries sharing a middle resistor R3; currents as drawn.",
+                  [drawing("d_one", "e_circuit", "One loop: two opposing batteries and three resistors; I clockwise.",
+                           mode="oneloop", labels=["$\\varepsilon_2$", "$R_1$", "$\\varepsilon_1$", "$R_2$", "$R_3$",
+                                                   "$I$"]),
+                   drawing("d_two", "e_circuit", "Two batteries sharing a middle resistor R3; currents as drawn.",
                            mode="twoloop", labels=["$\\varepsilon_1$", "$R_1$", "$R_3$", "$R_2$", "$\\varepsilon_2$",
                                                    "$I_1$", "$I_3$", "$I_2$"])])

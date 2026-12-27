@@ -251,7 +251,7 @@
      "answer": true
     },
     {
-     "eq": "I = 1.13\\;\\mathrm{A}, \\quad V_{23} = IR_{23} = 4.50\\;\\mathrm{V}",
+     "eq": "I = \\frac{9.00}{8.00} = 1.125 \\approx 1.13\\;\\mathrm{A}, \\quad V_{23} = (1.125)(4.00) = 4.50\\;\\mathrm{V}",
      "answer": true
     }
    ]
@@ -314,7 +314,8 @@
      "$R_2$",
      "$R_3$"
     ],
-    "battery": "$V$"
+    "battery": "$V$",
+    "current": "$I$"
    }
   },
   {

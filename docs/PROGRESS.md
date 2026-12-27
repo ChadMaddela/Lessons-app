@@ -204,3 +204,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   confirmed). Fixes: I-V graphs start at the origin, teacher notes corrected, motor efficiency shown, incandescent
   lamp and vector J added (9.3 outcomes), battery + and - marks, BCS and type I/II wording, significant figures.
   Pushed; awaits approval.
+- 2026-12-27: Vol. 2 chapter 10 (10.02-10.07) built; all checks pass; renders viewed; lesson-reviewer run (all
+  numbers confirmed). Fixes: internal-resistance, one-loop, RC charge/discharge and voltmeter-divider drawings,
+  two-loop solving step and loop labels, substitution steps, significant figures, mA conversions, a clearer
+  breaker overload. Pushed; awaits approval.

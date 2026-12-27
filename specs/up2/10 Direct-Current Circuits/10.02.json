@@ -117,7 +117,7 @@
      "text": "ε = 12.00 V, $r$ = 0.100 Ω. Find $V_{\\mathrm{terminal}}$ for $R$ = 10.00 Ω and for $R$ = 0.500 Ω."
     },
     {
-     "text": "Find the power in the 0.500 Ω load. Then repeat with $r$ = 0.500 Ω."
+     "text": "Find the power in the 0.500 Ω load. Then repeat that load with an older battery whose $r$ = 0.500 Ω."
     }
    ]
   },
@@ -130,15 +130,15 @@
    "notes": "• Discuss: same two formulas each time.\n• Ask: why is the drop so small for the big load? (Small current.)\n• Simply: I, then emf minus Ir.",
    "body": [
     {
-     "eq": "R = 10.00: \\quad I = \\frac{12.00}{10.00 + 0.100} = 1.188\\;\\mathrm{A}, \\quad V = 11.88\\;\\mathrm{V}",
+     "eq": "R = 10.00\\;\\Omega: \\quad I = \\frac{12.00}{10.00 + 0.100} = 1.188\\;\\mathrm{A}, \\quad V = 11.88\\;\\mathrm{V}",
      "answer": true
     },
     {
-     "eq": "R = 0.500: \\quad I = 20.00\\;\\mathrm{A}, \\quad V = 10.00\\;\\mathrm{V}",
+     "eq": "R = 0.500\\;\\Omega: \\quad I = \\frac{12.00}{0.500 + 0.100} = 20.0\\;\\mathrm{A}, \\quad V = 10.0\\;\\mathrm{V}",
      "answer": true
     },
     {
-     "eq": "P = I^2R = 2.00 \\times 10^{2}\\;\\mathrm{W}",
+     "eq": "P = I^2R = 200\\;\\mathrm{W}",
      "answer": true
     }
    ]
@@ -152,11 +152,11 @@
    "notes": "• Discuss: an old battery has a larger internal resistance.\n• Ask: why do old batteries fail under heavy load? (Large Ir drop.)\n• Simply: bigger r, less power out.",
    "body": [
     {
-     "eq": "I = \\frac{12.00}{0.500 + 0.500} = 12.00\\;\\mathrm{A}, \\quad V = 6.00\\;\\mathrm{V}",
+     "eq": "I = \\frac{12.00}{0.500 + 0.500} = 12.0\\;\\mathrm{A}, \\quad V = 6.00\\;\\mathrm{V}",
      "answer": true
     },
     {
-     "eq": "P = I^2R = 72.00\\;\\mathrm{W}",
+     "eq": "P = I^2R = 72.0\\;\\mathrm{W}",
      "answer": true
     }
    ]
@@ -242,14 +242,15 @@
   {
    "id": "d_bat",
    "kind": "concept:e_circuit",
-   "caption": "A battery with emf and internal resistance r driving a load R.",
+   "caption": "A battery (dashed box) with emf and internal resistance r driving a load R.",
    "params": {
     "mode": "resistor",
     "labels": [
      "$R$",
-     "$I$"
+     "$I$",
+     "$r$"
     ],
-    "battery": "ε, $r$"
+    "battery": "ε"
    }
   }
  ],

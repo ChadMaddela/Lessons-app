@@ -98,11 +98,11 @@
      "claim": "shock"
     },
     {
-     "text": "Above 5 mA: muscles may lock, so you cannot let go.",
+     "text": "About 5 to 30 mA and above: muscles stay contracted; you may not let go.",
      "claim": "shock"
     },
     {
-     "text": "Above 300 mA through the heart: it can stop or fibrillate.",
+     "text": "Above 300 mA: the heart and breathing stop during the shock.",
      "claim": "shock"
     }
    ]
@@ -154,11 +154,11 @@
    "notes": "• Discuss: Ohm's law; volts over kilo-ohms gives milliamperes.\n• Ask: is the wet case safe? (No: above the can't-let-go level.)\n• Simply: V over R.",
    "body": [
     {
-     "eq": "I_{\\mathrm{dry}} = \\frac{120}{200\\times 10^{3}} = 0.600\\;\\mathrm{mA}",
+     "eq": "I_{\\mathrm{dry}} = \\frac{120}{200\\times 10^{3}} = 6.00 \\times 10^{-4}\\;\\mathrm{A} = 0.600\\;\\mathrm{mA}",
      "answer": true
     },
     {
-     "eq": "I_{\\mathrm{wet}} = \\frac{120}{10.0\\times 10^{3}} = 12.0\\;\\mathrm{mA}",
+     "eq": "I_{\\mathrm{wet}} = \\frac{120}{10.0\\times 10^{3}} = 1.20 \\times 10^{-2}\\;\\mathrm{A} = 12.0\\;\\mathrm{mA}",
      "answer": true
     }
    ]
@@ -175,7 +175,7 @@
      "text": "(a) 220 V through wet skin (10.0 kΩ): find the current."
     },
     {
-     "text": "(b) A 1.50 kW kettle and a 2.00 kW heater share a 15 A breaker at 220 V. Does it trip?"
+     "text": "(b) A 2.00 kW kettle and a 2.50 kW heater share a 15 A breaker at 220 V. Does it trip?"
     }
    ]
   },
@@ -188,15 +188,19 @@
    "notes": "• Discuss: parallel appliances: their currents add.\n• Ask: what should you do instead? (Use another circuit.)\n• Simply: add the currents.",
    "body": [
     {
-     "eq": "I = \\frac{220}{10.0\\times 10^{3}} = 22.0\\;\\mathrm{mA}",
+     "eq": "I = \\frac{220}{10.0\\times 10^{3}} = 2.20 \\times 10^{-2}\\;\\mathrm{A} = 22.0\\;\\mathrm{mA}",
      "answer": true
     },
     {
-     "eq": "I = \\frac{P}{V}: \\quad 6.82 + 9.09 = 15.9\\;\\mathrm{A}",
+     "text": "22.0 mA is above the 5 mA safe limit: dangerous.",
+     "claim": "shock"
+    },
+    {
+     "eq": "I = \\frac{P}{V}: \\quad 9.09 + 11.4 = 20.5\\;\\mathrm{A}",
      "answer": true
     },
     {
-     "text": "Above 15 A, so the breaker trips.",
+     "text": "More than the 15 A rating: the circuit is overloaded and the breaker trips.",
      "claim": "thermal"
     }
    ]
@@ -240,7 +244,7 @@
   },
   {
    "id": "shock",
-   "text": "The effect of a shock depends on the current through the body: about a milliampere is felt, a few milliamperes is the usual safety limit, larger currents cause muscle lock, and hundreds of milliamperes through the heart can be fatal.",
+   "text": "The effect of a shock depends on the current through the body: about a milliampere is felt, a few milliamperes is the accepted harmless limit, larger currents cause sustained muscle contraction, and hundreds of milliamperes stop the heart and breathing.",
    "sources": [
     "up2_section"
    ],

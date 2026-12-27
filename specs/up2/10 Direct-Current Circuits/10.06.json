@@ -10,7 +10,7 @@
  "week": 10,
  "tag": "Section 10.6",
  "title": "RC Circuits",
- "minutes": 25,
+ "minutes": 27,
  "outcomes": [
   "Describe the charging process of a capacitor.",
   "Describe the discharging process of a capacitor.",
@@ -25,7 +25,7 @@
   {
    "id": "concepts",
    "title": "Concepts",
-   "minutes": 5
+   "minutes": 7
   },
   {
    "id": "example",
@@ -75,25 +75,51 @@
    "notes": "• Discuss: at first current flows easily; as charge builds, the capacitor pushes back and the current dies away.\n• Ask: after one time constant, how full? (About two thirds.)\n• Simply: fills to Q, slowly.",
    "body": [
     {
-     "text": "Charging through $R$ from emf ε, with $Q = C\\varepsilon$ and $\\tau = RC$:",
+     "text": "Close switch S: the battery charges $C$ through $R$.",
      "claim": "charge"
     },
     {
-     "eq": "q = Q\\left(1 - e^{-t/\\tau}\\right), \\qquad I = \\frac{\\varepsilon}{R}e^{-t/\\tau}"
+     "text": "$Q = C\\varepsilon$ is the final charge; $\\tau = RC$ is the time constant.",
+     "claim": "charge"
     },
     {
-     "text": "At $t = \\tau$: $q$ = 0.632 $Q$; $I$ = 0.368 $I_0$.",
+     "eq": "q = Q\\left(1 - e^{-t/\\tau}\\right)"
+    },
+    {
+     "eq": "I = I_0e^{-t/\\tau}, \\qquad I_0 = \\frac{\\varepsilon}{R}"
+    }
+   ],
+   "diagram": "d_rcc"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The charging curve",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the curve rises fast at first, then levels off at Q.\n• Ask: does it ever quite reach Q? (Only after a long time.)\n• Simply: fast, then slower.",
+   "body": [
+    {
+     "text": "At $t = \\tau$: $q$ = 0.632 $Q$.",
+     "claim": "charge"
+    },
+    {
+     "text": "At $t = \\tau$: $I$ = 0.368 $I_0$.",
+     "claim": "charge"
+    },
+    {
+     "text": "After about five τ the capacitor is nearly full.",
      "claim": "charge"
     }
    ],
    "diagram": "d_rc"
   },
   {
-   "id": "k02",
+   "id": "k03",
    "section": "concepts",
    "title": "Discharging",
    "minutes": 2,
-   "layout": "content",
+   "layout": "content_diagram",
    "notes": "• Discuss: remove the battery and join the plates through R: the charge drains away the same slow way.\n• Ask: how much is left after one time constant? (About a third.)\n• Simply: empties slowly.",
    "body": [
     {
@@ -107,7 +133,8 @@
      "text": "The current flows the opposite way to charging.",
      "claim": "discharge"
     }
-   ]
+   ],
+   "diagram": "d_rcd"
   },
   {
    "id": "e1a",
@@ -156,7 +183,7 @@
    "notes": "• Discuss: the book's example: the wiper moves when the capacitor reaches a set voltage.\n• Ask: bigger R: longer or shorter pause? (Longer.)\n• Simply: solve the charging formula for R.",
    "body": [
     {
-     "text": "A 10.00 mF capacitor charges from 12.00 V; the wiper moves at 10.00 V."
+     "text": "A 10.00 mF capacitor charges through $R$ from a 12.00 V source; the wiper moves when it reaches 10.00 V."
     },
     {
      "text": "Find $R$ for a 10.00 s pause, and the longest pause with $R$ = 10.00 kΩ."
@@ -172,14 +199,14 @@
    "notes": "• Discuss: take the log of the charging formula and rearrange.\n• Ask: how many minutes is the longest pause? (About three.)\n• Simply: R from the log.",
    "body": [
     {
-     "eq": "V = V_0\\left(1 - e^{-t/RC}\\right) \\;\\Rightarrow\\; R = \\frac{-t}{C\\ln(1 - V/V_0)}"
+     "eq": "V = \\varepsilon\\left(1 - e^{-t/RC}\\right) \\;\\Rightarrow\\; R = \\frac{-t}{C\\ln(1 - V/\\varepsilon)}"
     },
     {
-     "eq": "R = 558\\;\\Omega",
+     "eq": "R = \\frac{-10.00}{(10.00\\times 10^{-3})\\ln(1 - 10.00/12.00)} = 558.1\\;\\Omega",
      "answer": true
     },
     {
-     "eq": "t_{\\mathrm{max}} = -R_{\\mathrm{max}}C\\ln(1 - V/V_0) = 179\\;\\mathrm{s} \\approx 2.99\\;\\mathrm{min}",
+     "eq": "t_{\\mathrm{max}} = -R_{\\mathrm{max}}C\\ln(1 - V/\\varepsilon) = 179.2\\;\\mathrm{s} \\approx 2.99\\;\\mathrm{min}",
      "answer": true
     }
    ]
@@ -193,10 +220,10 @@
    "notes": "• Discuss: the book's example: a neon lamp fires when the capacitor reaches a set voltage, then drains it.\n• Ask: what sets the time between flashes? (The RC charging time.)\n• Simply: time to reach the firing voltage.",
    "body": [
     {
-     "text": "Emf 100 V with internal resistance 1 Ω charges 50 mF through 100 Ω."
+     "text": "Emf 100 V with internal resistance 1.00 Ω charges 50.0 mF through 100 Ω."
     },
     {
-     "text": "The lamp flashes at 80 V and empties the capacitor at once. Find the period."
+     "text": "The lamp flashes at 80.0 V and empties the capacitor at once. Find the period."
     }
    ]
   },
@@ -209,10 +236,10 @@
    "notes": "• Discuss: the internal resistance adds to R.\n• Ask: how many flashes per second? (Fewer than one.)\n• Simply: tau, then the log.",
    "body": [
     {
-     "eq": "\\tau = (R + r)C = 5.05\\;\\mathrm{s}"
+     "eq": "\\tau = (R + r)C = (101)(50.0\\times 10^{-3}) = 5.05\\;\\mathrm{s}"
     },
     {
-     "eq": "T = -\\tau\\ln\\left(1 - \\frac{80}{100}\\right) = 8.13\\;\\mathrm{s}, \\quad f = \\frac{1}{T} = 0.123\\;\\mathrm{Hz}",
+     "eq": "T = -\\tau\\ln\\left(1 - \\frac{80.0}{100}\\right) = 8.13\\;\\mathrm{s}, \\quad f = \\frac{1}{T} = 0.123\\;\\mathrm{Hz}",
      "answer": true
     }
    ]
@@ -242,7 +269,7 @@
    "notes": "• Discuss: each tau multiplies by the same fraction.\n• Ask: after many tau? (Nearly empty.)\n• Simply: e to the minus two.",
    "body": [
     {
-     "eq": "q = Qe^{-2} = (4.50)(0.135) = 0.609\\;\\mathrm{mC}",
+     "eq": "q = Qe^{-2} = (4.50)(0.1353) = 0.609\\;\\mathrm{mC}",
      "answer": true
     }
    ]
@@ -294,6 +321,33 @@
   }
  ],
  "diagrams": [
+  {
+   "id": "d_rcc",
+   "kind": "concept:e_circuit",
+   "caption": "Charging: a battery, switch S, resistor R and capacitor C.",
+   "params": {
+    "mode": "rc",
+    "labels": [
+     "S",
+     "$R$",
+     "$C$"
+    ],
+    "battery": "ε"
+   }
+  },
+  {
+   "id": "d_rcd",
+   "kind": "concept:e_circuit",
+   "caption": "Discharging: a charged capacitor C, switch S and resistor R.",
+   "params": {
+    "mode": "rcdis",
+    "labels": [
+     "S",
+     "$R$",
+     "$C$"
+    ]
+   }
+  },
   {
    "id": "d_rc",
    "kind": "concept:graph",

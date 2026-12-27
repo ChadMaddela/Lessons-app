@@ -22,7 +22,7 @@ def ammeter() -> dict:
     v, r, ra = o["am_V"], o["am_R"], o["am_r"]
     i0, i1 = v / r, v / (r + ra)
     return {"V": sf(v, 3), "R": sf(r, 3), "r": sf(ra, 3), "I0": sf(i0, 3), "I1": sf(i1, 3),
-            "pc": sf(100 * (i0 - i1) / i0, 2)}
+            "pc": sf(100 * (i0 - i1) / i0, 1)}
 
 
 def voltmeter() -> dict:
@@ -62,7 +62,7 @@ def spec() -> dict:
                "(So it draws almost no current.)", "across, huge R."),
               [T("A voltmeter measures voltage; connect it in parallel, across the part.", "voltmeter"),
                T(f"Its resistance is very large: about {mt['lo']} MΩ (cheap) to {mt['hi']} GΩ (precise).",
-                 "voltmeter")]),
+                 "voltmeter")], diagram="d_meters"),
         slide("k03", "concepts", "Ohmmeter", 2,
               ("the ohmmeter drives its own small current and uses R = V over I.", "why never on a live circuit? "
                "(The circuit's current spoils the reading and can damage it.)", "isolate the part first."),
@@ -70,10 +70,10 @@ def spec() -> dict:
                T("Take the part out of the circuit; never use it on a live circuit.", "ohmmeter")]),
 
         slide("e1a", "example", "Example 1: ammeter effect", 1,
-              ("our own example.", "will the reading be a little high or a little low? (Low.)",
+              ("our own example, with a cheap meter; good meters are far smaller.", "will the reading be a little high or a little low? (Low.)",
                "meter adds a little R."),
               [T(f"A {am['V']} V battery drives a {am['R']} Ω resistor."),
-               T(f"An ammeter of {am['r']} Ω is put in series. Compare the current with and without it.")]),
+               T(f"A cheap ammeter of {am['r']} Ω is put in series. Compare the current with and without it.")]),
         slide("e1b", "example", "Example 1: solution", 2,
               ("the meter's resistance adds in series.", "is the error worth worrying about? (Usually not.)",
                "V over total R."),
@@ -84,7 +84,7 @@ def spec() -> dict:
               ("our own example: a voltmeter on very large resistors.", "will it read the true half? (No, a bit "
                "less.)", "meter in parallel."),
               [T(f"Two {vm['R']} MΩ resistors in series across {vm['V']} V."),
-               T(f"A {vm['Rm']} MΩ voltmeter is put across one. What does it read?")]),
+               T(f"A {vm['Rm']} MΩ voltmeter is put across one. What does it read?")], diagram="d_div"),
         slide("e2b", "example", "Example 2: solution", 3,
               ("the meter in parallel lowers that part's resistance.", "how could you fix it? (Use a meter with "
                "far larger R.)", "parallel, then divide."),
@@ -125,4 +125,6 @@ def spec() -> dict:
                    claim("ohmmeter", "An ohmmeter measures R = V/I with its own source; the component must be removed "
                                      "from the circuit and never measured live.")],
                   [drawing("d_meters", "e_circuit", "An ammeter in series and a voltmeter across the resistor.",
-                           mode="meters", labels=["$R$"], battery="$V$")])
+                           mode="meters", labels=["$R$"], battery="$V$"),
+                   drawing("d_div", "e_circuit", "Two equal resistors in series, a voltmeter across the lower one.",
+                           mode="divider", labels=["$R$", "$R$"], battery="$V$")])
