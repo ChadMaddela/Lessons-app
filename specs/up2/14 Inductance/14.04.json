@@ -1,0 +1,250 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.4",
+ "title": "Energy in a Magnetic Field",
+ "minutes": 18,
+ "outcomes": [
+  "Explain how energy can be stored in a magnetic field.",
+  "Derive the equation for energy stored in a coaxial cable given the magnetic energy density."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 7
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Energy in a Magnetic Field",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: building up a current in an inductor takes work; that energy sits in the magnetic field.\n• Ask: where does the energy go when you switch on a coil? (Into its field.)\n• Simply: fields store energy."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: two forms of one idea: energy in the inductor, energy per volume in the field.\n• Ask: is there energy in empty space with a field? (Yes.)\n• Simply: inductor and field energy.",
+   "body": [
+    {
+     "text": "Find the energy stored in an inductor."
+    },
+    {
+     "text": "Use the energy density of a magnetic field."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Energy in an inductor",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: like a capacitor's half C V squared.\n• Ask: double the current? (Four times the energy.)\n• Simply: half L I squared.",
+   "body": [
+    {
+     "eq": "U = \\tfrac{1}{2}LI^2"
+    },
+    {
+     "text": "This is the work done against the back emf while the current grows.",
+     "claim": "en"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Energy density",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the energy is spread through the field, most where B is strong.\n• Ask: where is the energy of a solenoid? (Inside it.)\n• Simply: B squared over two mu0.",
+   "body": [
+    {
+     "eq": "u_m = \\frac{B^2}{2\\mu_0}"
+    },
+    {
+     "text": "$u_m$: energy per cubic metre. Coaxial cable: $L/l = (\\mu_0/2\\pi)\\ln(R_2/R_1)$.",
+     "claim": "den"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: the coil of 14.3",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: which formula? (Half L I squared.)\n• Simply: one line.",
+   "body": [
+    {
+     "text": "The 0.040 H coil of section 14.3 carries 5.0 A. How much energy does it store?"
+    },
+    {
+     "eq": "U = \\tfrac{1}{2}LI^2 = \\tfrac{1}{2}(0.040)(5.0)^2 = 0.50\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: two ways",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example: the solenoid of section 14.3.\n• Ask: should both ways agree? (Yes.)\n• Simply: inductor or field.",
+   "body": [
+    {
+     "text": "The 1000-turn solenoid (0.50 m long, radius 2.0 cm, $L$ = $3.2 \\times 10^{-3}$ H) carries 2.0 A."
+    },
+    {
+     "text": "Find the stored energy from $\\frac{1}{2}LI^2$, then from the field's energy density."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the field is uniform inside, so energy is density times volume.\n• Ask: do they match? (Yes.)\n• Simply: two routes, one answer.",
+   "body": [
+    {
+     "eq": "U = \\tfrac{1}{2}LI^2 = 6.3 \\times 10^{-3}\\;\\mathrm{J}",
+     "answer": true
+    },
+    {
+     "eq": "B = \\mu_0 n I = (4\\pi\\times 10^{-7})(2.0 \\times 10^{3})(2.0) = 5.0 \\times 10^{-3}\\;\\mathrm{T}, \\qquad u_m = \\frac{B^2}{2\\mu_0} = 10\\;\\mathrm{J/m^3}"
+    },
+    {
+     "eq": "U = u_m (Al) = (10)(6.3 \\times 10^{-4}) = 6.3 \\times 10^{-3}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a strong field",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: how big is a one-tesla field's energy? (Guess first.)\n• Simply: B squared over two mu0.",
+   "body": [
+    {
+     "text": "Find the energy density of a 1.0 T magnetic field."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: a strong field stores a lot of energy per cubic metre.\n• Ask: why are big magnets dangerous to switch off fast? (Lots of energy released.)\n• Simply: B squared over two mu0.",
+   "body": [
+    {
+     "eq": "u_m = \\frac{B^2}{2\\mu_0} = \\frac{(1.0)^2}{2(4\\pi\\times 10^{-7})} = 4.0 \\times 10^{5}\\;\\mathrm{J/m^3}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: circuits with a resistor and an inductor.\n• Ask: energy in an inductor? (Half L I squared.)\n• Simply: energy lives in the field.",
+   "body": [
+    {
+     "text": "$U = \\frac{1}{2}LI^2$."
+    },
+    {
+     "text": "Field energy density $u_m = B^2/(2\\mu_0)$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 is the book's exercise; example 2 and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "en",
+   "text": "An inductor carrying current I stores energy L I^2 / 2, the work done against its back emf while the current grew.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "den",
+   "text": "A magnetic field stores energy B^2/(2 mu0) per unit volume; a coaxial cable has L/l = (mu0/2 pi) ln(R2/R1).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 14.4, energy in a magnetic field",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.04%3A_Energy_in_a_Magnetic_Field",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

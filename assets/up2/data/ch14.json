@@ -1,0 +1,19 @@
+{
+ "source": "University Physics Vol. 2, chapter 14 (LibreTexts copy, CC BY 4.0): values from sections 14.2-14.7 and their worked examples and exercises. Slips (no numerical errors found): 14.2 labels both fluxes Phi_12 and cites 'Equations 14.4 and 14.4'; 14.4 writes the upper limit l for the current I; 14.5 writes V_L(0) = eps e^(-t/tau) for V_L(t); 14.7's exercise says 'until the oscillations cease' for an overdamped circuit. 14.3's tight-solenoid exercise does not state N; it follows from the length over the wire diameter. Values under 'own' are our assumed examples.",
+ "const": {"k_mu": 1e-7},
+ "mutual": {"N1": 500, "l1": 0.750, "R1": 0.0310, "N2": 10, "dIdt": 200.0, "I0": 5.0, "w_pi": 120,
+            "book": {"M": 2.53e-5, "emf": 5.06e-3, "emf_max": 4.77e-2}},
+ "coil": {"emf": 2.0, "N": 50, "I": 5.0, "dt": 0.10, "book": {"L": 4.0e-2, "Phi": 4.0e-3, "U": 0.50}},
+ "rate": {"emf": 10.0, "L": 0.25, "book": {"dIdt": 40}},
+ "tight": {"d_cm": 0.10, "A_cm2": 0.90, "l_cm": 40.0, "I": 10.0, "dt": 0.10, "book": {"L": 4.5e-5, "emf": 4.5e-3}},
+ "rl": {"emf": 2.0, "R": 4.0, "L": 4.0, "energy_frac": 0.010, "book": {"tau": 1.0, "I2": 0.43, "Iinf": 0.50, "VL2": 0.27, "half": 0.69,
+        "energy1": 2.3}},
+ "rl90": {"t": 5.0, "frac": 0.90, "R": 20.0, "R2": 100.0, "book": {"tau": 2.2, "L": 43, "t2": 1.0}},
+ "lc": {"L": 2.0e-2, "C": 8.0e-6, "q0": 1.2e-5, "book": {"w": 2.5e3, "I0": 3.0e-2, "T": 2.5e-3, "t4": 6.3e-4}},
+ "lc_ex": {"w": 2.0e3, "L": 0.10, "book": {"C": 2.5e-6, "w2": 1.4e3}},
+ "rlc": {"L": 5.0e-3, "C": 6.0e-6, "R": 200.0, "q0": 3.0e-3, "book": {"E": 0.75}},
+ "own": {
+  "sol_N": 1000, "sol_l": 0.50, "sol_r": 0.020, "sol_I": 2.0,
+  "rlc_R": 20.0, "u_B": 1.0
+ }
+}

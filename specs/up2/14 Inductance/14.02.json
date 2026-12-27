@@ -1,0 +1,238 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.2",
+ "title": "Mutual Inductance",
+ "minutes": 17,
+ "outcomes": [
+  "Correlate two nearby circuits that carry time-varying currents with the emf induced in each circuit.",
+  "Describe examples in which mutual inductance may or may not be desirable."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 6
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Mutual Inductance",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a changing current in one coil makes an emf in a nearby coil: the idea behind transformers and phone chargers.\n• Ask: how does a phone charge without a plug touching it? (One coil induces current in another.)\n• Simply: one coil drives another."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one number, M, links two coils.\n• Ask: does a steady current in coil 1 make an emf in coil 2? (No.)\n• Simply: M links two coils.",
+   "body": [
+    {
+     "text": "Relate the emf in one circuit to the changing current in another."
+    },
+    {
+     "text": "Describe when mutual inductance is wanted and when it is not."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Mutual inductance",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: coil 1's changing current changes the flux through coil 2.\n• Ask: if coil 1's current changes twice as fast? (Twice the emf.)\n• Simply: M times the rate of change.",
+   "body": [
+    {
+     "eq": "\\varepsilon_2 = -M\\,\\frac{dI_1}{dt}, \\qquad M = \\frac{N_2 \\Phi_{21}}{I_1}"
+    },
+    {
+     "text": "$\\Phi_{21}$: flux through one turn of coil 2 due to coil 1. $M$ is the same both ways.",
+     "claim": "mut"
+    },
+    {
+     "text": "Unit: henry, 1 H = 1 V·s/A.",
+     "claim": "mut"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Wanted and unwanted",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: transformers need large M; nearby wires should have small M.\n• Ask: how do heater coils avoid it? (Wound in opposite directions.)\n• Simply: use it or cancel it.",
+   "body": [
+    {
+     "text": "Wanted: transformers, wireless chargers, induction cooktops.",
+     "claim": "use"
+    },
+    {
+     "text": "Unwanted: stray emfs in nearby circuits; winding coils in opposite directions cancels it.",
+     "claim": "use"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a coil around a solenoid",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: does the outer coil's radius matter? (No: the field is only inside the solenoid.)\n• Simply: flux is the solenoid's.",
+   "body": [
+    {
+     "text": "A solenoid of 500 turns, 75.0 cm long and 3.10 cm in radius sits inside a 10-turn coil."
+    },
+    {
+     "text": "Find $M$, and the emf in the coil when the solenoid's current changes at 200 A/s."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the solenoid's field times its area gives the flux through each outer turn.\n• Ask: why the minus sign? (The emf opposes the change.)\n• Simply: M, then emf.",
+   "body": [
+    {
+     "eq": "M = \\frac{\\mu_0 N_1 N_2 \\pi R_1^2}{l_1} = \\frac{(4\\pi\\times 10^{-7})(500)(10)\\pi(0.0310^2)}{0.750} = 2.53 \\times 10^{-5}\\;\\mathrm{H}",
+     "answer": true
+    },
+    {
+     "eq": "\\varepsilon_2 = -M\\frac{dI_1}{dt} = -(2.53 \\times 10^{-5})(200) = -5.06 \\times 10^{-3}\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: an AC current",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: when is the rate of change largest? (When the sine crosses zero.)\n• Simply: peak rate is I0 omega.",
+   "body": [
+    {
+     "text": "The solenoid of Example 1 carries $I = (5.0\\ \\mathrm{A})\\sin(120\\pi t)$, with $t$ in seconds."
+    },
+    {
+     "text": "Find the largest emf in the outer coil."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: dI/dt peaks at I0 times omega.\n• Ask: and at double the frequency? (Double the emf.)\n• Simply: M I0 omega.",
+   "body": [
+    {
+     "eq": "\\varepsilon_{\\mathrm{max}} = M I_0 \\omega = (2.53 \\times 10^{-5})(5.0)(120\\pi) = 4.77 \\times 10^{-2}\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: self-inductance, a coil acting on itself.\n• Ask: unit of M? (The henry.)\n• Simply: coils talk through M.",
+   "body": [
+    {
+     "text": "$\\varepsilon_2 = -M\\,dI_1/dt$; $M$ in henries, the same both ways."
+    },
+    {
+     "text": "Solenoid in a coil: $M = \\mu_0 N_1 N_2 \\pi R_1^2/l_1$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example and exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "mut",
+   "text": "The emf in coil 2 is -M dI1/dt, with M = N2 Phi21 / I1 the same in both directions; the unit is the henry (V s/A).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "use",
+   "text": "Mutual inductance is used in transformers and wireless chargers; stray coupling is reduced by counter-winding coils.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 14.2, mutual inductance",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.02%3A_Mutual_Inductance",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.3",
+ "title": "Self-Inductance and Inductors",
+ "minutes": 20,
+ "outcomes": [
+  "Correlate the rate of change of current to the induced emf created by that current in the same circuit.",
+  "Derive the self-inductance for a cylindrical solenoid.",
+  "Derive the self-inductance for a rectangular toroid."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Self-Inductance\nand Inductors",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a coil fights changes in its own current.\n• Ask: why does a switch spark when a motor is turned off? (The coil tries to keep the current going.)\n• Simply: a coil resists change."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: L tells how strongly a coil resists a change in its current.\n• Ask: does an inductor resist current or the change in current? (The change.)\n• Simply: L and its uses.",
+   "body": [
+    {
+     "text": "Relate the rate of change of current to the emf it induces in the same circuit."
+    },
+    {
+     "text": "Find the inductance of a solenoid."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Self-inductance",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the coil's own changing flux induces an emf that opposes the change.\n• Ask: what happens with a steady current? (No emf.)\n• Simply: L times the rate of change.",
+   "body": [
+    {
+     "eq": "\\varepsilon = -L\\,\\frac{dI}{dt}, \\qquad L = \\frac{N\\Phi_m}{I}"
+    },
+    {
+     "text": "An inductor is a coil used for its $L$; it opposes changes in current, not current itself.",
+     "claim": "self"
+    },
+    {
+     "text": "Unit: henry (H).",
+     "claim": "self"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Inductance of a solenoid",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: more turns help twice: more flux and more turns to catch it.\n• Ask: double the turns, same length? (Four times L.)\n• Simply: N squared.",
+   "body": [
+    {
+     "eq": "L = \\frac{\\mu_0 N^2 A}{l}"
+    },
+    {
+     "text": "$N$: turns; $A$: cross-section; $l$: length.",
+     "claim": "sol"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a coil",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: what is the rate of change of current? (Current over time.)\n• Simply: rate first.",
+   "body": [
+    {
+     "text": "A 50-turn coil's current rises steadily from zero to 5.0 A in 0.10 s, and the induced emf is 2.0 V."
+    },
+    {
+     "text": "Find $L$ and the flux through each turn at the final current."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: L is the emf per unit rate of change.\n• Ask: is this a large inductance? (Moderate.)\n• Simply: emf over rate.",
+   "body": [
+    {
+     "eq": "\\frac{dI}{dt} = \\frac{5.0}{0.10} = 50\\;\\mathrm{A/s}, \\qquad L = \\frac{|\\varepsilon|}{dI/dt} = \\frac{2.0}{50} = 0.040\\;\\mathrm{H}",
+     "answer": true
+    },
+    {
+     "eq": "\\Phi_m = \\frac{LI}{N} = \\frac{(0.040)(5.0)}{50} = 4.0 \\times 10^{-3}\\;\\mathrm{Wb}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a solenoid",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: what is A? (Pi r squared.)\n• Simply: area first.",
+   "body": [
+    {
+     "text": "A solenoid 0.50 m long and 2.0 cm in radius has 1000 turns. Find its inductance."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: square the turns.\n• Ask: and half as long, same turns? (Twice L.)\n• Simply: mu0 N squared A over l.",
+   "body": [
+    {
+     "eq": "L = \\frac{\\mu_0 N^2 A}{l} = \\frac{(4\\pi\\times 10^{-7})(1000)^2(1.26 \\times 10^{-3})}{0.50} = 3.2 \\times 10^{-3}\\;\\mathrm{H}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a tight solenoid",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: how many turns fit? (Length over wire diameter.)\n• Simply: count turns first.",
+   "body": [
+    {
+     "text": "Wire 0.10 cm thick is wound tightly on a 40 cm tube of cross-section 0.90 cm²."
+    },
+    {
+     "text": "Find $L$, and the emf when the current falls steadily from 10 A to zero in 0.10 s."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one turn per wire thickness.\n• Ask: would thinner wire raise L? (Yes: more turns.)\n• Simply: N, L, then emf.",
+   "body": [
+    {
+     "eq": "N = \\frac{40}{0.10} = 400, \\qquad L = \\frac{(4\\pi\\times 10^{-7})(400)^2(9.0 \\times 10^{-5})}{0.40} = 4.5 \\times 10^{-5}\\;\\mathrm{H}",
+     "answer": true
+    },
+    {
+     "eq": "|\\varepsilon| = L\\left|\\frac{dI}{dt}\\right| = (4.5 \\times 10^{-5})(100) = 4.5 \\times 10^{-3}\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the energy stored in an inductor.\n• Ask: what does an inductor oppose? (Changes in current.)\n• Simply: coils resist change.",
+   "body": [
+    {
+     "text": "$\\varepsilon = -L\\,dI/dt$; $L = N\\Phi_m/I$, in henries."
+    },
+    {
+     "text": "Solenoid: $L = \\mu_0 N^2 A/l$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 and the exercise are the book's; example 2 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "self",
+   "text": "A changing current induces an emf -L dI/dt in its own circuit, L = N Phi / I; an inductor opposes changes in current.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "sol",
+   "text": "A long solenoid has L = mu0 N^2 A / l.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 14.3, self-inductance and inductors",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.03%3A_Self-Inductance_and_Inductors",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

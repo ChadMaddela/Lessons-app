@@ -1,0 +1,252 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.6",
+ "title": "Oscillations in an LC Circuit",
+ "minutes": 19,
+ "outcomes": [
+  "Explain why charge or current oscillates between a capacitor and inductor, respectively, when wired in series.",
+  "Describe the relationship between the charge and current oscillating between a capacitor and inductor wired in series."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Oscillations in\nan LC Circuit",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: energy swings back and forth between a capacitor and an inductor, like a mass on a spring.\n• Ask: where is the tuning circuit in a radio? (An LC circuit.)\n• Simply: energy sloshes between C and L."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one frequency, set by L and C.\n• Ask: does the oscillation die away with no resistor? (No.)\n• Simply: charge and current oscillate.",
+   "body": [
+    {
+     "text": "Explain why charge and current oscillate in an LC circuit."
+    },
+    {
+     "text": "Find the frequency, the peak current and the charge at any time."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The oscillation",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the capacitor discharges through the coil; the coil keeps the current going and charges it the other way.\n• Ask: what plays the part of the mass? (The inductor.)\n• Simply: like a spring and mass.",
+   "body": [
+    {
+     "eq": "\\omega = \\frac{1}{\\sqrt{LC}}, \\qquad q = q_0\\cos(\\omega t + \\phi)"
+    },
+    {
+     "eq": "i = -\\omega q_0\\sin(\\omega t + \\phi), \\qquad I_0 = \\omega q_0"
+    },
+    {
+     "text": "φ: phase, set by the starting conditions.",
+     "claim": "lc"
+    }
+   ],
+   "diagram": "d_lc"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Energy",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: all electric at the start, all magnetic a quarter period later.\n• Ask: where is the energy when the current peaks? (All in the inductor.)\n• Simply: electric to magnetic and back.",
+   "body": [
+    {
+     "eq": "\\frac{q^2}{2C} + \\frac{1}{2}Li^2 = \\frac{q_0^2}{2C} = \\frac{1}{2}LI_0^2"
+    },
+    {
+     "text": "With no resistance the total stays constant.",
+     "claim": "lc"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: an LC circuit",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example.\n• Ask: when is the capacitor first empty? (A quarter period.)\n• Simply: omega first.",
+   "body": [
+    {
+     "text": "A capacitor $C$ = 8.0 μF holding $1.2 \\times 10^{-5}$ C is connected to an inductor $L$ = $2.0 \\times 10^{-2}$ H."
+    },
+    {
+     "text": "Find ω, the largest current, the period and the time for the capacitor to discharge."
+    }
+   ],
+   "diagram": "d_lc"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each answer follows from omega.\n• Ask: write q(t). (q0 cos omega t.)\n• Simply: omega, then the rest.",
+   "body": [
+    {
+     "eq": "\\omega = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{(2.0 \\times 10^{-2})(8.0 \\times 10^{-6})}} = 2.5 \\times 10^{3}\\;\\mathrm{rad/s}",
+     "answer": true
+    },
+    {
+     "eq": "I_0 = \\omega q_0 = (2.5 \\times 10^{3})(1.2 \\times 10^{-5}) = 3.0 \\times 10^{-2}\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "T = \\frac{2\\pi}{\\omega} = 2.5 \\times 10^{-3}\\;\\mathrm{s}, \\qquad \\frac{T}{4} = 6.3 \\times 10^{-4}\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: tuning",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: what does adding a parallel capacitor do to C? (Doubles it.)\n• Simply: solve for C, then double it.",
+   "body": [
+    {
+     "text": "An LC circuit with $L$ = 0.10 H must oscillate at ω = $2.0 \\times 10^{3}$ rad/s. What $C$ is needed?"
+    },
+    {
+     "text": "A second, identical capacitor is then added in parallel. What is the new ω?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: doubling C divides omega by root two.\n• Ask: how would you raise the frequency? (Smaller L or C.)\n• Simply: one over root L C.",
+   "body": [
+    {
+     "eq": "C = \\frac{1}{\\omega^2 L} = \\frac{1}{(2.0 \\times 10^{3})^2(0.10)} = 2.5 \\times 10^{-6}\\;\\mathrm{F}",
+     "answer": true
+    },
+    {
+     "eq": "\\omega' = \\frac{\\omega}{\\sqrt{2}} = 1.4 \\times 10^{3}\\;\\mathrm{rad/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: adding a resistor, which damps the oscillation.\n• Ask: frequency of an LC circuit? (One over root L C.)\n• Simply: energy swings between C and L.",
+   "body": [
+    {
+     "text": "$\\omega = 1/\\sqrt{LC}$; $q = q_0\\cos(\\omega t + \\phi)$; $I_0 = \\omega q_0$."
+    },
+    {
+     "text": "Energy moves between capacitor and inductor; the total stays constant."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example and exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "lc",
+   "text": "In an LC circuit charge oscillates as q0 cos(omega t + phi) with omega = 1/sqrt(LC); the current peaks at omega q0 and the total energy q0^2/2C stays constant.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_lc",
+   "kind": "concept:e_circuit",
+   "caption": "A charged capacitor C, switch S and inductor L in a loop.",
+   "params": {
+    "mode": "lc",
+    "labels": [
+     "$S$",
+     "$C$",
+     "$L$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 14.6, oscillations in an LC circuit",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.06%3A_Oscillations_in_an_LC_Circuit",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

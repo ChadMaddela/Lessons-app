@@ -1,0 +1,291 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.5",
+ "title": "RL Circuits",
+ "minutes": 22,
+ "outcomes": [
+  "Analyze circuits that have an inductor and resistor in series.",
+  "Describe how current and voltage exponentially grow or decay based on the initial conditions."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "RL Circuits",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: an inductor makes current rise and fall smoothly instead of jumping.\n• Ask: does a lamp in series with a big coil light at once? (No: it brightens slowly.)\n• Simply: inductors slow changes."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: same exponential shapes as RC circuits.\n• Ask: what sets the time scale? (L over R.)\n• Simply: rise and decay.",
+   "body": [
+    {
+     "text": "Find how the current grows and decays in an RL circuit."
+    },
+    {
+     "text": "Use the time constant $L/R$."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Current growing",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: at first the inductor blocks change, so the current starts at zero.\n• Ask: what is the current after a long time? (emf over R.)\n• Simply: rises to emf over R.",
+   "body": [
+    {
+     "eq": "I = \\frac{\\varepsilon}{R}\\left(1 - e^{-t/\\tau_L}\\right), \\qquad \\tau_L = \\frac{L}{R}"
+    },
+    {
+     "text": "Across the inductor: $|V_L| = \\varepsilon\\,e^{-t/\\tau_L}$, all of the emf at first, none at the end.",
+     "claim": "grow"
+    }
+   ],
+   "diagram": "d_rl"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Current decaying",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: remove the battery and the inductor keeps the current going for a while.\n• Ask: how long until it is gone? (A few time constants.)\n• Simply: dies away over tau.",
+   "body": [
+    {
+     "eq": "I = I_0\\,e^{-t/\\tau_L}, \\qquad U = \\tfrac{1}{2}LI^2 \\propto e^{-2t/\\tau_L}"
+    },
+    {
+     "text": "After one time constant the current has fallen to about a third of its start.",
+     "claim": "decay"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: switching on",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example.\n• Ask: what is tau? (L over R.)\n• Simply: tau first.",
+   "body": [
+    {
+     "text": "A 2.0 V battery, a 4.0 Ω resistor and a 4.0 H inductor are switched into series."
+    },
+    {
+     "text": "Find τ, the current and the inductor voltage at $t$ = 0, at $2\\tau$ and after a long time."
+    }
+   ],
+   "diagram": "d_rl"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: put t = 2 tau into each formula.\n• Ask: where is the battery's voltage at the start? (All across the inductor.)\n• Simply: grow and fade.",
+   "body": [
+    {
+     "eq": "\\tau_L = \\frac{L}{R} = \\frac{4.0}{4.0} = 1.0\\;\\mathrm{s}"
+    },
+    {
+     "eq": "I:\\; 0,\\ \\ 0.50(1 - e^{-2}) = 0.43,\\ \\ 0.50\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "|V_L|:\\; 2.0,\\ \\ 2.0e^{-2} = 0.27,\\ \\ 0\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: switching off",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: the battery is removed after the current is steady.\n• Ask: is the energy gone at one time constant? (No.)\n• Simply: decay times.",
+   "body": [
+    {
+     "text": "The same circuit, with 0.50 A flowing, has its battery shorted out."
+    },
+    {
+     "text": "When has the current halved? When is the stored energy down to 1.0 % of its start?"
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: take logs of the exponentials; energy falls twice as fast as current.\n• Ask: why twice as fast? (U goes as I squared.)\n• Simply: logs of the decay.",
+   "body": [
+    {
+     "eq": "e^{-t/\\tau} = \\tfrac{1}{2} \\;\\Rightarrow\\; t = \\tau\\ln 2 = 0.69\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "eq": "e^{-2t/\\tau} = 0.010 \\;\\Rightarrow\\; t = -\\frac{\\tau}{2}\\ln(0.010) = 2.3\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: finding L",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: what fraction is still missing at that time? (One tenth.)\n• Simply: solve for tau, then L.",
+   "body": [
+    {
+     "text": "In an RL circuit with a battery, the current reaches 90 % of its final value after 5.0 s."
+    },
+    {
+     "text": "Find τ and $L$ if $R$ = 20 Ω. With 100 Ω instead, when is 90 % reached?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a bigger R makes the circuit faster.\n• Ask: why? (Tau equals L over R.)\n• Simply: tau from logs.",
+   "body": [
+    {
+     "eq": "e^{-t/\\tau} = 0.10 \\;\\Rightarrow\\; \\tau = \\frac{5.0}{\\ln(1/0.10)} = 2.2\\;\\mathrm{s}, \\qquad L = \\tau R = 43\\;\\mathrm{H}",
+     "answer": true
+    },
+    {
+     "eq": "\\tau' = \\frac{L}{100} = 0.43\\;\\mathrm{s}, \\qquad t' = \\tau'\\ln(1/0.10) = 1.0\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: circuits with an inductor and a capacitor.\n• Ask: the time constant? (L over R.)\n• Simply: smooth rise, smooth fall.",
+   "body": [
+    {
+     "text": "Growth: $I = (\\varepsilon/R)(1 - e^{-t/\\tau_L})$; decay: $I = I_0 e^{-t/\\tau_L}$."
+    },
+    {
+     "text": "$\\tau_L = L/R$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples and exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "grow",
+   "text": "Switched onto an emf, an RL circuit's current grows as (emf/R)(1 - e^(-t/tau)), tau = L/R, while the inductor voltage falls as emf e^(-t/tau).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "decay",
+   "text": "Without the emf the current decays as I0 e^(-t/tau) and the stored energy as e^(-2t/tau).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_rl",
+   "kind": "concept:e_circuit",
+   "caption": "A battery, switch S, resistor R and inductor L in series.",
+   "params": {
+    "mode": "rl",
+    "labels": [
+     "$S$",
+     "$R$",
+     "$L$"
+    ],
+    "battery": "ε"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 14.5, RL circuits",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.05%3A_RL_Circuits",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

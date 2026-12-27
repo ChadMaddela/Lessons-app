@@ -1,0 +1,268 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 14,
+ "tag": "Section 14.7",
+ "title": "RLC Series Circuits",
+ "minutes": 19,
+ "outcomes": [
+  "Determine the angular frequency of oscillation for a resistor, inductor, capacitor (RLC) series circuit.",
+  "Relate the RLC circuit to a damped spring oscillation."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "RLC Series Circuits",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a resistor turns the LC oscillation into a dying one, like a spring in oil.\n• Ask: why does a bell stop ringing? (Friction takes the energy.)\n• Simply: resistance damps."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the frequency drops a little and the swings die away.\n• Ask: can the resistance stop oscillation altogether? (Yes, if large.)\n• Simply: damped oscillation.",
+   "body": [
+    {
+     "text": "Find the angular frequency of an RLC series circuit."
+    },
+    {
+     "text": "Tell underdamped, critically damped and overdamped circuits apart."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Damped oscillation",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the resistor removes energy each cycle, so the amplitude shrinks.\n• Ask: which part acts like friction? (The resistor.)\n• Simply: shrinking swings.",
+   "body": [
+    {
+     "eq": "q = q_0\\,e^{-Rt/2L}\\cos(\\omega' t + \\phi)"
+    },
+    {
+     "eq": "\\omega' = \\sqrt{\\frac{1}{LC} - \\left(\\frac{R}{2L}\\right)^2}"
+    },
+    {
+     "text": "Like a mass on a spring with friction: $L$ ~ mass, $1/C$ ~ spring constant, $R$ ~ friction.",
+     "claim": "damp"
+    }
+   ],
+   "diagram": "d_rlc"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Three cases",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: compare one over root L C with R over two L.\n• Ask: which case returns to zero fastest without swinging? (Critical.)\n• Simply: compare the two rates.",
+   "body": [
+    {
+     "text": "$1/\\sqrt{LC} > R/2L$: underdamped (dying oscillations).",
+     "claim": "cases"
+    },
+    {
+     "text": "Equal: critically damped. $1/\\sqrt{LC} < R/2L$: overdamped (no oscillation, slow decay).",
+     "claim": "cases"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a heavy damping",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's exercise.\n• Ask: compare the two rates. (Which is bigger?)\n• Simply: classify, then energy.",
+   "body": [
+    {
+     "text": "$L$ = 5.0 mH, $C$ = 6.0 μF and $R$ = 200 Ω in series; the capacitor starts with $3.0 \\times 10^{-3}$ C."
+    },
+    {
+     "text": "Is the circuit underdamped or overdamped? How much energy does the resistor take in all?"
+    }
+   ],
+   "diagram": "d_rlc"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: R over two L is bigger, so no oscillation; all the stored energy ends as heat.\n• Ask: does the type of damping change the total heat? (No.)\n• Simply: classify, then energy.",
+   "body": [
+    {
+     "eq": "\\frac{1}{\\sqrt{LC}} = 5.77 \\times 10^{3}\\;\\mathrm{s^{-1}} < \\frac{R}{2L} = 2.0 \\times 10^{4}\\;\\mathrm{s^{-1}} \\;\\Rightarrow\\; \\text{overdamped}",
+     "answer": true
+    },
+    {
+     "eq": "E = \\frac{q_0^2}{2C} = \\frac{(3.0 \\times 10^{-3})^2}{2(6.0 \\times 10^{-6})} = 0.75\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: light damping",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own example: the same L and C with a small R.\n• Ask: now which rate is bigger? (One over root L C.)\n• Simply: underdamped.",
+   "body": [
+    {
+     "text": "The same circuit with $R$ = 20 Ω. Find ω′."
+    },
+    {
+     "eq": "\\frac{R}{2L} = 2.0 \\times 10^{3}\\;\\mathrm{s^{-1}}, \\qquad \\omega' = \\sqrt{(5.77 \\times 10^{3})^2 - (2.0 \\times 10^{3})^2} = 5.4 \\times 10^{3}\\;\\mathrm{rad/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: critical resistance",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: set the two rates equal. (Solve for R.)\n• Simply: equal rates.",
+   "body": [
+    {
+     "text": "For the $L$ and $C$ of Example 1, what resistance makes the circuit critically damped?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: above this the circuit is overdamped, below it underdamped.\n• Ask: where does Example 1's resistor sit? (Above: overdamped.)\n• Simply: two root L over C.",
+   "body": [
+    {
+     "eq": "\\frac{R}{2L} = \\frac{1}{\\sqrt{LC}} \\;\\Rightarrow\\; R = 2\\sqrt{\\frac{L}{C}} = 58\\;\\Omega",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 14.\n• Ask: what does R do to an LC oscillation? (Damps it.)\n• Simply: under, critical, over.",
+   "body": [
+    {
+     "text": "$q = q_0 e^{-Rt/2L}\\cos(\\omega' t + \\phi)$, $\\omega' = \\sqrt{1/LC - (R/2L)^2}$."
+    },
+    {
+     "text": "Compare $1/\\sqrt{LC}$ with $R/2L$ to classify the damping."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 is the book's exercise; example 2 and the exercise are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "damp",
+   "text": "In a series RLC circuit q = q0 e^(-Rt/2L) cos(omega' t + phi), with omega' = sqrt(1/LC - (R/2L)^2), like a damped mass on a spring.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "cases",
+   "text": "The circuit is underdamped if 1/sqrt(LC) > R/2L, critically damped if equal and overdamped if less.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_rlc",
+   "kind": "concept:e_circuit",
+   "caption": "A charged capacitor C, switch S, resistor R and inductor L in series.",
+   "params": {
+    "mode": "rlc",
+    "labels": [
+     "$S$",
+     "$R$",
+     "$C$",
+     "$L$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 14.7, RLC series circuits",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.07%3A_RLC_Series_Circuits",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
