@@ -1,0 +1,292 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 15,
+ "tag": "Section 15.4",
+ "title": "RLC Series Circuits with AC",
+ "minutes": 20,
+ "outcomes": [
+  "Describe how the current varies in a resistor, a capacitor, and an inductor while in series with an ac power source.",
+  "Use phasors to understand the phase angle of a resistor, capacitor, and inductor ac circuit and to understand what that phase angle means.",
+  "Calculate the impedance of a circuit."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "RLC Series Circuits\nwith AC",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: put R, L and C in one loop and their effects combine, but not by simple adding.\n• Ask: why can't we just add R, X_L and X_C? (Their voltages peak at different times.)\n• Simply: combine with a right triangle."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: impedance plays the role of resistance for the whole circuit.\n• Ask: what unit is impedance? (Ohms.)\n• Simply: impedance and phase.",
+   "body": [
+    {
+     "text": "Find the impedance of a series RLC circuit and its current amplitude."
+    },
+    {
+     "text": "Find the phase angle between the current and the source voltage."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Impedance",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the same current flows through all three parts; their voltages peak at different times.\n• Ask: what is Z if X_L equals X_C? (Just R.)\n• Simply: Z is the circuit's total opposition.",
+   "body": [
+    {
+     "eq": "Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\qquad I_0 = \\frac{V_0}{Z}"
+    },
+    {
+     "eq": "i(t) = I_0\\sin(\\omega t - \\phi)"
+    },
+    {
+     "text": "$Z$: impedance, in ohms; $X_L = \\omega L$, $X_C = 1/(\\omega C)$.",
+     "claim": "imp"
+    }
+   ],
+   "diagram": "d_acrlc"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Phase angle",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: draw each voltage as an arrow: R along the current, L up, C down; the source voltage is their sum.\n• Ask: if X_C is bigger, which way does phi go? (Negative: current leads.)\n• Simply: a right triangle of voltages.",
+   "body": [
+    {
+     "eq": "\\tan\\phi = \\frac{X_L - X_C}{R}"
+    },
+    {
+     "text": "φ > 0: the current lags the voltage (inductor wins); φ < 0: it leads (capacitor wins).",
+     "claim": "phase"
+    }
+   ],
+   "diagram": "d_phasor"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: an RLC circuit",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example.\n• Ask: which do we need first? (The two reactances.)\n• Simply: reactances, then Z.",
+   "body": [
+    {
+     "text": "A 200 Hz source of amplitude 0.100 V drives $R$ = 4.00 Ω, $L$ = $3.00 \\times 10^{-3}$ H and $C$ = $8.00 \\times 10^{-4}$ F in series."
+    },
+    {
+     "text": "Find $X_C$, $X_L$, $Z$, the current amplitude and the phase angle."
+    }
+   ],
+   "diagram": "d_acrlc"
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: reactances and Z",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: omega is two pi f; then each reactance.\n• Ask: which reactance is bigger here? (X_L.)\n• Simply: triangle with sides R and X_L - X_C.",
+   "body": [
+    {
+     "eq": "X_C = \\frac{1}{(400\\pi)(8.00 \\times 10^{-4})} = 0.995\\;\\Omega, \\qquad X_L = (400\\pi)(3.00 \\times 10^{-3}) = 3.77\\;\\Omega",
+     "answer": true
+    },
+    {
+     "eq": "Z = \\sqrt{4.00^2 + (3.77 - 0.995)^2} = 4.87\\;\\Omega",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: current and phase",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: phi is positive, so the current lags: this circuit acts mainly like an inductor.\n• Ask: what would make phi zero? (X_L = X_C.)\n• Simply: V over Z, then the angle.",
+   "body": [
+    {
+     "eq": "I_0 = \\frac{V_0}{Z} = \\frac{0.100}{4.87} = 2.05 \\times 10^{-2}\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "\\phi = \\tan^{-1}\\frac{3.77 - 0.995}{4.00} = 0.607\\;\\mathrm{rad}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a lower frequency",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise: the same circuit at a lower frequency.\n• Ask: which reactance grows at low frequency? (X_C.)\n• Simply: same steps, new omega.",
+   "body": [
+    {
+     "text": "Drive the circuit of Example 1 at 50 Hz instead. Find $X_C$, $X_L$, $Z$, $I_0$ and φ."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: now the capacitor wins, so phi is negative and the current leads.\n• Ask: is the current bigger or smaller than before? (Smaller: Z grew.)\n• Simply: capacitor wins at low frequency.",
+   "body": [
+    {
+     "eq": "X_C = 3.98\\;\\Omega, \\quad X_L = 0.942\\;\\Omega, \\quad Z = 5.02\\;\\Omega",
+     "answer": true
+    },
+    {
+     "eq": "I_0 = 1.99 \\times 10^{-2}\\;\\mathrm{A}, \\qquad \\phi = -0.649\\;\\mathrm{rad}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the power such a circuit takes.\n• Ask: what replaces R for the whole circuit? (Z.)\n• Simply: Z and phi from a triangle.",
+   "body": [
+    {
+     "text": "$Z = \\sqrt{R^2 + (X_L - X_C)^2}$, $I_0 = V_0/Z$."
+    },
+    {
+     "text": "$\\tan\\phi = (X_L - X_C)/R$: φ > 0 current lags, φ < 0 current leads."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example is the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "imp",
+   "text": "A series RLC circuit on ac has impedance Z = sqrt(R^2 + (X_L - X_C)^2) and current amplitude V0/Z; the current is I0 sin(omega t - phi).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "phase",
+   "text": "tan phi = (X_L - X_C)/R; the current lags for positive phi and leads for negative phi.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_acrlc",
+   "kind": "concept:e_circuit",
+   "caption": "An ac source with R, C and L in series.",
+   "params": {
+    "mode": "acrlc",
+    "labels": [
+     "$R$",
+     "$C$",
+     "$L$"
+    ],
+    "battery": "$v(t)$"
+   }
+  },
+  {
+   "id": "d_phasor",
+   "kind": "concept:e_phasor",
+   "caption": "Phasors for Example 1: V_R along the current, V_L up, V_C down, and their sum V_0 at angle phi.",
+   "params": {
+    "vr": 4.0,
+    "vl": 3.769911184307752,
+    "vc": 0.9947183943243458,
+    "labels": [
+     "$I$",
+     "$V_R$",
+     "$V_L$",
+     "$V_C$",
+     "$V_0$",
+     "$\\phi$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 15.4, RLC series circuits with AC",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.04%3A_RLC_Series_Circuits_with_AC",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

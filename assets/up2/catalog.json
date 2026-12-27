@@ -83,6 +83,11 @@
    "number": 14,
    "title": "Inductance",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance"
+  },
+  {
+   "number": 15,
+   "title": "Alternating-Current Circuits",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits"
   }
  ],
  "sections": [
@@ -589,6 +594,42 @@
    "chapter": 14,
    "title": "RLC Series Circuits",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.07%3A_RLC_Series_Circuits"
+  },
+  {
+   "id": "15.02",
+   "chapter": 15,
+   "title": "AC Sources",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.02%3A_AC_Sources"
+  },
+  {
+   "id": "15.03",
+   "chapter": 15,
+   "title": "Simple AC Circuits",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.03%3A_Simple_AC_Circuits"
+  },
+  {
+   "id": "15.04",
+   "chapter": 15,
+   "title": "RLC Series Circuits with AC",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.04%3A_RLC_Series_Circuits_with_AC"
+  },
+  {
+   "id": "15.05",
+   "chapter": 15,
+   "title": "Power in an AC Circuit",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.05%3A_Power_in_an_AC_Circuit"
+  },
+  {
+   "id": "15.06",
+   "chapter": 15,
+   "title": "Resonance in an AC Circuit",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.06%3A_Resonance_in_an_AC_Circuit"
+  },
+  {
+   "id": "15.07",
+   "chapter": 15,
+   "title": "Transformers",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.07%3A_Transformers"
   }
  ]
 }

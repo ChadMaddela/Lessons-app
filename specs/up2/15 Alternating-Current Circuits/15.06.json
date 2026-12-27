@@ -1,0 +1,509 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 15,
+ "tag": "Section 15.6",
+ "title": "Resonance in an AC Circuit",
+ "minutes": 22,
+ "outcomes": [
+  "Determine the peak ac resonant angular frequency for a RLC circuit.",
+  "Explain the width of the average power versus angular frequency curve and its significance using terms like bandwidth and quality factor."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Resonance in\nan AC Circuit",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: at one frequency the capacitor and inductor cancel and the current is largest: that is how a radio tunes.\n• Ask: how does a radio pick one station? (Its circuit resonates at that frequency.)\n• Simply: one frequency wins."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the resonant frequency depends only on L and C.\n• Ask: does R change the resonant frequency? (No.)\n• Simply: peak frequency and sharpness.",
+   "body": [
+    {
+     "text": "Find the resonant angular frequency of a series RLC circuit."
+    },
+    {
+     "text": "Describe the width of the resonance peak with the bandwidth and the quality factor."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Resonance",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: when X_L equals X_C they cancel, Z drops to R and the current peaks.\n• Ask: what is the phase angle at resonance? (Zero.)\n• Simply: X_L equals X_C.",
+   "body": [
+    {
+     "eq": "\\omega_0 = \\frac{1}{\\sqrt{LC}}, \\qquad f_0 = \\frac{\\omega_0}{2\\pi}"
+    },
+    {
+     "text": "At $\\omega_0$: $X_L = X_C$, $Z = R$, φ = 0 and $I_0 = V_0/R$ (largest).",
+     "claim": "res"
+    },
+    {
+     "text": "The average power then peaks at $V_{\\mathrm{rms}}^2/R$.",
+     "claim": "res"
+    }
+   ],
+   "diagram": "d_res"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Sharpness",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the bandwidth is the width of the peak where the power is half its top value.\n• Ask: small R: sharp or broad peak? (Sharp.)\n• Simply: small R, sharp peak.",
+   "body": [
+    {
+     "eq": "Q = \\frac{\\omega_0 L}{R}, \\qquad \\Delta\\omega = \\frac{\\omega_0}{Q}"
+    },
+    {
+     "text": "$Q$: quality factor; $\\Delta\\omega$: bandwidth (width of the peak at half power).",
+     "claim": "sharp"
+    }
+   ],
+   "diagram": "d_res"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: the circuit of 15.4",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example, using the circuit of section 15.4.\n• Ask: what sets f0? (L and C only.)\n• Simply: f0, then current.",
+   "body": [
+    {
+     "text": "$R$ = 4.00 Ω, $L$ = $3.00 \\times 10^{-3}$ H and $C$ = $8.00 \\times 10^{-4}$ F, with a 0.100 V amplitude source."
+    },
+    {
+     "text": "Find the resonant frequency and the current amplitude at resonance."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: at resonance only R limits the current.\n• Ask: is this current bigger than in section 15.4? (Yes.)\n• Simply: one over root L C, then V over R.",
+   "body": [
+    {
+     "eq": "f_0 = \\frac{1}{2\\pi\\sqrt{LC}} = \\frac{1}{2\\pi\\sqrt{(3.00 \\times 10^{-3})(8.00 \\times 10^{-4})}} = 1.03 \\times 10^{2}\\;\\mathrm{Hz}",
+     "answer": true
+    },
+    {
+     "eq": "I_0 = \\frac{V_0}{R} = \\frac{0.100}{4.00} = 2.50 \\times 10^{-2}\\;\\mathrm{A}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a sharp resonance",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: a very small resistance.\n• Ask: expect a sharp or broad peak? (Sharp.)\n• Simply: omega0, power, Q.",
+   "body": [
+    {
+     "text": "$R$ = 0.200 Ω, $L$ = $4.00 \\times 10^{-3}$ H and $C$ = $2.00 \\times 10^{-6}$ F, with a 4.00 V amplitude source."
+    },
+    {
+     "text": "Find ω₀, the average power at resonance, $Q$ and the bandwidth."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the peak is only a few tens of rad/s wide at over ten thousand rad/s.\n• Ask: why so sharp? (R is tiny.)\n• Simply: high Q, narrow peak.",
+   "body": [
+    {
+     "eq": "\\omega_0 = \\frac{1}{\\sqrt{(4.00 \\times 10^{-3})(2.00 \\times 10^{-6})}} = 1.12 \\times 10^{4}\\;\\mathrm{rad/s}",
+     "answer": true
+    },
+    {
+     "eq": "P = \\frac{V_{\\mathrm{rms}}^2}{R} = \\frac{V_0^2}{2R} = \\frac{(4.00)^2}{2(0.200)} = 40.0\\;\\mathrm{W}",
+     "answer": true
+    },
+    {
+     "eq": "Q = \\frac{\\omega_0 L}{R} = 224, \\qquad \\Delta\\omega = \\frac{\\omega_0}{Q} = 50.0\\;\\mathrm{rad/s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: tuning a circuit",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: what is Z at resonance? (R.)\n• Simply: f0, Z, then current.",
+   "body": [
+    {
+     "text": "$L$ = $2.0 \\times 10^{-3}$ H, $C$ = $5.0 \\times 10^{-4}$ F and $R$ = 40 Ω, with a 10 V amplitude source."
+    },
+    {
+     "text": "Find the resonant frequency, the impedance at resonance and the current $i(t)$ there."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: at resonance the circuit acts like R alone.\n• Ask: and the phase angle? (Zero.)\n• Simply: R alone at resonance.",
+   "body": [
+    {
+     "eq": "\\omega_0 = \\frac{1}{\\sqrt{LC}} = 1.0 \\times 10^{3}\\;\\mathrm{rad/s}, \\qquad f_0 = 159\\;\\mathrm{Hz}",
+     "answer": true
+    },
+    {
+     "eq": "Z = R = 40\\;\\Omega, \\qquad i = (0.25\\;\\mathrm{A})\\sin(1.0 \\times 10^{3}\\,t)",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: transformers.\n• Ask: what happens at resonance? (X_L = X_C, Z = R.)\n• Simply: one frequency wins.",
+   "body": [
+    {
+     "text": "$\\omega_0 = 1/\\sqrt{LC}$; at resonance $Z = R$ and the current and power peak."
+    },
+    {
+     "text": "$Q = \\omega_0 L/R$; bandwidth $\\Delta\\omega = \\omega_0/Q$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples and exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "res",
+   "text": "A series RLC circuit resonates at omega0 = 1/sqrt(LC), where X_L = X_C, Z = R, the phase angle is zero and the current and average power are largest.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "sharp",
+   "text": "The quality factor Q = omega0 L / R; the bandwidth at half power is omega0/Q.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_res",
+   "kind": "concept:graph",
+   "caption": "Average power against angular frequency: a peak at omega0, with the half-power width marked.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.2,
+       0.22,
+       0.24000000000000002,
+       0.26,
+       0.28,
+       0.30000000000000004,
+       0.32,
+       0.34,
+       0.36,
+       0.38,
+       0.4,
+       0.42000000000000004,
+       0.44,
+       0.46,
+       0.48000000000000004,
+       0.5,
+       0.52,
+       0.54,
+       0.56,
+       0.5800000000000001,
+       0.6000000000000001,
+       0.62,
+       0.64,
+       0.66,
+       0.6799999999999999,
+       0.7,
+       0.72,
+       0.74,
+       0.76,
+       0.78,
+       0.8,
+       0.8200000000000001,
+       0.8400000000000001,
+       0.8600000000000001,
+       0.8800000000000001,
+       0.9000000000000001,
+       0.9199999999999999,
+       0.94,
+       0.96,
+       0.98,
+       1.0,
+       1.02,
+       1.04,
+       1.06,
+       1.08,
+       1.1,
+       1.12,
+       1.1400000000000001,
+       1.16,
+       1.18,
+       1.2,
+       1.22,
+       1.24,
+       1.26,
+       1.28,
+       1.3,
+       1.32,
+       1.34,
+       1.3599999999999999,
+       1.38,
+       1.4,
+       1.42,
+       1.44,
+       1.46,
+       1.48,
+       1.5,
+       1.52,
+       1.54,
+       1.56,
+       1.58,
+       1.6,
+       1.6199999999999999,
+       1.64,
+       1.66,
+       1.68,
+       1.7,
+       1.72,
+       1.74,
+       1.76,
+       1.78,
+       1.8,
+       1.82,
+       1.84,
+       1.86,
+       1.88,
+       1.9,
+       1.92,
+       1.94,
+       1.96,
+       1.98,
+       2.0
+      ],
+      [
+       0.0047993856786331356,
+       0.005903675167575086,
+       0.0071546930493588,
+       0.008565714407241716,
+       0.010152127769956268,
+       0.011931750387781888,
+       0.013925205631770911,
+       0.016156375286680624,
+       0.0186529425224084,
+       0.02144704508316213,
+       0.024576062914721062,
+       0.02808357028606956,
+       0.03202048972613324,
+       0.03644649410769737,
+       0.04143171432004344,
+       0.047058823529411764,
+       0.05342558530415788,
+       0.06064797191684432,
+       0.06886398042801355,
+       0.07823829609978096,
+       0.08896797153024914,
+       0.10128929787607828,
+       0.1154860265516811,
+       0.1318990276970517,
+       0.1509372944850332,
+       0.17308983008937084,
+       0.1989372330925456,
+       0.22916047453526625,
+       0.26454204474439225,
+       0.3059507973186401,
+       0.354295837023915,
+       0.4104264831680218,
+       0.47494610815589106,
+       0.5479032167637883,
+       0.6283377195806655,
+       0.713719270420302,
+       0.7994433818782352,
+       0.8787312663961547,
+       0.9433739770288435,
+       0.9855174496105461,
+       1.0,
+       0.9860775404974197,
+       0.947502741590773,
+       0.8909734022395054,
+       0.8239611985482004,
+       0.7530026759599225,
+       0.6828992277664035,
+       0.6166719394110421,
+       0.5559057416536142,
+       0.5011878483154764,
+       0.45248868778280554,
+       0.4094397776696894,
+       0.3715154862809113,
+       0.3381423669843006,
+       0.30875975548157114,
+       0.28284992217442956,
+       0.25995029578476625,
+       0.23965572944616037,
+       0.22161563781287305,
+       0.2055288104769497,
+       0.1911374629427368,
+       0.17822134713729856,
+       0.166592317132539,
+       0.1560895077517465,
+       0.14657515637395718,
+       0.1379310344827586,
+       0.1300554273895145,
+       0.1228605917753535,
+       0.11627062186757312,
+       0.11021966091423761,
+       0.10465040224998363,
+       0.09951283213192637,
+       0.09476317391893765,
+       0.09036299975231439,
+       0.08627848158324183,
+       0.08247975821158769,
+       0.0789403990338549,
+       0.07563694854683704,
+       0.07254853841975732,
+       0.06965655622579958,
+       0.0669443617970842,
+       0.06439704370646097,
+       0.0620012096447722,
+       0.05974480550311702,
+       0.057616958826989036,
+       0.055607843016440506,
+       0.05370855923097401,
+       0.051911033441940695,
+       0.05020792647695953,
+       0.0485925552350103,
+       0.047058823529411764
+      ],
+      "red"
+     ]
+    ],
+    "xlabel": "$\\omega$",
+    "ylabel": "$P$",
+    "xticks": [
+     [
+      1.0,
+      "$\\omega_0$"
+     ]
+    ],
+    "yticks": [
+     [
+      1.0,
+      "max"
+     ]
+    ],
+    "dashed": [
+     [
+      1.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.8471270883830365,
+      0.5,
+      1.18046042171637,
+      0.5
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 15.6, resonance in an AC circuit",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.06%3A_Resonance_in_an_AC_Circuit",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

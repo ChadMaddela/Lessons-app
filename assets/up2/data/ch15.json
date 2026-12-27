@@ -1,0 +1,17 @@
+{
+ "source": "University Physics Vol. 2, chapter 15 (LibreTexts copy, CC BY 4.0): values from sections 15.2-15.7 and their worked examples and exercises. Slips: 15.4's exercise solution writes +pi/2 for the capacitor voltage and -pi/2 for the inductor voltage inside the sines (the cosine forms are right); 15.2 gives the US amplitude as both 170 V and 156 V; 15.6 cites Example 15.3.1 for the circuit of Example 15.4.1; 15.5's example prints 0.801 W for 0.800 W; 15.6's exercise prints 160 Hz for 159 Hz; 15.7's doorbell exercise rounds the turns ratio to 12 before finding 0.042 A and 2.6e3 ohm (exact 0.041 A, 2.7e3 ohm). Values under 'own' are our assumed examples.",
+ "mains": {"us_V0": 156, "us_f": 60, "eu_V0": 311, "eu_f": 50, "book": {"eu_zero_ms": 10}},
+ "simple": {"V0": 10.0, "f": 60, "R": 100, "C": 10e-6, "L": 15e-3,
+            "book": {"IR": 0.10, "XC": 265, "IC": 3.8e-2, "XL": 5.7, "IL": 1.8}},
+ "simple_ex": {"V0": 20.0, "f": 100, "book": {"IR": 0.20, "IC": 0.13, "IL": 2.1}},
+ "rlc": {"f": 200, "V0": 0.100, "R": 4.00, "L": 3.00e-3, "C": 8.00e-4,
+         "book": {"XC": 0.995, "XL": 3.77, "Z": 4.87, "I0": 2.05e-2, "phi": 0.607, "f0": 103, "I0_res": 2.50e-2}},
+ "power": {"V0": 4.00, "w": 1.00e4, "L": 2.00e-3, "C": 4.00e-6, "R": 5.00,
+           "book": {"Vrms": 2.83, "Z": 7.07, "P": 0.801, "VR": 2.00, "VC": 10.01, "VL": 8.01}},
+ "meter": {"f": 45, "Vrms": 7.07, "book": {"V0": 10.0}},
+ "res2": {"R": 0.200, "L": 4.00e-3, "C": 2.00e-6, "V0": 4.00, "book": {"w0": 1.12e4, "P": 40.0, "Q": 224, "dw": 50.0}},
+ "res_ex": {"L": 2.0e-3, "C": 5.0e-4, "R": 40, "V0": 10, "f2": 200, "book": {"f0": 160, "Z": 40, "I0": 0.25, "phi": 0.023}},
+ "xfmr": {"Vp": 12e3, "Vs": 240, "Ip": 2.0, "Rline": 200, "book": {"ratio": "1/50", "Is": 100, "loss": 800, "loss240": 2e6}},
+ "bell": {"Vp": 110, "Vs": 9.0, "Is": 0.50, "book": {"ratio": 12, "Ip": 0.042, "Rp": 2.6e3}},
+ "own": {"rlc_f": 50}
+}

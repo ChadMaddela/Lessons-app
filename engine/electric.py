@@ -611,6 +611,16 @@ def _battery_v(cv: Canvas, x: float, y: float, label: str = "") -> None:
         cv.label((x - 0.4, y), label, SMALL, ha="right")
 
 
+def _ac_v(cv: Canvas, x: float, y: float, label: str = "") -> None:
+    """An ac source on a vertical wire at (x, y): a circle with one sine period inside; the wire must stop at
+    y -/+ 0.35; label on the left."""
+    cv.ax.add_patch(Circle((x, y), 0.35, fill=False, edgecolor=c(d.INK), lw=1.8, zorder=5))
+    t = np.linspace(-0.22, 0.22, 40)
+    cv.ax.plot(x + t, y + 0.12 * np.sin(t / 0.22 * math.pi), color=c(d.INK), lw=1.6, zorder=6)
+    if label:
+        cv.label((x - 0.5, y), label, SMALL, ha="right")
+
+
 def _wire(cv: Canvas, pts) -> None:
     for a, b in zip(pts, pts[1:]):
         cv.line(a, b, d.INK, 1.4)
@@ -735,7 +745,7 @@ def _switch(cv: Canvas, x: float, y: float, label: str = "") -> None:
 
 
 def circuit(box: d.Box, stem: Path, mode: str = "resistor", labels: list | None = None,
-            battery: str = "", current: str = "") -> tuple[Path, Path]:
+            battery: str = "", current: str = "", element: str = "R") -> tuple[Path, Path]:
     """mode "resistor": a battery on the left and one resistor on the right, with the conventional current I
     (cardinal arrow) running clockwise along the top wire; labels = [resistor label, current label].
     mode "wire": a length of wire drawn as a cylinder, with its length L, end area A, the current I (cardinal)
@@ -898,6 +908,35 @@ def circuit(box: d.Box, stem: Path, mode: str = "resistor", labels: list | None 
             cv.ax.text(x0 + 0.42, ym - 0.25, MINUS, fontsize=SMALL, color=c(d.INK), ha="center", va="center")
             _wire(cv, [(x0, ym + 0.09), (x0, yt)])
             _wire(cv, [(x0, ym - 0.09), (x0, yb)])
+    elif mode in ("ac1", "acrlc"):
+        # "ac1": an ac source (label = battery) on the left and one element on the right, element "R", "C" or "L";
+        # labels = [element label]. "acrlc": the source, then R and C on the top wire and L on the right;
+        # labels = [R, C, L].
+        lb = (labels + [""] * 3)[:3]
+        x0, x1, yb, yt = 1.3, w - 1.6, 0.6, h - 0.8
+        ym = (yb + yt) / 2
+        _ac_v(cv, x0, ym, battery)
+        _wire(cv, [(x0, ym + 0.35), (x0, yt)])
+        _wire(cv, [(x0, ym - 0.35), (x0, yb), (x1, yb)])
+        kind = element if mode == "ac1" else "L"
+        right = lb[0] if mode == "ac1" else lb[2]
+        gap = {"R": 0.45, "L": 0.45, "C": 0.09}[kind]
+        _wire(cv, [(x1, yb), (x1, ym - gap)])
+        if mode == "ac1":
+            _wire(cv, [(x0, yt), (x1, yt), (x1, ym + gap)])
+        else:
+            xr, xc = x0 + (x1 - x0) * 0.35, x0 + (x1 - x0) * 0.72
+            _wire(cv, [(x0, yt), (xr - 0.45, yt)])
+            _wire(cv, [(xr + 0.45, yt), (xc - 0.09, yt)])
+            _wire(cv, [(xc + 0.09, yt), (x1, yt), (x1, ym + gap)])
+            _res_h(cv, xr, yt, lb[0])
+            _cap_h(cv, xc, yt, lb[1])
+        if kind == "R":
+            _res_v(cv, x1, ym, right)
+        elif kind == "C":
+            _cap_v(cv, x1, ym, right)
+        else:
+            _ind_v(cv, x1, ym, right)
     elif mode in ("rc", "rcdis"):
         # "rc": a battery, an open switch S and R on the top wire, C on the right. "rcdis": a charged C on the left,
         # the switch and R on the top wire, nothing else; labels = [S, R, C].
@@ -1420,7 +1459,38 @@ def inductions(box: d.Box, stem: Path, mode: str = "rails", labels: list | None 
     return cv.save(stem)
 
 
+def phasors(box: d.Box, stem: Path, vr: float = 1.0, vl: float = 1.0, vc: float = 0.5,
+            labels: list | None = None) -> tuple[Path, Path]:
+    """A series RLC phasor diagram at one instant: the current phasor I and V_R along the horizontal axis, V_L up,
+    V_C down, and their sum V_0 at the phase angle phi above the axis (below it when V_C > V_L). vr, vl and vc are
+    the phasor lengths in any one unit; labels = [I, V_R, V_L, V_C, V_0, phi]."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    lb = (labels or []) + [""] * 6
+    big = max(vr, vl, vc, math.hypot(vr, vl - vc))
+    k = min((w - 2.0) / vr if vr else 9.0, (h / 2 - 0.5) / max(vl, vc, 1e-9), (w - 2.0) / big)
+    ox, oy = 0.8, h / 2
+    cv.line((ox - 0.3, oy), (w - 0.3, oy), d.GRAPHITE, 0.8, z=1)
+    _arrow(cv, (ox, oy), (ox + k * vr, oy), d.INK, 2.4, z=5)
+    cv.label((ox + k * vr - 0.2, oy - 0.3), lb[1], SMALL)
+    _arrow(cv, (ox, oy), (ox + 0.6 * k * vr, oy), d.CARDINAL, 1.4, z=6)
+    cv.label((ox + 0.3 * k * vr, oy - 0.3), lb[0], SMALL, d.CARDINAL)
+    _arrow(cv, (ox, oy), (ox, oy + k * vl), d.BLUE, 2.2, z=5)
+    cv.label((ox - 0.15, oy + k * vl), lb[2], SMALL, d.BLUE, ha="right")
+    _arrow(cv, (ox, oy), (ox, oy - k * vc), d.BLUE, 2.2, z=5)
+    cv.label((ox - 0.15, oy - k * vc), lb[3], SMALL, d.BLUE, ha="right")
+    tip = (ox + k * vr, oy + k * (vl - vc))
+    cv.line((ox + k * vr, oy), tip, d.GRAPHITE, 1.0, dashed=True, z=2)
+    _arrow(cv, (ox, oy), tip, d.INK, 2.6, z=6)
+    cv.label((tip[0] + 0.15, tip[1]), lb[4], SMALL, ha="left")
+    phi = math.degrees(math.atan2(vl - vc, vr))
+    cv.ax.add_patch(Arc((ox, oy), 1.4, 1.4, theta1=min(0, phi), theta2=max(0, phi), color=c(d.INK), lw=1.2, zorder=4))
+    mid = math.radians(phi / 2)
+    cv.label((ox + 0.95 * math.cos(mid), oy + 0.95 * math.sin(mid)), lb[5], SMALL)
+    return cv.save(stem)
+
+
 DRAWERS = {"e_charges": charges, "e_field_lines": field_lines, "e_induction": induction,
            "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole, "e_flux": flux,
            "e_gauss": gauss, "e_equip": equip, "e_caps": caps, "e_circuit": circuit,
-           "m_field": magnet, "m_source": sources, "m_induct": inductions}
+           "m_field": magnet, "m_source": sources, "m_induct": inductions, "e_phasor": phasors}

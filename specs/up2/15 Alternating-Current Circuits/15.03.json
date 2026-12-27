@@ -1,0 +1,316 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 15,
+ "tag": "Section 15.3",
+ "title": "Simple AC Circuits",
+ "minutes": 22,
+ "outcomes": [
+  "Interpret phasor diagrams and apply them to ac circuits with resistors, capacitors, and inductors.",
+  "Define the reactance for a resistor, capacitor, and inductor to help understand how current in the circuit behaves compared with each of these devices."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Simple AC Circuits",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a capacitor and an inductor each push back against ac, in opposite ways.\n• Ask: can current flow 'through' a capacitor on ac? (It charges and discharges, so current flows in the wires.)\n• Simply: R, C and L on ac."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one idea per part: how big the current is and when it peaks.\n• Ask: which part ignores frequency? (The resistor.)\n• Simply: size and timing.",
+   "body": [
+    {
+     "text": "Find the current through a resistor, a capacitor or an inductor on ac."
+    },
+    {
+     "text": "Use reactance, and say whether the current leads or lags the voltage."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Capacitor on ac",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the capacitor must charge before its voltage rises, so the current peaks a quarter cycle early.\n• Ask: does a capacitor block high or low frequencies? (Low.)\n• Simply: capacitor: current leads.",
+   "body": [
+    {
+     "eq": "X_C = \\frac{1}{\\omega C}, \\qquad I_0 = \\frac{V_0}{X_C}"
+    },
+    {
+     "text": "$X_C$: capacitive reactance, in ohms; it falls as the frequency rises.",
+     "claim": "cap"
+    },
+    {
+     "text": "The current leads the voltage by a quarter cycle ($\\pi/2$).",
+     "claim": "cap"
+    }
+   ],
+   "diagram": "d_c"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Inductor on ac",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the inductor fights changes, so its current peaks a quarter cycle late.\n• Ask: does an inductor block high or low frequencies? (High.)\n• Simply: inductor: current lags.",
+   "body": [
+    {
+     "eq": "X_L = \\omega L, \\qquad I_0 = \\frac{V_0}{X_L}"
+    },
+    {
+     "text": "$X_L$: inductive reactance, in ohms; it rises with the frequency.",
+     "claim": "ind"
+    },
+    {
+     "text": "The current lags the voltage by a quarter cycle ($\\pi/2$).",
+     "claim": "ind"
+    }
+   ],
+   "diagram": "d_l"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Rms values",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: meters show rms values, the steady values that heat a resistor equally.\n• Ask: is the rms voltage bigger or smaller than the peak? (Smaller.)\n• Simply: peak over root two.",
+   "body": [
+    {
+     "eq": "V_{\\mathrm{rms}} = \\frac{V_0}{\\sqrt{2}}, \\qquad I_{\\mathrm{rms}} = \\frac{I_0}{\\sqrt{2}}"
+    },
+    {
+     "text": "Resistor: current in step with voltage, $I_0 = V_0/R$ at any frequency.",
+     "claim": "rms"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: three parts",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: the same source on each part in turn.\n• Ask: which part's current depends on frequency? (C and L.)\n• Simply: one source, three parts.",
+   "body": [
+    {
+     "text": "A 10 V amplitude, 60 Hz source is connected in turn to a 100 Ω resistor, a 10 μF capacitor and a 15 mH inductor."
+    },
+    {
+     "text": "Find the current amplitude in each and write each current."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: resistor and capacitor",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: reactance first, then voltage over reactance.\n• Ask: is the capacitor's current smaller than the resistor's? (Yes: higher reactance.)\n• Simply: reactance, then current.",
+   "body": [
+    {
+     "eq": "R:\\; I_0 = \\frac{10}{100} = 0.10\\;\\mathrm{A}, \\quad i_R = (0.10\\;\\mathrm{A})\\sin 120\\pi t",
+     "answer": true
+    },
+    {
+     "eq": "X_C = \\frac{1}{(120\\pi)(1.0 \\times 10^{-5})} = 265\\;\\Omega, \\quad I_0 = \\frac{10}{265} = 3.8 \\times 10^{-2}\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "i_C = (3.8 \\times 10^{-2}\\;\\mathrm{A})\\sin(120\\pi t + \\pi/2)"
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: inductor",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: a small inductor has a small reactance at mains frequency.\n• Ask: and at a much higher frequency? (Bigger reactance, less current.)\n• Simply: small reactance, big current.",
+   "body": [
+    {
+     "eq": "X_L = (120\\pi)(1.5 \\times 10^{-2}) = 5.7\\;\\Omega, \\quad I_0 = \\frac{10}{5.7} = 1.8\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "i_L = (1.8\\;\\mathrm{A})\\sin(120\\pi t - \\pi/2)"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a new source",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: which reactance goes up with frequency? (The inductor's.)\n• Simply: recompute each reactance.",
+   "body": [
+    {
+     "text": "Repeat Example 1 with a 20 V amplitude, 100 Hz source. Find each current amplitude."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the resistor's current only doubles; the capacitor's grows more, the inductor's less.\n• Ask: why? (Reactances change with frequency.)\n• Simply: frequency changes C and L.",
+   "body": [
+    {
+     "eq": "I_R = \\frac{20}{100} = 0.20\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "X_C = 159\\;\\Omega,\\; I_C = 0.13\\;\\mathrm{A}; \\qquad X_L = 9.4\\;\\Omega,\\; I_L = 2.1\\;\\mathrm{A}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: all three parts in one series circuit.\n• Ask: which part's current leads? (The capacitor's.)\n• Simply: C leads, L lags.",
+   "body": [
+    {
+     "text": "$X_C = 1/(\\omega C)$, current leads; $X_L = \\omega L$, current lags; R in step."
+    },
+    {
+     "text": "$V_{\\mathrm{rms}} = V_0/\\sqrt{2}$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example and exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "cap",
+   "text": "A capacitor on ac has reactance 1/(omega C); its current leads the voltage by pi/2.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "ind",
+   "text": "An inductor on ac has reactance omega L; its current lags the voltage by pi/2.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "rms",
+   "text": "Rms values are the peak values over root two; a resistor's current is in phase with its voltage.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_c",
+   "kind": "concept:e_circuit",
+   "caption": "An ac source connected to a capacitor.",
+   "params": {
+    "mode": "ac1",
+    "element": "C",
+    "labels": [
+     "$C$"
+    ],
+    "battery": "$v(t)$"
+   }
+  },
+  {
+   "id": "d_l",
+   "kind": "concept:e_circuit",
+   "caption": "An ac source connected to an inductor.",
+   "params": {
+    "mode": "ac1",
+    "element": "L",
+    "labels": [
+     "$L$"
+    ],
+    "battery": "$v(t)$"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 15.3, simple AC circuits",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.03%3A_Simple_AC_Circuits",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 15,
+ "tag": "Section 15.5",
+ "title": "Power in an AC Circuit",
+ "minutes": 20,
+ "outcomes": [
+  "Describe how average power from an ac circuit can be written in terms of peak current and voltage and of rms current and voltage.",
+  "Determine the relationship between the phase angle of the current and voltage and the average power, known as the power factor."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Power in an AC Circuit",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: on ac, energy flows into capacitors and inductors and comes back; only the resistor keeps it.\n• Ask: where does the electricity bill's energy go? (Mostly heat and work in resistive parts.)\n• Simply: only R uses energy."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: average power uses rms values and one extra factor.\n• Ask: what is that factor? (The power factor, cos phi.)\n• Simply: rms and power factor.",
+   "body": [
+    {
+     "text": "Find the average power of an ac circuit from rms current and voltage."
+    },
+    {
+     "text": "Use the power factor $\\cos\\phi$."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Average power",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the power swings within each cycle; we want its average.\n• Ask: what is cos phi for a pure resistor? (One.)\n• Simply: rms times rms times cos phi.",
+   "body": [
+    {
+     "eq": "P_{\\mathrm{ave}} = I_{\\mathrm{rms}}V_{\\mathrm{rms}}\\cos\\phi, \\qquad \\cos\\phi = \\frac{R}{Z}"
+    },
+    {
+     "text": "$\\cos\\phi$: power factor. A pure capacitor or inductor has φ = ±π/2, so it takes no average power.",
+     "claim": "pow"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Only the resistor",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the same answer, written with the resistor alone.\n• Ask: why only R? (C and L give back what they store.)\n• Simply: I rms squared R.",
+   "body": [
+    {
+     "eq": "P_{\\mathrm{ave}} = I_{\\mathrm{rms}}^2 R"
+    },
+    {
+     "text": "Each part's rms voltage is $I_{\\mathrm{rms}}$ times its own $R$ or $X$.",
+     "claim": "pow"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a generator's output",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: what is the rms voltage? (Peak over root two.)\n• Simply: rms, Z, then power.",
+   "body": [
+    {
+     "text": "$v(t) = (4.00\\ \\mathrm{V})\\sin[(1.00 \\times 10^{4}\\ \\mathrm{rad/s})t]$ drives $L$ = $2.00 \\times 10^{-3}$ H, $C$ = $4.00 \\times 10^{-6}$ F and $R$ = 5.00 Ω in series."
+    },
+    {
+     "text": "Find the rms voltage, the impedance and the average power."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the reactances nearly cancel, so Z is not much more than R.\n• Ask: what is the power factor? (R over Z.)\n• Simply: rms, Z, then I squared R.",
+   "body": [
+    {
+     "eq": "V_{\\mathrm{rms}} = \\frac{4.00}{\\sqrt{2}} = 2.83\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "X_L = 20.0\\;\\Omega, \\quad X_C = 25.0\\;\\Omega, \\quad Z = \\sqrt{5.00^2 + (20.0 - 25.0)^2} = 7.07\\;\\Omega",
+     "answer": true
+    },
+    {
+     "eq": "I_{\\mathrm{rms}} = \\frac{V_{\\mathrm{rms}}}{Z} = 0.400\\;\\mathrm{A}, \\qquad P_{\\mathrm{ave}} = I_{\\mathrm{rms}}^2 R = (0.400^2)(5.00) = 0.800\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: each part's voltage",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise on the same circuit.\n• Ask: will the three voltages add up to the source? (No.)\n• Simply: current first.",
+   "body": [
+    {
+     "text": "For the circuit of Example 1, find the rms voltage across $R$, $C$ and $L$."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the parts' voltages peak at different times, so they need not add to the source's.\n• Ask: which is biggest? (The capacitor's.)\n• Simply: same current, different X.",
+   "body": [
+    {
+     "eq": "I_{\\mathrm{rms}} = \\frac{2.83}{7.07} = 0.400\\;\\mathrm{A}"
+    },
+    {
+     "eq": "V_R = 2.00\\;\\mathrm{V}, \\quad V_C = 10.0\\;\\mathrm{V}, \\quad V_L = 8.00\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "text": "Each is larger or smaller than the source's rms voltage: they peak at different times."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: reading a meter",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: does a meter show peak or rms? (Rms.)\n• Simply: peak from rms.",
+   "body": [
+    {
+     "text": "An ac voltmeter across a 45 Hz generator reads 7.07 V. Write the generator's emf $v(t)$."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: multiply the reading by root two to get the peak.\n• Ask: what is omega? (Two pi times the frequency.)\n• Simply: rms times root two.",
+   "body": [
+    {
+     "eq": "V_0 = \\sqrt{2}(7.07) = 10.00\\;\\mathrm{V}, \\qquad \\omega = 2\\pi(45) = 90\\pi\\;\\mathrm{rad/s}",
+     "answer": true
+    },
+    {
+     "eq": "v(t) = (10.00\\;\\mathrm{V})\\sin 90\\pi t",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the frequency at which the current is largest.\n• Ask: power factor? (R over Z.)\n• Simply: only the resistor uses energy.",
+   "body": [
+    {
+     "text": "$P_{\\mathrm{ave}} = I_{\\mathrm{rms}}V_{\\mathrm{rms}}\\cos\\phi = I_{\\mathrm{rms}}^2 R$."
+    },
+    {
+     "text": "$\\cos\\phi = R/Z$; C and L take no average power."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples and exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "pow",
+   "text": "The average power of an ac circuit is I_rms V_rms cos(phi) = I_rms^2 R, with power factor cos(phi) = R/Z; capacitors and inductors take no average power.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 15.5, power in an AC circuit",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.05%3A_Power_in_an_AC_Circuit",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

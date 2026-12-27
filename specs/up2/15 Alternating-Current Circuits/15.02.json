@@ -1,0 +1,497 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 15,
+ "tag": "Section 15.2",
+ "title": "AC Sources",
+ "minutes": 16,
+ "outcomes": [
+  "Explain the differences between direct current (dc) and alternating current (ac).",
+  "Define characteristic features of alternating current and voltage, such as the amplitude or peak and the frequency."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 5
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "AC Sources",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: the wall socket pushes current back and forth, not one way like a battery.\n• Ask: why does a fan plug work in any way round? (The voltage keeps swapping sides.)\n• Simply: ac swings back and forth."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: two numbers describe an ac source: how big and how often.\n• Ask: what is the frequency of the mains here? (Ask the class.)\n• Simply: size and rate.",
+   "body": [
+    {
+     "text": "Tell direct current (dc) from alternating current (ac)."
+    },
+    {
+     "text": "Describe an ac voltage by its amplitude (peak) and frequency."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "DC and AC",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a battery gives a steady voltage; a generator gives one that swings as a sine.\n• Ask: what happens to the current in a resistor? (It swings in step with the voltage.)\n• Simply: steady or swinging.",
+   "body": [
+    {
+     "text": "dc: the voltage and current keep one direction. ac: they reverse many times a second.",
+     "claim": "acdc"
+    },
+    {
+     "eq": "v(t) = V_0\\sin\\omega t"
+    },
+    {
+     "eq": "\\omega = 2\\pi f, \\qquad T = \\frac{1}{f}"
+    },
+    {
+     "text": "$V_0$: amplitude (peak voltage); $f$: frequency in hertz; $T$: period.",
+     "claim": "acdc"
+    }
+   ],
+   "diagram": "d_wave"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "In a resistor",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the current follows the voltage exactly, just scaled down by R.\n• Ask: when is the current zero? (When the voltage is zero.)\n• Simply: current follows voltage.",
+   "body": [
+    {
+     "eq": "i(t) = I_0\\sin\\omega t, \\qquad I_0 = \\frac{V_0}{R}"
+    },
+    {
+     "text": "The current reverses each half period, at the same moments as the voltage.",
+     "claim": "res"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: the US mains",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example from the book's figures.\n• Ask: what is omega? (Two pi f.)\n• Simply: omega, then period.",
+   "body": [
+    {
+     "text": "A US socket has amplitude 156 V and frequency 60 Hz."
+    },
+    {
+     "text": "Find ω and the period, and write $v(t)$."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: one swing takes a sixtieth of a second.\n• Ask: how many reversals per second? (Two per period.)\n• Simply: two pi f, then one over f.",
+   "body": [
+    {
+     "eq": "\\omega = 2\\pi f = 2\\pi(60) = 377\\;\\mathrm{rad/s}, \\qquad T = \\frac{1}{f} = 16.7\\;\\mathrm{ms}",
+     "answer": true
+    },
+    {
+     "eq": "v(t) = (156\\;\\mathrm{V})\\sin(377t)",
+     "answer": true
+    },
+    {
+     "text": "The label value 110 V is the rms voltage, $V_0/\\sqrt{2}$ (section 15.3)."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a European socket",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: how often does the voltage pass through zero? (Twice a period.)\n• Simply: half a period.",
+   "body": [
+    {
+     "text": "A European socket runs at 50 Hz. How long is it between one zero of the voltage and the next?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: zeros come every half period.\n• Ask: and for the US mains? (A little shorter.)\n• Simply: half of one swing.",
+   "body": [
+    {
+     "eq": "T = \\frac{1}{50} = 20\\;\\mathrm{ms}, \\qquad \\frac{T}{2} = 10\\;\\mathrm{ms}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: capacitors and inductors on ac.\n• Ask: what two numbers describe ac? (Amplitude and frequency.)\n• Simply: ac swings as a sine.",
+   "body": [
+    {
+     "text": "$v = V_0\\sin\\omega t$, $\\omega = 2\\pi f$, $T = 1/f$."
+    },
+    {
+     "text": "In a resistor the current is in step with the voltage: $I_0 = V_0/R$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the exercise is the book's; example 1 is ours from the book's stated figures.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "acdc",
+   "text": "Direct current keeps one direction; an ac voltage varies as V0 sin(omega t), with omega = 2 pi f and period T = 1/f.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "res",
+   "text": "In a resistor on ac the current I0 sin(omega t), I0 = V0/R, is in phase with the voltage.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_wave",
+   "kind": "concept:graph",
+   "caption": "An ac voltage against time: a sine of amplitude V0 and period T.",
+   "params": {
+    "curves": [
+     [
+      "",
+      [
+       0.0,
+       0.02,
+       0.04,
+       0.06,
+       0.08,
+       0.1,
+       0.12,
+       0.14,
+       0.16,
+       0.18,
+       0.2,
+       0.22,
+       0.24,
+       0.26,
+       0.28,
+       0.3,
+       0.32,
+       0.34,
+       0.36,
+       0.38,
+       0.4,
+       0.42,
+       0.44,
+       0.46,
+       0.48,
+       0.5,
+       0.52,
+       0.54,
+       0.56,
+       0.58,
+       0.6,
+       0.62,
+       0.64,
+       0.66,
+       0.68,
+       0.7000000000000001,
+       0.72,
+       0.74,
+       0.76,
+       0.78,
+       0.8,
+       0.8200000000000001,
+       0.84,
+       0.86,
+       0.88,
+       0.9,
+       0.92,
+       0.9400000000000001,
+       0.96,
+       0.98,
+       1.0,
+       1.02,
+       1.04,
+       1.06,
+       1.08,
+       1.1,
+       1.12,
+       1.1400000000000001,
+       1.16,
+       1.18,
+       1.2,
+       1.22,
+       1.24,
+       1.26,
+       1.28,
+       1.3,
+       1.32,
+       1.34,
+       1.36,
+       1.3800000000000001,
+       1.4000000000000001,
+       1.42,
+       1.44,
+       1.46,
+       1.48,
+       1.5,
+       1.52,
+       1.54,
+       1.56,
+       1.58,
+       1.6,
+       1.62,
+       1.6400000000000001,
+       1.6600000000000001,
+       1.68,
+       1.7,
+       1.72,
+       1.74,
+       1.76,
+       1.78,
+       1.8,
+       1.82,
+       1.84,
+       1.86,
+       1.8800000000000001,
+       1.9000000000000001,
+       1.92,
+       1.94,
+       1.96,
+       1.98,
+       2.0
+      ],
+      [
+       0.0,
+       0.12533323356430426,
+       0.2486898871648548,
+       0.3681245526846779,
+       0.4817536741017153,
+       0.5877852522924731,
+       0.6845471059286886,
+       0.7705132427757893,
+       0.8443279255020151,
+       0.9048270524660196,
+       0.9510565162951535,
+       0.9822872507286886,
+       0.9980267284282716,
+       0.9980267284282716,
+       0.9822872507286886,
+       0.9510565162951536,
+       0.9048270524660195,
+       0.844327925502015,
+       0.7705132427757893,
+       0.6845471059286888,
+       0.5877852522924732,
+       0.4817536741017156,
+       0.36812455268467814,
+       0.24868988716485482,
+       0.12533323356430454,
+       1.2246467991473532e-16,
+       -0.12533323356430429,
+       -0.24868988716485502,
+       -0.3681245526846783,
+       -0.481753674101715,
+       -0.587785252292473,
+       -0.6845471059286887,
+       -0.7705132427757894,
+       -0.8443279255020153,
+       -0.9048270524660198,
+       -0.9510565162951535,
+       -0.9822872507286887,
+       -0.9980267284282716,
+       -0.9980267284282716,
+       -0.9822872507286887,
+       -0.9510565162951536,
+       -0.9048270524660196,
+       -0.8443279255020155,
+       -0.7705132427757896,
+       -0.684547105928689,
+       -0.5877852522924734,
+       -0.4817536741017153,
+       -0.36812455268467786,
+       -0.24868988716485535,
+       -0.12533323356430465,
+       -2.4492935982947064e-16,
+       0.12533323356430418,
+       0.24868988716485488,
+       0.3681245526846782,
+       0.48175367410171566,
+       0.5877852522924736,
+       0.6845471059286893,
+       0.7705132427757893,
+       0.8443279255020147,
+       0.9048270524660194,
+       0.9510565162951535,
+       0.9822872507286886,
+       0.9980267284282716,
+       0.9980267284282716,
+       0.9822872507286886,
+       0.9510565162951536,
+       0.9048270524660192,
+       0.8443279255020151,
+       0.7705132427757886,
+       0.6845471059286884,
+       0.5877852522924734,
+       0.4817536741017162,
+       0.368124552684678,
+       0.2486898871648555,
+       0.1253332335643039,
+       3.6739403974420594e-16,
+       -0.12533323356430318,
+       -0.24868988716485477,
+       -0.36812455268467725,
+       -0.48175367410171555,
+       -0.5877852522924728,
+       -0.6845471059286892,
+       -0.7705132427757891,
+       -0.8443279255020156,
+       -0.9048270524660189,
+       -0.9510565162951534,
+       -0.9822872507286885,
+       -0.9980267284282716,
+       -0.9980267284282716,
+       -0.9822872507286886,
+       -0.9510565162951538,
+       -0.9048270524660192,
+       -0.8443279255020152,
+       -0.7705132427757886,
+       -0.6845471059286885,
+       -0.5877852522924735,
+       -0.4817536741017163,
+       -0.3681245526846781,
+       -0.2486898871648556,
+       -0.125333233564304,
+       -4.898587196589413e-16
+      ],
+      "red"
+     ]
+    ],
+    "xlabel": "$t$",
+    "ylabel": "$v$",
+    "xticks": [
+     [
+      0.5,
+      "$T/2$"
+     ],
+     [
+      1.0,
+      "$T$"
+     ]
+    ],
+    "yticks": [
+     [
+      1.0,
+      "$V_0$"
+     ],
+     [
+      -1.0,
+      "$-V_0$"
+     ]
+    ],
+    "dashed": [
+     [
+      0.25,
+      0.0,
+      0.25,
+      1.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.25,
+      1.0
+     ]
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 15.2, AC sources",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.02%3A_AC_Sources",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

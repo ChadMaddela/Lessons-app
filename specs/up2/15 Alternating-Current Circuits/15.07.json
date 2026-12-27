@@ -1,0 +1,245 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 15,
+ "tag": "Section 15.7",
+ "title": "Transformers",
+ "minutes": 19,
+ "outcomes": [
+  "Explain why power plants transmit electricity at high voltages and low currents and how they do this.",
+  "Develop relationships among current, voltage, and the number of windings in step-up and step-down transformers."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Transformers",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a transformer changes an ac voltage up or down using two coils on one iron core.\n• Ask: why is the phone charger smaller than the wall voltage? (A transformer steps it down.)\n• Simply: two coils, one core."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: turns ratio sets the voltage ratio.\n• Ask: why send power at high voltage? (Less current, less loss.)\n• Simply: turns and transmission.",
+   "body": [
+    {
+     "text": "Relate the voltages and currents of a transformer to its numbers of turns."
+    },
+    {
+     "text": "Explain why power is sent over long lines at high voltage and low current."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Turns ratio",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the changing flux in the core links both coils, so each turn gets the same emf.\n• Ask: more turns on the secondary: step up or down? (Up.)\n• Simply: voltage follows turns.",
+   "body": [
+    {
+     "eq": "\\frac{V_s}{V_p} = \\frac{N_s}{N_p}, \\qquad \\frac{I_s}{I_p} = \\frac{N_p}{N_s}"
+    },
+    {
+     "text": "p: primary coil (input); s: secondary coil (output).",
+     "claim": "turns"
+    },
+    {
+     "text": "An ideal transformer wastes nothing: $I_pV_p = I_sV_s$. It works only on ac.",
+     "claim": "turns"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Why high voltage",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: for the same power, ten times the voltage means a tenth of the current and a hundredth of the loss.\n• Ask: where does the lost power go? (Heat in the lines.)\n• Simply: high voltage, low loss.",
+   "body": [
+    {
+     "eq": "P_{\\mathrm{loss}} = I^2 R_{\\mathrm{line}}"
+    },
+    {
+     "text": "Step up at the power station, send at high voltage, step down near homes.",
+     "claim": "line"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a step-down transformer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: what is the voltage ratio? (Divide the two voltages.)\n• Simply: ratio first.",
+   "body": [
+    {
+     "text": "A transformer steps 12 kV down to 240 V. The current in the line feeding it is 2.0 A, and the line's resistance is 200 Ω."
+    },
+    {
+     "text": "Find the turns ratio, the output current, the power lost in the line, and the loss if the power were sent at the output voltage instead."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same power at a fiftieth of the voltage needs fifty times the current.\n• Ask: which loss is acceptable? (The high-voltage one.)\n• Simply: current squared times R.",
+   "body": [
+    {
+     "eq": "\\frac{N_s}{N_p} = \\frac{240}{1.2 \\times 10^{4}} = \\frac{1}{50}, \\qquad I_s = (50)(2.0) = 100\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "P_{\\mathrm{loss}} = (2.0)^2(200) = 800\\;\\mathrm{W}",
+     "answer": true
+    },
+    {
+     "eq": "\\text{at }240\\;\\mathrm{V}:\\; P_{\\mathrm{loss}} = (100)^2(200) = 2 \\times 10^{6}\\;\\mathrm{W}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a doorbell",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: step up or down? (Down.)\n• Simply: ratio, current, then resistance.",
+   "body": [
+    {
+     "text": "A doorbell transformer steps 110 V down to 9.0 V and delivers 0.50 A to the bell."
+    },
+    {
+     "text": "Find the turns ratio $N_p/N_s$, the primary current, and the resistance the source sees ($V_p/I_p$)."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the small primary current means the source sees a large resistance.\n• Ask: why does the book get slightly different numbers? (It rounds the ratio first.)\n• Simply: power in equals power out.",
+   "body": [
+    {
+     "eq": "\\frac{N_p}{N_s} = \\frac{110}{9.0} = 12.2, \\qquad I_p = \\frac{0.50}{12.2} = 0.041\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "\\frac{V_p}{I_p} = \\frac{110}{0.041} = 2.7 \\times 10^{3}\\;\\Omega",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 15.\n• Ask: voltage ratio of a transformer? (The turns ratio.)\n• Simply: turns set the voltage.",
+   "body": [
+    {
+     "text": "$V_s/V_p = N_s/N_p$; $I_s/I_p = N_p/N_s$; power in = power out."
+    },
+    {
+     "text": "High-voltage lines carry less current, so they lose less power ($I^2R$)."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example and exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "turns",
+   "text": "In an ideal transformer V_s/V_p = N_s/N_p and I_s/I_p = N_p/N_s, so I_p V_p = I_s V_s; it needs a changing (ac) current.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "line",
+   "text": "Line loss is I^2 R, so power is sent at high voltage and low current.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 15.7, transformers",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.07%3A_Transformers",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
