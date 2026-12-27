@@ -122,16 +122,13 @@ def library_page(request, pk: int):
 @api_view(["GET"])
 def library_page_image(request, pk: int):
     """The page as a PNG, rendered on this PC from the stored PDF."""
-    import pypdfium2 as pdfium
-
     page = get_object_or_404(LibraryPage.objects.select_related("doc"), pk=pk)
     if page.doc.file_type != "pdf":
         raise SafeError("Only PDF pages have an image.")
-    pdf = pdfium.PdfDocument(str(folders.resolve(page.doc.filename)))
     try:
-        image = pdf[page.number - 1].render(scale=IMAGE_SCALE).to_pil()
-    finally:
-        pdf.close()
+        image = library.render_page(folders.resolve(page.doc.filename), page.number, IMAGE_SCALE)
+    except Exception:
+        raise SafeError("This page could not be shown. Is the file still in its folder?") from None
     buf = io.BytesIO()
     image.save(buf, format="PNG")
     resp = HttpResponse(buf.getvalue(), content_type="image/png")

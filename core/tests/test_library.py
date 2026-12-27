@@ -214,6 +214,29 @@ class MatchTests(LibraryBase):
         ref = next(r for r in self.lesson.spec["references"] if r["id"] == f"lib{self.doc.pk}")
         self.assertEqual((ref["kind"], ref["label"], ref["title"]), ("book", "private", "Fake Statics"))
 
+    def test_one_shared_common_word_is_not_a_match(self):
+        self.assertEqual(library.search("Zebras migrate across the savanna every year."), [])  # "every" is on p. 8
+        self.assertEqual([library.needed_terms(n) for n in (1, 2, 5, 7, 12)], [1, 2, 2, 3, 4])
+
+    def test_pages_render_safely_from_many_threads(self):
+        import threading
+
+        path = self.root / self.doc.filename
+        sizes, errors = [], []
+
+        def render(n):
+            try:
+                sizes.append(library.render_page(path, n, 0.5).size)
+            except Exception as e:  # noqa: BLE001
+                errors.append(type(e).__name__)
+
+        threads = [threading.Thread(target=render, args=(1 + i % 10,)) for i in range(12)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual((errors, len(sizes)), ([], 12))
+
     def test_changed_claim_text_drops_its_accepted_page(self):
         self.client.post(f"/api/lessons/{self.lesson.pk}/pages")
         m = PageMatch.objects.filter(claim_id="c1").first()

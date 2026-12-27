@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import threading
 import zipfile
 from pathlib import Path
 
@@ -123,6 +124,23 @@ def enqueue_index(doc: LibraryDoc) -> None:
 # ---------- reading pages ----------
 
 
+# pdfium is not thread-safe: the web server renders page images on several threads, so every call goes through
+# this lock (one process at a time per lock; the worker is its own process with its own copy of pdfium).
+PDFIUM_LOCK = threading.Lock()
+
+
+def render_page(path: Path, number: int, scale: float):
+    """PDF page `number` (from 1) as a PIL image."""
+    import pypdfium2 as pdfium
+
+    with PDFIUM_LOCK:
+        doc = pdfium.PdfDocument(str(path))
+        try:
+            return doc[number - 1].render(scale=scale).to_pil().copy()  # own copy: the bitmap goes with the doc
+        finally:
+            doc.close()
+
+
 def _pdf_pages(path: Path) -> tuple[list[str], list[bool], list[str], int]:
     """Text of each PDF page (OCR for pages with almost no text), whether OCR was used, the PDF's own page labels
     ("" where none), and the number of pages left empty."""
@@ -135,23 +153,23 @@ def _pdf_pages(path: Path) -> tuple[list[str], list[bool], list[str], int]:
             texts.append(page.extract_text() or "")
     used_ocr = [False] * len(texts)
     empty = 0
-    doc = pdfium.PdfDocument(str(path))
-    try:
-        labels = [doc.get_page_label(i) or "" for i in range(len(doc))]
-        for i, text in enumerate(texts):
-            if len(text.strip()) >= MIN_TEXT:
-                continue
-            if not ocr.available():
-                empty += 1 if not text.strip() else 0
-                continue
-            image = doc[i].render(scale=OCR_DPI / 72).to_pil()
-            read = ocr.read_image(image)
-            if len(read.strip()) > len(text.strip()):
-                texts[i], used_ocr[i] = read, True
-            if not texts[i].strip():
-                empty += 1
-    finally:
-        doc.close()
+    with PDFIUM_LOCK:
+        doc = pdfium.PdfDocument(str(path))
+        try:
+            labels = [doc.get_page_label(i) or "" for i in range(len(doc))]
+        finally:
+            doc.close()
+    for i, text in enumerate(texts):
+        if len(text.strip()) >= MIN_TEXT:
+            continue
+        if not ocr.available():
+            empty += 1 if not text.strip() else 0
+            continue
+        read = ocr.read_image(render_page(path, i + 1, OCR_DPI / 72))
+        if len(read.strip()) > len(text.strip()):
+            texts[i], used_ocr[i] = read, True
+        if not texts[i].strip():
+            empty += 1
     return texts, used_ocr, labels, empty
 
 
@@ -350,16 +368,26 @@ def query_terms(text: str, limit: int = 12) -> list[str]:
 
 
 def search(text: str, kinds: tuple[str, ...] = ("book",), limit: int = TOP_PAGES) -> list[tuple[LibraryPage, float]]:
-    """Best pages for a piece of text, by BM25 over the page index (any of its words; more matches rank higher)."""
+    """Best pages for a piece of text, by BM25 over the page index. A page must share enough of the text's words
+    (see `needed_terms`), so one common word ("every", "force") is not enough to suggest it."""
     terms = query_terms(text)
     if not terms:
         return []
-    match = " OR ".join('"' + t.replace('"', "") + '"' for t in terms)
+    quoted = ['"' + t.replace('"', "") + '"' for t in terms]
     with connection.cursor() as cur:
         cur.execute("SELECT rowid, bm25(library_fts) FROM library_fts WHERE library_fts MATCH %s "
-                    "ORDER BY bm25(library_fts) LIMIT 200", [match])
+                    "ORDER BY bm25(library_fts) LIMIT 200", [" OR ".join(quoted)])
         hits = cur.fetchall()
-    pages = LibraryPage.objects.select_related("doc").in_bulk([h[0] for h in hits])
+        shared = dict.fromkeys((h[0] for h in hits), 0)
+        if hits:
+            marks = ",".join(["%s"] * len(shared))
+            for q in quoted:  # same tokenizer and stemming as the search itself
+                cur.execute(f"SELECT rowid FROM library_fts WHERE library_fts MATCH %s AND rowid IN ({marks})",
+                            [q, *shared])
+                for (rid,) in cur.fetchall():
+                    shared[rid] += 1
+    need = needed_terms(len(terms))
+    pages = LibraryPage.objects.select_related("doc").in_bulk([h[0] for h in hits if shared[h[0]] >= need])
     out = []
     for pid, score in hits:
         page = pages.get(pid)
@@ -368,6 +396,11 @@ def search(text: str, kinds: tuple[str, ...] = ("book",), limit: int = TOP_PAGES
             if len(out) == limit:
                 break
     return out
+
+
+def needed_terms(n: int) -> int:
+    """How many of a text's n search words a page must contain: all of 1, else at least 2 and about a third."""
+    return n if n <= 1 else max(2, -(-n * 3 // 10))
 
 
 def claim_hash(text: str) -> str:

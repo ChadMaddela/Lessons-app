@@ -4,6 +4,7 @@ import CoursePage from './pages/CoursePage.tsx'
 import DraftPage from './pages/DraftPage.tsx'
 import { OutgoingPage, SourcesPage } from './pages/OutgoingPage.tsx'
 import LessonPage from './pages/LessonPage.tsx'
+import LibraryPage, { CitationCheckPage, LessonPagesPage, LibraryDocPage } from './pages/LibraryPage.tsx'
 import ExamPage from './pages/ExamPage.tsx'
 import OutlinePage from './pages/OutlinePage.tsx'
 import SyllabusPage from './pages/SyllabusPage.tsx'
@@ -18,6 +19,12 @@ function Screen({ path }: { path: string }) {
   if (course) return <CoursePage id={Number(course[1])} />
   const draft = path.match(/^\/lessons\/(\d+)\/draft\/?$/)
   if (draft) return <DraftPage key={draft[1]} lessonId={Number(draft[1])} />
+  const pages = path.match(/^\/lessons\/(\d+)\/pages\/?$/)
+  if (pages) return <LessonPagesPage key={pages[1]} lessonId={Number(pages[1])} />
+  const libdoc = path.match(/^\/library\/(\d+)\/?$/)
+  if (libdoc) return <LibraryDocPage key={libdoc[1]} id={Number(libdoc[1])} />
+  if (path === '/library' || path === '/library/') return <LibraryPage />
+  if (path === '/citation-check' || path === '/citation-check/') return <CitationCheckPage />
   if (path === '/outgoing' || path === '/outgoing/') return <OutgoingPage />
   if (path === '/sources' || path === '/sources/') return <SourcesPage />
   const lesson = path.match(/^\/lessons\/(\d+)\/?$/)
@@ -55,6 +62,9 @@ export default function App() {
           </Link>
           <Link href="/templates" aria-current={path.startsWith('/templates') ? 'page' : undefined}>
             Problem templates
+          </Link>
+          <Link href="/library" aria-current={path.startsWith('/library') || path.startsWith('/citation') ? 'page' : undefined}>
+            Library
           </Link>
           <Link href="/sources" aria-current={path.startsWith('/sources') ? 'page' : undefined}>
             Sources
