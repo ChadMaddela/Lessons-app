@@ -16,7 +16,7 @@ def step() -> dict:
     i_s = p["Ip"] * ratio
     return {"Vp": sf(p["Vp"] / 1000, 2), "Vps": sci(p["Vp"], 2), "Vs": p["Vs"], "Ip": sf(p["Ip"], 2),
             "Rl": p["Rline"], "ratio": round(ratio), "Is": sf(i_s, 2), "loss": sf(p["Ip"] ** 2 * p["Rline"], 2),
-            "loss2": sci(i_s ** 2 * p["Rline"], 1)}
+            "loss2": sci(i_s ** 2 * p["Rline"], 2), "P": sf(p["Vp"] * p["Ip"] / 1000, 2)}
 
 
 def bell() -> dict:
@@ -53,18 +53,20 @@ def spec() -> dict:
 
         slide("e1a", "example", "Example 1: a step-down transformer", 1,
               ("the book's example.", "what is the voltage ratio? (Divide the two voltages.)", "ratio first."),
-              [T(f"A transformer steps {s['Vp']} kV down to {s['Vs']} V. The current in the line feeding it is "
-                 f"{s['Ip']} A, and the line's resistance is {s['Rl']} Ω."),
+              [T(f"A transformer steps {s['Vp']} kV down to {s['Vs']} V. The primary current (in the line feeding it) is "
+                 f"$I_p$ = {s['Ip']} A, and the line's resistance is {s['Rl']} Ω."),
                T("Find the turns ratio, the output current, the power lost in the line, and the loss if the power "
                  "were sent at the output voltage instead.")]),
         slide("e1b", "example", "Example 1: solution", 3,
-              ("same power at a fiftieth of the voltage needs fifty times the current.", "which loss is acceptable? "
+              ("the same power at a much lower voltage needs a much bigger current.", "which loss is acceptable? "
                "(The high-voltage one.)", "current squared times R."),
               [EQ(f"\\frac{{N_s}}{{N_p}} = \\frac{{{s['Vs']}}}{{{s['Vps']}}} = \\frac{{1}}{{{s['ratio']}}}, \\qquad "
-                  f"I_s = ({s['ratio']})({s['Ip']}) = {s['Is']}\\;\\mathrm{{A}}", answer=True),
+                  f"I_s = \\frac{{N_p}}{{N_s}}I_p = ({s['ratio']})({s['Ip']}) = {s['Is']}\\;\\mathrm{{A}}", answer=True),
                EQ(f"P_{{\\mathrm{{loss}}}} = ({s['Ip']})^2({s['Rl']}) = {s['loss']}\\;\\mathrm{{W}}", answer=True),
                EQ(f"\\text{{at }}{s['Vs']}\\;\\mathrm{{V}}:\\; P_{{\\mathrm{{loss}}}} = ({s['Is']})^2({s['Rl']}) = "
-                  f"{s['loss2']}\\;\\mathrm{{W}}", answer=True)]),
+                  f"{s['loss2']}\\;\\mathrm{{W}}", answer=True),
+               T(f"That is far more than the {s['P']} kW being sent: at {s['Vs']} V the power could not be delivered "
+                 "at all.")]),
 
         slide("y01", "example", "Your turn: a doorbell", 2,
               ("the book's exercise.", "step up or down? (Down.)", "ratio, current, then resistance."),
@@ -72,8 +74,8 @@ def spec() -> dict:
                T("Find the turns ratio $N_p/N_s$, the primary current, and the resistance the source sees "
                  "($V_p/I_p$).")]),
         slide("y02", "example", "Your turn: answer", 2,
-              ("the small primary current means the source sees a large resistance.", "why does the book get "
-               "slightly different numbers? (It rounds the ratio first.)", "power in equals power out."),
+              ("the small primary current means the source sees a large resistance.", "what if you round the "
+               "ratio to a whole number first? (The answers shift slightly.)", "power in equals power out."),
               [EQ(f"\\frac{{N_p}}{{N_s}} = \\frac{{{b['Vp']}}}{{{b['Vs']}}} = {b['ratio']}, \\qquad I_p = "
                   f"\\frac{{{b['Is']}}}{{{b['ratio']}}} = {b['Ip']}\\;\\mathrm{{A}}", answer=True),
                EQ(f"\\frac{{V_p}}{{I_p}} = \\frac{{{b['Vp']}}}{{{b['Ip']}}} = {b['Rp']}\\;\\Omega", answer=True)]),

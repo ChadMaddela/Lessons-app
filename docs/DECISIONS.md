@@ -326,3 +326,7 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   Hall, Biot-Savart, Ampere, Faraday, Lenz). Skipped: spinning-rod sketch, an aside on the 84 V quarter-turn average.
 - Ch 14: circuit modes rl, lc, rlc and the inductor symbol _ind_v. tau written without the L subscript. The 14.3
   objective on a rectangular toroid is dropped (no slide). Skipped: a solenoid-in-coil sketch for 14.2.
+- Ch 15: AC drawers in electric.py (_ac_v source, circuit modes ac1 and acrlc, phasors). 15.2 uses our own
+  Philippine mains example; book slips noted in ch15.json. sf() now handles rounding that carries to the next power
+  (9.998 -> 10.0); a dump of all 201 specs showed only 10.5 and 15.5 changed. Skipped: transformer sketch, a circuit
+  on 15.5, a phasor slide in 15.3 (objective reworded instead).

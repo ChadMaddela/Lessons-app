@@ -34,6 +34,7 @@ def sf(v: float, digits: int = 3) -> str:
     step = Decimal(1).scaleb(exp - digits + 1)
     # 12 significant figures first, so float noise (17.55 stored as 17.549999...) does not decide the rounding
     r = Decimal(f"{v:.12g}").quantize(step, rounding=ROUND_HALF_UP)
+    exp = r.adjusted()  # rounding may carry into the next power (9.998 -> 10.0), which needs one decimal fewer
     return f"{r:.{max(0, digits - 1 - exp)}f}"
 
 

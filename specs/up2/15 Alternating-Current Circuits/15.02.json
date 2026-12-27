@@ -44,7 +44,7 @@
    "title": "AC Sources",
    "minutes": 2,
    "layout": "title",
-   "notes": "• Discuss: the wall socket pushes current back and forth, not one way like a battery.\n• Ask: why does a fan plug work in any way round? (The voltage keeps swapping sides.)\n• Simply: ac swings back and forth."
+   "notes": "• Discuss: the wall socket pushes current back and forth, not one way like a battery.\n• Ask: why does a fan plug work either way round? (The voltage keeps swapping sides.)\n• Simply: ac swings back and forth."
   },
   {
    "id": "s02",
@@ -107,16 +107,16 @@
   {
    "id": "e1a",
    "section": "example",
-   "title": "Example 1: the US mains",
+   "title": "Example 1: our mains",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: our own example from the book's figures.\n• Ask: what is omega? (Two pi f.)\n• Simply: omega, then period.",
+   "notes": "• Discuss: our own example: the socket in this room.\n• Ask: is the label value the peak? (No: it is the rms value.)\n• Simply: peak, omega, then period.",
    "body": [
     {
-     "text": "A US socket has amplitude 156 V and frequency 60 Hz."
+     "text": "A Philippine socket is labelled 220 V (an rms value, section 15.3) at 60 Hz."
     },
     {
-     "text": "Find ω and the period, and write $v(t)$."
+     "text": "Find the amplitude $V_0 = \\sqrt{2}\\,V_{\\mathrm{rms}}$, ω and the period, and write $v(t)$."
     }
    ]
   },
@@ -126,18 +126,19 @@
    "title": "Example 1: solution",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: one swing takes a sixtieth of a second.\n• Ask: how many reversals per second? (Two per period.)\n• Simply: two pi f, then one over f.",
+   "notes": "• Discuss: the peak is well above the label value.\n• Ask: how many reversals per second? (Two each period: twice the frequency.)\n• Simply: two pi f, then one over f.",
    "body": [
+    {
+     "eq": "V_0 = \\sqrt{2}(220) = 311\\ \\mathrm{V}",
+     "answer": true
+    },
     {
      "eq": "\\omega = 2\\pi f = 2\\pi(60) = 377\\;\\mathrm{rad/s}, \\qquad T = \\frac{1}{f} = 16.7\\;\\mathrm{ms}",
      "answer": true
     },
     {
-     "eq": "v(t) = (156\\;\\mathrm{V})\\sin(377t)",
+     "eq": "v(t) = (311\\;\\mathrm{V})\\sin(377t)",
      "answer": true
-    },
-    {
-     "text": "The label value 110 V is the rms voltage, $V_0/\\sqrt{2}$ (section 15.3)."
     }
    ]
   },
@@ -160,7 +161,7 @@
    "title": "Your turn: answer",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: zeros come every half period.\n• Ask: and for the US mains? (A little shorter.)\n• Simply: half of one swing.",
+   "notes": "• Discuss: zeros come every half period.\n• Ask: and for our mains? (A little shorter.)\n• Simply: half of one swing.",
    "body": [
     {
      "eq": "T = \\frac{1}{50} = 20\\;\\mathrm{ms}, \\qquad \\frac{T}{2} = 10\\;\\mathrm{ms}",

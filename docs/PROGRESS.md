@@ -227,3 +227,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   answers confirmed). Fixes: rounded values now reproduce printed answers (14.4 L to 3 s.f., 14.5 tau 2.17 s),
   question/answer splits (14.4 e1, 14.7 e2), labelled t = 0 / 2 tau / long-time lines, coax formula explained,
   toroid objective dropped, omega_2 vs damped omega', M12 = M21, plain-language notes. Pushed; awaits approval.
+- 2026-12-28: Vol. 2 chapter 15 (15.02-15.07) built; all checks pass; renders viewed; lesson-reviewer run (all
+  answers confirmed). Fixes: Philippine mains example (220 V rms, 60 Hz) in 15.2, power factor slide in 15.5,
+  resonance graph with the half-power width in 15.6, line loss compared with the power sent in 15.7, split EQs,
+  substitutions shown, phi defined. Pushed; awaits approval.

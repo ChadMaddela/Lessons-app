@@ -1473,7 +1473,7 @@ def phasors(box: d.Box, stem: Path, vr: float = 1.0, vl: float = 1.0, vc: float 
     cv.line((ox - 0.3, oy), (w - 0.3, oy), d.GRAPHITE, 0.8, z=1)
     _arrow(cv, (ox, oy), (ox + k * vr, oy), d.INK, 2.4, z=5)
     cv.label((ox + k * vr - 0.2, oy - 0.3), lb[1], SMALL)
-    _arrow(cv, (ox, oy), (ox + 0.6 * k * vr, oy), d.CARDINAL, 1.4, z=6)
+    _arrow(cv, (ox, oy + 0.12), (ox + 0.6 * k * vr, oy + 0.12), d.CARDINAL, 1.4, z=6)
     cv.label((ox + 0.3 * k * vr, oy - 0.3), lb[0], SMALL, d.CARDINAL)
     _arrow(cv, (ox, oy), (ox, oy + k * vl), d.BLUE, 2.2, z=5)
     cv.label((ox - 0.15, oy + k * vl), lb[2], SMALL, d.BLUE, ha="right")

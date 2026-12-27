@@ -10,7 +10,7 @@
  "week": 15,
  "tag": "Section 15.5",
  "title": "Power in an AC Circuit",
- "minutes": 20,
+ "minutes": 22,
  "outcomes": [
   "Describe how average power from an ac circuit can be written in terms of peak current and voltage and of rms current and voltage.",
   "Determine the relationship between the phase angle of the current and voltage and the average power, known as the power factor."
@@ -29,7 +29,7 @@
   {
    "id": "example",
    "title": "Worked examples and practice",
-   "minutes": 9
+   "minutes": 11
   },
   {
    "id": "close",
@@ -74,7 +74,7 @@
      "eq": "P_{\\mathrm{ave}} = I_{\\mathrm{rms}}V_{\\mathrm{rms}}\\cos\\phi, \\qquad \\cos\\phi = \\frac{R}{Z}"
     },
     {
-     "text": "$\\cos\\phi$: power factor. A pure capacitor or inductor has φ = ±π/2, so it takes no average power.",
+     "text": "$\\cos\\phi$: power factor. A pure capacitor or inductor has $\\phi = \\pm\\pi/2$, so it takes no average power.",
      "claim": "pow"
     }
    ]
@@ -105,7 +105,10 @@
    "notes": "• Discuss: the book's example.\n• Ask: what is the rms voltage? (Peak over root two.)\n• Simply: rms, Z, then power.",
    "body": [
     {
-     "text": "$v(t) = (4.00\\ \\mathrm{V})\\sin[(1.00 \\times 10^{4}\\ \\mathrm{rad/s})t]$ drives $L$ = $2.00 \\times 10^{-3}$ H, $C$ = $4.00 \\times 10^{-6}$ F and $R$ = 5.00 Ω in series."
+     "text": "$v(t) = (4.00\\ \\mathrm{V})\\sin[(1.00 \\times 10^{4}\\ \\mathrm{rad/s})t]$ drives, in series:"
+    },
+    {
+     "text": "$L$ = $2.00 \\times 10^{-3}$ H, $C$ = $4.00 \\times 10^{-6}$ F, $R$ = 5.00 Ω."
     },
     {
      "text": "Find the rms voltage, the impedance and the average power."
@@ -118,7 +121,7 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: the reactances nearly cancel, so Z is not much more than R.\n• Ask: what is the power factor? (R over Z.)\n• Simply: rms, Z, then I squared R.",
+   "notes": "• Discuss: the reactances partly cancel, so Z is only a little more than R.\n• Ask: what is the power factor? (R over Z.)\n• Simply: rms, Z, then I squared R.",
    "body": [
     {
      "eq": "V_{\\mathrm{rms}} = \\frac{4.00}{\\sqrt{2}} = 2.83\\;\\mathrm{V}",
@@ -131,6 +134,26 @@
     {
      "eq": "I_{\\mathrm{rms}} = \\frac{V_{\\mathrm{rms}}}{Z} = 0.400\\;\\mathrm{A}, \\qquad P_{\\mathrm{ave}} = I_{\\mathrm{rms}}^2 R = (0.400^2)(5.00) = 0.800\\;\\mathrm{W}",
      "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: power factor",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the same power, found the other way.\n• Ask: does the current lead or lag here? (Lead: the capacitor wins.)\n• Simply: R over Z.",
+   "body": [
+    {
+     "eq": "\\cos\\phi = \\frac{R}{Z} = \\frac{5.00}{7.07} = 0.707",
+     "answer": true
+    },
+    {
+     "eq": "P_{\\mathrm{ave}} = I_{\\mathrm{rms}}V_{\\mathrm{rms}}\\cos\\phi = (0.400)(2.83)(0.707) = 0.800\\;\\mathrm{W}"
+    },
+    {
+     "text": "$X_C > X_L$, so $\\phi < 0$: the current leads the voltage."
     }
    ]
   },
@@ -163,7 +186,7 @@
      "answer": true
     },
     {
-     "text": "Each is larger or smaller than the source's rms voltage: they peak at different times."
+     "text": "$V_C$ and $V_L$ are each larger than the source's 2.83 V; the three do not add up because they peak at different times."
     }
    ]
   },
@@ -189,11 +212,11 @@
    "notes": "• Discuss: multiply the reading by root two to get the peak.\n• Ask: what is omega? (Two pi times the frequency.)\n• Simply: rms times root two.",
    "body": [
     {
-     "eq": "V_0 = \\sqrt{2}(7.07) = 10.00\\;\\mathrm{V}, \\qquad \\omega = 2\\pi(45) = 90\\pi\\;\\mathrm{rad/s}",
+     "eq": "V_0 = \\sqrt{2}(7.07) = 10.0\\;\\mathrm{V}, \\qquad \\omega = 2\\pi(45) = 90\\pi\\;\\mathrm{rad/s}",
      "answer": true
     },
     {
-     "eq": "v(t) = (10.00\\;\\mathrm{V})\\sin 90\\pi t",
+     "eq": "v(t) = (10.0\\;\\mathrm{V})\\sin 90\\pi t",
      "answer": true
     }
    ]

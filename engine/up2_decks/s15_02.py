@@ -1,5 +1,5 @@
 """15.2 AC Sources (University Physics Vol. 2, 15.2). Our own words; the European zero-crossing exercise is the book's,
-the US mains example is ours from the book's stated amplitude and frequency, with values in
+the Philippine mains example is ours (220 V rms, 60 Hz), with values in
 assets/up2/data/ch15.json, and every number on a slide is computed below."""
 
 from __future__ import annotations
@@ -20,11 +20,12 @@ def wave() -> dict:
             "dashed": [[0.25, 0.0, 0.25, 1.0], [0.0, 1.0, 0.25, 1.0]]}
 
 
-def us() -> dict:
-    p = data(15)["mains"]
-    w = 2 * math.pi * p["us_f"]
-    return {"V0": p["us_V0"], "f": p["us_f"], "w": sf(w, 3), "T": sf(1000 / p["us_f"], 3),
-            "rms": sf(p["us_V0"] / math.sqrt(2), 3)}
+def ph() -> dict:
+    """Our example: the Philippine mains, labelled by its rms voltage."""
+    o = data(15)["own"]
+    w = 2 * math.pi * o["ph_f"]
+    return {"rms": o["ph_Vrms"], "f": o["ph_f"], "w": sf(w, 3), "T": sf(1000 / o["ph_f"], 3),
+            "V0": sf(o["ph_Vrms"] * math.sqrt(2), 3), "flips": 2 * o["ph_f"]}
 
 
 def eu() -> dict:
@@ -34,10 +35,10 @@ def eu() -> dict:
 
 
 def spec() -> dict:
-    wv, u, e = wave(), us(), eu()
+    wv, u, e = wave(), ph(), eu()
     slides = [
         slide("s01", "intro", TITLE, 2, ("the wall socket pushes current back and forth, not one way like a battery.",
-              "why does a fan plug work in any way round? (The voltage keeps swapping sides.)",
+              "why does a fan plug work either way round? (The voltage keeps swapping sides.)",
               "ac swings back and forth."), layout="title"),
         slide("s02", "intro", "What you will be able to do", 1,
               ("two numbers describe an ac source: how big and how often.", "what is the frequency of the mains "
@@ -59,17 +60,17 @@ def spec() -> dict:
               [EQ("i(t) = I_0\\sin\\omega t, \\qquad I_0 = \\frac{V_0}{R}"),
                T("The current reverses each half period, at the same moments as the voltage.", "res")]),
 
-        slide("e1a", "example", "Example 1: the US mains", 1,
-              ("our own example from the book's figures.", "what is omega? (Two pi f.)", "omega, then period."),
-              [T(f"A US socket has amplitude {u['V0']} V and frequency {u['f']} Hz."),
-               T("Find ω and the period, and write $v(t)$.")]),
+        slide("e1a", "example", "Example 1: our mains", 1,
+              ("our own example: the socket in this room.", "is the label value the peak? (No: it is the rms value.)", "peak, omega, then period."),
+              [T(f"A Philippine socket is labelled {u['rms']} V (an rms value, section 15.3) at {u['f']} Hz."),
+               T("Find the amplitude $V_0 = \\sqrt{2}\\,V_{\\mathrm{rms}}$, ω and the period, and write $v(t)$.")]),
         slide("e1b", "example", "Example 1: solution", 2,
-              ("one swing takes a sixtieth of a second.", "how many reversals per second? (Two per period.)",
+              ("the peak is well above the label value.", "how many reversals per second? (Two each period: twice the frequency.)",
                "two pi f, then one over f."),
-              [EQ(f"\\omega = 2\\pi f = 2\\pi({u['f']}) = {u['w']}\\;\\mathrm{{rad/s}}, \\qquad T = \\frac{{1}}{{f}} = "
+              [EQ(f"V_0 = \\sqrt{{2}}({u['rms']}) = {u['V0']}\\ \\mathrm{{V}}", answer=True),
+               EQ(f"\\omega = 2\\pi f = 2\\pi({u['f']}) = {u['w']}\\;\\mathrm{{rad/s}}, \\qquad T = \\frac{{1}}{{f}} = "
                   f"{u['T']}\\;\\mathrm{{ms}}", answer=True),
-               EQ(f"v(t) = ({u['V0']}\\;\\mathrm{{V}})\\sin({u['w']}t)", answer=True),
-               T(f"The label value {u['rms']} V is the rms voltage, $V_0/\\sqrt{{2}}$ (section 15.3).")]),
+               EQ(f"v(t) = ({u['V0']}\\;\\mathrm{{V}})\\sin({u['w']}t)", answer=True)]),
 
         slide("y01", "example", "Your turn: a European socket", 1,
               ("the book's exercise.", "how often does the voltage pass through zero? (Twice a period.)",
@@ -77,7 +78,7 @@ def spec() -> dict:
               [T(f"A European socket runs at {e['f']} Hz. How long is it between one zero of the voltage and the "
                  "next?")]),
         slide("y02", "example", "Your turn: answer", 1,
-              ("zeros come every half period.", "and for the US mains? (A little shorter.)", "half of one swing."),
+              ("zeros come every half period.", "and for our mains? (A little shorter.)", "half of one swing."),
               [EQ(f"T = \\frac{{1}}{{{e['f']}}} = {e['T']}\\;\\mathrm{{ms}}, \\qquad \\frac{{T}}{{2}} = {e['half']}"
                   "\\;\\mathrm{ms}", answer=True)]),
 

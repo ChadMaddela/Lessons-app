@@ -41,18 +41,18 @@ def spec() -> dict:
                "if X_L equals X_C? (Just R.)", "Z is the circuit's total opposition."),
               [EQ("Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\qquad I_0 = \\frac{V_0}{Z}"),
                EQ("i(t) = I_0\\sin(\\omega t - \\phi)"),
-               T("$Z$: impedance, in ohms; $X_L = \\omega L$, $X_C = 1/(\\omega C)$.", "imp")], diagram="d_acrlc"),
+               T("$Z$: impedance, in ohms; $X_L = \\omega L$, $X_C = 1/(\\omega C)$; $\\phi$: phase angle (next slide).", "imp")], diagram="d_acrlc"),
         slide("k02", "concepts", "Phase angle", 2,
               ("draw each voltage as an arrow: R along the current, L up, C down; the source voltage is their sum.",
                "if X_C is bigger, which way does phi go? (Negative: current leads.)", "a right triangle of voltages."),
               [EQ("\\tan\\phi = \\frac{X_L - X_C}{R}"),
-               T("φ > 0: the current lags the voltage (inductor wins); φ < 0: it leads (capacitor wins).", "phase")],
+               T("$\\phi > 0$: the current lags the voltage (inductor wins); $\\phi < 0$: it leads (capacitor wins).", "phase")],
               diagram="d_phasor"),
 
         slide("e1a", "example", "Example 1: an RLC circuit", 1,
               ("the book's example.", "which do we need first? (The two reactances.)", "reactances, then Z."),
-              [T(f"A {a['f']} Hz source of amplitude {a['V0']} V drives $R$ = {a['R']} Ω, $L$ = ${a['Ls']}$ H and "
-                 f"$C$ = ${a['Cs']}$ F in series."),
+              [T(f"A {a['f']}\u00a0Hz source of amplitude {a['V0']}\u00a0V drives three parts in series:"),
+               T(f"$R$ = {a['R']}\u00a0Ω, $L$ = ${a['Ls']}$\u00a0H, $C$ = ${a['Cs']}$\u00a0F."),
                T("Find $X_C$, $X_L$, $Z$, the current amplitude and the phase angle.")], diagram="d_acrlc"),
         slide("e1b", "example", "Example 1: reactances and Z", 2,
               ("omega is two pi f; then each reactance.", "which reactance is bigger here? (X_L.)",
@@ -70,7 +70,7 @@ def spec() -> dict:
         slide("y01", "example", "Your turn: a lower frequency", 2,
               ("our own exercise: the same circuit at a lower frequency.", "which reactance grows at low frequency? "
                "(X_C.)", "same steps, new omega."),
-              [T(f"Drive the circuit of Example 1 at {b['f']} Hz instead. Find $X_C$, $X_L$, $Z$, $I_0$ and φ.")]),
+              [T(f"Drive the circuit of Example 1 at {b['f']} Hz instead. Find $X_C$, $X_L$, $Z$, $I_0$ and $\\phi$.")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("now the capacitor wins, so phi is negative and the current leads.", "is the current bigger or smaller "
                "than before? (Smaller: Z grew.)", "capacitor wins at low frequency."),
@@ -82,7 +82,7 @@ def spec() -> dict:
               ("next: the power such a circuit takes.", "what replaces R for the whole circuit? (Z.)",
                "Z and phi from a triangle."),
               [T("$Z = \\sqrt{R^2 + (X_L - X_C)^2}$, $I_0 = V_0/Z$."),
-               T("$\\tan\\phi = (X_L - X_C)/R$: φ > 0 current lags, φ < 0 current leads.")], layout="summary"),
+               T("$\\tan\\phi = (X_L - X_C)/R$: $\\phi > 0$ current lags, $\\phi < 0$ current leads.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text is our own, from the LibreTexts copy (CC BY 4.0); the example is the book's; the exercise is "
                "ours.", "where can you read more? (The section page.)", "anyone may reuse this book if they credit it."),

@@ -78,7 +78,7 @@
      "eq": "i(t) = I_0\\sin(\\omega t - \\phi)"
     },
     {
-     "text": "$Z$: impedance, in ohms; $X_L = \\omega L$, $X_C = 1/(\\omega C)$.",
+     "text": "$Z$: impedance, in ohms; $X_L = \\omega L$, $X_C = 1/(\\omega C)$; $\\phi$: phase angle (next slide).",
      "claim": "imp"
     }
    ],
@@ -96,7 +96,7 @@
      "eq": "\\tan\\phi = \\frac{X_L - X_C}{R}"
     },
     {
-     "text": "φ > 0: the current lags the voltage (inductor wins); φ < 0: it leads (capacitor wins).",
+     "text": "$\\phi > 0$: the current lags the voltage (inductor wins); $\\phi < 0$: it leads (capacitor wins).",
      "claim": "phase"
     }
    ],
@@ -111,7 +111,10 @@
    "notes": "• Discuss: the book's example.\n• Ask: which do we need first? (The two reactances.)\n• Simply: reactances, then Z.",
    "body": [
     {
-     "text": "A 200 Hz source of amplitude 0.100 V drives $R$ = 4.00 Ω, $L$ = $3.00 \\times 10^{-3}$ H and $C$ = $8.00 \\times 10^{-4}$ F in series."
+     "text": "A 200 Hz source of amplitude 0.100 V drives three parts in series:"
+    },
+    {
+     "text": "$R$ = 4.00 Ω, $L$ = $3.00 \\times 10^{-3}$ H, $C$ = $8.00 \\times 10^{-4}$ F."
     },
     {
      "text": "Find $X_C$, $X_L$, $Z$, the current amplitude and the phase angle."
@@ -164,7 +167,7 @@
    "notes": "• Discuss: our own exercise: the same circuit at a lower frequency.\n• Ask: which reactance grows at low frequency? (X_C.)\n• Simply: same steps, new omega.",
    "body": [
     {
-     "text": "Drive the circuit of Example 1 at 50 Hz instead. Find $X_C$, $X_L$, $Z$, $I_0$ and φ."
+     "text": "Drive the circuit of Example 1 at 50 Hz instead. Find $X_C$, $X_L$, $Z$, $I_0$ and $\\phi$."
     }
    ]
   },
@@ -198,7 +201,7 @@
      "text": "$Z = \\sqrt{R^2 + (X_L - X_C)^2}$, $I_0 = V_0/Z$."
     },
     {
-     "text": "$\\tan\\phi = (X_L - X_C)/R$: φ > 0 current lags, φ < 0 current leads."
+     "text": "$\\tan\\phi = (X_L - X_C)/R$: $\\phi > 0$ current lags, $\\phi < 0$ current leads."
     }
    ]
   },

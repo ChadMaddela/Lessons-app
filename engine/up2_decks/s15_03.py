@@ -52,18 +52,18 @@ def spec() -> dict:
               ("meters show rms values, the steady values that heat a resistor equally.", "is the rms voltage bigger "
                "or smaller than the peak? (Smaller.)", "peak over root two."),
               [EQ("V_{\\mathrm{rms}} = \\frac{V_0}{\\sqrt{2}}, \\qquad I_{\\mathrm{rms}} = \\frac{I_0}{\\sqrt{2}}"),
-               T("Resistor: current in step with voltage, $I_0 = V_0/R$ at any frequency.", "rms")]),
+               T("A meter reading of an ac voltage or current is its rms value.", "rms")]),
 
         slide("e1a", "example", "Example 1: three parts", 1,
               ("the book's example: the same source on each part in turn.", "which part's current depends on "
                "frequency? (C and L.)", "one source, three parts."),
-              [T(f"A {a['V0']} V amplitude, {a['f']} Hz source is connected in turn to a {a['R']} Ω resistor, a "
-                 f"{a['C']} μF capacitor and a {a['L']} mH inductor."),
+              [T(f"A {a['V0']} V amplitude, {a['f']} Hz source is connected in turn to a {a['R']}\u00a0Ω resistor, a "
+                 f"{a['C']}\u00a0μF capacitor and a {a['L']}\u00a0mH inductor."),
                T("Find the current amplitude in each and write each current.")]),
         slide("e1b", "example", "Example 1: resistor and capacitor", 2,
               ("reactance first, then voltage over reactance.", "is the capacitor's current smaller than the "
                "resistor's? (Yes: higher reactance.)", "reactance, then current."),
-              [EQ(f"R:\\; I_0 = \\frac{{{a['V0']}}}{{{a['R']}}} = {a['IR']}\\;\\mathrm{{A}}, \\quad "
+              [EQ(f"\\text{{Resistor: }} I_0 = \\frac{{{a['V0']}}}{{{a['R']}}} = {a['IR']}\\;\\mathrm{{A}}, \\quad "
                   f"i_R = ({a['IR']}\\;\\mathrm{{A}})\\sin {a['wpi']}\\pi t", answer=True),
                EQ(f"X_C = \\frac{{1}}{{({a['wpi']}\\pi)({a['Cs']})}} = {a['XC']}\\;\\Omega, \\quad I_0 = "
                   f"\\frac{{{a['V0']}}}{{{a['XC']}}} = {a['IC']}\\;\\mathrm{{A}}", answer=True),
@@ -90,7 +90,7 @@ def spec() -> dict:
         slide("z01", "close", "Summary", 2,
               ("next: all three parts in one series circuit.", "which part's current leads? (The capacitor's.)",
                "C leads, L lags."),
-              [T("$X_C = 1/(\\omega C)$, current leads; $X_L = \\omega L$, current lags; R in step."),
+              [T("$X_C = 1/(\\omega C)$, current leads; $X_L = \\omega L$, current lags; $R$ in step."),
                T("$V_{\\mathrm{rms}} = V_0/\\sqrt{2}$.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text is our own, from the LibreTexts copy (CC BY 4.0); the example and exercise are the book's.",
@@ -98,8 +98,8 @@ def spec() -> dict:
               layout="references"),
     ]
     return lesson(ID, TITLE,
-                  ["Interpret phasor diagrams and apply them to ac circuits with resistors, capacitors, and "
-                   "inductors.",
+                  ["Compare the timing of the current with the source voltage for a resistor, a capacitor and an "
+                   "inductor on ac.",
                    "Define the reactance for a resistor, capacitor, and inductor to help understand how current in "
                    "the circuit behaves compared with each of these devices."],
                   slides,

@@ -12,7 +12,7 @@
  "title": "Simple AC Circuits",
  "minutes": 22,
  "outcomes": [
-  "Interpret phasor diagrams and apply them to ac circuits with resistors, capacitors, and inductors.",
+  "Compare the timing of the current with the source voltage for a resistor, a capacitor and an inductor on ac.",
   "Define the reactance for a resistor, capacitor, and inductor to help understand how current in the circuit behaves compared with each of these devices."
  ],
  "sections": [
@@ -118,7 +118,7 @@
      "eq": "V_{\\mathrm{rms}} = \\frac{V_0}{\\sqrt{2}}, \\qquad I_{\\mathrm{rms}} = \\frac{I_0}{\\sqrt{2}}"
     },
     {
-     "text": "Resistor: current in step with voltage, $I_0 = V_0/R$ at any frequency.",
+     "text": "A meter reading of an ac voltage or current is its rms value.",
      "claim": "rms"
     }
    ]
@@ -132,7 +132,7 @@
    "notes": "• Discuss: the book's example: the same source on each part in turn.\n• Ask: which part's current depends on frequency? (C and L.)\n• Simply: one source, three parts.",
    "body": [
     {
-     "text": "A 10 V amplitude, 60 Hz source is connected in turn to a 100 Ω resistor, a 10 μF capacitor and a 15 mH inductor."
+     "text": "A 10 V amplitude, 60 Hz source is connected in turn to a 100 Ω resistor, a 10 μF capacitor and a 15 mH inductor."
     },
     {
      "text": "Find the current amplitude in each and write each current."
@@ -148,7 +148,7 @@
    "notes": "• Discuss: reactance first, then voltage over reactance.\n• Ask: is the capacitor's current smaller than the resistor's? (Yes: higher reactance.)\n• Simply: reactance, then current.",
    "body": [
     {
-     "eq": "R:\\; I_0 = \\frac{10}{100} = 0.10\\;\\mathrm{A}, \\quad i_R = (0.10\\;\\mathrm{A})\\sin 120\\pi t",
+     "eq": "\\text{Resistor: } I_0 = \\frac{10}{100} = 0.10\\;\\mathrm{A}, \\quad i_R = (0.10\\;\\mathrm{A})\\sin 120\\pi t",
      "answer": true
     },
     {
@@ -217,7 +217,7 @@
    "notes": "• Discuss: next: all three parts in one series circuit.\n• Ask: which part's current leads? (The capacitor's.)\n• Simply: C leads, L lags.",
    "body": [
     {
-     "text": "$X_C = 1/(\\omega C)$, current leads; $X_L = \\omega L$, current lags; R in step."
+     "text": "$X_C = 1/(\\omega C)$, current leads; $X_L = \\omega L$, current lags; $R$ in step."
     },
     {
      "text": "$V_{\\mathrm{rms}} = V_0/\\sqrt{2}$."

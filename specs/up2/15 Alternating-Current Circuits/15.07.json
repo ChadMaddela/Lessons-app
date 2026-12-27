@@ -109,7 +109,7 @@
    "notes": "• Discuss: the book's example.\n• Ask: what is the voltage ratio? (Divide the two voltages.)\n• Simply: ratio first.",
    "body": [
     {
-     "text": "A transformer steps 12 kV down to 240 V. The current in the line feeding it is 2.0 A, and the line's resistance is 200 Ω."
+     "text": "A transformer steps 12 kV down to 240 V. The primary current (in the line feeding it) is $I_p$ = 2.0 A, and the line's resistance is 200 Ω."
     },
     {
      "text": "Find the turns ratio, the output current, the power lost in the line, and the loss if the power were sent at the output voltage instead."
@@ -122,10 +122,10 @@
    "title": "Example 1: solution",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: same power at a fiftieth of the voltage needs fifty times the current.\n• Ask: which loss is acceptable? (The high-voltage one.)\n• Simply: current squared times R.",
+   "notes": "• Discuss: the same power at a much lower voltage needs a much bigger current.\n• Ask: which loss is acceptable? (The high-voltage one.)\n• Simply: current squared times R.",
    "body": [
     {
-     "eq": "\\frac{N_s}{N_p} = \\frac{240}{1.2 \\times 10^{4}} = \\frac{1}{50}, \\qquad I_s = (50)(2.0) = 100\\;\\mathrm{A}",
+     "eq": "\\frac{N_s}{N_p} = \\frac{240}{1.2 \\times 10^{4}} = \\frac{1}{50}, \\qquad I_s = \\frac{N_p}{N_s}I_p = (50)(2.0) = 100\\;\\mathrm{A}",
      "answer": true
     },
     {
@@ -133,8 +133,11 @@
      "answer": true
     },
     {
-     "eq": "\\text{at }240\\;\\mathrm{V}:\\; P_{\\mathrm{loss}} = (100)^2(200) = 2 \\times 10^{6}\\;\\mathrm{W}",
+     "eq": "\\text{at }240\\;\\mathrm{V}:\\; P_{\\mathrm{loss}} = (100)^2(200) = 2.0 \\times 10^{6}\\;\\mathrm{W}",
      "answer": true
+    },
+    {
+     "text": "That is far more than the 24 kW being sent: at 240 V the power could not be delivered at all."
     }
    ]
   },
@@ -160,7 +163,7 @@
    "title": "Your turn: answer",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the small primary current means the source sees a large resistance.\n• Ask: why does the book get slightly different numbers? (It rounds the ratio first.)\n• Simply: power in equals power out.",
+   "notes": "• Discuss: the small primary current means the source sees a large resistance.\n• Ask: what if you round the ratio to a whole number first? (The answers shift slightly.)\n• Simply: power in equals power out.",
    "body": [
     {
      "eq": "\\frac{N_p}{N_s} = \\frac{110}{9.0} = 12.2, \\qquad I_p = \\frac{0.50}{12.2} = 0.041\\;\\mathrm{A}",
