@@ -1,0 +1,272 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 16,
+ "tag": "Section 16.6",
+ "title": "The Electromagnetic Spectrum",
+ "minutes": 20,
+ "outcomes": [
+  "Explain how electromagnetic waves are divided into different ranges, depending on wavelength and corresponding frequency.",
+  "Describe how electromagnetic waves in different categories are produced.",
+  "Describe some of the many practical everyday applications of electromagnetic waves."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 6
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "The Electromagnetic Spectrum",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: radio, microwaves, light and X-rays are the same kind of wave with different wavelengths.\n• Ask: name a wave you used today. (Phone signal, light, a microwave oven.)\n• Simply: one family, many sizes."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the bands are named by wavelength and made in different ways.\n• Ask: which band can we see? (Only visible light, a thin slice.)\n• Simply: names, sources, uses.",
+   "body": [
+    {
+     "text": "Name the bands of the spectrum in order of wavelength and frequency."
+    },
+    {
+     "text": "Describe how each band is produced and some everyday uses."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "One family of waves",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: all of them travel at c in vacuum; only the wavelength (and so the frequency) changes.\n• Ask: long wavelength means high or low frequency? (Low.)\n• Simply: c is f times lambda.",
+   "body": [
+    {
+     "eq": "c = f\\lambda"
+    },
+    {
+     "text": "From long to short wavelength: radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays.",
+     "claim": "order"
+    },
+    {
+     "text": "Shorter wavelength means higher frequency.",
+     "claim": "order"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Long waves: radio and microwaves",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: currents in antennas make these; they carry our broadcasts and data.\n• Ask: why does a phone work inside a house? (Long waves pass through walls.)\n• Simply: antennas send them.",
+   "body": [
+    {
+     "text": "Radio: wavelengths longer than about 0.1 m, made by currents in antennas. AM uses 540-1600 kHz, FM uses 88-108 MHz.",
+     "claim": "radio"
+    },
+    {
+     "text": "Microwaves: about $10^{9}$ to $10^{12}$ Hz. Ovens, Wi-Fi, Bluetooth and radar use them.",
+     "claim": "radio"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Short waves: infrared to gamma",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: warm and hot bodies, atoms and nuclei make these.\n• Ask: which band gives sunburn? (Ultraviolet.)\n• Simply: the shorter, the more energetic.",
+   "body": [
+    {
+     "text": "Infrared: given off by warm bodies; we feel it as heat.",
+     "claim": "short"
+    },
+    {
+     "text": "Visible: about 400 nm (violet) to 750 nm (red). Ultraviolet: about 10 nm to 400 nm.",
+     "claim": "short"
+    },
+    {
+     "text": "X-rays: about $10^{-8}$ to $10^{-12}$ m, from fast electrons hitting metal. Gamma rays, shorter still, come from nuclei.",
+     "claim": "short"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a microwave oven",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: waves bounce between the walls and make hot spots half a wavelength apart.\n• Ask: why does the oven have a turntable? (To move food through the hot spots.)\n• Simply: half a wavelength.",
+   "body": [
+    {
+     "text": "A microwave oven runs at 2.45 GHz. Hot spots form half a wavelength apart."
+    },
+    {
+     "text": "How far apart are the hot spots?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a few centimetres apart, which is why food heats unevenly without the turntable.\n• Ask: how many times a second does the field flip a water molecule? (Twice the frequency.)\n• Simply: c over two f.",
+   "body": [
+    {
+     "eq": "d = \\frac{\\lambda}{2} = \\frac{c}{2f} = \\frac{3.00 \\times 10^{8}}{2(2.45 \\times 10^{9})} = 6.12\\;\\mathrm{cm}",
+     "answer": true
+    },
+    {
+     "text": "The field reverses $4.90 \\times 10^{9}$ times a second, twisting water molecules back and forth; that heats the food."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: visible light",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which end has the higher frequency? (Violet: shorter wavelength.)\n• Simply: f is c over lambda.",
+   "body": [
+    {
+     "text": "Visible light runs from about 400 nm to 750 nm."
+    },
+    {
+     "text": "Find the range of its frequencies."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: a narrow slice, less than a factor of two in frequency.\n• Ask: what lies just past violet? (Ultraviolet.)\n• Simply: c over lambda, twice.",
+   "body": [
+    {
+     "eq": "f = \\frac{c}{\\lambda} = \\frac{3.00 \\times 10^{8}}{4.00 \\times 10^{-7}} = 7.50 \\times 10^{14}\\;\\mathrm{Hz}\\;\\text{(violet)}",
+     "answer": true
+    },
+    {
+     "eq": "f = \\frac{3.00 \\times 10^{8}}{7.50 \\times 10^{-7}} = 4.00 \\times 10^{14}\\;\\mathrm{Hz}\\;\\text{(red)}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 16.\n• Ask: what do all the bands share? (The speed c.)\n• Simply: same wave, different size.",
+   "body": [
+    {
+     "text": "All bands travel at c in vacuum; $c = f\\lambda$."
+    },
+    {
+     "text": "Radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays: wavelength falls, frequency rises."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example is the book's, the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "order",
+   "text": "In order of decreasing wavelength the bands are radio, microwaves, infrared, visible, ultraviolet, X-rays and gamma rays; all travel at c = f lambda.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "radio",
+   "text": "Radio waves (wavelengths above about 0.1 m) come from currents in antennas; AM is 540-1600 kHz, FM 88-108 MHz; microwaves span about 10^{9} to 10^{12} Hz.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "short",
+   "text": "Infrared comes from warm bodies; visible light spans about 400-750 nm, ultraviolet about 10-400 nm, X-rays about 10^{-8} to 10^{-12} m, and gamma rays come from nuclei.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 16.6, the electromagnetic spectrum",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves/16.06%3A_The_Electromagnetic_Spectrum",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

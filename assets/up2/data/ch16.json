@@ -1,0 +1,16 @@
+{
+ "source": "University Physics Vol. 2, chapter 16 (LibreTexts copy, CC BY 4.0): values from sections 16.2-16.6 and their worked examples and exercises. Slips: 16.2 prints the Ampere-Maxwell law with an extra epsilon_0 I term (its own earlier line has only mu_0 I); 16.6's microwave-oven example prints 6.02 cm for c/(2f) = 6.12 cm; 16.5's LightSail year-long speed (1829 m/s) uses the rounded acceleration. Values under 'own' are our assumed examples.",
+ "const": {"c": 3.00e8, "eps0": 8.85e-12, "k_mu": 1e-7, "G": 6.67e-11},
+ "plane": {"E": 1000, "book": {"B": 3.33e-6}},
+ "laser": {"I": 1.0e-3, "book": {"E0": 0.87, "B0": 2.9e-9}},
+ "bulb": {"P": 5.00, "r": 3.0, "book": {"E0": 5.77, "B0": 1.92e-8}},
+ "radio": {"P1": 60e3, "P2": 90e3, "r1": 100, "book": {"r2": 122}},
+ "halley": {"r": 9.0e10, "Psun": 3.8e26, "m": 10, "A": 4.0e-2, "Msun": 2.0e30,
+            "book": {"I": 3.7e3, "p": 2.5e-5, "F": 1.0e-6, "Fg": 0.16}},
+ "sail": {"I": 1370, "A": 32, "m": 5.0, "book": {"F": 2.92e-4, "a": 5.8e-5}},
+ "oven": {"f": 2.45e9, "book": {"d_cm": 6.02}},
+ "bands": {"radio_min_m": 0.1, "am_kHz": [540, 1600], "fm_MHz": [88, 108], "micro_Hz": [1e9, 1e12],
+           "visible_nm": [400, 750], "uv_nm": [10, 400], "xray_m": [1e-8, 1e-12]},
+ "own": {"cap": {"V0": 12, "R": 2.0e3}, "plates": {"A": 0.010, "dEdt": 1.0e12}, "fm": {"f": 100e6},
+         "visible_nm": [400, 750]}
+}

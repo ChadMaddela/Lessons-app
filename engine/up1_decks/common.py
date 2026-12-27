@@ -75,7 +75,7 @@ def course() -> dict:
 
 PROPER_NOUNS = {"Newton", "Earth", "Kepler", "Einstein", "Moon", "Sun", "Hooke", "Pascal", "Archimedes",
                 "Bernoulli", "Poiseuille", "Coulomb", "Doppler", "Carnot", "Fermi", "SI", "Gauss", "Ohm",
-                "Kirchhoff", "Hall", "Biot-Savart", "Ampère", "Faraday", "Lenz"}
+                "Kirchhoff", "Hall", "Biot-Savart", "Ampère", "Faraday", "Lenz", "Maxwell"}
 
 
 def sentence_case(title: str) -> str:

@@ -1,0 +1,320 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 16,
+ "tag": "Section 16.2",
+ "title": "Maxwell's Equations and Electromagnetic Waves",
+ "minutes": 22,
+ "outcomes": [
+  "Explain Maxwell's correction of Ampère's law by including the displacement current.",
+  "State and apply Maxwell's equations in integral form.",
+  "Describe how the symmetry between changing electric and changing magnetic fields explains Maxwell's prediction of electromagnetic waves.",
+  "Describe how Hertz confirmed Maxwell's prediction of electromagnetic waves."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 6
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Maxwell's Equations and\nElectromagnetic Waves",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: four equations hold all of electricity and magnetism, and together they predict light.\n• Ask: what do a radio, a phone and a lamp have in common? (They all send out electromagnetic waves.)\n• Simply: four rules, one wave."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one missing term in Ampère's law leads straight to light.\n• Ask: can a magnetic field come from something other than a current? (Yes: a changing electric field.)\n• Simply: fix, collect, predict.",
+   "body": [
+    {
+     "text": "Explain the displacement current that Maxwell added to Ampère's law."
+    },
+    {
+     "text": "State Maxwell's four equations in words."
+    },
+    {
+     "text": "Explain why they predict electromagnetic waves."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "A changing E field acts like a current",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: while a capacitor charges, no charge crosses the gap, yet the field there grows. Maxwell treated that growing field as a current.\n• Ask: does a magnetic field circle the gap? (Yes, just as around the wire.)\n• Simply: changing E makes B.",
+   "body": [
+    {
+     "eq": "I_d = \\varepsilon_0\\frac{d\\Phi_E}{dt}, \\qquad \\Phi_E = EA"
+    },
+    {
+     "eq": "\\oint \\vec{B}\\cdot d\\vec{s} = \\mu_0\\left(I + I_d\\right)"
+    },
+    {
+     "text": "$I_d$: displacement current; $\\Phi_E$: electric flux through the area $A$; $\\varepsilon_0$: permittivity of free space.",
+     "claim": "disp"
+    },
+    {
+     "text": "Between capacitor plates no charge flows, but $I_d$ equals the current in the wires.",
+     "claim": "disp"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Maxwell's equations: the electric field",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: Gauss's law and Faraday's law are from earlier chapters.\n• Ask: what makes an electric field? (Charges, and a changing magnetic field.)\n• Simply: charges and changing B.",
+   "body": [
+    {
+     "eq": "\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\mathrm{in}}}{\\varepsilon_0}"
+    },
+    {
+     "text": "Gauss's law: field lines start and end on charges.",
+     "claim": "maxwell"
+    },
+    {
+     "eq": "\\oint \\vec{E}\\cdot d\\vec{s} = -\\frac{d\\Phi_B}{dt}"
+    },
+    {
+     "text": "Faraday's law: a changing magnetic flux makes a circling electric field.",
+     "claim": "maxwell"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Maxwell's equations: the magnetic field",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the second pair mirrors the first.\n• Ask: is there a magnetic charge? (None has been found.)\n• Simply: no magnetic charges; currents and changing E.",
+   "body": [
+    {
+     "eq": "\\oint \\vec{B}\\cdot d\\vec{A} = 0"
+    },
+    {
+     "text": "Gauss's law for magnetism: field lines have no ends (no magnetic charges).",
+     "claim": "maxwell"
+    },
+    {
+     "eq": "\\oint \\vec{B}\\cdot d\\vec{s} = \\mu_0 I + \\mu_0\\varepsilon_0\\frac{d\\Phi_E}{dt}"
+    },
+    {
+     "text": "Ampère-Maxwell law: currents and a changing electric flux make a circling magnetic field.",
+     "claim": "maxwell"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "The prediction: electromagnetic waves",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: each changing field makes the other, so the pair can keep going with no charges or wires.\n• Ask: what speed did Maxwell find? (The measured speed of light.)\n• Simply: fields that carry each other.",
+   "body": [
+    {
+     "text": "A changing E makes a changing B, which makes a changing E, and so on: the pair travels as a wave.",
+     "claim": "wave"
+    },
+    {
+     "text": "Maxwell found the wave's speed equals the speed of light: light is an electromagnetic wave.",
+     "claim": "wave"
+    },
+    {
+     "text": "Hertz later made and detected such waves with sparks from an LC circuit, tuned to $f_0 = 1/(2\\pi\\sqrt{LC})$.",
+     "claim": "hertz"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a charging capacitor",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example, with the book's set-up.\n• Ask: when does the field between the plates change fastest? (Right after the switch closes.)\n• Simply: the gap carries the same current as the wire.",
+   "body": [
+    {
+     "text": "A 12 V battery charges a capacitor through a 2.0 kΩ resistor."
+    },
+    {
+     "text": "The current falls as $I = (V_0/R)\\,e^{-t/RC}$, and $I_d$ in the gap equals it."
+    },
+    {
+     "text": "Find $I_d$ just after the switch closes ($t = 0$) and one time constant later ($t = RC$)."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the field grows fastest at the start, so the displacement current and its magnetic field are largest then.\n• Ask: what happens to the magnetic field in the gap when the capacitor is full? (It vanishes.)\n• Simply: biggest at the start.",
+   "body": [
+    {
+     "eq": "t = 0: \\quad I_d = \\frac{V_0}{R} = \\frac{12}{2.0 \\times 10^{3}} = 6.0 \\times 10^{-3}\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "eq": "t = RC: \\quad I_d = \\frac{V_0}{R}e^{-1} = (6.0 \\times 10^{-3})e^{-1} = 2.2 \\times 10^{-3}\\;\\mathrm{A}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a growing field",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: what is the flux through the plates? (E times the area.)\n• Simply: epsilon zero, times area, times rate.",
+   "body": [
+    {
+     "text": "The field between two plates of area 0.010 m² grows at a steady $1.0 \\times 10^{12}$ V/(m·s)."
+    },
+    {
+     "text": "Find the displacement current between the plates."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: even a fast-changing field gives only a modest current.\n• Ask: which constant makes it small? (Epsilon zero.)\n• Simply: the same as the wire current.",
+   "body": [
+    {
+     "eq": "I_d = \\varepsilon_0 A\\frac{dE}{dt} = (8.85 \\times 10^{-12})(0.010)(1.0 \\times 10^{12}) = 8.9 \\times 10^{-2}\\;\\mathrm{A}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the waves themselves.\n• Ask: what did Maxwell add? (The displacement current.)\n• Simply: four equations, one wave.",
+   "body": [
+    {
+     "text": "$I_d = \\varepsilon_0\\,d\\Phi_E/dt$ completes Ampère's law."
+    },
+    {
+     "text": "Gauss (E and B), Faraday and Ampère-Maxwell are Maxwell's four equations."
+    },
+    {
+     "text": "Changing E and B fields carry each other as a wave at the speed of light."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "disp",
+   "text": "A changing electric flux acts as a displacement current I_d = epsilon_0 dPhi_E/dt in Ampere's law; in a charging capacitor it equals the wire current.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "maxwell",
+   "text": "Maxwell's equations are Gauss's law for E and for B, Faraday's law and the Ampere-Maxwell law.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "wave",
+   "text": "Changing electric and magnetic fields sustain each other as a wave travelling at the speed of light.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "hertz",
+   "text": "Hertz produced and detected electromagnetic waves with spark-gap LC circuits resonating at f0 = 1/(2 pi sqrt(LC)).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 16.2, Maxwell's equations and electromagnetic waves",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves/16.02%3A_Maxwells_Equations_and_Electromagnetic_Waves",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

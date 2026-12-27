@@ -88,6 +88,11 @@
    "number": 15,
    "title": "Alternating-Current Circuits",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits"
+  },
+  {
+   "number": 16,
+   "title": "Electromagnetic Waves",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves"
   }
  ],
  "sections": [
@@ -630,6 +635,36 @@
    "chapter": 15,
    "title": "Transformers",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/15%3A_Alternating-Current_Circuits/15.07%3A_Transformers"
+  },
+  {
+   "id": "16.02",
+   "chapter": 16,
+   "title": "Maxwell's Equations and Electromagnetic Waves",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves/16.02%3A_Maxwells_Equations_and_Electromagnetic_Waves"
+  },
+  {
+   "id": "16.03",
+   "chapter": 16,
+   "title": "Plane Electromagnetic Waves",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves/16.03%3A_Plane_Electromagnetic_Waves"
+  },
+  {
+   "id": "16.04",
+   "chapter": 16,
+   "title": "Energy Carried by Electromagnetic Waves",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves/16.04%3A_Energy_Carried_by_Electromagnetic_Waves"
+  },
+  {
+   "id": "16.05",
+   "chapter": 16,
+   "title": "Momentum and Radiation Pressure",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves/16.05%3A_Momentum_and_Radiation_Pressure"
+  },
+  {
+   "id": "16.06",
+   "chapter": 16,
+   "title": "The Electromagnetic Spectrum",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves/16.06%3A_The_Electromagnetic_Spectrum"
   }
  ]
 }

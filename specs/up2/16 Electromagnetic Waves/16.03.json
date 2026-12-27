@@ -1,0 +1,315 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 16,
+ "tag": "Section 16.3",
+ "title": "Plane Electromagnetic Waves",
+ "minutes": 21,
+ "outcomes": [
+  "Describe how Maxwell's equations predict the relative directions of the electric fields and magnetic fields, and the direction of propagation of plane electromagnetic waves.",
+  "Explain how Maxwell's equations predict that the speed of propagation of electromagnetic waves in free space is exactly the speed of light.",
+  "Calculate the relative magnitude of the electric and magnetic fields in an electromagnetic plane wave.",
+  "Describe how electromagnetic waves are produced and detected."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 9
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 6
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Plane Electromagnetic Waves",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: far from its source, an electromagnetic wave is a pair of fields swinging together as they travel.\n• Ask: which way do the fields point compared with the travel? (Across it.)\n• Simply: two fields, one wave."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: directions, speed and size of the fields.\n• Ask: how fast is light? (Ask the class.)\n• Simply: which way, how fast, how big.",
+   "body": [
+    {
+     "text": "Describe the directions of E, B and the travel in a plane wave."
+    },
+    {
+     "text": "Find the speed of light from $\\varepsilon_0$ and $\\mu_0$."
+    },
+    {
+     "text": "Relate the sizes of E and B, and describe how antennas send and receive waves."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "A plane wave",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: point to the picture: E swings up and down, B swings across, and the wave moves along the axis.\n• Ask: do E and B peak at the same place? (Yes: they are in phase.)\n• Simply: all three at right angles.",
+   "body": [
+    {
+     "text": "E, B and the direction of travel are all at right angles to each other.",
+     "claim": "dirs"
+    },
+    {
+     "eq": "E_y = E_0\\cos(kx - \\omega t)"
+    },
+    {
+     "eq": "B_z = B_0\\cos(kx - \\omega t)"
+    },
+    {
+     "text": "$k = 2\\pi/\\lambda$: wave number; $\\lambda$: wavelength. E and B peak together.",
+     "claim": "dirs"
+    }
+   ],
+   "diagram": "d_wave"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The speed of light",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: Maxwell's equations give a wave equation, and its speed comes out of two constants measured with capacitors and coils.\n• Ask: does the speed depend on the frequency? (No.)\n• Simply: two constants give c.",
+   "body": [
+    {
+     "eq": "c = \\frac{1}{\\sqrt{\\varepsilon_0\\mu_0}}"
+    },
+    {
+     "eq": "c = \\frac{1}{\\sqrt{(8.85 \\times 10^{-12})(4\\pi\\times 10^{-7})}} = 3.00 \\times 10^{8}\\;\\mathrm{m/s}"
+    },
+    {
+     "eq": "c = f\\lambda"
+    },
+    {
+     "text": "$\\mu_0$: permeability of free space. Every frequency travels at this speed in vacuum.",
+     "claim": "speed"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Sizes of E and B",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the two amplitudes are locked together by c.\n• Ask: is B big or small in units of tesla? (Very small.)\n• Simply: E is c times B.",
+   "body": [
+    {
+     "eq": "\\frac{E}{B} = \\frac{E_0}{B_0} = c"
+    },
+    {
+     "text": "Because c is huge, a strong electric field comes with a tiny magnetic field.",
+     "claim": "ratio"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Sending and receiving",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: charges sloshing up and down a rod make the wave; the wave pushes charges in another rod.\n• Ask: why are antennas different lengths? (They suit different wavelengths.)\n• Simply: shake charges, shake charges.",
+   "body": [
+    {
+     "text": "A transmitting antenna: charges driven up and down a rod send out the wave.",
+     "claim": "antenna"
+    },
+    {
+     "text": "A receiving antenna works best when it is about half a wavelength long.",
+     "claim": "antenna"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: B in a wave",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: which is bigger in number, E or B? (E, by a factor c.)\n• Simply: divide by c.",
+   "body": [
+    {
+     "text": "An electromagnetic wave has a maximum electric field of 1000 V/m."
+    },
+    {
+     "text": "Find the maximum magnetic field."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: this is less than a tenth of the Earth's field, even though the electric field is strong.\n• Ask: would a compass notice it? (No.)\n• Simply: E over c.",
+   "body": [
+    {
+     "eq": "B_0 = \\frac{E_0}{c} = \\frac{1000}{3.00 \\times 10^{8}} = 3.33 \\times 10^{-6}\\;\\mathrm{T}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: an FM antenna",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: what do you need first? (The wavelength.)\n• Simply: c over f, then halve it.",
+   "body": [
+    {
+     "text": "An FM station broadcasts at 100 MHz."
+    },
+    {
+     "text": "Find the wavelength, and a good length for a receiving antenna (half a wavelength)."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: about the height of a person, so a short wire works.\n• Ask: would a higher-frequency station need a longer or shorter antenna? (Shorter.)\n• Simply: wavelength, then half.",
+   "body": [
+    {
+     "eq": "\\lambda = \\frac{c}{f} = \\frac{3.00 \\times 10^{8}}{1.00 \\times 10^{8}} = 3.00\\;\\mathrm{m}, \\qquad \\frac{\\lambda}{2} = 1.50\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the energy a wave carries.\n• Ask: how are E and B related? (E is c times B.)\n• Simply: right angles, speed c, E = cB.",
+   "body": [
+    {
+     "text": "E, B and the travel are mutually perpendicular; E and B are in phase."
+    },
+    {
+     "text": "$c = 1/\\sqrt{\\varepsilon_0\\mu_0}$ for every frequency; $c = f\\lambda$."
+    },
+    {
+     "text": "$E_0 = cB_0$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 is the book's, the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "dirs",
+   "text": "In a plane wave E, B and the direction of travel are mutually perpendicular, and E and B oscillate in phase as cos(kx - omega t).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "speed",
+   "text": "Electromagnetic waves travel in vacuum at c = 1/sqrt(epsilon_0 mu_0), whatever the frequency.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "ratio",
+   "text": "The field amplitudes satisfy E0/B0 = c.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "antenna",
+   "text": "Oscillating charges in an antenna send waves; a receiving dipole antenna is typically about half a wavelength long.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_wave",
+   "kind": "concept:e_wave",
+   "caption": "A plane wave moving along x: E (red) swings up and down, B (blue) swings at right angles to it, in step.",
+   "params": {
+    "labels": [
+     "$E$",
+     "$B$",
+     "$x$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 16.3, plane electromagnetic waves",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves/16.03%3A_Plane_Electromagnetic_Waves",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

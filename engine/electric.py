@@ -1490,7 +1490,37 @@ def phasors(box: d.Box, stem: Path, vr: float = 1.0, vl: float = 1.0, vc: float 
     return cv.save(stem)
 
 
+def em_wave(box: d.Box, stem: Path, waves: float = 1.0, labels: list | None = None) -> tuple[Path, Path]:
+    """A plane electromagnetic wave travelling along x, drawn in an oblique view: E (red) swings up and down, B (blue)
+    swings along the slanted z axis, in phase with E. Thin stems join each curve to the axis. labels = [E, B, x]."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    lb = (labels or []) + [""] * 3
+    ox, oy, length = 0.5, h / 2 + 0.15, w - 1.2
+    zx, zy = -math.cos(math.radians(35)), -math.sin(math.radians(35))  # the z axis, drawn down to the left
+    ae = h / 2 - 0.45
+    ab = min(0.6 * ae, 0.9 * length / (2 * math.pi * waves * -zx))  # small enough that the B curve never loops
+    cv.line((ox, oy - ae - 0.1), (ox, oy + ae + 0.15), d.GRAPHITE, 0.8, z=1)
+    cv.line((ox - 0.75 * zx * ab * 1.3, oy - 0.75 * zy * ab * 1.3), (ox + zx * ab * 1.3, oy + zy * ab * 1.3),
+            d.GRAPHITE, 0.8, z=1)
+    _arrow(cv, (ox, oy), (ox + length + 0.45, oy), d.GRAPHITE, 1.2, z=3)
+    cv.label((ox + length + 0.55, oy), lb[2], SMALL, ha="left")
+    xs = np.linspace(0.0, length, 241)
+    s = np.sin(2 * math.pi * waves * xs / length)
+    cv.ax.plot(ox + xs, oy + ae * s, color=c(d.CARDINAL), lw=2.0, zorder=5)
+    cv.ax.plot(ox + xs + zx * ab * s, oy + zy * ab * s, color=c(d.BLUE), lw=2.0, zorder=4)
+    for x in np.linspace(0.0, length, int(16 * waves) + 1)[1:-1]:
+        v = math.sin(2 * math.pi * waves * x / length)
+        cv.line((ox + x, oy), (ox + x, oy + ae * v), d.CARDINAL, 0.6, z=3)
+        cv.line((ox + x, oy), (ox + x + zx * ab * v, oy + zy * ab * v), d.BLUE, 0.6, z=2)
+    q = length / (4 * waves)
+    cv.label((ox + q, oy + ae + 0.2), lb[0], SMALL, d.CARDINAL)
+    cv.label((ox + q + zx * ab + 0.12, oy + zy * ab - 0.22), lb[1], SMALL, d.BLUE, ha="left")
+    return cv.save(stem)
+
+
 DRAWERS = {"e_charges": charges, "e_field_lines": field_lines, "e_induction": induction,
            "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole, "e_flux": flux,
            "e_gauss": gauss, "e_equip": equip, "e_caps": caps, "e_circuit": circuit,
-           "m_field": magnet, "m_source": sources, "m_induct": inductions, "e_phasor": phasors}
+           "m_field": magnet, "m_source": sources, "m_induct": inductions, "e_phasor": phasors,
+           "e_wave": em_wave}

@@ -1,0 +1,299 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 16,
+ "tag": "Section 16.4",
+ "title": "Energy Carried by Electromagnetic Waves",
+ "minutes": 22,
+ "outcomes": [
+  "Express the time-averaged energy density of electromagnetic waves in terms of their electric and magnetic field amplitudes.",
+  "Calculate the Poynting vector and the energy intensity of electromagnetic waves."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 7
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Energy Carried by\nElectromagnetic Waves",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: sunlight warms your skin: the wave brings energy across empty space.\n• Ask: where does a solar panel's energy come from? (The light wave.)\n• Simply: waves carry energy."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: energy stored in the fields, and how fast it flows.\n• Ask: what makes light brighter? (Bigger fields.)\n• Simply: store, then flow.",
+   "body": [
+    {
+     "text": "Find the energy density of a wave from its field amplitudes."
+    },
+    {
+     "text": "Find the intensity (power per area) of a wave, and how it falls with distance."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Energy in the fields",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: both fields store energy, and in a wave they share it equally.\n• Ask: which field stores more? (Neither: equal shares.)\n• Simply: energy lives in E and B.",
+   "body": [
+    {
+     "eq": "u = \\tfrac{1}{2}\\varepsilon_0E^2 + \\frac{B^2}{2\\mu_0} = \\varepsilon_0E^2 = \\frac{B^2}{\\mu_0}"
+    },
+    {
+     "text": "$u$: energy per unit volume (J/m³). The electric and magnetic parts are equal.",
+     "claim": "density"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Energy flow and intensity",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the energy moves at c, so the power through each square metre is u times c. Averaged over a cycle that gives the intensity.\n• Ask: what are the units of intensity? (Watts per square metre.)\n• Simply: brightness grows with the field squared.",
+   "body": [
+    {
+     "eq": "S = uc = \\frac{EB}{\\mu_0}"
+    },
+    {
+     "eq": "I = S_{\\mathrm{ave}} = \\tfrac{1}{2}c\\varepsilon_0E_0^2 = \\frac{cB_0^2}{2\\mu_0}"
+    },
+    {
+     "text": "$S$: power per area at an instant (the Poynting vector points along the travel). $I$: its average, the intensity (W/m²).",
+     "claim": "flow"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Spreading out",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a small source sends its power over ever-larger spheres.\n• Ask: twice as far: how much dimmer? (A quarter as bright.)\n• Simply: inverse square.",
+   "body": [
+    {
+     "eq": "I = \\frac{P}{4\\pi r^2}"
+    },
+    {
+     "text": "For a source that sends power $P$ equally in all directions, at distance $r$.",
+     "claim": "spread"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a laser beam",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: which formula links I and E? (I = half c epsilon-zero E squared.)\n• Simply: solve for E, then B.",
+   "body": [
+    {
+     "text": "A laser beam of plane waves has intensity $1.0 \\times 10^{-3}$ W/m²."
+    },
+    {
+     "text": "Find the amplitudes of its electric and magnetic fields."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a weak beam still has a measurable electric field, but a tiny magnetic one.\n• Ask: how would E change if the intensity were four times as big? (It doubles.)\n• Simply: square root, then divide by c.",
+   "body": [
+    {
+     "eq": "E_0 = \\sqrt{\\frac{2I}{c\\varepsilon_0}} = \\sqrt{\\frac{2(1.0 \\times 10^{-3})}{(3.00 \\times 10^{8})(8.85 \\times 10^{-12})}} = 0.87\\;\\mathrm{V/m}",
+     "answer": true
+    },
+    {
+     "eq": "B_0 = \\frac{E_0}{c} = \\frac{0.87}{3.00 \\times 10^{8}} = 2.9 \\times 10^{-9}\\;\\mathrm{T}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a light bulb",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: how does the light spread? (Equally in all directions.)\n• Simply: intensity first.",
+   "body": [
+    {
+     "text": "A bulb gives out 5.00 W of visible light, equally in all directions."
+    },
+    {
+     "text": "Find $E_0$ and $B_0$ of the light 3.0 m away."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: first spread the power over a sphere, then use the intensity formula as before.\n• Ask: would the fields be bigger or smaller closer in? (Bigger.)\n• Simply: sphere, then fields.",
+   "body": [
+    {
+     "eq": "I = \\frac{P}{4\\pi r^2} = \\frac{5.00}{4\\pi(3.0^2)} = 4.42 \\times 10^{-2}\\;\\mathrm{W/m^2}",
+     "answer": true
+    },
+    {
+     "eq": "E_0 = \\sqrt{\\frac{2(4.42 \\times 10^{-2})}{(3.00 \\times 10^{8})(8.85 \\times 10^{-12})}} = 5.77\\;\\mathrm{N/C}",
+     "answer": true
+    },
+    {
+     "eq": "B_0 = \\frac{5.77}{3.00 \\times 10^{8}} = 1.92 \\times 10^{-8}\\;\\mathrm{T}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: radio range",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example, as an exercise.\n• Ask: if the satellite needs the same intensity, what must stay the same? (P over r squared.)\n• Simply: inverse square, backwards.",
+   "body": [
+    {
+     "text": "A 60 kW transmitter just reaches a receiver 100 km away."
+    },
+    {
+     "text": "Its power is raised to 90 kW. How far away can the receiver now be, for the same intensity?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: more power reaches only a little farther.\n• Ask: how much power to double the range? (Four times.)\n• Simply: square root of the power ratio.",
+   "body": [
+    {
+     "eq": "r_2 = r_1\\sqrt{\\frac{P_2}{P_1}} = (100)\\sqrt{\\frac{90}{60}} = 122\\;\\mathrm{km}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the push of light.\n• Ask: intensity grows with which power of E? (The square.)\n• Simply: field squared, spread over a sphere.",
+   "body": [
+    {
+     "text": "$u = \\varepsilon_0E^2 = B^2/\\mu_0$."
+    },
+    {
+     "text": "$I = \\tfrac{1}{2}c\\varepsilon_0E_0^2$; from a point source $I = P/(4\\pi r^2)$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples and exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "density",
+   "text": "The energy density of an electromagnetic wave is u = epsilon_0 E^2 = B^2/mu_0, shared equally by the two fields.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "flow",
+   "text": "The Poynting vector S = E x B/mu_0 gives the energy flux; its average, the intensity, is I = c epsilon_0 E0^2/2 = c B0^2/(2 mu_0).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "spread",
+   "text": "Power spread evenly over a sphere gives I = P/(4 pi r^2).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 16.4, energy carried by electromagnetic waves",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves/16.04%3A_Energy_Carried_by_Electromagnetic_Waves",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 16,
+ "tag": "Section 16.5",
+ "title": "Momentum and Radiation Pressure",
+ "minutes": 21,
+ "outcomes": [
+  "Describe the relationship of the radiation pressure and the energy density of an electromagnetic wave.",
+  "Explain how the radiation pressure of light, while small, can produce observable astronomical effects."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Momentum and Radiation Pressure",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: light carries momentum as well as energy, so it pushes on whatever it hits.\n• Ask: why does a comet's tail point away from the Sun? (Sunlight pushes the dust.)\n• Simply: light pushes."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the push is tiny, but in space nothing else gets in the way.\n• Ask: can you feel sunlight push you? (No: far too small.)\n• Simply: pressure from light.",
+   "body": [
+    {
+     "text": "Relate the radiation pressure of a wave to its intensity."
+    },
+    {
+     "text": "Explain how this small pressure can still have visible effects in space."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Radiation pressure",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a wave that is absorbed gives up its momentum; one that bounces back gives twice as much.\n• Ask: which is pushed harder, a black sheet or a mirror? (The mirror.)\n• Simply: absorb: one; reflect: two.",
+   "body": [
+    {
+     "eq": "p = \\frac{I}{c}\\;\\text{(absorbed)}, \\qquad p = \\frac{2I}{c}\\;\\text{(reflected)}"
+    },
+    {
+     "eq": "F = pA"
+    },
+    {
+     "text": "$p$: radiation pressure (N/m²); $I$: intensity; $A$: area facing the light.",
+     "claim": "pressure"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Small but real",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: dividing by c makes the pressure tiny, yet in space it acts all the time with no friction.\n• Ask: what else could use this push? (A solar sail.)\n• Simply: tiny push, long time.",
+   "body": [
+    {
+     "text": "Sunlight pushes dust from a comet into a tail that points away from the Sun.",
+     "claim": "effects"
+    },
+    {
+     "text": "A solar sail: a large, light mirror that sunlight slowly speeds up.",
+     "claim": "effects"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: Halley's comet",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: the Sun's power spreads over what shape? (A sphere.)\n• Simply: intensity, pressure, force.",
+   "body": [
+    {
+     "text": "At its closest, the comet is $9.0 \\times 10^{10}$ m from the Sun, whose power output is $3.8 \\times 10^{26}$ W."
+    },
+    {
+     "text": "(a) Find the radiation pressure on the comet, if it reflects all the light."
+    },
+    {
+     "text": "(b) A 10 kg chunk with cross-section $4.0 \\times 10^{-2}$ m² breaks off. Compare the light's force on it with the Sun's gravity."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution (a)",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: intensity first, then twice I over c for a mirror.\n• Ask: would a dark comet feel more or less? (Less: half as much.)\n• Simply: two I over c.",
+   "body": [
+    {
+     "eq": "I = \\frac{P}{4\\pi r^2} = \\frac{3.8 \\times 10^{26}}{4\\pi(9.0 \\times 10^{10})^2} = 3.7 \\times 10^{3}\\;\\mathrm{W/m^2}",
+     "answer": true
+    },
+    {
+     "eq": "p = \\frac{2I}{c} = \\frac{2(3.7 \\times 10^{3})}{3.00 \\times 10^{8}} = 2.5 \\times 10^{-5}\\;\\mathrm{N/m^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: solution (b)",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: gravity wins by far, so light alone cannot pull a heavy chunk away; only fine dust is pushed.\n• Ask: which force falls faster with distance? (Neither: both go as one over r squared.)\n• Simply: gravity wins for big chunks.",
+   "body": [
+    {
+     "eq": "F = pA = (2.5 \\times 10^{-5})(4.0 \\times 10^{-2}) = 1.0 \\times 10^{-6}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "F_g = \\frac{GMm}{r^2} = \\frac{(6.67 \\times 10^{-11})(2.0 \\times 10^{30})(10)}{(9.0 \\times 10^{10})^2} = 0.16\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "$G$: gravitational constant; $M$: the Sun's mass. Gravity is far larger."
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a light sail",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example, as an exercise.\n• Ask: absorbed or reflected? (Reflected: it is a mirror.)\n• Simply: force, then acceleration.",
+   "body": [
+    {
+     "text": "Sunlight near Earth has intensity 1370 W/m². A sail of area 32 m² reflects it, and the craft's mass is 5.0 kg."
+    },
+    {
+     "text": "Find the force on the sail and the craft's acceleration."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: tiny, but kept up for months it adds up to a real speed.\n• Ask: what happens farther from the Sun? (The push, and so the acceleration, get smaller.)\n• Simply: two I A over c, then F over m.",
+   "body": [
+    {
+     "eq": "F = \\frac{2IA}{c} = \\frac{2(1370)(32)}{3.00 \\times 10^{8}} = 2.92 \\times 10^{-4}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "a = \\frac{F}{m} = \\frac{2.92 \\times 10^{-4}}{5.0} = 5.8 \\times 10^{-5}\\;\\mathrm{m/s^2}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the whole range of electromagnetic waves.\n• Ask: why is the pressure so small? (We divide by c.)\n• Simply: light pushes, gently.",
+   "body": [
+    {
+     "text": "$p = I/c$ when absorbed, $2I/c$ when reflected; $F = pA$."
+    },
+    {
+     "text": "Tiny, but it shapes comet tails and can drive solar sails."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example and exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "pressure",
+   "text": "Radiation pressure is I/c on a perfect absorber and 2I/c on a perfect reflector; the force is pA.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "effects",
+   "text": "Radiation pressure pushes comet dust into tails and can propel solar sails.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 16.5, momentum and radiation pressure",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/16%3A_Electromagnetic_Waves/16.05%3A_Momentum_and_Radiation_Pressure",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
