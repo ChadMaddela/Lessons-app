@@ -1,0 +1,318 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 12,
+ "tag": "Section 12.3",
+ "title": "Magnetic Field Due to a Thin Straight Wire",
+ "minutes": 22,
+ "outcomes": [
+  "Explain how the Biot-Savart law is used to determine the magnetic field due to a thin, straight wire.",
+  "Determine the dependence of the magnetic field from a thin, straight wire based on the distance from it and the current flowing in the wire.",
+  "Sketch the magnetic field created from a thin, straight wire by using the second right-hand rule."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Magnetic Field Due to a\nThin Straight Wire",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a long straight wire is the simplest current; its field circles the wire.\n• Ask: what does a compass do near a wire with current? (It turns.)\n• Simply: the field goes round the wire."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one formula and one right-hand rule.\n• Ask: does the field get weaker away from the wire? (Yes.)\n• Simply: size and direction.",
+   "body": [
+    {
+     "text": "Find the field of a long straight wire."
+    },
+    {
+     "text": "Find its direction with the right-hand rule and add fields of several wires."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Long straight wire",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: adding Biot-Savart pieces along a very long wire gives this.\n• Ask: at double the distance? (Half the field.)\n• Simply: one over R.",
+   "body": [
+    {
+     "eq": "B = \\frac{\\mu_0 I}{2\\pi R}"
+    },
+    {
+     "text": "$R$: distance from the wire. The field lines are circles around the wire.",
+     "claim": "wire"
+    },
+    {
+     "text": "Right hand: thumb along $I$, fingers curl the way $\\vec{B}$ goes.",
+     "claim": "rhr"
+    }
+   ],
+   "diagram": "d_wire"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Several wires",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: fields are vectors: find each one, then add them as vectors.\n• Ask: two equal fields at right angles add to what? (Root two times one.)\n• Simply: add as vectors.",
+   "body": [
+    {
+     "text": "Find each wire's field at the point: size from $\\mu_0 I/(2\\pi R)$, direction by the right-hand rule.",
+     "claim": "super"
+    },
+    {
+     "text": "Add the fields as vectors.",
+     "claim": "super"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a house wire",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: is a house wire's field large? (Guess first.)\n• Simply: one wire.",
+   "body": [
+    {
+     "text": "A long wire carries 10 A. Find $B$ at 2.0 cm from it."
+    },
+    {
+     "text": "Compare it with Earth's field, about $5 \\times 10^{-5}$ T."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: mu0 over two pi is two times ten to the minus seven.\n• Ask: why can a wire disturb a compass? (Its field is bigger than Earth's.)\n• Simply: close to a wire, B beats Earth's.",
+   "body": [
+    {
+     "eq": "B = \\frac{\\mu_0 I}{2\\pi R} = \\frac{(2 \\times 10^{-7})(10)}{2.0 \\times 10^{-2}} = 1.00 \\times 10^{-4}\\;\\mathrm{T}",
+     "answer": true
+    },
+    {
+     "text": "That is 2.0 times Earth's field."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: three wires",
+   "minutes": 1,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the book's example.\n• Ask: which way does B circle a wire with current into the page? (Clockwise.)\n• Simply: three wires, one point.",
+   "body": [
+    {
+     "text": "Three long wires sit at three corners of a square of side 1.0 cm. Each carries 2.0 A into the page."
+    },
+    {
+     "text": "Find $B$ at the fourth corner P."
+    }
+   ],
+   "diagram": "d_sq"
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: wires 1 and 3 give equal fields at right angles; wire 2's field lies along their sum.\n• Ask: why does wire 2 give less? (It is farther, root two a.)\n• Simply: equal pair, then add the diagonal.",
+   "body": [
+    {
+     "eq": "B_1 = B_3 = \\frac{\\mu_0 I}{2\\pi a} = \\frac{(2 \\times 10^{-7})(2.0)}{0.010} = 4.0 \\times 10^{-5}\\;\\mathrm{T}"
+    },
+    {
+     "eq": "B_2 = \\frac{\\mu_0 I}{2\\pi\\sqrt{2}\\,a} = 2.83 \\times 10^{-5}\\;\\mathrm{T}"
+    },
+    {
+     "eq": "B = \\sqrt{2}\\,B_1 + B_2 = 5.66 \\times 10^{-5} + 2.83 \\times 10^{-5} = 8.49 \\times 10^{-5}\\;\\mathrm{T}",
+     "answer": true
+    },
+    {
+     "text": "Along the diagonal, away from wire 2.",
+     "claim": "super"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: cancel the field",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise, using Example 2.\n• Ask: which wire can cancel the other two? (Wire 2, on the diagonal.)\n• Simply: reverse and strengthen wire 2.",
+   "body": [
+    {
+     "text": "In Example 2, wires 1 and 3 keep their currents."
+    },
+    {
+     "text": "What current in wire 2 (size and direction) makes the field at P zero?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: wire 2 must give the root two B1 of the pair, from root two times as far.\n• Ask: what if wire 2 were closer? (Less current needed.)\n• Simply: twice the current, reversed.",
+   "body": [
+    {
+     "eq": "\\frac{\\mu_0 I_2}{2\\pi\\sqrt{2}\\,a} = \\sqrt{2}\\,\\frac{\\mu_0 I}{2\\pi a} \\;\\Rightarrow\\; I_2 = 2I = 4.0\\;\\mathrm{A}",
+     "answer": true
+    },
+    {
+     "text": "Out of the page.",
+     "claim": "super"
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the force between two parallel wires.\n• Ask: how does B fall off from a wire? (One over R.)\n• Simply: circles around the wire.",
+   "body": [
+    {
+     "text": "Long wire: $B = \\mu_0 I/(2\\pi R)$, in circles around the wire (right-hand rule)."
+    },
+    {
+     "text": "Several wires: add the fields as vectors."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 2 and the exercise are the book's; example 1 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "wire",
+   "text": "A long straight wire carrying I makes B = mu0 I/(2 pi R) at distance R, in circles around the wire.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "rhr",
+   "text": "With the right thumb along the current, the fingers curl in the direction of B.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "super",
+   "text": "The fields of several wires add as vectors.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_wire",
+   "kind": "concept:m_source",
+   "caption": "A wire with current out of the page; field lines circle it counter-clockwise and B is tangent at distance R.",
+   "params": {
+    "mode": "wirefield",
+    "labels": [
+     "$I$",
+     "$\\vec{B}$",
+     "$R$"
+    ]
+   }
+  },
+  {
+   "id": "d_sq",
+   "kind": "concept:m_source",
+   "caption": "Wires 1, 2 and 3 at three corners of a square of side a, all with current into the page, and their fields at the fourth corner P.",
+   "params": {
+    "mode": "square",
+    "labels": [
+     "$a$",
+     "P"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 12.3, magnetic field due to a thin straight wire",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.03%3A_Magnetic_Field_Due_to_a_Thin_Straight_Wire",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 12,
+ "tag": "Section 12.6",
+ "title": "Ampère's Law",
+ "minutes": 21,
+ "outcomes": [
+  "Explain how Ampère's law relates the magnetic field produced by a current to the value of the current.",
+  "Calculate the magnetic field from a long straight wire, either thin or thick, by Ampère's law."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Ampère's Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a shortcut for the field when the current is very symmetric.\n• Ask: can we avoid adding up every piece of wire? (Sometimes, yes.)\n• Simply: go around a loop, count the current."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one rule about closed paths.\n• Ask: what does the path have to enclose? (Current.)\n• Simply: path and enclosed current.",
+   "body": [
+    {
+     "text": "Use Ampère's law to find the field of a symmetric current."
+    },
+    {
+     "text": "Find the field inside and outside a thick wire."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: walk around any closed path, add B along the path; the total is mu0 times the current through it.\n• Ask: does a current outside the path count? (No.)\n• Simply: around the path = mu0 times current inside.",
+   "body": [
+    {
+     "eq": "\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\mathrm{enc}}"
+    },
+    {
+     "text": "$I_{\\mathrm{enc}}$: net current through the path. Currents outside it do not count.",
+     "claim": "law"
+    },
+    {
+     "text": "Sign: curl the right fingers along the path; current along the thumb counts as positive.",
+     "claim": "law"
+    }
+   ],
+   "diagram": "d_amp"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "When it helps",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: choose a path where B is the same size everywhere and along the path.\n• Ask: why is it hard for a short wire? (No symmetry.)\n• Simply: needs symmetry.",
+   "body": [
+    {
+     "text": "Choose a path on which $B$ is constant and along $d\\vec{l}$; then $\\oint = B\\,\\times$ (path length).",
+     "claim": "use"
+    },
+    {
+     "text": "Long straight wires, solenoids and toroids work; a short wire or a single loop does not.",
+     "claim": "use"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: counting current",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example, part c.\n• Ask: which way is positive? (Down, by the path's direction.)\n• Simply: add with signs.",
+   "body": [
+    {
+     "text": "A closed path encloses three wires: 7 + 5 A going down through it and 3 A going up."
+    },
+    {
+     "text": "Down is the positive direction. Find $\\oint \\vec{B}\\cdot d\\vec{l}$."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: subtract the current going the other way.\n• Ask: would the shape of the path change this? (No.)\n• Simply: net current times mu0.",
+   "body": [
+    {
+     "eq": "I_{\\mathrm{enc}} = 7 + 5 - 3 = 9\\;\\mathrm{A}"
+    },
+    {
+     "eq": "\\oint \\vec{B}\\cdot d\\vec{l} = (4\\pi\\times 10^{-7})(9) = 1.13 \\times 10^{-5}\\;\\mathrm{T}\\cdot\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a thick wire",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own numbers for the book's thick-wire case.\n• Ask: inside the wire, how much current is enclosed? (Only the part inside r.)\n• Simply: inside: a fraction of I.",
+   "body": [
+    {
+     "text": "A long wire of radius $a$ = 2.0 mm carries 10 A spread evenly over its cross-section."
+    },
+    {
+     "eq": "r \\le a:\\; B = \\frac{\\mu_0 I r}{2\\pi a^2}, \\qquad r \\ge a:\\; B = \\frac{\\mu_0 I}{2\\pi r}"
+    },
+    {
+     "text": "Find $B$ at 1.0, 2.0, 4.0 mm from the axis."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: B grows inside, peaks at the surface, then falls as one over r.\n• Ask: where is B largest? (At the surface.)\n• Simply: rises, then falls.",
+   "body": [
+    {
+     "text": "r = 1.0 mm: $B$ = $5.0 \\times 10^{-4}$ T (inside)"
+    },
+    {
+     "text": "r = 2.0 mm: $B$ = $1.0 \\times 10^{-3}$ T (inside)"
+    },
+    {
+     "text": "r = 4.0 mm: $B$ = $5.0 \\times 10^{-4}$ T (outside)"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: two paths",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's example, parts a and b.\n• Ask: do the wires outside count in b? (No.)\n• Simply: only enclosed current.",
+   "body": [
+    {
+     "text": "(a) A path encloses 2 + 5 A going down and 3 + 4 A going up."
+    },
+    {
+     "text": "(b) A path encloses 2 A going down; wires of 5 and 3 A lie outside it."
+    },
+    {
+     "text": "Find $\\oint \\vec{B}\\cdot d\\vec{l}$ for each (down is positive)."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: net current only.\n• Ask: is B zero everywhere on path a? (Not necessarily; only the total is zero.)\n• Simply: count, then multiply.",
+   "body": [
+    {
+     "eq": "(a)\\; I_{\\mathrm{enc}} = 0\\;\\mathrm{A} \\;\\Rightarrow\\; \\oint = 0",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\; \\oint = (4\\pi\\times 10^{-7})(2) = 2.51 \\times 10^{-6}\\;\\mathrm{T}\\cdot\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: solenoids and toroids, where Ampère's law shines.\n• Ask: what counts in I enclosed? (Only current through the path.)\n• Simply: symmetry makes it easy.",
+   "body": [
+    {
+     "text": "$\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\mathrm{enc}}$."
+    },
+    {
+     "text": "Thick wire: $B$ grows as $r$ inside, falls as $1/r$ outside."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 and the exercise are the book's (the book misprints part c's result); example 2's numbers are ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "law",
+   "text": "The line integral of B around a closed path equals mu0 times the net current through the path; current along the right thumb (fingers along the path) is positive.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "use",
+   "text": "Ampere's law gives B easily only when symmetry makes B constant and along the path, as for long wires, solenoids and toroids.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_amp",
+   "kind": "concept:m_source",
+   "caption": "A wire with current out of the page, a dashed circular path of radius r around it and a path element dl.",
+   "params": {
+    "mode": "amperian",
+    "labels": [
+     "$I$",
+     "$r$",
+     "$d\\vec{l}$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 12.6, ampère's law",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.06%3A_Amperes_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

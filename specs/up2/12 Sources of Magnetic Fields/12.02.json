@@ -1,0 +1,303 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 12,
+ "tag": "Section 12.2",
+ "title": "The Biot-Savart Law",
+ "minutes": 22,
+ "outcomes": [
+  "Explain how to derive a magnetic field from an arbitrary current in a line segment.",
+  "Calculate magnetic field from the Biot-Savart law in specific geometries, such as a current in a line and a current in a circular arc."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 7
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "The Biot-Savart Law",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: currents make magnetic fields; this law adds up the field of every small piece of wire.\n• Ask: what makes the field of an electromagnet? (The current in its coil.)\n• Simply: each bit of current adds a bit of B."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one rule for a tiny piece, then add the pieces.\n• Ask: near or far from the wire: where is B larger? (Near.)\n• Simply: small piece, then sum.",
+   "body": [
+    {
+     "text": "Find the field made by a small piece of current."
+    },
+    {
+     "text": "Find the field of a short straight segment and of a circular arc."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "The law",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: each small piece of current makes a small field that falls off as one over r squared.\n• Ask: what happens to dB at double the distance? (A quarter.)\n• Simply: like Coulomb, but with a cross product.",
+   "body": [
+    {
+     "eq": "d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\,\\frac{I\\,d\\vec{l}\\times\\hat{r}}{r^2}"
+    },
+    {
+     "eq": "dB = \\frac{\\mu_0}{4\\pi}\\,\\frac{I\\,dl\\sin\\theta}{r^2}"
+    },
+    {
+     "eq": "\\frac{\\mu_0}{4\\pi} = 10^{-7}\\;\\mathrm{T}\\cdot\\mathrm{m/A}"
+    },
+    {
+     "text": "θ is the angle between $d\\vec{l}$ (along $I$) and $\\hat{r}$ (from the piece to the point).",
+     "claim": "law"
+    }
+   ],
+   "diagram": "d_seg"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Direction",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the cross product makes dB perpendicular to both the wire and r.\n• Ask: is there any field straight ahead along the wire? (No: sin zero.)\n• Simply: perpendicular to both.",
+   "body": [
+    {
+     "text": "$d\\vec{B}$ is perpendicular to both $d\\vec{l}$ and $\\hat{r}$ (right-hand rule).",
+     "claim": "law"
+    },
+    {
+     "text": "Points along the line of the wire get no field from it.",
+     "claim": "law"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Circular arc",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: at the centre of an arc every piece is the same distance away and at right angles.\n• Ask: a full circle has what angle? (Two pi.)\n• Simply: all pieces add.",
+   "body": [
+    {
+     "text": "At the centre of an arc of radius $R$ and angle θ (in radians):",
+     "claim": "arc"
+    },
+    {
+     "eq": "B = \\frac{\\mu_0 I\\theta}{4\\pi R}, \\qquad \\text{full circle: } B = \\frac{\\mu_0 I}{2R}"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a short segment",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: is the segment short compared with the distance? (Yes.)\n• Simply: one small piece.",
+   "body": [
+    {
+     "text": "A 1.0 cm piece of wire carries 2.0 A upward."
+    },
+    {
+     "text": "Find $B$ at a point 1.0 m away, level with the piece and perpendicular to it."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the piece is so short that it acts as one small element.\n• Ask: which way is B? (Up crossed with toward P: into the page.)\n• Simply: one term of the law.",
+   "body": [
+    {
+     "eq": "\\theta = 89.4^{\\circ} \\approx 90^{\\circ}, \\qquad \\sin\\theta \\approx 1"
+    },
+    {
+     "eq": "B = \\frac{\\mu_0}{4\\pi}\\,\\frac{I\\,\\Delta l}{x^2} = (10^{-7})\\frac{(2.0)(0.010)}{(1.0)^2} = 2.0 \\times 10^{-9}\\;\\mathrm{T}",
+     "answer": true
+    },
+    {
+     "text": "Into the page.",
+     "claim": "law"
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: a semicircle",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: what angle is a semicircle? (Pi radians.)\n• Simply: arc formula.",
+   "body": [
+    {
+     "text": "A wire bent into a semicircle of radius 5.0 cm carries 3.0 A."
+    },
+    {
+     "text": "Find $B$ at the centre."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: theta equals pi for half a circle.\n• Ask: how does it compare with a full loop? (Half.)\n• Simply: theta = pi.",
+   "body": [
+    {
+     "eq": "B = \\frac{\\mu_0 I\\pi}{4\\pi R} = (10^{-7})\\frac{(3.0)\\pi}{0.050} = 1.9 \\times 10^{-5}\\;\\mathrm{T}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: half the field",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise, using Example 1.\n• Ask: how does B depend on distance here? (One over x squared.)\n• Simply: inverse square.",
+   "body": [
+    {
+     "text": "In Example 1, how far away must the point be to get half the field?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: half of one over x squared needs x times root two.\n• Ask: and for a quarter? (Twice as far.)\n• Simply: times root two.",
+   "body": [
+    {
+     "eq": "B \\propto \\frac{1}{x^2} \\;\\Rightarrow\\; x' = \\sqrt{2}\\,x = 1.41\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the field of a long straight wire.\n• Ask: how does dB fall off? (One over r squared.)\n• Simply: add up small pieces.",
+   "body": [
+    {
+     "text": "$dB = \\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,dl\\sin\\theta}{r^2}$, perpendicular to $d\\vec{l}$ and $\\hat{r}$."
+    },
+    {
+     "text": "Arc centre: $B = \\mu_0 I\\theta/(4\\pi R)$; full loop $\\mu_0 I/(2R)$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 and the exercise are the book's; example 2 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "law",
+   "text": "The Biot-Savart law gives the field of a current element as dB = (mu0/4pi) I dl x r-hat / r^2, perpendicular to the element and to r-hat.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "arc",
+   "text": "At the centre of a circular arc of radius R and angle theta the field is mu0 I theta/(4 pi R); for a full circle mu0 I/(2R).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_seg",
+   "kind": "concept:m_source",
+   "caption": "A current element I dl, the vector r to the point P and the angle theta between them.",
+   "params": {
+    "mode": "segment",
+    "labels": [
+     "$I\\,d\\vec{l}$",
+     "$\\vec{r}$",
+     "$\\theta$",
+     "P"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 12.2, the biot-savart law",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.02%3A_The_Biot-Savart_Law",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 12,
+ "tag": "Section 12.7",
+ "title": "Solenoids and Toroids",
+ "minutes": 17,
+ "outcomes": [
+  "Establish a relationship for how the magnetic field of a solenoid varies with distance and current by using both the Biot-Savart law and Ampère's law.",
+  "Establish a relationship for how the magnetic field of a toroid varies with distance and current by using Ampère's law."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 6
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Solenoids and Toroids",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: coils of wire make strong, even fields.\n• Ask: where are coils used? (Motors, MRI machines, door locks.)\n• Simply: many loops add up."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: two coil shapes, one idea: Ampère's law.\n• Ask: is the field inside a long coil even? (Nearly.)\n• Simply: solenoid and toroid.",
+   "body": [
+    {
+     "text": "Find the field inside a long solenoid."
+    },
+    {
+     "text": "Find the field inside a toroid."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Solenoid",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a long, tightly wound coil: strong even field inside, almost none outside.\n• Ask: does the radius of the coil matter? (No, only turns per length.)\n• Simply: turns per metre times current.",
+   "body": [
+    {
+     "eq": "B = \\mu_0 n I, \\qquad n = \\frac{N}{L}"
+    },
+    {
+     "text": "$n$: turns per metre. Inside the field is uniform and along the axis; outside it is nearly zero.",
+     "claim": "sol"
+    },
+    {
+     "text": "Right hand: fingers along $I$ in the turns, thumb along $\\vec{B}$.",
+     "claim": "sol"
+    }
+   ],
+   "diagram": "d_sol"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Toroid",
+   "minutes": 2,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a solenoid bent into a ring: the field circles inside the ring.\n• Ask: is the field the same across the ring? (No: weaker on the outer side.)\n• Simply: a solenoid in a circle.",
+   "body": [
+    {
+     "eq": "B = \\frac{\\mu_0 N I}{2\\pi r}"
+    },
+    {
+     "text": "$r$: distance from the centre of the ring. The field is inside the windings only.",
+     "claim": "tor"
+    }
+   ],
+   "diagram": "d_tor"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a solenoid",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: what do we find first? (Turns per metre.)\n• Simply: n, then B.",
+   "body": [
+    {
+     "text": "A solenoid 14 cm long and 1.2 cm across has 300 turns and carries 0.41 A."
+    },
+    {
+     "text": "Find the field inside it."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the diameter is not needed.\n• Ask: how could we double B? (Double the current or the turns per metre.)\n• Simply: n times I times mu0.",
+   "body": [
+    {
+     "eq": "n = \\frac{N}{L} = \\frac{300}{0.14\\;\\mathrm{m}} = 2.14 \\times 10^{3}\\;\\mathrm{turns/m}"
+    },
+    {
+     "eq": "B = \\mu_0 n I = (4\\pi\\times 10^{-7})(2.14 \\times 10^{3})(0.41) = 1.10 \\times 10^{-3}\\;\\mathrm{T}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a toroid",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which formula? (The toroid one.)\n• Simply: mu0 N I over two pi r.",
+   "body": [
+    {
+     "text": "A toroid has 500 turns and carries 2.0 A."
+    },
+    {
+     "text": "Find $B$ inside it, 10 cm from its centre."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: mu0 over two pi is two times ten to the minus seven.\n• Ask: and at a larger r? (Smaller B.)\n• Simply: same as a long wire with N I.",
+   "body": [
+    {
+     "eq": "B = \\frac{\\mu_0 N I}{2\\pi r} = \\frac{(2 \\times 10^{-7})(500)(2.0)}{0.10} = 2.0 \\times 10^{-3}\\;\\mathrm{T}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: magnetism in materials.\n• Ask: field inside a solenoid? (mu0 n I.)\n• Simply: coils make even fields.",
+   "body": [
+    {
+     "text": "Solenoid: $B = \\mu_0 n I$ inside, about zero outside."
+    },
+    {
+     "text": "Toroid: $B = \\mu_0 N I/(2\\pi r)$ inside the windings."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 is the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "sol",
+   "text": "Inside a long solenoid B = mu0 n I, uniform and along the axis; outside it is nearly zero. The right-hand rule gives its direction.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "tor",
+   "text": "Inside a toroid B = mu0 N I/(2 pi r), circling within the windings; outside it is zero.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_sol",
+   "kind": "concept:m_source",
+   "caption": "A solenoid with current I in its turns and the uniform field B inside.",
+   "params": {
+    "mode": "solenoid",
+    "labels": [
+     "$\\vec{B}$",
+     "$I$"
+    ]
+   }
+  },
+  {
+   "id": "d_tor",
+   "kind": "concept:m_source",
+   "caption": "A toroid: the field circles inside the windings at distance r from the centre.",
+   "params": {
+    "mode": "toroid",
+    "labels": [
+     "$\\vec{B}$",
+     "$r$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 12.7, solenoids and toroids",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.07%3A_Solenoids_and_Toroids",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

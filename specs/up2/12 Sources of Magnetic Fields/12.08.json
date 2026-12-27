@@ -1,0 +1,307 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 12,
+ "tag": "Section 12.8",
+ "title": "Magnetism in Matter",
+ "minutes": 23,
+ "outcomes": [
+  "Classify magnetic materials as paramagnetic, diamagnetic, or ferromagnetic, based on their response to a magnetic field.",
+  "Sketch how magnetic dipoles align with the magnetic field in each type of substance.",
+  "Define hysteresis and magnetic susceptibility, which determines the type of magnetic material."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 9
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Magnetism in Matter",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: atoms are tiny magnets; materials respond to a field in three ways.\n• Ask: why does a magnet pick up iron but not aluminium? (Iron's atoms line up strongly.)\n• Simply: materials can strengthen or weaken a field."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: three kinds of magnetic material.\n• Ask: is water magnetic? (Very weakly, and it is pushed away.)\n• Simply: para, dia, ferro.",
+   "body": [
+    {
+     "text": "Tell paramagnetic, diamagnetic and ferromagnetic materials apart."
+    },
+    {
+     "text": "Use the susceptibility to find the field inside a material."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Susceptibility",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the material adds its own field to the applied field B0.\n• Ask: what does a negative chi mean? (The material weakens the field.)\n• Simply: chi tells how much the material adds.",
+   "body": [
+    {
+     "eq": "B = (1 + \\chi)\\,B_0"
+    },
+    {
+     "text": "$B_0$: field without the material (for example $\\mu_0 n I$ in a solenoid); χ: magnetic susceptibility, no units.",
+     "claim": "chi"
+    },
+    {
+     "text": "χ > 0: the field is strengthened; χ < 0: weakened.",
+     "claim": "chi"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Three kinds",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: para: atoms line up a little; dia: a small opposite response; ferro: domains line up strongly.\n• Ask: which kind makes a permanent magnet? (Ferromagnetic.)\n• Simply: weak, opposite, strong.",
+   "body": [
+    {
+     "text": "Paramagnetic: small χ > 0 (aluminium $2.2 \\times 10^{-5}$, liquid oxygen $3.5 \\times 10^{-3}$).",
+     "claim": "kinds"
+    },
+    {
+     "text": "Diamagnetic: small χ < 0 (copper $-9.7 \\times 10^{-6}$, water $-9.1 \\times 10^{-6}$, bismuth $-1.7 \\times 10^{-5}$).",
+     "claim": "kinds"
+    },
+    {
+     "text": "Ferromagnetic: χ from $1 \\times 10^{3}$ to $1 \\times 10^{4}$ (iron, nickel, cobalt).",
+     "claim": "kinds"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Domains and hysteresis",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: in iron, regions called domains line up with the field; some stay lined up when it is removed.\n• Ask: why does a paper clip stay magnetized? (Its domains stay aligned.)\n• Simply: iron remembers.",
+   "body": [
+    {
+     "text": "Ferromagnets contain domains: small regions where all the atomic moments point the same way.",
+     "claim": "dom"
+    },
+    {
+     "text": "$B$ depends on the material's history (hysteresis); some alignment stays when $B_0$ is removed.",
+     "claim": "dom"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: one atom in a field",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: why paramagnetism is weak.\n• Ask: which is bigger, magnetic or thermal energy? (Guess first.)\n• Simply: compare two energies.",
+   "body": [
+    {
+     "text": "An atom has moment μ = $9.3 \\times 10^{-24}$ A·m² in a field of 1.0 T at 300 K."
+    },
+    {
+     "text": "Compare the energy to flip it ($2\\mu B$) with the thermal energy $k_B T$."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: thermal jostling wins easily, so only a few atoms line up.\n• Ask: what would help alignment? (Lower temperature or stronger field.)\n• Simply: heat scrambles the atoms.",
+   "body": [
+    {
+     "eq": "\\Delta U = 2\\mu B = 2(9.3 \\times 10^{-24})(1.0) = 1.9 \\times 10^{-23}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "k_B T = (1.38 \\times 10^{-23})(300) = 4.1 \\times 10^{-21}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "\\frac{k_B T}{\\Delta U} \\approx 220",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: an iron core",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example; the iron's B is read from a measured graph.\n• Ask: will chi be large? (Iron: yes.)\n• Simply: B0, then chi.",
+   "body": [
+    {
+     "text": "A solenoid with 20 turns/cm carries 0.20 A. With an iron core, the measured field is 1.4 T."
+    },
+    {
+     "text": "Find $B_0$ (no core) and the susceptibility of the iron."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: divide the measured field by the empty-coil field.\n• Ask: how many times stronger with iron? (Thousands.)\n• Simply: B over B0, minus one.",
+   "body": [
+    {
+     "eq": "B_0 = \\mu_0 n I = (4\\pi\\times 10^{-7})(2.0 \\times 10^{3})(0.20) = 5.0 \\times 10^{-4}\\;\\mathrm{T}"
+    },
+    {
+     "eq": "\\chi = \\frac{B}{B_0} - 1 = \\frac{1.4}{5.0 \\times 10^{-4}} - 1 = 2.8 \\times 10^{3}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a smaller current",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: does chi stay the same for iron? (No: it depends on B0.)\n• Simply: same steps.",
+   "body": [
+    {
+     "text": "The same coil carries 0.040 A, and the iron core now gives 0.60 T."
+    },
+    {
+     "text": "Find $B_0$ and χ."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: iron's chi changes with the field: it is not a constant.\n• Ask: why? (Domains line up unevenly.)\n• Simply: ferro chi varies.",
+   "body": [
+    {
+     "eq": "B_0 = (4\\pi\\times 10^{-7})(2.0 \\times 10^{3})(0.040) = 1.0 \\times 10^{-4}\\;\\mathrm{T}"
+    },
+    {
+     "eq": "\\chi = \\frac{0.60}{1.0 \\times 10^{-4}} - 1 = 6.0 \\times 10^{3}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 12.\n• Ask: which material makes the best electromagnet core? (Ferromagnetic.)\n• Simply: three responses to a field.",
+   "body": [
+    {
+     "text": "$B = (1+\\chi)B_0$: para χ small > 0, dia χ small < 0, ferro χ very large."
+    },
+    {
+     "text": "Ferromagnets have domains and hysteresis."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples and exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "chi",
+   "text": "In a material the field is B = (1 + chi) B0; chi > 0 strengthens and chi < 0 weakens the applied field.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "kinds",
+   "text": "Paramagnetic materials have small positive chi, diamagnetic small negative chi, and ferromagnetic very large chi.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "dom",
+   "text": "Ferromagnets contain domains of aligned moments; their B depends on history (hysteresis) and some alignment remains when the applied field is removed.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 12.8, magnetism in matter",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.08%3A_Magnetism_in_Matter",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

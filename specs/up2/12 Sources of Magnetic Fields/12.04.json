@@ -1,0 +1,295 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 12,
+ "tag": "Section 12.4",
+ "title": "Magnetic Force between Two Parallel Currents",
+ "minutes": 21,
+ "outcomes": [
+  "Explain how parallel wires carrying currents can attract or repel each other.",
+  "Define the ampere and describe how it is related to current-carrying wires.",
+  "Calculate the force of attraction or repulsion between two current-carrying wires."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Magnetic Force between\nTwo Parallel Currents",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: each wire sits in the other's field, so each feels a force.\n• Ask: do two wires with current push or pull? (It depends on the directions.)\n• Simply: wires push or pull each other."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one formula, one direction rule.\n• Ask: same direction: attract or repel? (Attract.)\n• Simply: size and direction.",
+   "body": [
+    {
+     "text": "Find the force per length between two parallel currents."
+    },
+    {
+     "text": "Tell whether the wires attract or repel, and how the ampere is defined."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Force per length",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: wire 1's field at wire 2 is mu0 I1 over two pi r; the force on a length l of wire 2 is I2 l B.\n• Ask: if both currents double? (Four times the force.)\n• Simply: field of one times current of the other.",
+   "body": [
+    {
+     "eq": "\\frac{F}{l} = \\frac{\\mu_0 I_1 I_2}{2\\pi r}"
+    },
+    {
+     "text": "Same direction: the wires attract. Opposite directions: they repel.",
+     "claim": "dir"
+    },
+    {
+     "text": "Each wire feels the same size of force (Newton's third law).",
+     "claim": "dir"
+    }
+   ],
+   "diagram": "d_pair"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "The ampere",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the force between wires was once used to define the ampere.\n• Ask: is the force between household wires large? (No, very small.)\n• Simply: force defines current.",
+   "body": [
+    {
+     "text": "1 A is the current that, in two long parallel wires 1 m apart, gives a force of $2 \\times 10^{-7}$ N per metre.",
+     "claim": "amp"
+    },
+    {
+     "text": "Today the ampere is fixed by the charge of the electron instead.",
+     "claim": "amp"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: two small currents",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: how far apart are the wires? (Use Pythagoras.)\n• Simply: distance first.",
+   "body": [
+    {
+     "text": "Two long parallel wires along $z$, each with 5.0 mA in the same direction, pass through $(x, y) = (0,\\ 3.0)$ cm and $(4.0,\\ 0)$ cm."
+    },
+    {
+     "text": "Find the force per length and its direction."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a three-four-five triangle.\n• Ask: attract or repel? (Same direction: attract.)\n• Simply: tiny force.",
+   "body": [
+    {
+     "eq": "r = \\sqrt{4.0^2 + 3.0^2}\\;\\mathrm{cm} = 5.0\\;\\mathrm{cm}"
+    },
+    {
+     "eq": "\\frac{F}{l} = \\frac{(2 \\times 10^{-7})(5.0 \\times 10^{-3})(5.0 \\times 10^{-3})}{0.050} = 1.0 \\times 10^{-10}\\;\\mathrm{N/m}",
+     "answer": true
+    },
+    {
+     "text": "Attractive: each wire is pulled toward the other.",
+     "claim": "dir"
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: two cables",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: opposite currents: which way? (Repel.)\n• Simply: opposite currents.",
+   "body": [
+    {
+     "text": "Two long cables 5.0 cm apart carry 20 A and 30 A in opposite directions."
+    },
+    {
+     "text": "Find the force on a 2.0 m length of either cable."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: force per length times length.\n• Ask: is this enough to move a cable? (Barely; clamps hold it.)\n• Simply: multiply by length.",
+   "body": [
+    {
+     "eq": "F = \\frac{\\mu_0 I_1 I_2}{2\\pi r}\\,l = \\frac{(2 \\times 10^{-7})(20)(30)}{0.050}(2.0) = 4.8 \\times 10^{-3}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "text": "The cables repel.",
+     "claim": "dir"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: two wires",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: what do you find first? (The distance.)\n• Simply: same steps as Example 1.",
+   "body": [
+    {
+     "text": "Two long parallel wires along $z$ carry 2.0 mA and 3.0 mA and pass through $(x, y) = (0,\\ 5.0)$ cm and $(12,\\ 0)$ cm."
+    },
+    {
+     "text": "Find the size of the force per length."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a five-twelve-thirteen triangle.\n• Ask: how does F change if the distance doubles? (Half.)\n• Simply: distance, then the formula.",
+   "body": [
+    {
+     "eq": "r = \\sqrt{12^2 + 5.0^2}\\;\\mathrm{cm} = 13\\;\\mathrm{cm}"
+    },
+    {
+     "eq": "\\frac{F}{l} = \\frac{(2 \\times 10^{-7})(2.0 \\times 10^{-3})(3.0 \\times 10^{-3})}{0.13} = 9.2 \\times 10^{-12}\\;\\mathrm{N/m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the field of a circular loop.\n• Ask: same-direction currents? (Attract.)\n• Simply: parallel attract, opposite repel.",
+   "body": [
+    {
+     "text": "$F/l = \\mu_0 I_1 I_2/(2\\pi r)$."
+    },
+    {
+     "text": "Same direction: attract; opposite: repel."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 and the exercise are the book's; example 2 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "dir",
+   "text": "Parallel wires with currents in the same direction attract; opposite directions repel. Each feels a force of the same size per length, mu0 I1 I2/(2 pi r).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "amp",
+   "text": "The ampere was defined by the force per metre between two long parallel wires one metre apart; since 2019 it is fixed through the elementary charge.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_pair",
+   "kind": "concept:m_source",
+   "caption": "Two parallel wires with currents in the same direction; the field of wire 1 at wire 2 points into the page and the wires attract.",
+   "params": {
+    "mode": "pair",
+    "labels": [
+     "$I_1$",
+     "$I_2$",
+     "$r$",
+     "$\\vec{F}$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 12.4, magnetic force between two parallel currents",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.04%3A__Magnetic_Force_between_Two_Parallel_Currents",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

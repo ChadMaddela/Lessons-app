@@ -1,0 +1,24 @@
+{
+ "source": "University Physics Vol. 2, chapter 12 (LibreTexts copy, CC BY 4.0): values from sections 12.2-12.8 and their worked examples. Misprints and slips: 12.3's three-wire example rounds B2 to 3 x 10^-5 T but uses 2.83 x 10^-5 T, and prints B = 8.48 x 10^-5 T (6 sqrt(2) x 10^-5 = 8.49 x 10^-5 T); 12.4's example prints the force on wire 2 pointing away from wire 1, though parallel currents attract; 12.5's figure caption says the field at P is zero, against the computed 5.77 x 10^-9 T; 12.6's arbitrary-path example (c) prints mu0(9 A) = 5.65 x 10^-6 T m (it is 1.13 x 10^-5 T m); 12.7's exercise prints the inverse ratio; 12.8 says atomic moments are typically 10^23 A m^2 (10^-23). mu0/(4 pi) = 10^-7 T m/A is the book's value. Values under 'own' are our assumed examples; the Boltzmann constant is the standard value.",
+ "const": {"k_mu": 1e-7, "kB": 1.38e-23},
+ "segment": {"L": 0.01, "I": 2.0, "x": 1.0, "book": {"theta": 89.4, "B": 2.0e-9, "x_half": 1.41}},
+ "three": {"I": 2.0, "a": 0.01, "book": {"B1": 4e-5, "B2": 2.83e-5, "B": 8.48e-5, "I2": 4.0}},
+ "pair": {"I": [5.0e-3, 5.0e-3], "p1_cm": [0.0, 3.0], "p2_cm": [4.0, 0.0], "book": {"r": 0.05, "F": 1e-10}},
+ "pair_ex": {"I": [2.0e-3, 3.0e-3], "p1_cm": [0.0, 5.0], "p2_cm": [12.0, 0.0], "book": {"F": 9.23e-12}},
+ "loops": {"I": 0.01, "R": [0.5, 1.0], "y": [0.25, 0.75], "book": {"B": 5.77e-9}},
+ "solenoid": {"N": 300, "d_cm": 1.2, "L_cm": 14.0, "I": 0.41, "book": {"n": 2.14e3, "B": 1.1e-3}},
+ "dipole": {"mu": 9.3e-24, "B": 1.0, "T": 300.0, "book": {"UB": 1.9e-23, "UT": 4.1e-21, "ratio": 220}},
+ "iron": {"n_cm": 20.0, "I": [0.2, 0.04], "B": [1.4, 0.6], "book": {"B0": [5.0e-4, 1.0e-4], "chi": [2.8e3, 6.0e3]}},
+ "paths": {"a": {"down": [2.0, 5.0], "up": [3.0, 4.0]}, "b": {"down": [2.0], "up": [], "outside": [5.0, 3.0]},
+           "c": {"down": [7.0, 5.0], "up": [3.0]}, "book": {"a": 0.0, "b": 2.51e-6, "c": 5.65e-6}},
+ "chi": {"aluminum": 2.2e-5, "oxygen_liquid": 3.5e-3, "copper": -9.7e-6, "water": -9.1e-6, "bismuth": -1.7e-5,
+         "ferro_lo": 1e3, "ferro_hi": 1e4},
+ "own": {
+  "arc_R": 0.05, "arc_I": 3.0,
+  "house_I": 10.0, "house_r": 0.02, "earth_B": 5e-5,
+  "cab_I": [20.0, 30.0], "cab_r": 0.05, "cab_L": 2.0,
+  "ring_R": 0.1, "ring_I": 2.0,
+  "thick_a_mm": 2.0, "thick_I": 10.0, "thick_r_mm": [1.0, 2.0, 4.0],
+  "tor_N": 500, "tor_I": 2.0, "tor_r": 0.1
+ }
+}

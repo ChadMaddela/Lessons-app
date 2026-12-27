@@ -1,0 +1,262 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 12,
+ "tag": "Section 12.5",
+ "title": "Magnetic Field of a Current Loop",
+ "minutes": 18,
+ "outcomes": [
+  "Explain how the Biot-Savart law is used to determine the magnetic field due to a current in a loop of wire at a point along a line perpendicular to the plane of the loop.",
+  "Determine the magnetic field of an arc of current."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 7
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Magnetic Field of a Current Loop",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a loop of current makes a field like a small bar magnet.\n• Ask: where is the field of a loop strongest? (Near its centre.)\n• Simply: a loop is a small magnet."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: one formula on the axis of a loop.\n• Ask: does B get weaker along the axis? (Yes.)\n• Simply: field on the axis.",
+   "body": [
+    {
+     "text": "Find the field on the axis of a circular loop."
+    },
+    {
+     "text": "Add the fields of two loops on the same axis."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "On the axis of a loop",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: Biot-Savart around the loop: the sideways parts cancel, the parts along the axis add.\n• Ask: what is y at the centre? (Zero.)\n• Simply: only the axis part survives.",
+   "body": [
+    {
+     "eq": "B = \\frac{\\mu_0 I R^2}{2\\left(y^2 + R^2\\right)^{3/2}}"
+    },
+    {
+     "text": "$R$: loop radius; $y$: distance along the axis from the centre.",
+     "claim": "axis"
+    },
+    {
+     "text": "At the centre ($y$ = 0): $B = \\mu_0 I/(2R)$. Direction by the right-hand rule: fingers along $I$, thumb along $\\vec{B}$.",
+     "claim": "axis"
+    }
+   ],
+   "diagram": "d_ring"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Far from the loop",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: far away the loop's field looks like a bar magnet's.\n• Ask: which magnet does a loop act like? (A small bar magnet.)\n• Simply: loop = dipole.",
+   "body": [
+    {
+     "text": "Far away ($y \\gg R$) the field falls off as $1/y^3$, like a magnetic dipole.",
+     "claim": "dip"
+    },
+    {
+     "eq": "B \\approx \\frac{\\mu_0 \\mu}{2\\pi y^3}, \\qquad \\mu = I\\pi R^2"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: one ring",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: will B at y = R be half of B at the centre? (Guess first.)\n• Simply: two points.",
+   "body": [
+    {
+     "text": "A ring of radius 10 cm carries 2.0 A."
+    },
+    {
+     "text": "Find $B$ at its centre and at one radius along the axis."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: at y = R the bracket becomes two R squared to the three halves.\n• Ask: how much weaker at y = R? (About a third.)\n• Simply: falls fast along the axis.",
+   "body": [
+    {
+     "eq": "B_0 = \\frac{\\mu_0 I}{2R} = \\frac{(4\\pi\\times 10^{-7})(2.0)}{2(0.10)} = 1.3 \\times 10^{-5}\\;\\mathrm{T}",
+     "answer": true
+    },
+    {
+     "eq": "y = R:\\; B = \\frac{\\mu_0 I}{2^{5/2} R} = 4.4 \\times 10^{-6}\\;\\mathrm{T}",
+     "answer": true
+    },
+    {
+     "text": "$B_0/B$ = 2.83."
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: two loops",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: opposite currents: add or subtract? (Subtract.)\n• Simply: two loops, one point.",
+   "body": [
+    {
+     "text": "Two loops on one axis carry 10 mA in opposite directions. Radii: 50 cm and 100 cm."
+    },
+    {
+     "text": "P lies on the axis, 0.25 m from the first loop and 0.75 m from the second. Find $B$ at P."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same formula for each loop; the fields point opposite ways.\n• Ask: which loop wins? (The nearer, smaller one.)\n• Simply: subtract the two.",
+   "body": [
+    {
+     "eq": "B_1 = \\frac{(4\\pi\\times 10^{-7})(1.0 \\times 10^{-2})(0.50^2)}{2\\left(0.25^2 + 0.50^2\\right)^{3/2}} = 8.99 \\times 10^{-9}\\;\\mathrm{T}"
+    },
+    {
+     "eq": "B_2 = \\frac{(4\\pi\\times 10^{-7})(1.0 \\times 10^{-2})(1.0^2)}{2\\left(0.75^2 + 1.0^2\\right)^{3/2}} = 3.22 \\times 10^{-9}\\;\\mathrm{T}"
+    },
+    {
+     "eq": "B = B_1 - B_2 = 5.77 \\times 10^{-9}\\;\\mathrm{T}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: Ampère's law, a shortcut for symmetric currents.\n• Ask: B at the centre of a loop? (mu0 I over two R.)\n• Simply: a loop is a small magnet.",
+   "body": [
+    {
+     "text": "On the axis: $B = \\mu_0 I R^2/[2(y^2+R^2)^{3/2}]$; at the centre $\\mu_0 I/(2R)$."
+    },
+    {
+     "text": "Far away a loop acts like a magnetic dipole."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 2 is the book's (its figure caption wrongly says the field is zero); example 1 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "axis",
+   "text": "On the axis of a circular loop the field is mu0 I R^2/(2 (y^2+R^2)^(3/2)), along the axis; at the centre mu0 I/(2R).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "dip",
+   "text": "Far from the loop the axial field falls off as 1/y^3, like a magnetic dipole of moment I pi R^2.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_ring",
+   "kind": "concept:m_source",
+   "caption": "A circular loop of radius R carrying I, and the field B on its axis a distance y from the centre.",
+   "params": {
+    "mode": "ring",
+    "labels": [
+     "$I$",
+     "$R$",
+     "$y$",
+     "$\\vec{B}$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 12.5, magnetic field of a current loop",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.05%3A_Magnetic_Field_of_a_Current_Loop",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
