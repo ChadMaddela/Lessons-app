@@ -67,11 +67,19 @@ class Slide(Strict):
     checks: list[Item] = []
 
 
+class SeeAlso(Strict):
+    """A page of one of Chad's books that he accepted as support for a claim (it was not the claim's source)."""
+
+    ref: str  # a reference id
+    page: str  # the printed page number, or "PDF page N" when none is printed
+
+
 class Claim(Strict):
     id: str
     text: str
     sources: list[str] = []
     status: Literal["unsourced", "suggested", "verified"] = "unsourced"
+    see_also: list[SeeAlso] = []
 
 
 class Person(Strict):
@@ -163,6 +171,9 @@ class Lesson(Strict):
             for src in claim.sources:
                 if src not in ref_ids:
                     errors.append(f"claim {claim.id}: unknown reference {src}")
+            for extra in claim.see_also:
+                if extra.ref not in ref_ids:
+                    errors.append(f"claim {claim.id}: unknown reference {extra.ref}")
         for d in self.diagrams:
             if d.problem and d.problem not in problem_ids:
                 errors.append(f"diagram {d.id}: unknown problem {d.problem}")

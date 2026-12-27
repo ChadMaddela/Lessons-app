@@ -213,3 +213,76 @@ class ProblemUse(models.Model):
     key = models.CharField(max_length=300)  # engine.exams.sets.param_key
     set_label = models.CharField(max_length=5)
     created_at = models.DateTimeField(auto_now_add=True)
+
+class LibraryDoc(models.Model):
+    """One of Chad's own files (textbook PDF, old deck, module, past exam), copied into the teaching folder and
+    indexed page by page. Private by default; its text never leaves the PC and is never logged."""
+
+    KINDS = [("book", "Textbook PDF"), ("deck", "Old deck"), ("module", "Module"), ("exam", "Past exam")]
+    STATUSES = [(s, s) for s in ("queued", "indexing", "ready", "failed")]
+
+    kind = models.CharField(max_length=10, choices=KINDS)
+    file_type = models.CharField(max_length=5)  # pdf, pptx, docx
+    filename = models.CharField(max_length=400)  # relative to the teaching root; never the upload's name
+    sha256 = models.CharField(max_length=64, unique=True)
+    size = models.PositiveBigIntegerField()
+    label = models.CharField(max_length=10, choices=LABELS, default="private")
+    # Book details typed by Chad, so code can write the reference (never a language model).
+    title = models.CharField(max_length=300)
+    authors = models.JSONField(default=list, blank=True)  # [{"family", "given"}]
+    year = models.PositiveSmallIntegerField(null=True, blank=True)
+    edition = models.CharField(max_length=40, blank=True)
+    publisher = models.CharField(max_length=120, blank=True)
+    licence = models.CharField(max_length=80, default="All rights reserved")
+    credit = models.CharField(max_length=300, blank=True)
+    # Printed page numbers: offset rule set by Chad (printed = PDF page + offset, from PDF page offset_from on).
+    page_offset = models.IntegerField(null=True, blank=True)
+    offset_from = models.PositiveIntegerField(null=True, blank=True)
+    status = models.CharField(max_length=10, choices=STATUSES, default="queued")
+    pages_total = models.PositiveIntegerField(default=0)
+    pages_ocr = models.PositiveIntegerField(default=0)  # pages read by OCR
+    pages_empty = models.PositiveIntegerField(default=0)  # pages with no text even after OCR (or OCR missing)
+    label_source = models.CharField(max_length=20, blank=True)  # pdf, detected, manual, none
+    message = models.CharField(max_length=300, blank=True)  # app-written, counts only
+    created_at = models.DateTimeField(auto_now_add=True)
+    indexed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["kind", "title"]
+
+
+class LibraryPage(models.Model):
+    """One page (PDF page, slide, or part of a Word file). The text is searched through the library_fts table."""
+
+    doc = models.ForeignKey(LibraryDoc, on_delete=models.CASCADE, related_name="pages")
+    number = models.PositiveIntegerField()  # 1-based PDF page / slide / part
+    printed = models.CharField(max_length=20, blank=True)  # the page number printed on the page, "" if unknown
+    printed_source = models.CharField(max_length=10, blank=True)  # pdf, detected, offset, manual
+    text = models.TextField(blank=True)
+    ocr = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["doc", "number"]
+        constraints = [models.UniqueConstraint(fields=["doc", "number"], name="library_page_number")]
+
+
+class PageMatch(models.Model):
+    """A page suggested for one claim of a lesson, and Chad's decision. Keyed by the claim's text hash, so a
+    changed claim needs new suggestions."""
+
+    STATUSES = [(s, s) for s in ("suggested", "accepted", "rejected")]
+
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="page_matches")
+    claim_id = models.CharField(max_length=40)
+    claim_hash = models.CharField(max_length=64)
+    page = models.ForeignKey(LibraryPage, on_delete=models.CASCADE, related_name="matches")
+    rank = models.PositiveSmallIntegerField()  # 1 = best
+    score = models.FloatField()
+    status = models.CharField(max_length=10, choices=STATUSES, default="suggested")
+    decided_at = models.DateTimeField(null=True, blank=True)
+    checked = models.CharField(max_length=10, blank=True)  # Chad's citation check: "", "right", "wrong"
+
+    class Meta:
+        ordering = ["lesson", "claim_id", "rank"]
+        constraints = [models.UniqueConstraint(fields=["lesson", "claim_id", "claim_hash", "page"],
+                                               name="page_match_unique")]

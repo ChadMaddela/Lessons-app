@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 from lessons_site.config import REPO, app_dir, secret_key, teaching_root
 
@@ -52,6 +53,9 @@ USE_TZ = True
 # Uploads: lesson spec JSON only, small.
 SPEC_UPLOAD_MAX_BYTES = 2 * 1024 * 1024
 SYLLABUS_UPLOAD_MAX_BYTES = 20 * 1024 * 1024
+LIBRARY_UPLOAD_MAX_BYTES = 400 * 1024 * 1024  # a whole textbook PDF
+FILE_UPLOAD_TEMP_DIR = str(app_dir(TEACHING_ROOT) / "uploads")  # big uploads stay inside the teaching folder
+Path(FILE_UPLOAD_TEMP_DIR).mkdir(parents=True, exist_ok=True)
 DATA_UPLOAD_MAX_MEMORY_SIZE = 3 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 3 * 1024 * 1024
 
@@ -79,5 +83,10 @@ LOGGING = {
     "loggers": {
         "django": {"handlers": ["console"], "level": "WARNING", "propagate": False},
         "django.server": {"handlers": ["console"], "level": "INFO", "propagate": False},
+        # PDF readers log page contents at DEBUG level: never let those records through, whatever the root level.
+        "pdfminer": {"level": "ERROR"},
+        "pdfplumber": {"level": "ERROR"},
+        "pypdfium2": {"level": "ERROR"},
+        "PIL": {"level": "ERROR"},
     },
 }

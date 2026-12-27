@@ -8,8 +8,9 @@ refused, unless privacy_gate opened a window for exactly one host while it sends
 name may be looked up and only the addresses it resolved to may be reached. A refused lookup never reaches DNS, so
 host names do not leak. Proxy settings are cleared, so no library can route around this through a local proxy.
 Windows asyncio connects through `_overlapped`, which raises no audit event: its proactor's connect and sendto are
-wrapped with the same check. Child processes are refused (a child is not guarded); the only launch allowed is
-opening an existing folder in Explorer. An audit hook cannot be removed once added.
+wrapped with the same check. Child processes are refused (a child is not guarded); the only launches allowed are
+opening an existing folder in Explorer, and the offline OCR program (Tesseract) by its full path, started with an
+explicit executable inside program_window() (core.ocr does this). An audit hook cannot be removed once added.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ LOOPBACK_PORTS = frozenset({11434})  # Ollama on 127.0.0.1; nothing else local i
 PROXY_VARS = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "FTP_PROXY", "NO_PROXY")
 
 _allowed: ContextVar[str | None] = ContextVar("privacy_gate_allowed", default=None)
+_program: ContextVar[str | None] = ContextVar("privacy_gate_program", default=None)  # one exe, by full path
 _resolved: ContextVar[frozenset[str]] = ContextVar("privacy_gate_resolved", default=frozenset())
 _installed = False
 _orig_getaddrinfo = socket.getaddrinfo
@@ -117,9 +119,25 @@ def _check_startfile(args: tuple) -> None:
         raise ProcessBlocked()
 
 
+def _check_process(event: str, args: tuple) -> None:
+    """Only the program named by program_window(), started with that exact path as its executable."""
+    allowed = _program.get()
+    if allowed is None:
+        raise ProcessBlocked()
+    if event == "subprocess.Popen":
+        executable = args[0] if args else None
+    elif event == "_winapi.CreateProcess":
+        executable = args[0] if args else None
+    else:
+        raise ProcessBlocked()
+    if not isinstance(executable, str) or os.path.normcase(executable) != os.path.normcase(allowed):
+        raise ProcessBlocked()
+
+
 def _hook(event: str, args: tuple) -> None:
     if event in PROCESS_EVENTS:
-        raise ProcessBlocked()
+        _check_process(event, args)
+        return
     if event == "os.startfile":
         _check_startfile(args)
         return
@@ -199,6 +217,19 @@ def install() -> None:
 
 def installed() -> bool:
     return _installed
+
+
+@contextmanager
+def program_window(executable: str):
+    """Allow starting this one program (an absolute path to an existing .exe) inside the block, and nothing else."""
+    path = os.path.abspath(executable)
+    if path != executable or not os.path.isfile(path) or not path.lower().endswith(".exe"):
+        raise ProcessBlocked()
+    token = _program.set(path)
+    try:
+        yield path
+    finally:
+        _program.reset(token)
 
 
 @contextmanager

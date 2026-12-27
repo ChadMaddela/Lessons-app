@@ -468,18 +468,50 @@ def set_notes(slide, notes: str) -> None:
 
 
 def fill_references(slide, lesson: Lesson, shape) -> None:
+    """Sources first, then "See also": Chad's book pages that support a claim but were not its source."""
     cited = {src for c in lesson.claims for src in c.sources}
     refs = sorted((r for r in lesson.references if r.id in cited), key=sort_key)
+    pages: dict[str, list[str]] = {}
+    for c in lesson.claims:
+        for extra in c.see_also:
+            if extra.page not in pages.setdefault(extra.ref, []):
+                pages[extra.ref].append(extra.page)
+    see_also = sorted((r for r in lesson.references if r.id in pages and r.id not in cited), key=sort_key)
     tx = clear_paragraphs(shape.text_frame)
     for ref in refs:
+        _reference_paragraph(slide, tx, ref)
+    if see_also:
         p = etree.SubElement(tx, qn("a:p"))
-        for text, italic in apa7(ref):
-            if ref.url and text.strip() == ref.url:
-                add_run(p, " ")
-                rid = slide.part.relate_to(ref.url, RT.HYPERLINK, is_external=True)
-                add_run(p, ref.url, link_rid=rid)
-            else:
-                add_run(p, text, italic=italic)
+        add_run(p, "See also")
+        for ref in see_also:
+            _reference_paragraph(slide, tx, ref, page_list(pages[ref.id]))
+
+
+def page_list(pages: list[str]) -> str:
+    """" See p. 12." or " See pp. 12, 40." (printed page numbers); pages with no printed number read "PDF page 7"."""
+    def key(p: str) -> tuple[int, int, str]:
+        return (0, int(p), "") if p.isdigit() else (1, 0, p)
+    printed = sorted((p for p in pages if not p.startswith("PDF")), key=key)
+    other = [p for p in pages if p.startswith("PDF")]
+    parts = []
+    if printed:
+        parts.append(("p. " if len(printed) == 1 else "pp. ") + ", ".join(printed))
+    parts.extend(other)
+    return f" See {'; '.join(parts)}."
+
+
+def _reference_paragraph(slide, tx, ref, pages: str | None = None) -> None:
+    p = etree.SubElement(tx, qn("a:p"))
+    segs = apa7(ref)
+    for text, italic in segs:
+        if ref.url and text.strip() == ref.url:
+            add_run(p, " ")
+            rid = slide.part.relate_to(ref.url, RT.HYPERLINK, is_external=True)
+            add_run(p, ref.url, link_rid=rid)
+        else:
+            add_run(p, text, italic=italic)
+    if pages:
+        add_run(p, pages)
 
 
 # ---------- build ----------

@@ -22,7 +22,14 @@ HANDLERS: dict[str, Callable[[dict], dict]] = {
     "build_slides": lambda p: build_slides(int(p["lesson_id"]), force=bool(p.get("force", False))),
     "build_exam": lambda p: build_exam(int(p["exam_id"]), new_numbers=bool(p.get("new_numbers", False))),
     "draft_lesson": lambda p: _draft(int(p["draft_id"])),
+    "index_library": lambda p: _index(int(p["doc_id"])),
 }
+
+
+def _index(doc_id: int) -> dict:
+    from core.library import index
+
+    return index(doc_id)
 
 
 def _draft(draft_id: int) -> dict:

@@ -392,6 +392,11 @@ def approve(draft: Draft) -> dict:
     if pending:
         raise SafeError(f"Accept or reject every claim first ({len(pending)} still to check).")
     spec = build_spec(draft)
+    from core import library
+
+    accepted = library.accepted_for(lesson, spec["claims"])
+    if library.add_see_also(spec, accepted):
+        library.inherit_label(lesson, accepted)
     row = save_spec(lesson.pk, spec, note=f"from approved draft {draft.pk}", base_version=lesson.spec_version)
     draft.status, draft.approved_at, draft.spec_version = "approved", timezone.now(), row.version
     draft.save(update_fields=["status", "approved_at", "spec_version"])

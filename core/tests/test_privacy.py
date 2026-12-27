@@ -244,6 +244,7 @@ class GuardTests(TempRootTestCase):
             "privacy_gate/guard.py": {"socket", "asyncio", "_overlapped"},  # the guard itself (wraps asyncio's proactor)
             "engine/render.py": {"win32com", "pythoncom"},  # PowerPoint renders slides on this PC
             "core/views.py": {"startfile"},  # "Open lesson folder" in Explorer
+            "core/ocr.py": {"subprocess"},  # Tesseract by full path, only inside guard.program_window()
             "engine/up1_decks/__init__.py": {"importlib"},  # loads only its own sCC_SS section modules
             "engine/up2_decks/__init__.py": {"importlib"},  # the same, for the Volume 2 section modules
         }
