@@ -63,6 +63,11 @@
    "number": 10,
    "title": "Direct-Current Circuits",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits"
+  },
+  {
+   "number": 11,
+   "title": "Magnetic Forces and Fields",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields"
   }
  ],
  "sections": [
@@ -407,6 +412,48 @@
    "chapter": 10,
    "title": "Household Wiring and Electrical Safety",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/10%3A_Direct-Current_Circuits/10.07%3A_Household_Wiring_and_Electrical_Safety"
+  },
+  {
+   "id": "11.02",
+   "chapter": 11,
+   "title": "Magnetism and Its Historical Discoveries",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.02%3A_Magnetism_and_Its_Historical_Discoveries"
+  },
+  {
+   "id": "11.03",
+   "chapter": 11,
+   "title": "Magnetic Fields and Lines",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.03%3A_Magnetic_Fields_and_Lines"
+  },
+  {
+   "id": "11.04",
+   "chapter": 11,
+   "title": "Motion of a Charged Particle in a Magnetic Field",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.04%3A_Motion_of_a_Charged_Particle_in_a_Magnetic_Field"
+  },
+  {
+   "id": "11.05",
+   "chapter": 11,
+   "title": "Magnetic Force on a Current-Carrying Conductor",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.05%3A_Magnetic_Force_on_a_Current-Carrying_Conductor"
+  },
+  {
+   "id": "11.06",
+   "chapter": 11,
+   "title": "Force and Torque on a Current Loop",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.06%3A_Force_and_Torque_on_a_Current_Loop"
+  },
+  {
+   "id": "11.07",
+   "chapter": 11,
+   "title": "The Hall Effect",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.07%3A_The_Hall_Effect"
+  },
+  {
+   "id": "11.08",
+   "chapter": 11,
+   "title": "Applications of Magnetic Forces and Fields",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.08%3A_Applications_of_Magnetic_Forces_and_Fields"
   }
  ]
 }

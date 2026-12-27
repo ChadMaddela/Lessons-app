@@ -1,0 +1,352 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 11,
+ "tag": "Section 11.4",
+ "title": "Motion of a Charged Particle in a Magnetic Field",
+ "minutes": 27,
+ "outcomes": [
+  "Explain how a charged particle in an external magnetic field undergoes circular motion.",
+  "Describe how to determine the radius of the circular motion of a charged particle in a magnetic field."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 13
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Motion of a Charged Particle in a Magnetic Field",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: the magnetic force bends a moving charge into a circle.\n• Ask: does the force speed the charge up? (No: it only turns it.)\n• Simply: B turns, never speeds up."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: circle when v is perpendicular to B, helix otherwise.\n• Ask: what force keeps something on a circle? (A centripetal force.)\n• Simply: circles and helices.",
+   "body": [
+    {
+     "text": "Explain why a charge in a uniform field moves in a circle."
+    },
+    {
+     "text": "Find the radius and period of the motion."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Circular motion",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the force is always perpendicular to v, so it does no work and the speed stays the same.\n• Ask: faster particle: bigger or smaller circle? (Bigger.)\n• Simply: magnetic force is centripetal.",
+   "body": [
+    {
+     "text": "$\\vec{F} \\perp \\vec{v}$, so the speed and kinetic energy stay constant.",
+     "claim": "circle"
+    },
+    {
+     "eq": "qvB = \\frac{mv^2}{r} \\;\\Rightarrow\\; r = \\frac{mv}{qB}"
+    },
+    {
+     "text": "For a positive charge in $\\vec{B}$ into the page the motion is counter-clockwise.",
+     "claim": "circle"
+    }
+   ],
+   "diagram": "d_circle"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Period",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a faster particle runs a bigger circle in the same time.\n• Ask: does T depend on speed? (No.)\n• Simply: same time per turn.",
+   "body": [
+    {
+     "eq": "T = \\frac{2\\pi r}{v} = \\frac{2\\pi m}{qB}"
+    },
+    {
+     "text": "The period does not depend on the speed.",
+     "claim": "period"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Helix",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: split v into a part along B and a part across it; the across part circles, the along part drifts.\n• Ask: what traps particles in the Van Allen belts? (Earth's field.)\n• Simply: circle plus drift.",
+   "body": [
+    {
+     "eq": "v_{\\perp} = v\\sin\\theta, \\quad v_{\\parallel} = v\\cos\\theta, \\quad r = \\frac{mv_{\\perp}}{qB}, \\quad p = v_{\\parallel}T"
+    },
+    {
+     "text": "The pitch $p$ is the distance between turns.",
+     "claim": "helix"
+    },
+    {
+     "text": "Earth's field traps charged particles; the aurora is light from where they hit the air.",
+     "claim": "helix"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: beam deflector",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: which formula gives the time? (The period.)\n• Simply: a quarter of T.",
+   "body": [
+    {
+     "text": "Alpha particles ($m$ = $6.64 \\times 10^{-27}$ kg, $q$ = $3.2 \\times 10^{-19}$ C) enter a 0.050 T field."
+    },
+    {
+     "text": "They turn through a quarter circle. How long are they in the field?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: a quarter turn takes a quarter period.\n• Ask: do we need the speed? (No.)\n• Simply: T, then divide by four.",
+   "body": [
+    {
+     "eq": "T = \\frac{2\\pi m}{qB} = \\frac{2\\pi(6.64 \\times 10^{-27})}{(3.2 \\times 10^{-19})(0.050)} = 2.6 \\times 10^{-6}\\;\\mathrm{s}"
+    },
+    {
+     "eq": "t = \\frac{T}{4} = 6.5 \\times 10^{-7}\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: force or weight?",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: compare the magnetic force with gravity.\n• Ask: guess: which is bigger? (The magnetic force, by far.)\n• Simply: qvB against mg.",
+   "body": [
+    {
+     "text": "A proton falls straight down at $4 \\times 10^{7}$ m/s through a 1.5 T field pointing east."
+    },
+    {
+     "text": "Find the magnetic force and compare it with the proton's weight."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: down crossed with east points south.\n• Ask: can we ignore gravity here? (Yes.)\n• Simply: qvB, then the ratio.",
+   "body": [
+    {
+     "eq": "F = evB = (1.602 \\times 10^{-19})(4 \\times 10^{7})(1.5) = 9.6 \\times 10^{-12}\\;\\mathrm{N}\\ \\text{(south)}",
+     "answer": true
+    },
+    {
+     "eq": "\\frac{m_pg}{F} = \\frac{(1.67 \\times 10^{-27})(9.8)}{9.6 \\times 10^{-12}} = 1.7 \\times 10^{-15}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "section": "example",
+   "title": "Example 3: helix",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: does the answer depend on B or v? (No.)\n• Simply: set pitch equal to radius.",
+   "body": [
+    {
+     "text": "A proton moves at $5 \\times 10^{5}$ m/s in a $1.0 \\times 10^{-4}$ T field."
+    },
+    {
+     "text": "At what angle θ to $\\vec{B}$ does the pitch equal the radius?"
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: write both lengths and cancel what they share.\n• Ask: why does B cancel? (Both lengths have m over qB.)\n• Simply: tan theta = two pi.",
+   "body": [
+    {
+     "eq": "v\\cos\\theta\\,\\frac{2\\pi m}{qB} = \\frac{mv\\sin\\theta}{qB} \\;\\Rightarrow\\; \\tan\\theta = 2\\pi"
+    },
+    {
+     "eq": "\\theta = 81.0^{\\circ}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a proton circle",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which two formulas? (r and T.)\n• Simply: r = mv/qB.",
+   "body": [
+    {
+     "text": "A proton moves at $1.0 \\times 10^{6}$ m/s perpendicular to a 0.50 T field."
+    },
+    {
+     "text": "Find the radius and the period ($m_p$ = $1.67 \\times 10^{-27}$ kg, $e$ = $1.602 \\times 10^{-19}$ C)."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: metres into centimetres at the end.\n• Ask: double the speed: what happens to T? (Nothing.)\n• Simply: r, then T.",
+   "body": [
+    {
+     "eq": "r = \\frac{m_pv}{eB} = \\frac{(1.67 \\times 10^{-27})(1.0 \\times 10^{6})}{(1.602 \\times 10^{-19})(0.50)} = 2.1\\;\\mathrm{cm}",
+     "answer": true
+    },
+    {
+     "eq": "T = \\frac{2\\pi m_p}{eB} = 1.3 \\times 10^{-7}\\;\\mathrm{s}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the force on a wire carrying current.\n• Ask: does B change a particle's speed? (No.)\n• Simply: r = mv/qB.",
+   "body": [
+    {
+     "text": "$r = mv/(qB)$; $T = 2\\pi m/(qB)$, the same at any speed."
+    },
+    {
+     "text": "At an angle to $\\vec{B}$: a helix with pitch $p = v_{\\parallel}T$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 to 3 are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "circle",
+   "text": "The magnetic force is perpendicular to the velocity, does no work and keeps the speed constant; with v perpendicular to B the path is a circle of radius mv/(qB).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "period",
+   "text": "The period of the circular motion, 2 pi m/(qB), does not depend on the speed.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "helix",
+   "text": "With v at an angle to B the path is a helix whose pitch is the parallel speed times the period; Earth's field traps charged particles in the Van Allen belts and the aurora comes from them striking the atmosphere.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_circle",
+   "kind": "concept:m_field",
+   "caption": "A positive charge circling in a field into the page; F points to the centre.",
+   "params": {
+    "mode": "circle",
+    "labels": [
+     "$\\vec{B}$ into page",
+     "$\\vec{v}$",
+     "$\\vec{F}$",
+     "$r$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 11.4, motion of a charged particle in a magnetic field",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.04%3A_Motion_of_a_Charged_Particle_in_a_Magnetic_Field",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

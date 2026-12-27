@@ -1,0 +1,306 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 11,
+ "tag": "Section 11.8",
+ "title": "Applications of Magnetic Forces and Fields",
+ "minutes": 24,
+ "outcomes": [
+  "Explain how a mass spectrometer works to separate charges.",
+  "Explain how a cyclotron works."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 6
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 12
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Applications of Magnetic\nForces and Fields",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: the circle radius r = mv/(qB) lets us weigh atoms and build particle accelerators.\n• Ask: how could you sort atoms by mass? (Bend them in a field.)\n• Simply: bending sorts and speeds up."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: both machines use the circular motion of the last sections.\n• Ask: which formula do both use? (r = mv over qB.)\n• Simply: two machines.",
+   "body": [
+    {
+     "text": "Explain how a mass spectrometer separates ions."
+    },
+    {
+     "text": "Explain how a cyclotron speeds up charged particles."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Mass spectrometer",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: a velocity selector picks one speed, then a field bends the ions; heavier ions make wider circles.\n• Ask: which lands farther out, heavy or light? (Heavy.)\n• Simply: same speed, radius by mass.",
+   "body": [
+    {
+     "text": "Ions of one speed ($v = E/B$) enter a field $B_0$.",
+     "claim": "spectro"
+    },
+    {
+     "eq": "r = \\frac{mv}{qB_0}"
+    },
+    {
+     "text": "Heavier ions travel larger semicircles and land farther away.",
+     "claim": "spectro"
+    }
+   ],
+   "diagram": "d_spectro"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Cyclotron",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: each half-turn takes the same time, so a fixed-frequency voltage across the gap pushes the particle every crossing.\n• Ask: why does the path spiral out? (Faster means a bigger radius.)\n• Simply: kick at the gap, spiral out.",
+   "body": [
+    {
+     "text": "Two D-shaped electrodes (dees) in a field; a voltage across the gap speeds the particle each crossing.",
+     "claim": "cyclotron"
+    },
+    {
+     "eq": "T = \\frac{2\\pi m}{qB} \\ \\text{(the same at any speed)}"
+    },
+    {
+     "eq": "K_{\\mathrm{max}} = \\frac{q^2B^2R^2}{2m}"
+    }
+   ],
+   "diagram": "d_cyc"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: carbon isotopes",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: our own example.\n• Ask: which isotope makes the bigger circle? (The heavier one.)\n• Simply: r for each.",
+   "body": [
+    {
+     "text": "Singly charged carbon-12 and carbon-14 ions enter a 0.50 T field at $1.0 \\times 10^{5}$ m/s."
+    },
+    {
+     "text": "Find each radius and how far apart they land ($u$ = $1.6605 \\times 10^{-27}$ kg)."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: mass in kilograms is the mass number times u.\n• Ask: why twice the difference? (They land a diameter away.)\n• Simply: r each, then two times the gap.",
+   "body": [
+    {
+     "eq": "r_{12} = \\frac{(1.993 \\times 10^{-26})(1.0 \\times 10^{5})}{(1.602 \\times 10^{-19})(0.50)} = 2.5\\;\\mathrm{cm}",
+     "answer": true
+    },
+    {
+     "eq": "r_{14} = 2.9\\;\\mathrm{cm}, \\qquad d = 2(r_{14} - r_{12}) = 8.3\\;\\mathrm{mm}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: alpha cyclotron",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: does the period depend on R? (No.)\n• Simply: T, then K max.",
+   "body": [
+    {
+     "text": "Alpha particles ($m$ = $6.64 \\times 10^{-27}$ kg, $q$ = $3.2 \\times 10^{-19}$ C) in a cyclotron of radius 0.50 m with $B$ = 1.8 T."
+    },
+    {
+     "text": "Find the period and the largest kinetic energy."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: joules into mega-electron-volts at the end.\n• Ask: what limits the energy? (The size of the dees.)\n• Simply: T, then K max.",
+   "body": [
+    {
+     "eq": "T = \\frac{2\\pi m}{qB} = 7.2 \\times 10^{-8}\\;\\mathrm{s}",
+     "answer": true
+    },
+    {
+     "eq": "K_{\\mathrm{max}} = \\frac{q^2B^2R^2}{2m} = 6.2 \\times 10^{-12}\\;\\mathrm{J} = 39\\;\\mathrm{MeV}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a proton cyclotron",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise.\n• Ask: which formula do you rearrange? (K max.)\n• Simply: solve for R.",
+   "body": [
+    {
+     "text": "Protons are to leave a cyclotron with 20 MeV in a 2.0 T field."
+    },
+    {
+     "text": "What radius is needed ($m_p$ = $1.67 \\times 10^{-27}$ kg, $e$ = $1.602 \\times 10^{-19}$ C)?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: mega-electron-volts into joules first.\n• Ask: a stronger field: bigger or smaller machine? (Smaller.)\n• Simply: R from K max.",
+   "body": [
+    {
+     "eq": "K = 20\\;\\mathrm{MeV} = 3.20 \\times 10^{-12}\\;\\mathrm{J}"
+    },
+    {
+     "eq": "R = \\frac{\\sqrt{2m_pK}}{eB} = 0.32\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: end of chapter 11; next: the magnetic field made by currents.\n• Ask: what sorts ions by mass? (The radius r = mv over qB.)\n• Simply: r = mv/(qB) at work.",
+   "body": [
+    {
+     "text": "Mass spectrometer: one speed, radius in proportion to mass."
+    },
+    {
+     "text": "Cyclotron: period independent of speed; $K_{\\mathrm{max}} = q^2B^2R^2/(2m)$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 2 and the exercise are the book's; example 1 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "spectro",
+   "text": "In a mass spectrometer ions of one speed enter a magnetic field and move in semicircles of radius mv/(qB), so heavier ions land farther away.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "cyclotron",
+   "text": "In a cyclotron particles circle inside two dees in a magnetic field; the period 2 pi m/(qB) does not depend on speed, so an alternating voltage across the gap speeds them every crossing up to K = q^2 B^2 R^2/(2m).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_spectro",
+   "kind": "concept:m_field",
+   "caption": "Two ions of the same speed in a field into the page; the heavier one makes the larger semicircle.",
+   "params": {
+    "mode": "spectro",
+    "labels": [
+     "$\\vec{B}$ into page",
+     "$v$",
+     "$m_1$",
+     "$m_2$"
+    ]
+   }
+  },
+  {
+   "id": "d_cyc",
+   "kind": "concept:m_field",
+   "caption": "A cyclotron: two dees, the gap between them and the spiral path.",
+   "params": {
+    "mode": "cyclotron",
+    "labels": [
+     "$\\vec{B}$ out of page",
+     "dee"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 11.8, applications of magnetic forces and fields",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.08%3A_Applications_of_Magnetic_Forces_and_Fields",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

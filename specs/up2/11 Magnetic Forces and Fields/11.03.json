@@ -1,0 +1,354 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 11,
+ "tag": "Section 11.3",
+ "title": "Magnetic Fields and Lines",
+ "minutes": 27,
+ "outcomes": [
+  "Define the magnetic field based on a moving charge experiencing a force.",
+  "Apply the right-hand rule to determine the direction of a magnetic force on a moving charge.",
+  "Draw magnetic field lines to show the direction and strength of a field."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 11
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Magnetic Fields and Lines",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a magnetic field pushes on moving charges, sideways to their motion.\n• Ask: does a magnet push on a charge at rest? (No.)\n• Simply: moving charges feel B."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the field is defined by the force it puts on a moving charge.\n• Ask: what three things set the force? (Charge, speed, field.)\n• Simply: force, direction, lines.",
+   "body": [
+    {
+     "text": "Define the magnetic field from the force on a moving charge."
+    },
+    {
+     "text": "Find the direction of the force with the right-hand rule."
+    },
+    {
+     "text": "Sketch magnetic field lines."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Force on a moving charge",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: the force is perpendicular to both the velocity and the field.\n• Ask: when is the force zero? (Charge at rest, or moving along B.)\n• Simply: q v cross B.",
+   "body": [
+    {
+     "text": "A charge $q$ moving with $\\vec{v}$ in a field $\\vec{B}$ feels",
+     "claim": "force"
+    },
+    {
+     "eq": "\\vec{F} = q\\vec{v}\\times\\vec{B}, \\qquad F = qvB\\sin\\theta"
+    },
+    {
+     "text": "θ is the angle between $\\vec{v}$ and $\\vec{B}$.",
+     "claim": "force"
+    }
+   ],
+   "diagram": "d_rhr"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Units and sizes",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the SI unit is the tesla; the gauss is a smaller unit still in use.\n• Ask: is Earth's field strong or weak? (Very weak.)\n• Simply: tesla; gauss is tiny.",
+   "body": [
+    {
+     "eq": "1\\;\\mathrm{T} = 1\\;\\frac{\\mathrm{N}}{\\mathrm{A}\\cdot\\mathrm{m}}, \\qquad 1\\;\\mathrm{G} = 1 \\times 10^{-4}\\;\\mathrm{T}"
+    },
+    {
+     "text": "Earth's surface: about $5 \\times 10^{-5}$ T = 0.5 G.",
+     "claim": "sizes"
+    },
+    {
+     "text": "Strong permanent magnet: about 2 T; superconducting magnet: 10 T or more.",
+     "claim": "sizes"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Right-hand rule",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: point fingers along v, curl them toward B; the thumb gives F for a positive charge.\n• Ask: and for an electron? (Opposite way.)\n• Simply: fingers v, curl to B, thumb F.",
+   "body": [
+    {
+     "text": "Right hand: fingers along $\\vec{v}$, curl toward $\\vec{B}$; the thumb points along $\\vec{F}$.",
+     "claim": "rhr"
+    },
+    {
+     "text": "For a negative charge the force is the opposite way.",
+     "claim": "rhr"
+    }
+   ],
+   "diagram": "d_rhr"
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Field lines",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: field lines show the direction of B; crowding shows strength.\n• Ask: can two lines cross? (No: B has one direction at each point.)\n• Simply: direction and strength.",
+   "body": [
+    {
+     "text": "$\\vec{B}$ is tangent to the line; closer lines mean a stronger field.",
+     "claim": "lines"
+    },
+    {
+     "text": "Lines never cross.",
+     "claim": "lines"
+    },
+    {
+     "text": "They form closed loops: N to S outside the magnet, S to N inside.",
+     "claim": "lines"
+    }
+   ],
+   "diagram": "d_bar"
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: an alpha particle",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: which case gives no force? (Velocity along B.)\n• Simply: cross product, four cases.",
+   "body": [
+    {
+     "text": "$q$ = $3.2 \\times 10^{-19}$ C moves at $5.0 \\times 10^{4}$ m/s in $B$ = 1.5 T along $+z$."
+    },
+    {
+     "text": "Find the force when $\\vec{v}$ is along (a) $+x$, (b) $-y$, (c) $+z$."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: same size whenever v is perpendicular to B; the direction comes from the cross product.\n• Ask: check (a) with your right hand: which way? (−y.)\n• Simply: qvB, then direction.",
+   "body": [
+    {
+     "eq": "F = qvB = (3.2 \\times 10^{-19})(5.0 \\times 10^{4})(1.5) = 2.4 \\times 10^{-14}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "(a)\\ \\hat{i}\\times\\hat{k} = -\\hat{j}, \\qquad (b)\\ (-\\hat{j})\\times\\hat{k} = -\\hat{i}, \\qquad (c)\\ \\hat{k}\\times\\hat{k} = 0"
+    },
+    {
+     "text": "(a) along $-y$; (b) along $-x$; (c) zero.",
+     "claim": "force"
+    }
+   ]
+  },
+  {
+   "id": "e1c",
+   "section": "example",
+   "title": "Example 1: any velocity",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: only the parts of v perpendicular to B matter.\n• Ask: why does the z-part drop out? (It is along B.)\n• Simply: components.",
+   "body": [
+    {
+     "text": "(d) $\\vec{v}$ = (2.0, −3.0, 1.0) $\\times 10^{4}$ m/s."
+    },
+    {
+     "eq": "\\vec{F} = q(v_yB\\,\\hat{i} - v_xB\\,\\hat{j}) = (-1.4 \\times 10^{-14})\\,\\hat{i} + (-9.6 \\times 10^{-15})\\,\\hat{j}\\;\\mathrm{N}",
+     "answer": true
+    },
+    {
+     "eq": "F = 1.7 \\times 10^{-14}\\;\\mathrm{N}, \\quad 34^{\\circ}\\ \\text{below the } -x\\ \\text{axis}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a proton",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: does the angle matter? (Yes: sin theta.)\n• Simply: q v B sin theta.",
+   "body": [
+    {
+     "text": "A proton moves at $3.0 \\times 10^{6}$ m/s at 30° to a 0.20 T field."
+    },
+    {
+     "text": "Find the size of the magnetic force ($e$ = $1.602 \\times 10^{-19}$ C)."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: sin of the angle cuts the force.\n• Ask: largest force at what angle? (Ninety degrees.)\n• Simply: q v B sin theta.",
+   "body": [
+    {
+     "eq": "F = evB\\sin\\theta = (1.602 \\times 10^{-19})(3.0 \\times 10^{6})(0.20)\\sin 30^{\\circ} = 4.8 \\times 10^{-14}\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: what path a charge follows in a magnetic field.\n• Ask: force on a charge at rest? (Zero.)\n• Simply: F = q v cross B.",
+   "body": [
+    {
+     "text": "$\\vec{F} = q\\vec{v}\\times\\vec{B}$; $F = qvB\\sin\\theta$."
+    },
+    {
+     "text": "Right-hand rule for direction; reverse for negative charges."
+    },
+    {
+     "text": "Field lines: N to S outside, never cross."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the example and field sizes are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "force",
+   "text": "A charge q moving with velocity v in a magnetic field B feels F = q v x B, of size qvB sin(theta); there is no force on a charge at rest or moving along B.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "sizes",
+   "text": "The SI unit is the tesla, 1 T = 1 N/(A m); the gauss is a ten-thousandth of a tesla; Earth's surface field is about half a gauss, strong permanent magnets about two teslas and superconducting magnets ten teslas or more.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "rhr",
+   "text": "Right-hand rule: fingers along v, curled toward B, give the force on a positive charge with the thumb; the force on a negative charge is opposite.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "lines",
+   "text": "Magnetic field lines are tangent to B, closer where B is stronger, never cross and form closed loops, N to S outside a magnet.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_rhr",
+   "kind": "concept:m_field",
+   "caption": "Velocity v and field B at angle theta; the force F points out of the page.",
+   "params": {
+    "mode": "rhr",
+    "labels": [
+     "$\\vec{v}$",
+     "$\\vec{B}$",
+     "$\\theta$",
+     "$\\vec{F}$"
+    ]
+   }
+  },
+  {
+   "id": "d_bar",
+   "kind": "concept:m_field",
+   "caption": "A bar magnet and its field lines, leaving N and entering S.",
+   "params": {
+    "mode": "bar"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 11.3, magnetic fields and lines",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.03%3A_Magnetic_Fields_and_Lines",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

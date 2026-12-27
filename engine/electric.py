@@ -1,4 +1,4 @@
-"""Electric charge and field diagrams (University Physics Vol. 2, chapter 5), drawn in code. Each drawer takes the
+"""Electric and magnetic diagrams (University Physics Vol. 2, chapters 5-11), drawn in code. Each drawer takes the
 picture box and an output stem and returns (svg, png). Positions are schematic world units scaled to fit the box;
 the deck module writes every label and passes every number that is printed."""
 
@@ -948,6 +948,199 @@ def circuit(box: d.Box, stem: Path, mode: str = "resistor", labels: list | None 
     return cv.save(stem)
 
 
+def _cross(cv: Canvas, x: float, y: float, s: float = 0.09, colour: str = d.STEEL, lw: float = 1.1) -> None:
+    """A field-into-the-page mark (x)."""
+    cv.line((x - s, y - s), (x + s, y + s), colour, lw, z=1)
+    cv.line((x - s, y + s), (x + s, y - s), colour, lw, z=1)
+
+
+def _xgrid(cv: Canvas, x0: float, x1: float, y0: float, y1: float, step: float = 0.6) -> None:
+    for x in np.arange(x0, x1 + 1e-6, step):
+        for y in np.arange(y0, y1 + 1e-6, step):
+            _cross(cv, x, y)
+
+
+def _in_out(cv: Canvas, x: float, y: float, out: bool, r: float = 0.16) -> None:
+    """A current or vector out of the page (dot in a circle) or into it (cross in a circle)."""
+    cv.ax.add_patch(Circle((x, y), r, facecolor="white", edgecolor=c(d.INK), lw=1.5, zorder=6))
+    if out:
+        cv.ax.add_patch(Circle((x, y), r * 0.3, color=c(d.INK), zorder=7))
+    else:
+        s = r * 0.62
+        cv.line((x - s, y - s), (x + s, y + s), d.INK, 1.5, z=7)
+        cv.line((x - s, y + s), (x + s, y - s), d.INK, 1.5, z=7)
+
+
+def magnet(box: d.Box, stem: Path, mode: str = "bar", labels: list | None = None) -> tuple[Path, Path]:
+    """Magnetic-field pictures (chapter 11). "bar": a bar magnet (N right) and its field lines, traced as the field of
+    two poles at its ends. "rhr": v along x and B at an angle, with F out of the page; labels = [v, B, angle, F].
+    "circle": a positive charge on a circle in a field into the page; labels = [B, v, F, r]. "wire": a wire with
+    current I to the right in a field into the page and the force up; labels = [B, I, F]. "loop": a current loop
+    seen edge-on in a field to the right, its moment at an angle and the forces on its two sides; labels = [B, mu,
+    angle, F]. "hall": a strip carrying I to the right in a field into the page, electrons pushed to the top edge;
+    labels = [B, I, v_d, V_H]. "spectro": two ions entering a field into the page and landing at different radii;
+    labels = [B, v, m1, m2]. "cyclotron": two dees, a gap and the spiral path; labels = [B, dee]."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    lb = (labels or []) + [""] * 6
+    if mode == "bar":
+        cx, cy, half, thick = w / 2, h / 2, 1.1, 0.32
+        qs = [[cx + half - 0.2, cy, 1.0], [cx - half + 0.2, cy, -1.0]]
+        lim = [0.15, w - 0.15, 0.15, h - 0.15]
+        for a in np.radians([-150, -120, -95, -70, -40, -15, 15, 40, 70, 95, 120, 150, 0]):
+            p0 = np.array([qs[0][0] + 0.12 * math.cos(a), qs[0][1] + 0.12 * math.sin(a)])
+            path = _trace(p0, qs, 1.0, lim, 0.12)
+            cv.ax.plot(path[:, 0], path[:, 1], color=c(d.GRAPHITE), lw=1.3, zorder=3)
+            outside = [i for i, (px, py) in enumerate(path) if abs(px - cx) > half + 0.25 or abs(py - cy) > thick + 0.25]
+            if len(outside) > 10:
+                seg = path[outside[0]:outside[-1] + 1]
+                lens = np.cumsum(np.r_[0, np.hypot(*np.diff(seg, axis=0).T)])
+                j = int(np.searchsorted(lens, lens[-1] / 2))
+                j = min(max(j, 1), len(seg) - 1)
+                _arrow(cv, tuple(seg[j - 1]), tuple(seg[j]), d.GRAPHITE, 1.3, "-|>,head_length=8,head_width=3.2", 4)
+        for a in np.radians([180, 160, 200]):
+            p0 = np.array([qs[1][0] + 0.12 * math.cos(a), qs[1][1] + 0.12 * math.sin(a)])
+            path = _trace(p0, qs, -1.0, lim, 0.12)
+            cv.ax.plot(path[:, 0], path[:, 1], color=c(d.GRAPHITE), lw=1.3, zorder=3)
+            j = min(len(path) - 1, 40)
+            if j > 1:
+                _arrow(cv, tuple(path[j]), tuple(path[j - 1]), d.GRAPHITE, 1.3, "-|>,head_length=8,head_width=3.2", 4)
+        cv.ax.add_patch(Rectangle((cx, cy - thick), half, 2 * thick, facecolor=c(d.CARDINAL), edgecolor=c(d.INK),
+                                  lw=1.5, zorder=6))
+        cv.ax.add_patch(Rectangle((cx - half, cy - thick), half, 2 * thick, facecolor=c(d.MIST), edgecolor=c(d.INK),
+                                  lw=1.5, zorder=6))
+        cv.ax.text(cx + half / 2, cy, "N", fontsize=LABEL_PT, color="white", ha="center", va="center", zorder=7)
+        cv.ax.text(cx - half / 2, cy, "S", fontsize=LABEL_PT, color=c(d.INK), ha="center", va="center", zorder=7)
+    elif mode == "rhr":
+        x0, y0, L, ang = 1.4, 1.2, 3.0, 40.0
+        cv.ax.add_patch(Circle((x0, y0), 0.12, color=c(d.CARDINAL), zorder=7))
+        _arrow(cv, (x0, y0), (x0 + L, y0), d.INK, 2.4)
+        cv.label((x0 + L + 0.2, y0), lb[0], LABEL_PT, ha="left")
+        bx, by = x0 + L * math.cos(math.radians(ang)), y0 + L * math.sin(math.radians(ang))
+        _arrow(cv, (x0, y0), (bx, by), d.BLUE, 2.4)
+        cv.label((bx + 0.15, by + 0.15), lb[1], LABEL_PT, d.BLUE, ha="left")
+        cv.angle((x0, y0), 0, ang, lb[2])
+        _in_out(cv, x0, y0 + 1.9, True, 0.2)
+        cv.label((x0 + 0.35, y0 + 1.9), lb[3], LABEL_PT, d.CARDINAL, ha="left")
+    elif mode == "circle":
+        _xgrid(cv, 0.4, w - 0.4, 0.4, h - 0.4)
+        cx, cy, r = w / 2, h / 2 - 0.1, min(w, h) / 2 - 0.9
+        cv.ax.add_patch(Circle((cx, cy), r, fill=False, edgecolor=c(d.GRAPHITE), lw=1.5, ls=(0, (4, 3)), zorder=3))
+        px, py = cx, cy + r
+        cv.ax.add_patch(Circle((px, py), 0.13, color=c(d.CARDINAL), zorder=7))
+        cv.ax.text(px, py, "+", fontsize=SMALL, color="white", ha="center", va="center", zorder=8)
+        _arrow(cv, (px - 0.2, py), (px - 1.3, py), d.INK, 2.2)
+        cv.label((px - 1.5, py + 0.25), lb[1], LABEL_PT, ha="right")
+        _arrow(cv, (px, py - 0.2), (px, py - 1.1), d.CARDINAL, 2.2)
+        cv.label((px + 0.2, py - 0.8), lb[2], LABEL_PT, d.CARDINAL, ha="left")
+        cv.line((cx, cy), (cx + r * math.cos(math.radians(-30)), cy + r * math.sin(math.radians(-30))), d.INK, 1.2)
+        cv.label((cx + 0.55 * r, cy - 0.05 * r), lb[3], LABEL_PT, ha="left")
+        cv.label((0.45, h - 0.2), lb[0], LABEL_PT, d.BLUE, ha="left", va="top")
+    elif mode == "wire":
+        _xgrid(cv, 0.4, w - 0.4, 0.4, h - 0.4)
+        y = h / 2 - 0.3
+        cv.line((0.2, y), (w - 0.2, y), d.INK, 4.0, z=5)
+        _arrow(cv, (w / 2 + 0.6, y - 0.4), (w / 2 + 1.8, y - 0.4), d.INK, 2.2)
+        cv.label((w / 2 + 1.2, y - 0.7), lb[1], LABEL_PT)
+        _arrow(cv, (w / 2, y + 0.1), (w / 2, y + 1.5), d.CARDINAL, 2.6)
+        cv.label((w / 2 + 0.2, y + 1.3), lb[2], LABEL_PT, d.CARDINAL, ha="left")
+        cv.label((0.45, h - 0.2), lb[0], LABEL_PT, d.BLUE, ha="left", va="top")
+    elif mode == "loop":
+        for yy in np.linspace(0.5, h - 0.5, 5):
+            _arrow(cv, (0.3, yy), (w - 0.3, yy), d.STEEL, 1.0, z=1)
+        cv.label((w - 0.35, h - 0.25), lb[0], LABEL_PT, d.BLUE, ha="right", va="top")
+        cx, cy, a, th = w / 2, h / 2, 2.4, 35.0
+        t = math.radians(th)
+        u = (-math.sin(t), math.cos(t))
+        e1 = (cx + a / 2 * u[0], cy + a / 2 * u[1])
+        e2 = (cx - a / 2 * u[0], cy - a / 2 * u[1])
+        cv.line(e1, e2, d.INK, 3.0, z=5)
+        _in_out(cv, *e1, True)
+        _in_out(cv, *e2, False)
+        mx, my = cx + 1.6 * math.cos(t), cy + 1.6 * math.sin(t)
+        _arrow(cv, (cx, cy), (mx, my), d.BLUE, 2.4, z=6)
+        cv.label((mx + 0.15, my + 0.1), lb[1], LABEL_PT, d.BLUE, ha="left")
+        cv.line((cx, cy), (cx + 1.3, cy), d.GRAPHITE, 1.0, dashed=True, z=4)
+        cv.angle((cx, cy), 0, th, lb[2])
+        _arrow(cv, (e1[0], e1[1] + 0.2), (e1[0], e1[1] + 1.0), d.CARDINAL, 2.4, z=6)
+        cv.label((e1[0] - 0.2, e1[1] + 0.8), lb[3], LABEL_PT, d.CARDINAL, ha="right")
+        _arrow(cv, (e2[0], e2[1] - 0.2), (e2[0], e2[1] - 1.0), d.CARDINAL, 2.4, z=6)
+        cv.label((e2[0] + 0.2, e2[1] - 0.8), lb[3], LABEL_PT, d.CARDINAL, ha="left")
+    elif mode == "hall":
+        _xgrid(cv, 0.4, w - 0.4, 0.4, h - 0.4)
+        x0, x1, y0, y1 = 0.8, w - 1.3, h / 2 - 0.8, h / 2 + 0.8
+        cv.ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5,
+                                  zorder=3))
+        _arrow(cv, (x0 + 0.3, y1 + 0.35), (x0 + 1.5, y1 + 0.35), d.CARDINAL, 2.2)
+        cv.label((x0 + 1.7, y1 + 0.35), lb[1], LABEL_PT, d.CARDINAL, ha="left")
+        for i, x in enumerate(np.linspace(x0 + 0.7, x1 - 0.7, 3)):
+            yy = (y0 + y1) / 2 - 0.15
+            cv.ax.add_patch(Circle((x, yy), 0.1, color=c(d.BLUE), zorder=5))
+            cv.ax.add_patch(FancyArrowPatch((x - 0.15, yy), (x - 0.8, yy + 0.45), connectionstyle="arc3,rad=-0.3",
+                                            arrowstyle="-|>,head_length=7,head_width=2.5", mutation_scale=1,
+                                            color=c(d.BLUE), lw=1.3, zorder=5))
+        cv.label((x0 + 0.5, y0 + 0.3), lb[2], SMALL, d.BLUE, ha="left")
+        for x in np.linspace(x0 + 0.4, x1 - 0.4, 6):
+            cv.ax.text(x, y1 - 0.18, MINUS, fontsize=LABEL_PT, color=c(d.BLUE), ha="center", va="center", zorder=6)
+            cv.ax.text(x, y0 + 0.02, "+", fontsize=SMALL, color=c(d.CARDINAL), ha="center", va="bottom", zorder=6)
+        _arrow(cv, (x1 + 0.4, y0), (x1 + 0.4, y1), d.INK, 1.2, BOTH)
+        cv.label((x1 + 0.6, (y0 + y1) / 2), lb[3], LABEL_PT, ha="left")
+        cv.label((0.45, h - 0.2), lb[0], LABEL_PT, d.BLUE, ha="left", va="top")
+    elif mode == "spectro":
+        yb = 0.9
+        cv.ax.add_patch(Rectangle((0.3, yb), w - 0.6, h - yb - 0.3, facecolor="none", edgecolor=c(d.STEEL), lw=1.0,
+                                  zorder=1))
+        _xgrid(cv, 0.6, w - 0.6, yb + 0.35, h - 0.6)
+        cv.line((0.3, yb), (w - 0.3, yb), d.INK, 3.0, z=5)
+        xin = w - 0.9
+        _arrow(cv, (xin, 0.1), (xin, yb + 0.05), d.INK, 2.2)
+        cv.label((xin + 0.15, 0.35), lb[1], LABEL_PT, ha="left")
+        for r, colour, text in ((1.4, d.CARDINAL, lb[2]), (1.9, d.BLUE, lb[3])):
+            r = min(r, (h - yb - 0.6))
+            th = np.linspace(0, math.pi, 80)
+            xs, ys = xin - r + r * np.cos(th), yb + r * np.sin(th)
+            cv.ax.plot(xs, ys, color=c(colour), lw=2.0, zorder=4)
+            cv.ax.add_patch(Circle((xin - 2 * r, yb), 0.08, color=c(colour), zorder=6))
+            cv.label((xin - 2 * r, yb - 0.3), text, LABEL_PT, colour)
+        cv.label((0.5, h - 0.4), lb[0], LABEL_PT, d.BLUE, ha="left", va="top")
+    elif mode == "cyclotron":
+        cx, cy, R, g = w / 2, h / 2, min(w, h) / 2 - 0.45, 0.3
+        for side in (1, -1):
+            th = np.linspace(-math.pi / 2, math.pi / 2, 60) if side > 0 else np.linspace(math.pi / 2, 1.5 * math.pi, 60)
+            xs = cx + side * g / 2 + R * np.cos(th)
+            ys = cy + R * np.sin(th)
+            cv.ax.add_patch(plt_polygon(np.c_[xs, ys]))
+        yc, r, side, pts = cy, 0.25, 1, []
+        for k in range(7):
+            th = np.linspace(math.pi / 2, -math.pi / 2, 40) if side > 0 else np.linspace(-math.pi / 2, -1.5 * math.pi, 40)
+            xs = cx + side * g / 2 + r * np.cos(th)
+            ys = yc + r * np.sin(th)
+            pts += list(zip(xs, ys))
+            r_next = r * 1.32
+            end_y = ys[-1]
+            yc = end_y + r_next if side > 0 else end_y - r_next
+            r, side = r_next, -side
+            if r > R - 0.2:
+                break
+        arr = np.array(pts)
+        cv.ax.plot(arr[:, 0], arr[:, 1], color=c(d.CARDINAL), lw=1.6, zorder=4)
+        _arrow(cv, tuple(arr[-2]), tuple(arr[-1]), d.CARDINAL, 1.6)
+        cv.label((cx + g / 2 + R * 0.55, cy + R * 0.75), lb[1], SMALL, d.GRAPHITE)
+        cv.label((cx - g / 2 - R * 0.55, cy + R * 0.75), lb[1], SMALL, d.GRAPHITE)
+        cv.label((0.3, h - 0.2), lb[0], LABEL_PT, d.BLUE, ha="left", va="top")
+    if mode in ("circle", "wire", "hall", "spectro"):
+        for t in cv.ax.texts:
+            if t.get_text() not in ("+", MINUS):
+                t.set_bbox({"facecolor": "white", "edgecolor": "none", "pad": 1.0})
+    return cv.save(stem)
+
+
+def plt_polygon(xy: np.ndarray):
+    from matplotlib.patches import Polygon
+    return Polygon(xy, closed=True, facecolor=c(d.MIST), edgecolor=c(d.INK), lw=1.5, zorder=2)
+
+
 DRAWERS = {"e_charges": charges, "e_field_lines": field_lines, "e_induction": induction,
            "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole, "e_flux": flux,
-           "e_gauss": gauss, "e_equip": equip, "e_caps": caps, "e_circuit": circuit}
+           "e_gauss": gauss, "e_equip": equip, "e_caps": caps, "e_circuit": circuit,
+           "m_field": magnet}

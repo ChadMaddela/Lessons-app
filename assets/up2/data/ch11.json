@@ -1,0 +1,24 @@
+{
+ "source": "University Physics Vol. 2, chapter 11 (LibreTexts copy, CC BY 4.0): values from sections 11.3-11.8 and their worked examples. Misprints and slips: 11.3's example (b) writes the velocity along i for the negative y-direction; 11.3's exercise (d) prints (7.2j + 2.2k) x 10^-15 N, which does not follow from the given velocity (computed (4.8j + 14.4k) x 10^-15 N); 11.4's beam deflector prints T = 2.6 x 10^-6 s then uses 2.61 x 10^-6 s; 11.5's hanging-wire example divides by g where it multiplies (0.39 A is right); 11.6's exercise swaps the answers (torque is largest when the moment is perpendicular to B, energy largest when anti-aligned); 11.7's velocity selector writes m = 0.1 x 10^-31 kg for 9.1 x 10^-31 kg; 11.8 writes q = 1.6 x 10^-10 C for a singly charged ion, and its cyclotron example gives m = 6.64 x 10^-27 kg but computes with 6.65 x 10^-27 kg (T = 7.3 x 10^-8 s; with 6.64 it is 7.2 x 10^-8 s). Values under 'own' are our assumed examples; constants are standard values.",
+ "const": {"e": 1.602e-19, "me": 9.11e-31, "mp": 1.67e-27, "u": 1.6605e-27, "g": 9.8, "eV": 1.602e-19},
+ "fields": {"earth_T": 5e-5, "earth_G": 0.5, "magnet_T": 2.0, "super_T": 10.0, "gauss_T": 1e-4},
+ "alpha": {"q": 3.2e-19, "B": 1.5, "v": 5.0e4, "vd": [2.0e4, -3.0e4, 1.0e4], "book": {"F": 2.4e-14, "Fd": [-14.4e-15, -9.6e-15], "Fd_mag": 1.7e-14, "angle": 34.0}},
+ "deflector": {"m": 6.64e-27, "q": 3.2e-19, "B": 0.05, "book": {"T": 2.6e-6, "t": 6.5e-7}},
+ "proton_drop": {"B": 1.5, "v": 4e7, "book": {"F": 9.6e-12, "ratio": 1.7e-15}},
+ "helix": {"B": 1.0e-4, "v": 5e5, "book": {"theta": 81.0}},
+ "hang": {"L": 0.5, "m": 0.01, "B": 0.5, "book": {"I": 0.39}},
+ "wire": {"I": 5.0, "B": 0.3, "angle": 30.0, "book": {"Fa": 1.5, "Fb": 1.3}},
+ "loop": {"r": 0.02, "I": 2.0e-3, "B": 0.5, "angle": 30.0, "book": {"mu": 2.5e-6, "tau": 6.3e-7, "U": -1.1e-6}},
+ "selector": {"B": 2.0e-3, "E": 6.0e3, "book": {"v": 3e6, "a": 1.1e15, "r": 8.5e-3}},
+ "silver": {"w_cm": 1.0, "t_cm": 0.2, "I": 100.0, "B": 1.5, "n": 5.9e28, "book": {"V": 7.9e-6}},
+ "probe": {"n": 8.5e28, "w_cm": 2.0, "t_cm": 0.1, "I": 50.0, "V_uV": [4.0, 6.0], "book": {"B": [1.1, 1.6]}},
+ "cyclotron": {"m": 6.64e-27, "q": 3.2e-19, "R": 0.5, "B": 1.8, "max_MeV": 30.0, "book": {"T": 7.3e-8, "K": 6.2e-12, "K_MeV": 39.0}},
+ "proton_cyc": {"K_MeV": 20.0, "B": 2.0, "book": {"R": 0.32}},
+ "own": {
+  "pr_v": 3.0e6, "pr_B": 0.2, "pr_angle": 30.0,
+  "circ_v": 1.0e6, "circ_B": 0.5,
+  "wire_L": 0.8, "wire_I": 3.0, "wire_B": 0.25, "wire_angle": 60.0,
+  "coil_N": 50, "coil_a_cm": 4.0, "coil_b_cm": 6.0, "coil_I": 0.2, "coil_B": 0.3,
+  "spec_v": 1.0e5, "spec_B": 0.5, "spec_A": [12, 14]
+ }
+}

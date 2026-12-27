@@ -1,0 +1,286 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 11,
+ "tag": "Section 11.5",
+ "title": "Magnetic Force on a Current-Carrying Conductor",
+ "minutes": 21,
+ "outcomes": [
+  "Determine the direction in which a current-carrying wire experiences a force in an external magnetic field.",
+  "Calculate the force on a current-carrying wire in an external magnetic field."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 5
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 10
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Magnetic Force on a Current-Carrying Conductor",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a current is moving charge, so a wire in a field feels a force.\n• Ask: what makes an electric motor turn? (Force on its wires.)\n• Simply: current in B feels a push."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: same right-hand rule, with the current in place of v.\n• Ask: what replaces q v for a wire? (I times length.)\n• Simply: direction and size.",
+   "body": [
+    {
+     "text": "Find the direction of the force on a wire in a field."
+    },
+    {
+     "text": "Calculate the size of that force."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Force on a wire",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: add up q v cross B over every charge in the wire.\n• Ask: wire parallel to B: force? (Zero.)\n• Simply: I L cross B.",
+   "body": [
+    {
+     "text": "A straight wire of length $l$ carrying $I$ in a uniform field:",
+     "claim": "wire"
+    },
+    {
+     "eq": "\\vec{F} = I\\vec{l}\\times\\vec{B}, \\qquad F = IlB\\sin\\theta"
+    },
+    {
+     "text": "$\\vec{l}$ points along the current.",
+     "claim": "wire"
+    }
+   ],
+   "diagram": "d_wire"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Direction and loops",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: fingers along I, curl to B, thumb gives F.\n• Ask: a closed loop in a uniform field: net force? (Zero.)\n• Simply: right-hand rule again.",
+   "body": [
+    {
+     "text": "Right hand: fingers along $I$, curl toward $\\vec{B}$; the thumb gives $\\vec{F}$.",
+     "claim": "wire"
+    },
+    {
+     "text": "A closed loop in a uniform field feels no net force: the forces on opposite parts cancel.",
+     "claim": "loop"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a floating wire",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example: the magnetic force holds up the wire.\n• Ask: which way must the force point? (Up.)\n• Simply: magnetic force equals weight.",
+   "body": [
+    {
+     "text": "A horizontal wire 50 cm long with mass 10 g hangs in a 0.50 T field."
+    },
+    {
+     "text": "What current removes the tension in its supports?"
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: set the upward magnetic force equal to the weight.\n• Ask: would a bigger current lift it? (Yes.)\n• Simply: IlB = mg.",
+   "body": [
+    {
+     "eq": "IlB = mg \\;\\Rightarrow\\; I = \\frac{mg}{lB}"
+    },
+    {
+     "eq": "I = \\frac{(0.010)(9.8)}{(0.50)(0.50)} = 0.39\\;\\mathrm{A}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: force per length",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: which case has the larger force? (The perpendicular one.)\n• Simply: F/l = IB sin theta.",
+   "body": [
+    {
+     "text": "A 5.0 A current runs along $+y$."
+    },
+    {
+     "text": "Find the force per metre for $B$ = 0.30 T (a) along $+x$, (b) at 30° from $+x$ toward $+y$."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: the angle in the formula is between the current and B.\n• Ask: direction of y cross x? (Minus z.)\n• Simply: IB sin theta, then direction.",
+   "body": [
+    {
+     "eq": "(a)\\ \\frac{F}{l} = IB = (5.0)(0.30) = 1.5\\;\\mathrm{N/m}, \\ \\text{along } -z",
+     "answer": true
+    },
+    {
+     "eq": "(b)\\ \\frac{F}{l} = IB\\sin 60^{\\circ} = 1.3\\;\\mathrm{N/m}, \\ \\text{along } -z",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a wire at an angle",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: which angle goes in the sine? (Between wire and field.)\n• Simply: IlB sin theta.",
+   "body": [
+    {
+     "text": "A 0.80 m wire carries 3.0 A at 60° to a 0.25 T field."
+    },
+    {
+     "text": "Find the size of the force."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: all in SI units already.\n• Ask: largest possible force? (At ninety degrees.)\n• Simply: IlB sin theta.",
+   "body": [
+    {
+     "eq": "F = IlB\\sin\\theta = (3.0)(0.80)(0.25)\\sin 60^{\\circ} = 0.52\\;\\mathrm{N}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the twist on a current loop, the idea behind motors.\n• Ask: force on a closed loop in uniform B? (Zero.)\n• Simply: F = I l cross B.",
+   "body": [
+    {
+     "text": "$\\vec{F} = I\\vec{l}\\times\\vec{B}$; $F = IlB\\sin\\theta$."
+    },
+    {
+     "text": "Closed loop in uniform $\\vec{B}$: no net force."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); examples 1 and 2 are the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "wire",
+   "text": "A straight wire of length l carrying current I in a uniform field B feels F = I l x B, of size IlB sin(theta), with l along the current; the direction follows the right-hand rule.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "loop",
+   "text": "A closed current loop in a uniform magnetic field feels no net force.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_wire",
+   "kind": "concept:m_field",
+   "caption": "A wire carrying current I to the right in a field into the page; the force is upward.",
+   "params": {
+    "mode": "wire",
+    "labels": [
+     "$\\vec{B}$ into page",
+     "$I$",
+     "$\\vec{F}$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 11.5, magnetic force on a current-carrying conductor",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.05%3A_Magnetic_Force_on_a_Current-Carrying_Conductor",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

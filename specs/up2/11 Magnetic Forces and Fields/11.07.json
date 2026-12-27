@@ -1,0 +1,320 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 11,
+ "tag": "Section 11.7",
+ "title": "The Hall Effect",
+ "minutes": 25,
+ "outcomes": [
+  "Explain a scenario where the magnetic and electric fields are crossed and their forces balance each other as a charged particle moves through a velocity selector.",
+  "Compare how charge carriers move in a conductive material and explain how this relates to the Hall effect."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 11
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "The Hall Effect",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: in a field, moving charges in a conductor are pushed to one side, making a small sideways voltage.\n• Ask: how could a phone sense direction? (A Hall sensor.)\n• Simply: sideways push, sideways voltage."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: electric and magnetic forces can balance.\n• Ask: what if they balance exactly? (No deflection.)\n• Simply: balance of forces.",
+   "body": [
+    {
+     "text": "Explain how crossed fields select one speed."
+    },
+    {
+     "text": "Explain the Hall effect and what it tells us about charge carriers."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Velocity selector",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: crossed E and B push a charge in opposite directions; only one speed passes straight.\n• Ask: slower particles bend which way? (Toward the electric force.)\n• Simply: qE = qvB.",
+   "body": [
+    {
+     "text": "With $\\vec{E}$ and $\\vec{B}$ crossed, the forces cancel for one speed:",
+     "claim": "selector"
+    },
+    {
+     "eq": "qE = qvB \\;\\Rightarrow\\; v = \\frac{E}{B}"
+    },
+    {
+     "text": "Faster or slower charges are deflected.",
+     "claim": "selector"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Hall effect",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: charges pile up on one edge until their electric field balances the magnetic force.\n• Ask: which edge do the electrons reach here? (The top.)\n• Simply: pile-up until balance.",
+   "body": [
+    {
+     "text": "Carriers drifting at $v_d$ are pushed sideways until $eE = ev_dB$.",
+     "claim": "hall"
+    },
+    {
+     "eq": "V = Blv_d = \\frac{IB}{net}"
+    },
+    {
+     "text": "$l$: strip width; $t$: thickness along $\\vec{B}$; $n$: carriers per m³.",
+     "claim": "hall"
+    }
+   ],
+   "diagram": "d_hall"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Uses",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the sign of V shows the sign of the carriers; its size measures B.\n• Ask: how do we know current in metals is electrons? (The Hall voltage sign.)\n• Simply: sign and size.",
+   "body": [
+    {
+     "text": "The sign of the Hall voltage shows whether carriers are negative or positive.",
+     "claim": "uses"
+    },
+    {
+     "text": "A Hall probe measures $B$ from $V$; it also gives $n$.",
+     "claim": "uses"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: velocity selector",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example, for electrons.\n• Ask: what happens when E is switched off? (A circle.)\n• Simply: v = E/B, then circle.",
+   "body": [
+    {
+     "text": "$B$ = 2.0 mT and $E$ = $6.0 \\times 10^{3}$ N/C, crossed."
+    },
+    {
+     "text": "Find (a) the speed that passes straight, (b) the acceleration if $E$ is switched off, (c) the radius of the circle."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: milliteslas into teslas first.\n• Ask: is that acceleration huge? (Yes: the electron is very light.)\n• Simply: v, then a, then r.",
+   "body": [
+    {
+     "eq": "v = \\frac{E}{B} = \\frac{6.0 \\times 10^{3}}{2.0 \\times 10^{-3}} = 3.0 \\times 10^{6}\\;\\mathrm{m/s}",
+     "answer": true
+    },
+    {
+     "eq": "a = \\frac{evB}{m_e} = \\frac{(1.602 \\times 10^{-19})(3.0 \\times 10^{6})(2.0 \\times 10^{-3})}{9.11 \\times 10^{-31}} = 1.1 \\times 10^{15}\\;\\mathrm{m/s^2}",
+     "answer": true
+    },
+    {
+     "eq": "r = \\frac{m_ev}{eB} = 8.5 \\times 10^{-3}\\;\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "section": "example",
+   "title": "Example 2: silver ribbon",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: big or small voltage? (Tiny: many carriers.)\n• Simply: V = IB/(net).",
+   "body": [
+    {
+     "text": "A silver ribbon 1.0 cm wide and 0.20 cm thick carries 100 A in a 1.5 T field."
+    },
+    {
+     "text": "$n$ = $5.9 \\times 10^{28}$ electrons per m³. Find the Hall voltage."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: only the thickness along B appears; the width cancels.\n• Ask: why so small? (n is enormous.)\n• Simply: IB over net.",
+   "body": [
+    {
+     "eq": "V = \\frac{IB}{net} = \\frac{(100)(1.5)}{(5.9 \\times 10^{28})(1.602 \\times 10^{-19})(2.0 \\times 10^{-3})} = 7.9 \\times 10^{-6}\\;\\mathrm{V}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a Hall probe",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the book's exercise: run the formula backward.\n• Ask: which quantity is unknown now? (B.)\n• Simply: B = V n e t / I.",
+   "body": [
+    {
+     "text": "A copper strip ($n$ = $8.5 \\times 10^{28}$ m⁻³) is 2.0 cm wide and 0.10 cm thick and carries 50 A."
+    },
+    {
+     "text": "Find $B$ when the Hall voltage is (a) 4.0 μV, (b) 6.0 μV."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: microvolts into volts, centimetres into metres.\n• Ask: does B grow with V? (Yes, in proportion.)\n• Simply: solve for B.",
+   "body": [
+    {
+     "eq": "B = \\frac{Vnet}{I}"
+    },
+    {
+     "eq": "(a)\\ B = 1.1\\;\\mathrm{T}, \\qquad (b)\\ B = 1.6\\;\\mathrm{T}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: mass spectrometers and cyclotrons.\n• Ask: speed through crossed fields? (E over B.)\n• Simply: v = E/B; V = IB/(net).",
+   "body": [
+    {
+     "text": "Crossed fields pass only $v = E/B$."
+    },
+    {
+     "text": "Hall voltage $V = IB/(net)$: its sign shows the carriers, its size measures $B$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the examples and the exercise are the book's.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "selector",
+   "text": "With crossed electric and magnetic fields the forces on a charge cancel for v = E/B; other speeds are deflected.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "hall",
+   "text": "In a conductor carrying current across a magnetic field, carriers are pushed sideways until the Hall field balances the magnetic force, giving V = B l v_d = IB/(net).",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "uses",
+   "text": "The sign of the Hall voltage shows the sign of the charge carriers; its size measures the field (Hall probe) and the carrier density.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_hall",
+   "kind": "concept:m_field",
+   "caption": "A strip carrying I in a field into the page; electrons are pushed to the top edge, giving the Hall voltage.",
+   "params": {
+    "mode": "hall",
+    "labels": [
+     "$\\vec{B}$ into page",
+     "$I$",
+     "$v_d$",
+     "$V$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 11.7, the hall effect",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.07%3A_The_Hall_Effect",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

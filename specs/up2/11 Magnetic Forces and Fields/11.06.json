@@ -1,0 +1,290 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 11,
+ "tag": "Section 11.6",
+ "title": "Force and Torque on a Current Loop",
+ "minutes": 22,
+ "outcomes": [
+  "Evaluate the net force on a current loop in an external magnetic field.",
+  "Evaluate the net torque on a current loop in an external magnetic field.",
+  "Define the magnetic dipole moment of a current loop."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 8
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 8
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Force and Torque\non a Current Loop",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: a loop in a field feels no net push but does feel a twist: that is a motor.\n• Ask: what turns a motor's shaft? (Torque on its coils.)\n• Simply: no push, but a twist."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: net force, net torque, then the magnetic moment that sums it up.\n• Ask: can forces that cancel still twist? (Yes: a couple.)\n• Simply: force, torque, moment.",
+   "body": [
+    {
+     "text": "Find the net force on a current loop in a uniform field."
+    },
+    {
+     "text": "Find the torque on the loop."
+    },
+    {
+     "text": "Define the magnetic dipole moment."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Magnetic moment",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a current loop behaves like a small bar magnet; its moment points by the right-hand rule.\n• Ask: more turns: bigger or smaller moment? (Bigger.)\n• Simply: mu = N I A.",
+   "body": [
+    {
+     "text": "Curl the fingers along the current; the thumb gives $\\vec{\\mu}$.",
+     "claim": "moment"
+    },
+    {
+     "eq": "\\vec{\\mu} = NIA\\,\\hat{n}"
+    },
+    {
+     "text": "In a uniform field the forces on the sides cancel: no net force.",
+     "claim": "moment"
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "Torque",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: equal and opposite forces on two sides form a couple that turns the loop toward B.\n• Ask: when is the torque largest? (Moment perpendicular to B.)\n• Simply: mu cross B.",
+   "body": [
+    {
+     "eq": "\\vec{\\tau} = \\vec{\\mu}\\times\\vec{B}, \\qquad \\tau = \\mu B\\sin\\theta"
+    },
+    {
+     "text": "The torque turns $\\vec{\\mu}$ toward $\\vec{B}$; it is largest when $\\vec{\\mu} \\perp \\vec{B}$, zero when aligned.",
+     "claim": "torque"
+    }
+   ],
+   "diagram": "d_loop"
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Energy",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the loop has least energy when its moment lines up with B.\n• Ask: highest energy? (Pointing against B.)\n• Simply: aligned is lowest.",
+   "body": [
+    {
+     "eq": "U = -\\vec{\\mu}\\cdot\\vec{B} = -\\mu B\\cos\\theta"
+    },
+    {
+     "text": "Lowest $U$ when aligned with $\\vec{B}$; highest when opposite.",
+     "claim": "energy"
+    }
+   ]
+  },
+  {
+   "id": "e1a",
+   "section": "example",
+   "title": "Example 1: a circular loop",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the book's example.\n• Ask: what is the area of a circle? (Pi r squared.)\n• Simply: mu, then tau and U.",
+   "body": [
+    {
+     "text": "A loop of radius 2.0 cm carries 2.0 mA in a 0.50 T field."
+    },
+    {
+     "text": "Its moment is at 30° to the field. Find μ, the torque and the energy."
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: centimetres and milliamperes into SI first.\n• Ask: is U negative or positive here? (Negative: nearly aligned.)\n• Simply: mu, tau, U.",
+   "body": [
+    {
+     "eq": "\\mu = I\\pi r^2 = (2.0 \\times 10^{-3})\\pi(0.020)^2 = 2.5 \\times 10^{-6}\\;\\mathrm{A}\\cdot\\mathrm{m}^2",
+     "answer": true
+    },
+    {
+     "eq": "\\tau = \\mu B\\sin 30^{\\circ} = 6.3 \\times 10^{-7}\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    },
+    {
+     "eq": "U = -\\mu B\\cos 30^{\\circ} = {-1.1 \\times 10^{-6}}\\;\\mathrm{J}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: a motor coil",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise.\n• Ask: at what angle is the torque largest? (Ninety degrees.)\n• Simply: mu = N I A.",
+   "body": [
+    {
+     "text": "A coil of 50 turns, 4.0 cm × 6.0 cm, carries 0.20 A in a 0.30 T field."
+    },
+    {
+     "text": "Find its magnetic moment and the largest torque on it."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: square centimetres into square metres first.\n• Ask: how could you double the torque? (Double N, I, A or B.)\n• Simply: N I A, then times B.",
+   "body": [
+    {
+     "eq": "\\mu = NIA = (50)(0.20)(2.4 \\times 10^{-3}) = 0.024\\;\\mathrm{A}\\cdot\\mathrm{m}^2",
+     "answer": true
+    },
+    {
+     "eq": "\\tau_{\\mathrm{max}} = \\mu B = 7.2 \\times 10^{-3}\\;\\mathrm{N}\\cdot\\mathrm{m}",
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the Hall effect, a sideways voltage in a conductor.\n• Ask: net force on a loop in uniform B? (Zero.)\n• Simply: tau = mu cross B.",
+   "body": [
+    {
+     "text": "$\\vec{\\mu} = NIA\\,\\hat{n}$; no net force in a uniform field."
+    },
+    {
+     "text": "$\\tau = \\mu B\\sin\\theta$; $U = -\\mu B\\cos\\theta$."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 1 is the book's; the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "moment",
+   "text": "A current loop has magnetic dipole moment mu = N I A along its normal by the right-hand rule; in a uniform field the net force on it is zero.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "torque",
+   "text": "The torque on a current loop is tau = mu x B, of size mu B sin(theta): largest when the moment is perpendicular to B and zero when aligned or opposite.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "energy",
+   "text": "The potential energy is U = -mu . B: lowest when the moment is aligned with B and highest when opposite.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_loop",
+   "kind": "concept:m_field",
+   "caption": "A current loop seen edge-on in a field to the right; equal and opposite forces turn its moment toward B.",
+   "params": {
+    "mode": "loop",
+    "labels": [
+     "$\\vec{B}$",
+     "$\\vec{\\mu}$",
+     "$\\theta$",
+     "$\\vec{F}$"
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 11.6, force and torque on a current loop",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.06%3A_Force_and_Torque_on_a_Current_Loop",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}

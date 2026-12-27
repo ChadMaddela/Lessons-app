@@ -1,0 +1,278 @@
+{
+ "schema_version": 1,
+ "spec_version": 1,
+ "course": {
+  "code": "Physics",
+  "title": "University Physics Volume 2",
+  "term": "",
+  "instructor": "Engr. Chad"
+ },
+ "week": 11,
+ "tag": "Section 11.2",
+ "title": "Magnetism and Its Historical Discoveries",
+ "minutes": 20,
+ "outcomes": [
+  "Explain attraction and repulsion by magnets.",
+  "Describe the historical and contemporary applications of magnetism."
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Title and outcomes",
+   "minutes": 3
+  },
+  {
+   "id": "concepts",
+   "title": "Concepts",
+   "minutes": 10
+  },
+  {
+   "id": "example",
+   "title": "Worked examples and practice",
+   "minutes": 4
+  },
+  {
+   "id": "close",
+   "title": "Summary and references",
+   "minutes": 3
+  }
+ ],
+ "slides": [
+  {
+   "id": "s01",
+   "section": "intro",
+   "title": "Magnetism and Its Historical Discoveries",
+   "minutes": 2,
+   "layout": "title",
+   "notes": "• Discuss: magnets have been known for thousands of years; today they run motors, scanners and computers.\n• Ask: where have you seen a magnet today? (Fridge, speaker, phone.)\n• Simply: magnets push and pull."
+  },
+  {
+   "id": "s02",
+   "section": "intro",
+   "title": "What you will be able to do",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: first the basic behaviour of magnets, then where we use them.\n• Ask: do magnets attract every metal? (No: mainly iron, nickel, cobalt.)\n• Simply: poles and uses.",
+   "body": [
+    {
+     "text": "Explain attraction and repulsion between magnets."
+    },
+    {
+     "text": "Describe early and modern uses of magnetism."
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "section": "concepts",
+   "title": "Poles",
+   "minutes": 3,
+   "layout": "content_diagram",
+   "notes": "• Discuss: every magnet has a north and a south pole; like poles repel, unlike attract.\n• Ask: two north poles face each other: push or pull? (Push.)\n• Simply: like repel, unlike attract.",
+   "body": [
+    {
+     "text": "Every magnet has a north (N) pole and a south (S) pole.",
+     "claim": "poles"
+    },
+    {
+     "text": "Like poles repel; unlike poles attract.",
+     "claim": "poles"
+    },
+    {
+     "text": "The field lines leave N and enter S.",
+     "claim": "poles"
+    }
+   ],
+   "diagram": "d_bar"
+  },
+  {
+   "id": "k02",
+   "section": "concepts",
+   "title": "No single poles",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: cut a magnet and each piece is a whole magnet with both poles.\n• Ask: can you get a north pole alone? (No one has.)\n• Simply: always in pairs.",
+   "body": [
+    {
+     "text": "Cutting a magnet gives two smaller magnets, each with N and S.",
+     "claim": "monopole"
+    },
+    {
+     "text": "An isolated pole (a monopole) has never been found.",
+     "claim": "monopole"
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "section": "concepts",
+   "title": "Earth is a magnet",
+   "minutes": 3,
+   "layout": "content",
+   "notes": "• Discuss: a compass is a small magnet that lines up with Earth's field.\n• Ask: the N end of a compass points north: what pole is up there? (A magnetic south pole.)\n• Simply: unlike poles attract.",
+   "body": [
+    {
+     "text": "A compass needle's N pole points to geographic north.",
+     "claim": "earth"
+    },
+    {
+     "text": "So near the geographic North Pole there is a magnetic south pole.",
+     "claim": "earth"
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "section": "concepts",
+   "title": "Uses",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: magnetism moved from navigation to modern technology.\n• Ask: which use did people have first? (The compass.)\n• Simply: compass to computer.",
+   "body": [
+    {
+     "text": "Early: the compass for navigation.",
+     "claim": "uses"
+    },
+    {
+     "text": "Now: motors, generators, MRI scanners, speakers.",
+     "claim": "uses"
+    },
+    {
+     "text": "Hard drives read data with giant magnetoresistance: a small field change gives a large change in resistance.",
+     "claim": "uses"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: think it through",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own reasoning exercise; no numbers.\n• Ask: what does each piece look like? (A full magnet.)\n• Simply: use the pole rules.",
+   "body": [
+    {
+     "text": "(a) A bar magnet is cut in half. Describe the two pieces."
+    },
+    {
+     "text": "(b) The two cut faces are brought together again. Do they attract or repel?"
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: the cut faces carry opposite poles.\n• Ask: what if you turned one piece round? (Like poles meet: repel.)\n• Simply: N meets S.",
+   "body": [
+    {
+     "text": "(a) Each piece is a whole magnet with its own N and S poles.",
+     "claim": "monopole"
+    },
+    {
+     "text": "(b) The cut faces are opposite poles, so they attract.",
+     "claim": "poles"
+    }
+   ]
+  },
+  {
+   "id": "z01",
+   "section": "close",
+   "title": "Summary",
+   "minutes": 2,
+   "layout": "summary",
+   "notes": "• Discuss: next: the magnetic field and the force on a moving charge.\n• Ask: like poles? (Repel.)\n• Simply: poles come in pairs.",
+   "body": [
+    {
+     "text": "Like poles repel; unlike poles attract."
+    },
+    {
+     "text": "Poles always come in N-S pairs."
+    },
+    {
+     "text": "Earth's geographic north holds a magnetic south pole."
+    }
+   ]
+  },
+  {
+   "id": "z02",
+   "section": "close",
+   "title": "References",
+   "minutes": 1,
+   "layout": "references",
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); the exercise is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+  }
+ ],
+ "claims": [
+  {
+   "id": "poles",
+   "text": "Every magnet has a north and a south pole; like poles repel and unlike poles attract; outside a magnet the field lines run from N to S.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "monopole",
+   "text": "Cutting a magnet gives smaller magnets each with both poles; isolated magnetic poles have not been found.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "earth",
+   "text": "A compass needle's north pole points to geographic north, so Earth's magnetic pole near the geographic North Pole is physically a south pole.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  },
+  {
+   "id": "uses",
+   "text": "Magnetism is used in compasses, motors, generators, MRI and speakers; hard drives use giant magnetoresistance, a large resistance change from a small field change.",
+   "sources": [
+    "up2_section"
+   ],
+   "status": "suggested"
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "d_bar",
+   "kind": "concept:m_field",
+   "caption": "A bar magnet and its field lines, leaving N and entering S.",
+   "params": {
+    "mode": "bar"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "up2",
+   "kind": "book",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  },
+  {
+   "id": "up2_section",
+   "kind": "web",
+   "authors": [],
+   "year": null,
+   "title": "University physics: Volume 2, section 11.2, magnetism and its historical discoveries",
+   "publisher": "OpenStax",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/11%3A_Magnetic_Forces_and_Fields/11.02%3A_Magnetism_and_Its_Historical_Discoveries",
+   "label": "open",
+   "licence": "CC BY 4.0",
+   "credit": "LibreTexts copy, CC BY 4.0"
+  }
+ ]
+}
