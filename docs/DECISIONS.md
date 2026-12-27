@@ -335,3 +335,22 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   16.6 shows the book's 6.02 cm slip on the slide. 16.4's photon objective dropped (photons come later). sentence_case
   keeps "Maxwell". Skipped: antenna sketch, spectrum bar, answer-box padding and a licence line on reference slides
   (both deck-wide; unchanged for consistency).
+
+## Phase 6: my PDFs and old decks
+- Old decks, modules and past exams are filed under `Old Materials/Decks`, `Old Materials/Modules` and
+  `Question Bank/Past exams`; textbooks under `Reference PDFs`. Every import starts `private`.
+- OCR is offline Tesseract behind `core/ocr.py`. The guard gained `program_window(exe)`: for that call only, one
+  absolute `.exe` path may start, with no shell and a minimal environment. Every other process stays blocked.
+  Default path `C:\Program Files\Tesseract-OCR\tesseract.exe`, or `TESSERACT_PATH`.
+- Claim-to-page matching is word search (SQLite FTS5, BM25, porter stemming), with no AI, so it also works on
+  `no_ai` files. A page must share at least 2 of a claim's search words (about a third of them for long claims);
+  one common word is not enough.
+- Printed page numbers: the PDF's own page labels if they are not just 1..n, else numbers found in the page's
+  header/footer by an offset vote, else none (shown as "PDF page N"). Chad can set a manual offset.
+- Accepted pages go into the spec as `see_also` on the claim, keyed to the claim text's hash; editing the claim
+  drops them. The references slide lists them as "See also ... See p. 12." / "See pp. 12, 40.".
+- A lesson that gains a See also page takes the strictest label of its sources (an `open` lesson becomes `private`).
+- pdfminer/pdfplumber/pypdfium2/PIL loggers are pinned to ERROR: pdfminer logs page contents at DEBUG.
+- pypdfium2 is not thread-safe (rendering two page images at once crashed the server): every pdfium call goes
+  through one lock in `core/library.py`.
+- Uploads stream to `<app dir>/uploads` (not the system temp folder), limit 400 MB.

@@ -103,8 +103,12 @@ def main() -> int:
     built = (ROOT / "frontend" / "dist" / "index.html").exists()
     rows.append(("Phase 2", "Screens built", built, "frontend/dist" if built else "cd frontend; npm install; npm run build"))
 
-    tess = find_exe("tesseract", [Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")])
-    rows.append(("Phase 6", "Tesseract OCR", tess is not None, "found" if tess else "not installed"))
+    default_tess = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+    tess = find_exe("tesseract", [default_tess])
+    tess_note = ("found" if tess and Path(tess) == default_tess else
+                 "found; the app uses it only if TESSERACT_PATH in .env names it" if tess else
+                 "not installed (free: UB Mannheim Windows build)")
+    rows.append(("Phase 6", "Tesseract OCR", tess is not None, tess_note))
 
     ollama = find_exe("ollama", [Path.home() / "AppData/Local/Programs/Ollama/ollama.exe"])
     rows.append(("Phase 7", "Ollama", ollama is not None, "found" if ollama else "not installed"))
