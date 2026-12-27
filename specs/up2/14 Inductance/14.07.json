@@ -10,7 +10,7 @@
  "week": 14,
  "tag": "Section 14.7",
  "title": "RLC Series Circuits",
- "minutes": 19,
+ "minutes": 20,
  "outcomes": [
   "Determine the angular frequency of oscillation for a resistor, inductor, capacitor (RLC) series circuit.",
   "Relate the RLC circuit to a damped spring oscillation."
@@ -29,7 +29,7 @@
   {
    "id": "example",
    "title": "Worked examples and practice",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "id": "close",
@@ -71,13 +71,13 @@
    "notes": "• Discuss: the resistor removes energy each cycle, so the amplitude shrinks.\n• Ask: which part acts like friction? (The resistor.)\n• Simply: shrinking swings.",
    "body": [
     {
-     "eq": "q = q_0\\,e^{-Rt/2L}\\cos(\\omega' t + \\phi)"
+     "eq": "q = q_0\\,e^{-Rt/(2L)}\\cos(\\omega' t + \\phi)"
     },
     {
      "eq": "\\omega' = \\sqrt{\\frac{1}{LC} - \\left(\\frac{R}{2L}\\right)^2}"
     },
     {
-     "text": "Like a mass on a spring with friction: $L$ ~ mass, $1/C$ ~ spring constant, $R$ ~ friction.",
+     "text": "Like a mass on a spring with drag: $L$ ~ mass, $1/C$ ~ spring constant, $R$ ~ drag constant.",
      "claim": "damp"
     }
    ],
@@ -92,11 +92,11 @@
    "notes": "• Discuss: compare one over root L C with R over two L.\n• Ask: which case returns to zero fastest without swinging? (Critical.)\n• Simply: compare the two rates.",
    "body": [
     {
-     "text": "$1/\\sqrt{LC} > R/2L$: underdamped (dying oscillations).",
+     "text": "$1/\\sqrt{LC} > R/(2L)$: underdamped (dying oscillations).",
      "claim": "cases"
     },
     {
-     "text": "Equal: critically damped. $1/\\sqrt{LC} < R/2L$: overdamped (no oscillation, slow decay).",
+     "text": "Equal: critically damped. $1/\\sqrt{LC} < R/(2L)$: overdamped (no oscillation, slow decay).",
      "claim": "cases"
     }
    ]
@@ -140,16 +140,33 @@
    "id": "e2a",
    "section": "example",
    "title": "Example 2: light damping",
-   "minutes": 2,
+   "minutes": 1,
    "layout": "content",
    "notes": "• Discuss: our own example: the same L and C with a small R.\n• Ask: now which rate is bigger? (One over root L C.)\n• Simply: underdamped.",
    "body": [
     {
-     "text": "The same circuit with $R$ = 20 Ω. Find ω′."
+     "text": "The same circuit with $R$ = 20 Ω. Is it underdamped? Find ω′."
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "section": "example",
+   "title": "Example 2: solution",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: now one over root L C wins, so the charge swings back and forth as it dies away.\n• Ask: is the new frequency close to the undamped one? (Yes, a little lower.)\n• Simply: light damping: it still swings.",
+   "body": [
+    {
+     "eq": "\\frac{1}{\\sqrt{LC}} = 5.77 \\times 10^{3}\\;\\mathrm{s^{-1}} > \\frac{R}{2L} = 2.0 \\times 10^{3}\\;\\mathrm{s^{-1}} \\;\\Rightarrow\\; \\text{underdamped}",
+     "answer": true
     },
     {
-     "eq": "\\frac{R}{2L} = 2.0 \\times 10^{3}\\;\\mathrm{s^{-1}}, \\qquad \\omega' = \\sqrt{(5.77 \\times 10^{3})^2 - (2.0 \\times 10^{3})^2} = 5.4 \\times 10^{3}\\;\\mathrm{rad/s}",
+     "eq": "\\omega' = \\sqrt{(5.77 \\times 10^{3})^2 - (2.0 \\times 10^{3})^2} = 5.4 \\times 10^{3}\\;\\mathrm{rad/s}",
      "answer": true
+    },
+    {
+     "text": "$1/\\sqrt{LC}$ is kept to three figures as a step on the way."
     }
    ]
   },
@@ -172,7 +189,7 @@
    "title": "Your turn: answer",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: above this the circuit is overdamped, below it underdamped.\n• Ask: where does Example 1's resistor sit? (Above: overdamped.)\n• Simply: two root L over C.",
+   "notes": "• Discuss: above this the circuit is overdamped, below it underdamped.\n• Ask: where does Example 1's resistor sit? (Above: overdamped.)\n• Simply: just enough resistance to stop the swinging.",
    "body": [
     {
      "eq": "\\frac{R}{2L} = \\frac{1}{\\sqrt{LC}} \\;\\Rightarrow\\; R = 2\\sqrt{\\frac{L}{C}} = 58\\;\\Omega",
@@ -189,10 +206,10 @@
    "notes": "• Discuss: end of chapter 14.\n• Ask: what does R do to an LC oscillation? (Damps it.)\n• Simply: under, critical, over.",
    "body": [
     {
-     "text": "$q = q_0 e^{-Rt/2L}\\cos(\\omega' t + \\phi)$, $\\omega' = \\sqrt{1/LC - (R/2L)^2}$."
+     "text": "$q = q_0 e^{-Rt/(2L)}\\cos(\\omega' t + \\phi)$, $\\omega' = \\sqrt{1/LC - (R/(2L))^2}$."
     },
     {
-     "text": "Compare $1/\\sqrt{LC}$ with $R/2L$ to classify the damping."
+     "text": "Compare $1/\\sqrt{LC}$ with $R/(2L)$ to classify the damping."
     }
    ]
   },

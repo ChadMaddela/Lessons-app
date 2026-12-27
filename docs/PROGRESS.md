@@ -223,3 +223,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   fields, rails crosses kept round the rod, motor sig figs and substitutions, spinning rod split and explained,
   E-against-r graph in 13.5, symbols defined, rail gun line, older hard drives. Reference titles now keep names and
   acronyms (Lenz's law, RC circuits). Pushed; awaits approval.
+- 2026-12-28: Vol. 2 chapter 14 (14.02-14.07) built; all checks pass; renders viewed; lesson-reviewer run (all
+  answers confirmed). Fixes: rounded values now reproduce printed answers (14.4 L to 3 s.f., 14.5 tau 2.17 s),
+  question/answer splits (14.4 e1, 14.7 e2), labelled t = 0 / 2 tau / long-time lines, coax formula explained,
+  toroid objective dropped, omega_2 vs damped omega', M12 = M21, plain-language notes. Pushed; awaits approval.

@@ -43,7 +43,7 @@ def spec() -> dict:
                "way.", "what plays the part of the mass? (The inductor.)", "like a spring and mass."),
               [EQ("\\omega = \\frac{1}{\\sqrt{LC}}, \\qquad q = q_0\\cos(\\omega t + \\phi)"),
                EQ("i = -\\omega q_0\\sin(\\omega t + \\phi), \\qquad I_0 = \\omega q_0"),
-               T("φ: phase, set by the starting conditions.", "lc")], diagram="d_lc"),
+               T("$i$: current at time $t$; $\\phi$: phase, set by the starting conditions.", "lc")], diagram="d_lc"),
         slide("k02", "concepts", "Energy", 2,
               ("all electric at the start, all magnetic a quarter period later.", "where is the energy when the "
                "current peaks? (All in the inductor.)", "electric to magnetic and back."),
@@ -54,14 +54,14 @@ def spec() -> dict:
               ("the book's example.", "when is the capacitor first empty? (A quarter period.)", "omega first."),
               [T(f"A capacitor $C$ = {o['Cu']} μF holding ${o['q0']}$ C is connected to an inductor "
                  f"$L$ = ${o['L']}$ H."),
-               T("Find ω, the largest current, the period and the time for the capacitor to discharge.")],
+               T("Find ω, the largest current, the period and the time until the capacitor first fully discharges.")],
               diagram="d_lc"),
         slide("e1b", "example", "Example 1: solution", 3,
               ("each answer follows from omega.", "write q(t). (q0 cos omega t.)", "omega, then the rest."),
               [EQ(f"\\omega = \\frac{{1}}{{\\sqrt{{LC}}}} = \\frac{{1}}{{\\sqrt{{({o['L']})({o['C']})}}}} = {o['w']}"
                   "\\;\\mathrm{rad/s}", answer=True),
                EQ(f"I_0 = \\omega q_0 = ({o['w']})({o['q0']}) = {o['I0']}\\;\\mathrm{{A}}", answer=True),
-               EQ(f"T = \\frac{{2\\pi}}{{\\omega}} = {o['T']}\\;\\mathrm{{s}}, \\qquad \\frac{{T}}{{4}} = {o['T4']}"
+               EQ(f"T = \\frac{{2\\pi}}{{\\omega}} = {o['T']}\\;\\mathrm{{s}}, \\qquad t_{{\\mathrm{{empty}}}} = \\frac{{T}}{{4}} = {o['T4']}"
                   "\\;\\mathrm{s}", answer=True)]),
 
         slide("y01", "example", "Your turn: tuning", 2,
@@ -74,7 +74,7 @@ def spec() -> dict:
                "one over root L C."),
               [EQ(f"C = \\frac{{1}}{{\\omega^2 L}} = \\frac{{1}}{{({e['w']})^2({e['L']})}} = {e['C']}\\;\\mathrm{{F}}",
                   answer=True),
-               EQ(f"\\omega' = \\frac{{\\omega}}{{\\sqrt{{2}}}} = {e['w2']}\\;\\mathrm{{rad/s}}", answer=True)]),
+               EQ(f"\\omega_2 = \\frac{{\\omega}}{{\\sqrt{{2}}}} = {e['w2']}\\;\\mathrm{{rad/s}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: adding a resistor, which damps the oscillation.", "frequency of an LC circuit? (One over root "

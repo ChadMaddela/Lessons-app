@@ -71,10 +71,10 @@
    "notes": "• Discuss: at first the inductor blocks change, so the current starts at zero.\n• Ask: what is the current after a long time? (emf over R.)\n• Simply: rises to emf over R.",
    "body": [
     {
-     "eq": "I = \\frac{\\varepsilon}{R}\\left(1 - e^{-t/\\tau_L}\\right), \\qquad \\tau_L = \\frac{L}{R}"
+     "eq": "I = \\frac{\\varepsilon}{R}\\left(1 - e^{-t/\\tau}\\right), \\qquad \\tau = \\frac{L}{R}"
     },
     {
-     "text": "Across the inductor: $|V_L| = \\varepsilon\\,e^{-t/\\tau_L}$, all of the emf at first, none at the end.",
+     "text": "Across the inductor: $|V_L| = \\varepsilon\\,e^{-t/\\tau}$, all of the emf at first, none at the end.",
      "claim": "grow"
     }
    ],
@@ -89,7 +89,11 @@
    "notes": "• Discuss: remove the battery and the inductor keeps the current going for a while.\n• Ask: how long until it is gone? (A few time constants.)\n• Simply: dies away over tau.",
    "body": [
     {
-     "eq": "I = I_0\\,e^{-t/\\tau_L}, \\qquad U = \\tfrac{1}{2}LI^2 \\propto e^{-2t/\\tau_L}"
+     "eq": "I = I_0\\,e^{-t/\\tau}"
+    },
+    {
+     "text": "The stored energy $\\frac{1}{2}LI^2$ falls as $e^{-2t/\\tau}$: twice as fast as the current.",
+     "claim": "decay"
     },
     {
      "text": "After one time constant the current has fallen to about a third of its start.",
@@ -123,14 +127,18 @@
    "notes": "• Discuss: put t = 2 tau into each formula.\n• Ask: where is the battery's voltage at the start? (All across the inductor.)\n• Simply: grow and fade.",
    "body": [
     {
-     "eq": "\\tau_L = \\frac{L}{R} = \\frac{4.0}{4.0} = 1.0\\;\\mathrm{s}"
+     "eq": "\\tau = \\frac{L}{R} = \\frac{4.0}{4.0} = 1.0\\;\\mathrm{s}, \\qquad \\frac{\\varepsilon}{R} = \\frac{2.0}{4.0} = 0.50\\;\\mathrm{A}"
     },
     {
-     "eq": "I:\\; 0,\\ \\ 0.50(1 - e^{-2}) = 0.43,\\ \\ 0.50\\;\\mathrm{A}",
+     "eq": "t = 0:\\; I = 0, \\quad |V_L| = 2.0\\;\\mathrm{V}",
      "answer": true
     },
     {
-     "eq": "|V_L|:\\; 2.0,\\ \\ 2.0e^{-2} = 0.27,\\ \\ 0\\;\\mathrm{V}",
+     "eq": "t = 2\\tau:\\; I = 0.50(1 - e^{-2}) = 0.43\\;\\mathrm{A}, \\quad |V_L| = 2.0e^{-2} = 0.27\\;\\mathrm{V}",
+     "answer": true
+    },
+    {
+     "eq": "t \\to \\infty:\\; I = 0.50\\;\\mathrm{A}, \\quad |V_L| = 0",
      "answer": true
     }
    ]
@@ -141,10 +149,10 @@
    "title": "Example 2: switching off",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: the book's example: the battery is removed after the current is steady.\n• Ask: is the energy gone at one time constant? (No.)\n• Simply: decay times.",
+   "notes": "• Discuss: the book's example: a two-way switch takes the battery out of the loop once the current is steady.\n• Ask: is the energy gone at one time constant? (No.)\n• Simply: decay times.",
    "body": [
     {
-     "text": "The same circuit, with 0.50 A flowing, has its battery shorted out."
+     "text": "The same circuit, with 0.50 A flowing, has its battery replaced by a plain wire."
     },
     {
      "text": "When has the current halved? When is the stored energy down to 1.0 % of its start?"
@@ -194,11 +202,15 @@
    "notes": "• Discuss: a bigger R makes the circuit faster.\n• Ask: why? (Tau equals L over R.)\n• Simply: tau from logs.",
    "body": [
     {
-     "eq": "e^{-t/\\tau} = 0.10 \\;\\Rightarrow\\; \\tau = \\frac{5.0}{\\ln(1/0.10)} = 2.2\\;\\mathrm{s}, \\qquad L = \\tau R = 43\\;\\mathrm{H}",
+     "eq": "e^{-t/\\tau} = 0.10 \\;\\Rightarrow\\; \\tau = \\frac{5.0}{\\ln(1/0.10)} = 2.17 \\approx 2.2\\;\\mathrm{s}",
      "answer": true
     },
     {
-     "eq": "\\tau' = \\frac{L}{100} = 0.43\\;\\mathrm{s}, \\qquad t' = \\tau'\\ln(1/0.10) = 1.0\\;\\mathrm{s}",
+     "eq": "L = \\tau R = (2.17)(20) = 43\\;\\mathrm{H}",
+     "answer": true
+    },
+    {
+     "eq": "\\tau' = \\frac{\\tau R}{100} = 0.434\\;\\mathrm{s}, \\qquad t' = \\tau'\\ln(1/0.10) = 1.0\\;\\mathrm{s}",
      "answer": true
     }
    ]
@@ -212,10 +224,10 @@
    "notes": "• Discuss: next: circuits with an inductor and a capacitor.\n• Ask: the time constant? (L over R.)\n• Simply: smooth rise, smooth fall.",
    "body": [
     {
-     "text": "Growth: $I = (\\varepsilon/R)(1 - e^{-t/\\tau_L})$; decay: $I = I_0 e^{-t/\\tau_L}$."
+     "text": "Growth: $I = (\\varepsilon/R)(1 - e^{-t/\\tau})$; decay: $I = I_0 e^{-t/\\tau}$."
     },
     {
-     "text": "$\\tau_L = L/R$."
+     "text": "$\\tau = L/R$."
     }
    ]
   },

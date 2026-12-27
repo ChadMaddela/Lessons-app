@@ -29,8 +29,8 @@ def solenoid() -> dict:
     L = m * N ** 2 * A / l
     B = m * N / l * I
     u = B ** 2 / (2 * m)
-    return {"N": N, "l": sf(l, 2), "r": sf(o["sol_r"] * 100, 2), "I": sf(I, 2), "L": sci(L, 2), "U": sci(0.5 * L * I ** 2, 2),
-            "n": sci(N / l, 2), "B": sci(B, 2), "u": sf(u, 2), "V": sci(A * l, 2), "uV": sci(u * A * l, 2), "mu": ms}
+    return {"N": N, "l": sf(l, 2), "r": sf(o["sol_r"] * 100, 2), "I": sf(I, 2), "L": sci(L, 3), "U": sci(0.5 * L * I ** 2, 2),
+            "n": sci(N / l, 2), "B": sci(B, 2), "u": sci(u, 2), "V": sci(A * l, 2), "uV": sci(u * A * l, 2), "mu": ms}
 
 
 def density() -> dict:
@@ -57,14 +57,19 @@ def spec() -> dict:
                T("This is the work done against the back emf while the current grows.", "en")]),
         slide("k02", "concepts", "Energy density", 2,
               ("the energy is spread through the field, most where B is strong.", "where is the energy of a solenoid? "
-               "(Inside it.)", "B squared over two mu0."),
+               "(Inside it.)", "stronger field, much more stored energy."),
               [EQ("u_m = \\frac{B^2}{2\\mu_0}"),
-               T("$u_m$: energy per cubic metre. Coaxial cable: $L/l = (\\mu_0/2\\pi)\\ln(R_2/R_1)$.", "den")]),
+               T("$u_m$: energy per cubic metre.", "den"),
+               T("Coaxial cable (a wire of radius $R_1$ inside a tube of radius $R_2$): adding up $u_m$ between them "
+                 "gives $L/l = (\\mu_0/2\\pi)\\ln(R_2/R_1)$.", "den")]),
 
         slide("e1a", "example", "Example 1: the coil of 14.3", 1,
               ("the book's exercise.", "which formula? (Half L I squared.)", "one line."),
-              [T(f"The {cl['L']} H coil of section 14.3 carries {cl['I']} A. How much energy does it store?"),
-               EQ(f"U = \\tfrac{{1}}{{2}}LI^2 = \\tfrac{{1}}{{2}}({cl['L']})({cl['I']})^2 = {cl['U']}\\;\\mathrm{{J}}",
+              [T(f"The {cl['L']} H coil of section 14.3 carries {cl['I']} A. How much energy does it store?")]),
+        slide("e1b", "example", "Example 1: solution", 1,
+              ("square the current, then halve.", "and at double the current? (Four times.)",
+               "energy grows with current squared."),
+              [EQ(f"U = \\tfrac{{1}}{{2}}LI^2 = \\tfrac{{1}}{{2}}({cl['L']})({cl['I']})^2 = {cl['U']}\\;\\mathrm{{J}}",
                   answer=True)]),
         slide("e2a", "example", "Example 2: two ways", 1,
               ("our own example: the solenoid of section 14.3.", "should both ways agree? (Yes.)",
@@ -75,17 +80,19 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: solution", 3,
               ("the field is uniform inside, so energy is density times volume.", "do they match? (Yes.)",
                "two routes, one answer."),
-              [EQ(f"U = \\tfrac{{1}}{{2}}LI^2 = {so['U']}\\;\\mathrm{{J}}", answer=True),
-               EQ(f"B = \\mu_0 n I = ({so['mu']})({so['n']})({so['I']}) = {so['B']}\\;\\mathrm{{T}}, \\qquad "
-                  f"u_m = \\frac{{B^2}}{{2\\mu_0}} = {so['u']}\\;\\mathrm{{J/m^3}}"),
+              [EQ(f"U = \\tfrac{{1}}{{2}}LI^2 = \\tfrac{{1}}{{2}}({so['L']})({so['I']}^2) = {so['U']}\\;\\mathrm{{J}}",
+                  answer=True),
+               T("$n = N/l$: turns per metre."),
+               EQ(f"B = \\mu_0 n I = ({so['mu']})({so['n']})({so['I']}) = {so['B']}\\;\\mathrm{{T}}"),
+               EQ(f"u_m = \\frac{{B^2}}{{2\\mu_0}} = {so['u']}\\;\\mathrm{{J/m^3}}"),
                EQ(f"U = u_m (Al) = ({so['u']})({so['V']}) = {so['uV']}\\;\\mathrm{{J}}", answer=True)]),
 
         slide("y01", "example", "Your turn: a strong field", 1,
-              ("our own exercise.", "how big is a one-tesla field's energy? (Guess first.)", "B squared over two mu0."),
+              ("our own exercise.", "how big is a one-tesla field's energy? (Guess first.)", "field energy grows with B squared."),
               [T(f"Find the energy density of a {dn['B']} T magnetic field.")]),
         slide("y02", "example", "Your turn: answer", 1,
               ("a strong field stores a lot of energy per cubic metre.", "why are big magnets dangerous to switch "
-               "off fast? (Lots of energy released.)", "B squared over two mu0."),
+               "off fast? (Lots of energy released.)", "a strong magnet holds a lot of energy."),
               [EQ(f"u_m = \\frac{{B^2}}{{2\\mu_0}} = \\frac{{({dn['B']})^2}}{{2({dn['mu']})}} = {dn['u']}"
                   "\\;\\mathrm{J/m^3}", answer=True)]),
 

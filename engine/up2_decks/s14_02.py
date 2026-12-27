@@ -34,10 +34,12 @@ def spec() -> dict:
                T("Describe when mutual inductance is wanted and when it is not.")]),
 
         slide("k01", "concepts", "Mutual inductance", 3,
-              ("coil 1's changing current changes the flux through coil 2.", "if coil 1's current changes twice as "
-               "fast? (Twice the emf.)", "M times the rate of change."),
+              ("coil 1's changing current changes the flux through coil 2; the emf's sign also depends on which way "
+               "the coils are wound.", "if coil 1's current changes twice as fast? (Twice the emf.)",
+               "M times the rate of change."),
               [EQ("\\varepsilon_2 = -M\\,\\frac{dI_1}{dt}, \\qquad M = \\frac{N_2 \\Phi_{21}}{I_1}"),
-               T("$\\Phi_{21}$: flux through one turn of coil 2 due to coil 1. $M$ is the same both ways.", "mut"),
+               T("$\\Phi_{21}$: flux through one turn of coil 2 due to coil 1.", "mut"),
+               T("$M_{21} = M_{12}$: coil 1 acting on coil 2 gives the same $M$ as coil 2 acting on coil 1.", "mut"),
                T("Unit: henry, 1 H = 1 V·s/A.", "mut")]),
         slide("k02", "concepts", "Wanted and unwanted", 2,
               ("transformers need large M; nearby wires should have small M.", "how do heater coils avoid it? "
@@ -64,9 +66,11 @@ def spec() -> dict:
                "peak rate is I0 omega."),
               [T(f"The solenoid of Example 1 carries $I = ({mt['I0']}\\ \\mathrm{{A}})\\sin({mt['wpi']}\\pi t)$, with "
                  "$t$ in seconds."),
-               T("Find the largest emf in the outer coil.")]),
+               T(f"Compare with $I = I_0\\sin\\omega t$: $I_0$ = {mt['I0']} A, ω = {mt['wpi']}π rad/s. Find the "
+                 "largest emf in the outer coil.")]),
         slide("y02", "example", "Your turn: answer", 1,
-              ("dI/dt peaks at I0 times omega.", "and at double the frequency? (Double the emf.)", "M I0 omega."),
+              ("dI/dt peaks at I0 times omega.", "and at double the frequency? (Double the emf.)",
+               "the faster the current swings, the bigger the push in the other coil."),
               [EQ(f"\\varepsilon_{{\\mathrm{{max}}}} = M I_0 \\omega = ({mt['M']})({mt['I0']})({mt['wpi']}\\pi) = "
                   f"{mt['emax']}\\;\\mathrm{{V}}", answer=True)]),
 

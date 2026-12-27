@@ -10,7 +10,7 @@
  "week": 14,
  "tag": "Section 14.4",
  "title": "Energy in a Magnetic Field",
- "minutes": 18,
+ "minutes": 19,
  "outcomes": [
   "Explain how energy can be stored in a magnetic field.",
   "Derive the equation for energy stored in a coaxial cable given the magnetic energy density."
@@ -29,7 +29,7 @@
   {
    "id": "example",
    "title": "Worked examples and practice",
-   "minutes": 7
+   "minutes": 8
   },
   {
    "id": "close",
@@ -85,13 +85,17 @@
    "title": "Energy density",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: the energy is spread through the field, most where B is strong.\n• Ask: where is the energy of a solenoid? (Inside it.)\n• Simply: B squared over two mu0.",
+   "notes": "• Discuss: the energy is spread through the field, most where B is strong.\n• Ask: where is the energy of a solenoid? (Inside it.)\n• Simply: stronger field, much more stored energy.",
    "body": [
     {
      "eq": "u_m = \\frac{B^2}{2\\mu_0}"
     },
     {
-     "text": "$u_m$: energy per cubic metre. Coaxial cable: $L/l = (\\mu_0/2\\pi)\\ln(R_2/R_1)$.",
+     "text": "$u_m$: energy per cubic metre.",
+     "claim": "den"
+    },
+    {
+     "text": "Coaxial cable (a wire of radius $R_1$ inside a tube of radius $R_2$): adding up $u_m$ between them gives $L/l = (\\mu_0/2\\pi)\\ln(R_2/R_1)$.",
      "claim": "den"
     }
    ]
@@ -106,7 +110,17 @@
    "body": [
     {
      "text": "The 0.040 H coil of section 14.3 carries 5.0 A. How much energy does it store?"
-    },
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "section": "example",
+   "title": "Example 1: solution",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: square the current, then halve.\n• Ask: and at double the current? (Four times.)\n• Simply: energy grows with current squared.",
+   "body": [
     {
      "eq": "U = \\tfrac{1}{2}LI^2 = \\tfrac{1}{2}(0.040)(5.0)^2 = 0.50\\;\\mathrm{J}",
      "answer": true
@@ -122,7 +136,7 @@
    "notes": "• Discuss: our own example: the solenoid of section 14.3.\n• Ask: should both ways agree? (Yes.)\n• Simply: inductor or field.",
    "body": [
     {
-     "text": "The 1000-turn solenoid (0.50 m long, radius 2.0 cm, $L$ = $3.2 \\times 10^{-3}$ H) carries 2.0 A."
+     "text": "The 1000-turn solenoid (0.50 m long, radius 2.0 cm, $L$ = $3.16 \\times 10^{-3}$ H) carries 2.0 A."
     },
     {
      "text": "Find the stored energy from $\\frac{1}{2}LI^2$, then from the field's energy density."
@@ -138,14 +152,20 @@
    "notes": "• Discuss: the field is uniform inside, so energy is density times volume.\n• Ask: do they match? (Yes.)\n• Simply: two routes, one answer.",
    "body": [
     {
-     "eq": "U = \\tfrac{1}{2}LI^2 = 6.3 \\times 10^{-3}\\;\\mathrm{J}",
+     "eq": "U = \\tfrac{1}{2}LI^2 = \\tfrac{1}{2}(3.16 \\times 10^{-3})(2.0^2) = 6.3 \\times 10^{-3}\\;\\mathrm{J}",
      "answer": true
     },
     {
-     "eq": "B = \\mu_0 n I = (4\\pi\\times 10^{-7})(2.0 \\times 10^{3})(2.0) = 5.0 \\times 10^{-3}\\;\\mathrm{T}, \\qquad u_m = \\frac{B^2}{2\\mu_0} = 10\\;\\mathrm{J/m^3}"
+     "text": "$n = N/l$: turns per metre."
     },
     {
-     "eq": "U = u_m (Al) = (10)(6.3 \\times 10^{-4}) = 6.3 \\times 10^{-3}\\;\\mathrm{J}",
+     "eq": "B = \\mu_0 n I = (4\\pi\\times 10^{-7})(2.0 \\times 10^{3})(2.0) = 5.0 \\times 10^{-3}\\;\\mathrm{T}"
+    },
+    {
+     "eq": "u_m = \\frac{B^2}{2\\mu_0} = 1.0 \\times 10^{1}\\;\\mathrm{J/m^3}"
+    },
+    {
+     "eq": "U = u_m (Al) = (1.0 \\times 10^{1})(6.3 \\times 10^{-4}) = 6.3 \\times 10^{-3}\\;\\mathrm{J}",
      "answer": true
     }
    ]
@@ -156,7 +176,7 @@
    "title": "Your turn: a strong field",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: our own exercise.\n• Ask: how big is a one-tesla field's energy? (Guess first.)\n• Simply: B squared over two mu0.",
+   "notes": "• Discuss: our own exercise.\n• Ask: how big is a one-tesla field's energy? (Guess first.)\n• Simply: field energy grows with B squared.",
    "body": [
     {
      "text": "Find the energy density of a 1.0 T magnetic field."
@@ -169,7 +189,7 @@
    "title": "Your turn: answer",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: a strong field stores a lot of energy per cubic metre.\n• Ask: why are big magnets dangerous to switch off fast? (Lots of energy released.)\n• Simply: B squared over two mu0.",
+   "notes": "• Discuss: a strong field stores a lot of energy per cubic metre.\n• Ask: why are big magnets dangerous to switch off fast? (Lots of energy released.)\n• Simply: a strong magnet holds a lot of energy.",
    "body": [
     {
      "eq": "u_m = \\frac{B^2}{2\\mu_0} = \\frac{(1.0)^2}{2(4\\pi\\times 10^{-7})} = 4.0 \\times 10^{5}\\;\\mathrm{J/m^3}",

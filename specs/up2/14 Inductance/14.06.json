@@ -77,7 +77,7 @@
      "eq": "i = -\\omega q_0\\sin(\\omega t + \\phi), \\qquad I_0 = \\omega q_0"
     },
     {
-     "text": "φ: phase, set by the starting conditions.",
+     "text": "$i$: current at time $t$; $\\phi$: phase, set by the starting conditions.",
      "claim": "lc"
     }
    ],
@@ -112,7 +112,7 @@
      "text": "A capacitor $C$ = 8.0 μF holding $1.2 \\times 10^{-5}$ C is connected to an inductor $L$ = $2.0 \\times 10^{-2}$ H."
     },
     {
-     "text": "Find ω, the largest current, the period and the time for the capacitor to discharge."
+     "text": "Find ω, the largest current, the period and the time until the capacitor first fully discharges."
     }
    ],
    "diagram": "d_lc"
@@ -134,7 +134,7 @@
      "answer": true
     },
     {
-     "eq": "T = \\frac{2\\pi}{\\omega} = 2.5 \\times 10^{-3}\\;\\mathrm{s}, \\qquad \\frac{T}{4} = 6.3 \\times 10^{-4}\\;\\mathrm{s}",
+     "eq": "T = \\frac{2\\pi}{\\omega} = 2.5 \\times 10^{-3}\\;\\mathrm{s}, \\qquad t_{\\mathrm{empty}} = \\frac{T}{4} = 6.3 \\times 10^{-4}\\;\\mathrm{s}",
      "answer": true
     }
    ]
@@ -168,7 +168,7 @@
      "answer": true
     },
     {
-     "eq": "\\omega' = \\frac{\\omega}{\\sqrt{2}} = 1.4 \\times 10^{3}\\;\\mathrm{rad/s}",
+     "eq": "\\omega_2 = \\frac{\\omega}{\\sqrt{2}} = 1.4 \\times 10^{3}\\;\\mathrm{rad/s}",
      "answer": true
     }
    ]

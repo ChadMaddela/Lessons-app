@@ -13,8 +13,7 @@
  "minutes": 20,
  "outcomes": [
   "Correlate the rate of change of current to the induced emf created by that current in the same circuit.",
-  "Derive the self-inductance for a cylindrical solenoid.",
-  "Derive the self-inductance for a rectangular toroid."
+  "Derive the self-inductance for a cylindrical solenoid."
  ],
  "sections": [
   {
@@ -154,7 +153,7 @@
    "title": "Example 2: solution",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: square the turns.\n• Ask: and half as long, same turns? (Twice L.)\n• Simply: mu0 N squared A over l.",
+   "notes": "• Discuss: square the turns.\n• Ask: and half as long, same turns? (Twice L.)\n• Simply: more turns, much more inductance.",
    "body": [
     {
      "eq": "L = \\frac{\\mu_0 N^2 A}{l} = \\frac{(4\\pi\\times 10^{-7})(1000)^2(1.26 \\times 10^{-3})}{0.50} = 3.2 \\times 10^{-3}\\;\\mathrm{H}",

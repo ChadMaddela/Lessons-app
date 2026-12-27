@@ -27,7 +27,7 @@ def rl90() -> dict:
     L = tau * p["R"]
     tau2 = L / p["R2"]
     return {"t": sf(p["t"], 2), "pct": sf(p["frac"] * 100, 2), "R": sf(p["R"], 2), "R2": sf(p["R2"], 3),
-            "rest": sf(1 - p["frac"], 2), "tau": sf(tau, 2), "L": sf(L, 2), "tau2": sf(tau2, 2),
+            "rest": sf(1 - p["frac"], 2), "tau": sf(tau, 2), "tau3": sf(tau, 3), "L": sf(L, 2), "tau2": sf(tau2, 3),
             "t2": sf(float(f"{-tau2 * math.log(1 - p['frac']):.12g}"), 2)}
 
 
@@ -45,13 +45,15 @@ def spec() -> dict:
         slide("k01", "concepts", "Current growing", 3,
               ("at first the inductor blocks change, so the current starts at zero.", "what is the current after a "
                "long time? (emf over R.)", "rises to emf over R."),
-              [EQ("I = \\frac{\\varepsilon}{R}\\left(1 - e^{-t/\\tau_L}\\right), \\qquad \\tau_L = \\frac{L}{R}"),
-               T("Across the inductor: $|V_L| = \\varepsilon\\,e^{-t/\\tau_L}$, all of the emf at first, none at the "
+              [EQ("I = \\frac{\\varepsilon}{R}\\left(1 - e^{-t/\\tau}\\right), \\qquad \\tau = \\frac{L}{R}"),
+               T("Across the inductor: $|V_L| = \\varepsilon\\,e^{-t/\\tau}$, all of the emf at first, none at the "
                  "end.", "grow")], diagram="d_rl"),
         slide("k02", "concepts", "Current decaying", 2,
               ("remove the battery and the inductor keeps the current going for a while.", "how long until it is "
                "gone? (A few time constants.)", "dies away over tau."),
-              [EQ("I = I_0\\,e^{-t/\\tau_L}, \\qquad U = \\tfrac{1}{2}LI^2 \\propto e^{-2t/\\tau_L}"),
+              [EQ("I = I_0\\,e^{-t/\\tau}"),
+               T("The stored energy $\\frac{1}{2}LI^2$ falls as $e^{-2t/\\tau}$: twice as fast as the current.",
+                 "decay"),
                T("After one time constant the current has fallen to about a third of its start.", "decay")]),
 
         slide("e1a", "example", "Example 1: switching on", 1,
@@ -62,13 +64,16 @@ def spec() -> dict:
         slide("e1b", "example", "Example 1: solution", 3,
               ("put t = 2 tau into each formula.", "where is the battery's voltage at the start? (All across the "
                "inductor.)", "grow and fade."),
-              [EQ(f"\\tau_L = \\frac{{L}}{{R}} = \\frac{{{r['L']}}}{{{r['R']}}} = {r['tau']}\\;\\mathrm{{s}}"),
-               EQ(f"I:\\; 0,\\ \\ {r['Iinf']}(1 - e^{{-2}}) = {r['I2']},\\ \\ {r['Iinf']}\\;\\mathrm{{A}}", answer=True),
-               EQ(f"|V_L|:\\; {r['V0']},\\ \\ {r['V0']}e^{{-2}} = {r['V2']},\\ \\ 0\\;\\mathrm{{V}}", answer=True)]),
+              [EQ(f"\\tau = \\frac{{L}}{{R}} = \\frac{{{r['L']}}}{{{r['R']}}} = {r['tau']}\\;\\mathrm{{s}}, \\qquad "
+                  f"\\frac{{\\varepsilon}}{{R}} = \\frac{{{r['emf']}}}{{{r['R']}}} = {r['Iinf']}\\;\\mathrm{{A}}"),
+               EQ(f"t = 0:\\; I = 0, \\quad |V_L| = {r['V0']}\\;\\mathrm{{V}}", answer=True),
+               EQ(f"t = 2\\tau:\\; I = {r['Iinf']}(1 - e^{{-2}}) = {r['I2']}\\;\\mathrm{{A}}, \\quad |V_L| = "
+                  f"{r['V0']}e^{{-2}} = {r['V2']}\\;\\mathrm{{V}}", answer=True),
+               EQ(f"t \\to \\infty:\\; I = {r['Iinf']}\\;\\mathrm{{A}}, \\quad |V_L| = 0", answer=True)]),
         slide("e2a", "example", "Example 2: switching off", 1,
-              ("the book's example: the battery is removed after the current is steady.", "is the energy gone at one "
-               "time constant? (No.)", "decay times."),
-              [T(f"The same circuit, with {r['Iinf']} A flowing, has its battery shorted out."),
+              ("the book's example: a two-way switch takes the battery out of the loop once the current is steady.",
+               "is the energy gone at one time constant? (No.)", "decay times."),
+              [T(f"The same circuit, with {r['Iinf']} A flowing, has its battery replaced by a plain wire."),
                T(f"When has the current halved? When is the stored energy down to {r['pct']} % of its start?")]),
         slide("e2b", "example", "Example 2: solution", 2,
               ("take logs of the exponentials; energy falls twice as fast as current.", "why twice as fast? (U goes "
@@ -87,15 +92,16 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("a bigger R makes the circuit faster.", "why? (Tau equals L over R.)", "tau from logs."),
               [EQ(f"e^{{-t/\\tau}} = {e['rest']} \\;\\Rightarrow\\; \\tau = \\frac{{{e['t']}}}{{\\ln(1/{e['rest']})}} = "
-                  f"{e['tau']}\\;\\mathrm{{s}}, \\qquad L = \\tau R = {e['L']}\\;\\mathrm{{H}}", answer=True),
-               EQ(f"\\tau' = \\frac{{L}}{{{e['R2']}}} = {e['tau2']}\\;\\mathrm{{s}}, \\qquad t' = \\tau'\\ln(1/{e['rest']}) "
-                  f"= {e['t2']}\\;\\mathrm{{s}}", answer=True)]),
+                  f"{e['tau3']} \\approx {e['tau']}\\;\\mathrm{{s}}", answer=True),
+               EQ(f"L = \\tau R = ({e['tau3']})({e['R']}) = {e['L']}\\;\\mathrm{{H}}", answer=True),
+               EQ(f"\\tau' = \\frac{{\\tau R}}{{{e['R2']}}} = {e['tau2']}\\;\\mathrm{{s}}, \\qquad "
+                  f"t' = \\tau'\\ln(1/{e['rest']}) = {e['t2']}\\;\\mathrm{{s}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: circuits with an inductor and a capacitor.", "the time constant? (L over R.)",
                "smooth rise, smooth fall."),
-              [T("Growth: $I = (\\varepsilon/R)(1 - e^{-t/\\tau_L})$; decay: $I = I_0 e^{-t/\\tau_L}$."),
-               T("$\\tau_L = L/R$.")], layout="summary"),
+              [T("Growth: $I = (\\varepsilon/R)(1 - e^{-t/\\tau})$; decay: $I = I_0 e^{-t/\\tau}$."),
+               T("$\\tau = L/R$.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text is our own, from the LibreTexts copy (CC BY 4.0); the examples and exercise are the book's.",
                "where can you read more? (The section page.)", "anyone may reuse this book if they credit it."),

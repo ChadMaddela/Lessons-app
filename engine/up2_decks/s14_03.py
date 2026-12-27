@@ -82,7 +82,7 @@ def spec() -> dict:
               ("our own example.", "what is A? (Pi r squared.)", "area first."),
               [T(f"A solenoid {so['l']} m long and {so['r']} cm in radius has {so['N']} turns. Find its inductance.")]),
         slide("e2b", "example", "Example 2: solution", 1,
-              ("square the turns.", "and half as long, same turns? (Twice L.)", "mu0 N squared A over l."),
+              ("square the turns.", "and half as long, same turns? (Twice L.)", "more turns, much more inductance."),
               [EQ(f"L = \\frac{{\\mu_0 N^2 A}}{{l}} = \\frac{{({so['mu']})({so['N']})^2({so['A']})}}{{{so['l']}}} = "
                   f"{so['L']}\\;\\mathrm{{H}}", answer=True)]),
 
@@ -111,8 +111,7 @@ def spec() -> dict:
     return lesson(ID, TITLE,
                   ["Correlate the rate of change of current to the induced emf created by that current in the same "
                    "circuit.",
-                   "Derive the self-inductance for a cylindrical solenoid.",
-                   "Derive the self-inductance for a rectangular toroid."],
+                   "Derive the self-inductance for a cylindrical solenoid."],
                   slides,
                   [claim("self", "A changing current induces an emf -L dI/dt in its own circuit, L = N Phi / I; an "
                                  "inductor opposes changes in current."),

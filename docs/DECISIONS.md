@@ -324,3 +324,5 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   = 132 V (the book calls it an average and prints 131 V). 13.3 keeps the flux unrounded. The book's 13.5 E =
   2.0e-7 V/m is right (E = emf/(N 2 pi r)). sentence_case keeps all-caps words and more names (Gauss, Ohm, Kirchhoff,
   Hall, Biot-Savart, Ampere, Faraday, Lenz). Skipped: spinning-rod sketch, an aside on the 84 V quarter-turn average.
+- Ch 14: circuit modes rl, lc, rlc and the inductor symbol _ind_v. tau written without the L subscript. The 14.3
+  objective on a rectangular toroid is dropped (no slide). Skipped: a solenoid-in-coil sketch for 14.2.

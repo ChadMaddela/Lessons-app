@@ -68,13 +68,17 @@
    "title": "Mutual inductance",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: coil 1's changing current changes the flux through coil 2.\n• Ask: if coil 1's current changes twice as fast? (Twice the emf.)\n• Simply: M times the rate of change.",
+   "notes": "• Discuss: coil 1's changing current changes the flux through coil 2; the emf's sign also depends on which way the coils are wound.\n• Ask: if coil 1's current changes twice as fast? (Twice the emf.)\n• Simply: M times the rate of change.",
    "body": [
     {
      "eq": "\\varepsilon_2 = -M\\,\\frac{dI_1}{dt}, \\qquad M = \\frac{N_2 \\Phi_{21}}{I_1}"
     },
     {
-     "text": "$\\Phi_{21}$: flux through one turn of coil 2 due to coil 1. $M$ is the same both ways.",
+     "text": "$\\Phi_{21}$: flux through one turn of coil 2 due to coil 1.",
+     "claim": "mut"
+    },
+    {
+     "text": "$M_{21} = M_{12}$: coil 1 acting on coil 2 gives the same $M$ as coil 2 acting on coil 1.",
      "claim": "mut"
     },
     {
@@ -147,7 +151,7 @@
      "text": "The solenoid of Example 1 carries $I = (5.0\\ \\mathrm{A})\\sin(120\\pi t)$, with $t$ in seconds."
     },
     {
-     "text": "Find the largest emf in the outer coil."
+     "text": "Compare with $I = I_0\\sin\\omega t$: $I_0$ = 5.0 A, ω = 120π rad/s. Find the largest emf in the outer coil."
     }
    ]
   },
@@ -157,7 +161,7 @@
    "title": "Your turn: answer",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: dI/dt peaks at I0 times omega.\n• Ask: and at double the frequency? (Double the emf.)\n• Simply: M I0 omega.",
+   "notes": "• Discuss: dI/dt peaks at I0 times omega.\n• Ask: and at double the frequency? (Double the emf.)\n• Simply: the faster the current swings, the bigger the push in the other coil.",
    "body": [
     {
      "eq": "\\varepsilon_{\\mathrm{max}} = M I_0 \\omega = (2.53 \\times 10^{-5})(5.0)(120\\pi) = 4.77 \\times 10^{-2}\\;\\mathrm{V}",
