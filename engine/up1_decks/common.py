@@ -73,13 +73,16 @@ def course() -> dict:
 
 
 PROPER_NOUNS = {"Newton", "Earth", "Kepler", "Einstein", "Moon", "Sun", "Hooke", "Pascal", "Archimedes",
-                "Bernoulli", "Poiseuille", "Coulomb", "Doppler", "Carnot", "Fermi", "SI"}
+                "Bernoulli", "Poiseuille", "Coulomb", "Doppler", "Carnot", "Fermi", "SI", "Gauss", "Ohm",
+                "Kirchhoff", "Hall", "Biot-Savart", "Ampère", "Faraday", "Lenz"}
 
 
 def sentence_case(title: str) -> str:
-    """APA sentence case: lower case except proper nouns, e.g. "Newton's Law" -> "Newton's law"."""
+    """APA sentence case: lower case except proper nouns and acronyms, e.g. "Newton's Law" -> "Newton's law"."""
     def one(word: str) -> str:
-        return word if re.split(r"[’']", word)[0] in PROPER_NOUNS else word.lower()
+        stem = re.split(r"[’']", word)[0]
+        keep = stem in PROPER_NOUNS or (len(stem.strip("(),")) > 1 and stem.isupper())  # names and acronyms (RC)
+        return word if keep else word.lower()
     return " ".join(one(w) for w in title.split(" "))
 
 

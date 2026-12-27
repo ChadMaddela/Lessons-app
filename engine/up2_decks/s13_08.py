@@ -22,8 +22,9 @@ def spec() -> dict:
         slide("k01", "concepts", "Reading data", 3,
               ("tiny magnetized regions pass under a coil and change its flux.", "why must the disk spin? (No change, "
                "no emf.)", "moving magnets, small emfs."),
-              [T("Hard drive: magnetized spots on a spinning disk pass a small coil; each change of flux gives an emf "
-                 "pulse that is read as data.", "data"),
+              [T("Older hard drives: magnetized spots on a spinning disk pass a small coil; each change of flux gives "
+                 "an emf pulse that is read as data. (Newer drives read with magnetoresistance; they still write "
+                 "with a coil.)", "data"),
                T("Graphics tablet: coils in the pad and the pen sense each other by induction, giving the pen's "
                  "position.", "data")]),
         slide("k02", "concepts", "Cars and medicine", 3,

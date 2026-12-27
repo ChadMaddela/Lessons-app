@@ -320,3 +320,7 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   show the far half dashed so the current sense is readable. 12.6 path (c) shows mu0(9.0 A) = 1.13e-5 T m (the book
   prints 5.65e-6). sci() now rounds to 12 s.f. before taking the exponent. Skipped: a three-panel dipole sketch for
   12.8 and minor drawing touch-ups (r-hat arrowhead, extra crosses at wire 2).
+- Ch 13: new drawer m_induct (rails, lenz with away/question variants, generator). 13.7 shows the peak emf NBA omega
+  = 132 V (the book calls it an average and prints 131 V). 13.3 keeps the flux unrounded. The book's 13.5 E =
+  2.0e-7 V/m is right (E = emf/(N 2 pi r)). sentence_case keeps all-caps words and more names (Gauss, Ohm, Kirchhoff,
+  Hall, Biot-Savart, Ampere, Faraday, Lenz). Skipped: spinning-rod sketch, an aside on the 84 V quarter-turn average.

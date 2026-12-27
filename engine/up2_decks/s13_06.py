@@ -25,8 +25,8 @@ def spec() -> dict:
                "push? (Against the motion, by Lenz's law.)", "many small loops."),
               [T("When the flux through a piece of metal changes, the induced E drives loops of current inside it.",
                  "eddy"),
-               T("By Lenz's law they oppose the change: a metal moving through a field is slowed (magnetic damping).",
-                 "eddy")]),
+               T("By Lenz's law they oppose the change: a metal moving into, out of or through a non-uniform field "
+                 "is slowed (magnetic damping).", "eddy")]),
         slide("k02", "concepts", "Where they help", 2,
               ("damping without touching.", "name one place you meet them. (Induction cooktops, train brakes.)",
                "brakes, detectors, cooking."),

@@ -217,3 +217,9 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   rounding (1.00 -> 1.0; only 12.3 changed among all 182 decks), mu0/2pi shown, ampere wording, P placed in 12.2,
   arc angle renamed phi, loop answer direction, mu and k_B defined, Ampere examples tied to into/out of page,
   near/far halves on ring and solenoid turns, toroid winding currents, 12.5 your-turn added. Pushed; awaits approval.
+- 2026-12-28: Vol. 2 chapter 13 (13.02-13.08) built; all checks pass; renders viewed; lesson-reviewer run (all 25
+  answers confirmed). Fixes: inline vec B removed where PowerPoint misplaced the arrow, Lenz pictures (magnet field,
+  question version without the answer, moving-away panel, arrows on both halves), damping only in non-uniform
+  fields, rails crosses kept round the rod, motor sig figs and substitutions, spinning rod split and explained,
+  E-against-r graph in 13.5, symbols defined, rail gun line, older hard drives. Reference titles now keep names and
+  acronyms (Lenz's law, RC circuits). Pushed; awaits approval.

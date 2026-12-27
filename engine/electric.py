@@ -591,6 +591,16 @@ def _cap_v(cv: Canvas, x: float, y: float, label: str = "") -> None:
         cv.label((x + 0.38, y), label, SMALL, ha="left")
 
 
+def _ind_v(cv: Canvas, x: float, y: float, label: str = "") -> None:
+    """An inductor (four loops) on a vertical wire at (x, y); the wire must stop at y -/+ 0.45; label on the right."""
+    r = 0.1125
+    for k in range(4):
+        cv.ax.add_patch(Arc((x, y + 0.45 - r - 2 * r * k), 2 * r * 1.6, 2 * r, theta1=-90, theta2=90,
+                            color=c(d.INK), lw=1.8, zorder=4))
+    if label:
+        cv.label((x + 0.45, y), label, SMALL, ha="left")
+
+
 def _battery_v(cv: Canvas, x: float, y: float, label: str = "") -> None:
     """A battery on a vertical wire at (x, y): long (+) plate on top, short (-) plate below."""
     cv.line((x - 0.3, y + 0.09), (x + 0.3, y + 0.09), d.INK, 1.8)
@@ -857,6 +867,37 @@ def circuit(box: d.Box, stem: Path, mode: str = "resistor", labels: list | None 
         cv.ax.add_patch(FancyArrowPatch((xm - 0.9, ym + 0.5), (xm + 0.9, ym + 0.5), connectionstyle="arc3,rad=-0.5",
                                         arrowstyle=HEAD, mutation_scale=1, color=c(d.CARDINAL), lw=2.0, zorder=5))
         cv.label((xm, ym - 0.1), lb[5], SMALL, d.CARDINAL)
+    elif mode in ("rl", "lc", "rlc"):
+        # "rl": a battery, an open switch S and R on the top wire, L on the right; labels = [S, R, L]. "lc": a
+        # charged C on the left, the switch on the top wire, L on the right; labels = [S, C, L]. "rlc": as "lc" with R
+        # on the top wire; labels = [S, R, C, L].
+        lb = (labels + [""] * 4)[:4]
+        x0, x1, yb, yt = 1.3, w - 1.6, 0.6, h - 0.8
+        ym = (yb + yt) / 2
+        xs, xr = x0 + (x1 - x0) * 0.3, x0 + (x1 - x0) * 0.68
+        if mode == "lc":
+            _wire(cv, [(x0, yt), (xs - 0.3, yt)])
+            _wire(cv, [(xs + 0.3, yt), (x1, yt)])
+        else:
+            _wire(cv, [(x0, yt), (xs - 0.3, yt)])
+            _wire(cv, [(xs + 0.3, yt), (xr - 0.45, yt)])
+            _wire(cv, [(xr + 0.45, yt), (x1, yt)])
+            _res_h(cv, xr, yt, lb[1])
+        _switch(cv, xs, yt, lb[0])
+        _ind_v(cv, x1, ym, lb[2] if mode == "rl" else lb[3] if mode == "rlc" else lb[2])
+        _wire(cv, [(x1, yt), (x1, ym + 0.45)])
+        _wire(cv, [(x1, ym - 0.45), (x1, yb), (x0, yb)])
+        if mode == "rl":
+            _battery_v(cv, x0, ym, battery)
+            _wire(cv, [(x0, ym + 0.09), (x0, yt)])
+            _wire(cv, [(x0, ym - 0.09), (x0, yb)])
+        else:
+            _cap_v(cv, x0, ym, "")
+            cv.label((x0 - 0.38, ym), lb[2] if mode == "rlc" else lb[1], SMALL, ha="right")
+            cv.ax.text(x0 + 0.42, ym + 0.25, "+", fontsize=SMALL, color=c(d.INK), ha="center", va="center")
+            cv.ax.text(x0 + 0.42, ym - 0.25, MINUS, fontsize=SMALL, color=c(d.INK), ha="center", va="center")
+            _wire(cv, [(x0, ym + 0.09), (x0, yt)])
+            _wire(cv, [(x0, ym - 0.09), (x0, yb)])
     elif mode in ("rc", "rcdis"):
         # "rc": a battery, an open switch S and R on the top wire, C on the right. "rcdis": a charged C on the left,
         # the switch and R on the top wire, nothing else; labels = [S, R, C].
@@ -1285,11 +1326,13 @@ def sources(box: d.Box, stem: Path, mode: str = "wirefield", labels: list | None
     return cv.save(stem)
 
 
-def inductions(box: d.Box, stem: Path, mode: str = "rails", labels: list | None = None) -> tuple[Path, Path]:
+def inductions(box: d.Box, stem: Path, mode: str = "rails", labels: list | None = None,
+               away: bool = False) -> tuple[Path, Path]:
     """Induction pictures (chapter 13). "rails": a rod sliding right on two rails joined by a resistor, in a field
     into the page; the induced current runs up the rod (counter-clockwise); labels = [B, v, l, R, I]. "lenz": a bar
-    magnet, N pole first, moving toward a loop; the induced current makes a field pointing back at the magnet;
-    labels = [v, I, B_ind]. "generator": a rectangular coil between N and S pole faces, turning about a vertical
+    magnet, N pole first, moving toward a loop, with the magnet's field B through the loop; the induced current
+    makes a field pointing back at the magnet; labels = [v, I, B_ind, B] (empty I and B_ind leave them out, for a
+    question). away=True: the magnet moves away and the induced current and field reverse. "generator": a rectangular coil between N and S pole faces, turning about a vertical
     axis; labels = [B, omega, coil]."""
     w, h = box.width, box.height
     cv = Canvas(w, h, origin=(0, 0))
@@ -1297,10 +1340,15 @@ def inductions(box: d.Box, stem: Path, mode: str = "rails", labels: list | None 
     if mode == "rails":
         x0, x1, yb, yt = 0.7, w - 0.4, 0.8, h - 0.8
         xr = x0 + 0.62 * (x1 - x0)
-        for gx in np.arange(x0 + 0.3, x1 - 0.1 + 1e-6, 0.6):
-            if abs(gx - xr) > 0.45 and not (xr < gx < xr + 1.2):
-                for gy in np.arange(yb + 0.3, yt - 0.3 + 1e-6, 0.6):
-                    _cross(cv, gx, gy)
+        # crosses fill the field, round the rod too (the emf arises there); a clear strip by the resistor and rod
+        ym = (yb + yt) / 2
+        clear = [(xr + 0.6, ym + 0.9), (xr + 0.6, ym + 0.6), (xr - 0.4, ym - 0.1), (xr + 0.5, ym - 0.6),
+                 (xr - 0.25, ym - 0.4), (xr - 0.25, ym + 0.2)]  # labels and the I arrow stay readable
+        for gx in np.arange(x0 + 0.55, x1 - 0.1 + 1e-6, 0.5):
+            if abs(gx - xr) > 0.15 and abs(gx - xr - 0.35) > 0.12:
+                for gy in np.arange(yb + 0.3, yt - 0.3 + 1e-6, 0.5):
+                    if all(abs(gx - cx) > 0.3 or abs(gy - cy) > 0.3 for cx, cy in clear):
+                        _cross(cv, gx, gy)
         cv.label((x1 - 0.1, yt + 0.35), lb[0] + " into page", LABEL_PT, d.BLUE, ha="right")
         cv.line((x0, yb), (x1, yb), d.INK, 2.6, z=4)
         cv.line((x0, yt), (x1, yt), d.INK, 2.6, z=4)
@@ -1330,16 +1378,25 @@ def inductions(box: d.Box, stem: Path, mode: str = "rails", labels: list | None 
                                   lw=1.5, zorder=6))
         cv.label((mx - half / 2, cy), "S", LABEL_PT)
         cv.label((mx + half / 2, cy), "N", LABEL_PT, d.MIST)
-        _arrow(cv, (mx - 0.4, cy + 0.65), (mx + 0.6, cy + 0.65), d.INK, 2.4)
+        va, vb = (mx + 0.6, mx - 0.4) if away else (mx - 0.4, mx + 0.6)
+        _arrow(cv, (va, cy + 0.65), (vb, cy + 0.65), d.INK, 2.4)
         cv.label((mx + 0.1, cy + 0.95), lb[0], LABEL_PT)
-        lx, R = w - 1.6, 1.3
-        cv.line((mx + half, cy), (w - 0.2, cy), d.GRAPHITE, 1.0, dashed=True, z=1)
-        cv.ax.add_patch(Ellipse((lx, cy), 0.8, 2 * R, fill=False, edgecolor=c(d.INK), lw=2.4, zorder=4))
-        # induced field points left (back at the N pole): the near (left) side carries the current upward
-        _arrow(cv, (lx - 0.4, cy + 0.2), (lx - 0.34, cy + 0.65), d.CARDINAL, 2.2, z=6)
-        cv.label((lx - 0.55, cy + 0.55), lb[1], LABEL_PT, d.CARDINAL, ha="right")
-        _arrow(cv, (lx + 0.9, cy - 0.45), (lx - 0.1, cy - 0.45), d.BLUE, 2.2, z=6)
-        cv.label((lx + 1.0, cy - 0.45), lb[2], LABEL_PT, d.BLUE, ha="left")
+        lx, R = w - 1.8, 1.3
+        # the magnet's field leaves the N pole and passes through the loop (to the right)
+        _arrow(cv, (mx + half + 0.05, cy), (lx + 0.8, cy), d.BLUE, 1.6, z=2)
+        cv.label((lx + 0.9, cy + 0.05), lb[3], LABEL_PT, d.BLUE, ha="left")
+        _turn(cv, lx, cy, 0.8, 2 * R, 2.4)
+        if lb[1]:
+            # approaching: induced field points left (back at the N pole), so the near (left, solid) half carries
+            # the current up and the far (right, dashed) half carries it down; moving away reverses both
+            up = -1 if away else 1
+            _arrow(cv, (lx - 0.4, cy - 0.25 * up), (lx - 0.4, cy + 0.25 * up), d.CARDINAL, 2.2, z=6)
+            _arrow(cv, (lx + 0.4, cy + 0.25 * up), (lx + 0.4, cy - 0.25 * up), d.CARDINAL, 1.6, z=6)
+            cv.label((lx - 0.6, cy + 0.6), lb[1], LABEL_PT, d.CARDINAL, ha="right")
+        if lb[2]:
+            ba, bb = (lx - 0.1, lx + 0.9) if away else (lx + 0.9, lx - 0.1)
+            _arrow(cv, (ba, cy - 0.5), (bb, cy - 0.5), d.CARDINAL, 2.2, z=6)
+            cv.label((lx + 1.0, cy - 0.5), lb[2], LABEL_PT, d.CARDINAL, ha="left")
     elif mode == "generator":
         cy, pw = h / 2, 0.8
         cv.ax.add_patch(Rectangle((0.3, cy - 1.3), pw, 2.6, facecolor=c(d.CARDINAL), edgecolor=c(d.INK), lw=1.5,

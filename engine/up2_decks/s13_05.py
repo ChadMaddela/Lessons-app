@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import math
 
-from engine.up2_decks.common import EQ, T, claim, data, lesson, sci, sf, slide
+from engine.up2_decks.common import EQ, T, claim, data, drawing, lesson, sci, sf, slide
 
 ID = "13.05"
 TITLE = "Induced Electric Fields"
@@ -15,6 +15,13 @@ TITLE = "Induced Electric Fields"
 def _mu() -> tuple[float, str]:
     k = data(13)["const"]["k_mu"]
     return 4 * math.pi * k, f"4\\pi\\times 10^{{{round(math.log10(k))}}}"
+
+
+def profile() -> dict:
+    """E against r around a solenoid, in units of R and of (R/2) dB/dt: rises as r inside, falls as R/r outside."""
+    xs = [0.05 * i for i in range(81)]
+    ys = [x if x <= 1 else 1 / x for x in xs]
+    return {"curve": [["", xs, ys, "red"]], "xt": [[1.0, "$R$"]], "dashed": [[1.0, 0.0, 1.0, 1.0]]}
 
 
 def coil() -> dict:
@@ -46,7 +53,7 @@ def ring() -> dict:
 
 
 def spec() -> dict:
-    cl, ot, rg = coil(), outside(), ring()
+    cl, ot, rg, pr = coil(), outside(), ring(), profile()
     t, E = cl["t"], cl["E"]
     slides = [
         slide("s01", "intro", TITLE, 2, ("what pushes the charges in a loop with changing flux? An electric field made "
@@ -67,14 +74,16 @@ def spec() -> dict:
         slide("k02", "concepts", "Around a solenoid", 2,
               ("inside, E grows with r; outside it falls as one over r.", "where is E largest? (At the solenoid's "
                "surface.)", "rises, then falls."),
-              [EQ("r < R:\\; E = \\frac{r}{2}\\frac{dB}{dt}, \\qquad r > R:\\; E = \\frac{R^2}{2r}\\frac{dB}{dt}"),
-               T("$R$: solenoid radius; $dB/dt = \\mu_0 n\\, dI/dt$.", "sol")]),
+              [EQ("r < R:\\; E = \\frac{r}{2}\\frac{dB}{dt}"),
+               EQ("r > R:\\; E = \\frac{R^2}{2r}\\frac{dB}{dt}"),
+               T(f"$R$: solenoid radius; $dB/dt = \\mu_0 n\\, dI/dt$; $\\mu_0 = {_mu()[1]}$ T·m/A.", "sol")],
+              diagram="d_prof"),
 
         slide("e1a", "example", "Example 1: the fading coil", 1,
               ("the book's example, the coil from Lenz's law.", "what is the path length? (Two pi r.)",
                "emf over circumference."),
               [T(f"The coil of radius {cl['r']} m from section 13.3 has emfs {cl['emf'][0]}, {cl['emf'][1]} and "
-                 f"{cl['emf'][2]} V at $t$ = {t[0]}, {t[1]} and {t[2]} s."),
+                 f"{cl['emf'][2]} V at {t[0]}, {t[1]} and {t[2]} s."),
                T("Find the induced electric field in the coil at each time.")]),
         slide("e1b", "example", "Example 1: solution", 1,
               ("divide each emf by the circumference.", "which way does E point? (Counter-clockwise, with the "
@@ -128,4 +137,7 @@ def spec() -> dict:
                                 "equals the emf; its field lines close on themselves, so it is non-conservative."),
                    claim("sol", "Around a long solenoid with changing field, the induced E is (r/2) dB/dt inside and "
                                 "(R^2/2r) dB/dt outside.")],
-                  [])
+                  [drawing("d_prof", "graph", "The induced field against distance from the axis: it rises inside "
+                                              "the solenoid and falls as one over r outside.",
+                           curves=pr["curve"], xlabel="$r$", ylabel="$E$", xticks=pr["xt"], yticks=[],
+                           dashed=pr["dashed"])])

@@ -96,7 +96,7 @@
      "eq": "I = \\frac{V - \\varepsilon_b}{R}"
     },
     {
-     "text": "$\\varepsilon_b$: back emf, which grows with speed; $R$: coil resistance.",
+     "text": "$V$: supply voltage; $\\varepsilon_b$: back emf, which grows with speed; $R$: coil resistance.",
      "claim": "back"
     },
     {
@@ -167,7 +167,7 @@
      "answer": true
     },
     {
-     "eq": "\\text{running: } I = \\frac{8.0}{0.400} = 20.0\\;\\mathrm{A}, \\qquad I^2R = 160\\;\\mathrm{W}",
+     "eq": "\\text{running: } I = \\frac{8.0}{0.400} = 20\\;\\mathrm{A}, \\qquad I^2R = 1.6 \\times 10^{2}\\;\\mathrm{W}",
      "answer": true
     }
    ]
@@ -175,7 +175,7 @@
   {
    "id": "y01",
    "section": "example",
-   "title": "Your turn: a series motor",
+   "title": "Your turn: a motor's power balance",
    "minutes": 2,
    "layout": "content",
    "notes": "• Discuss: the book's example.\n• Ask: where does the supply's power go? (Into work and heat.)\n• Simply: back emf, then powers.",
@@ -197,11 +197,15 @@
    "notes": "• Discuss: power out as work is back emf times current.\n• Ask: do the powers add up? (Yes: work plus heat equals the supply.)\n• Simply: energy balance.",
    "body": [
     {
-     "eq": "\\varepsilon_b = V - IR = 100\\;\\mathrm{V}, \\qquad P_m = \\varepsilon_b I = 1.0 \\times 10^{3}\\;\\mathrm{W}",
+     "eq": "\\varepsilon_b = V - IR = 120 - (10)(2.0) = 100\\;\\mathrm{V}",
      "answer": true
     },
     {
-     "eq": "P_R = I^2 R = 2.0 \\times 10^{2}\\;\\mathrm{W}, \\qquad P_S = VI = 1.2 \\times 10^{3}\\;\\mathrm{W}",
+     "eq": "P_m = \\varepsilon_b I = (100)(10) = 1.0 \\times 10^{3}\\;\\mathrm{W}",
+     "answer": true
+    },
+    {
+     "eq": "P_R = I^2 R = (10^2)(2.0) = 2.0 \\times 10^{2}\\;\\mathrm{W}, \\qquad P_S = VI = (120)(10) = 1.2 \\times 10^{3}\\;\\mathrm{W}",
      "answer": true
     }
    ]

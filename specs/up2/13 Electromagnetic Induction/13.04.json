@@ -74,11 +74,15 @@
      "eq": "\\varepsilon = Blv, \\qquad I = \\frac{Blv}{R}"
     },
     {
-     "text": "$l$: rod length between the rails; $v$: speed, perpendicular to $\\vec{B}$ and the rod.",
+     "text": "$l$: rod length between the rails; $v$: speed, perpendicular to the field B and to the rod.",
      "claim": "rod"
     },
     {
      "text": "Lenz: the current makes a force $IlB$ that opposes the motion.",
+     "claim": "rod"
+    },
+    {
+     "text": "Run the other way, a current pushes the rod: that is a rail gun.",
      "claim": "rod"
     }
    ],
@@ -98,6 +102,10 @@
     {
      "text": "A rod of length $l$ turning at ω about one end, in a field along the axis of turning.",
      "claim": "spin"
+    },
+    {
+     "text": "Speed grows from zero at the pivot to $\\omega l$ at the tip; the average is $\\omega l/2$, so $\\varepsilon = Bl(\\omega l/2)$.",
+     "claim": "spin"
     }
    ]
   },
@@ -110,7 +118,7 @@
    "notes": "• Discuss: the book's example: a long conductor hanging from a satellite.\n• Ask: is Earth's field strong? (No, but the wire is long and fast.)\n• Simply: huge l and v.",
    "body": [
     {
-     "text": "A 20.0 km conductor moves at 7.80 km/s through Earth's field, $5.00 \\times 10^{-5}$ T, perpendicular to both."
+     "text": "A 20.0 km conductor moves at 7.80 km/s through Earth's field, $5.00 \\times 10^{-5}$ T; the conductor, its velocity and the field are mutually perpendicular."
     },
     {
      "text": "Find the emf between its ends."
@@ -165,8 +173,11 @@
      "answer": true
     },
     {
-     "eq": "P = Fv = 0.18\\;\\mathrm{W} = I^2 R",
+     "eq": "P = Fv = (0.060)(3.0) = 0.18\\;\\mathrm{W}",
      "answer": true
+    },
+    {
+     "eq": "\\text{check: } I^2 R = (0.30^2)(2.0) = 0.18\\;\\mathrm{W}"
     }
    ]
   },
@@ -174,13 +185,23 @@
    "id": "e3a",
    "section": "example",
    "title": "Example 3: a spinning rod",
-   "minutes": 2,
+   "minutes": 1,
    "layout": "content",
    "notes": "• Discuss: our own example.\n• Ask: which formula? (Half B omega l squared.)\n• Simply: spinning, not sliding.",
    "body": [
     {
      "text": "A 0.40 m rod turns at 20 rad/s about one end, in a 0.50 T field along the turning axis. Find the emf between its ends."
-    },
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "section": "example",
+   "title": "Example 3: solution",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: use the average speed, half the tip speed.\n• Ask: and twice as long? (Four times the emf.)\n• Simply: half B omega l squared.",
+   "body": [
     {
      "eq": "\\varepsilon = \\tfrac{1}{2}B\\omega l^2 = \\tfrac{1}{2}(0.50)(20)(0.40)^2 = 0.80\\;\\mathrm{V}",
      "answer": true
@@ -242,7 +263,7 @@
  "claims": [
   {
    "id": "rod",
-   "text": "A rod of length l moving at speed v perpendicular to B has emf B l v; the induced current I gives a force I l B opposing the motion.",
+   "text": "A rod of length l moving at speed v perpendicular to B has emf B l v; the induced current I gives a force I l B opposing the motion; a current driven through the rod pushes it instead (rail gun).",
    "sources": [
     "up2_section"
    ],
@@ -250,7 +271,7 @@
   },
   {
    "id": "spin",
-   "text": "A rod of length l turning at omega about one end in a field along the axis has emf B omega l^2 / 2.",
+   "text": "A rod of length l turning at omega about one end in a field along the axis has emf B omega l^2 / 2, since the average speed along it is omega l / 2.",
    "sources": [
     "up2_section"
    ],

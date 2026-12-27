@@ -96,7 +96,11 @@
      "eq": "\\varepsilon = -N\\,\\frac{d\\Phi_m}{dt}"
     },
     {
-     "text": "$N$: number of turns. The flux can change through $B$, $A$ or θ.",
+     "text": "ε: emf, the voltage that drives current round the loop (V). $N$: number of turns.",
+     "claim": "law"
+    },
+    {
+     "text": "The flux can change through $B$, $A$ or θ.",
      "claim": "law"
     },
     {
@@ -277,7 +281,7 @@
    "kind": "web",
    "authors": [],
    "year": null,
-   "title": "University physics: Volume 2, section 13.2, faraday's law",
+   "title": "University physics: Volume 2, section 13.2, Faraday's law",
    "publisher": "OpenStax",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.02%3A_Faradays_Law",
    "label": "open",

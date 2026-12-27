@@ -78,6 +78,11 @@
    "number": 13,
    "title": "Electromagnetic Induction",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction"
+  },
+  {
+   "number": 14,
+   "title": "Inductance",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance"
   }
  ],
  "sections": [
@@ -548,6 +553,42 @@
    "chapter": 13,
    "title": "Applications of Electromagnetic Induction",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.08%3A_Applications_of_Electromagnetic_Induction"
+  },
+  {
+   "id": "14.02",
+   "chapter": 14,
+   "title": "Mutual Inductance",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.02%3A_Mutual_Inductance"
+  },
+  {
+   "id": "14.03",
+   "chapter": 14,
+   "title": "Self-Inductance and Inductors",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.03%3A_Self-Inductance_and_Inductors"
+  },
+  {
+   "id": "14.04",
+   "chapter": 14,
+   "title": "Energy in a Magnetic Field",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.04%3A_Energy_in_a_Magnetic_Field"
+  },
+  {
+   "id": "14.05",
+   "chapter": 14,
+   "title": "RL Circuits",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.05%3A_RL_Circuits"
+  },
+  {
+   "id": "14.06",
+   "chapter": 14,
+   "title": "Oscillations in an LC Circuit",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.06%3A_Oscillations_in_an_LC_Circuit"
+  },
+  {
+   "id": "14.07",
+   "chapter": 14,
+   "title": "RLC Series Circuits",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/14%3A_Inductance/14.07%3A_RLC_Series_Circuits"
   }
  ]
 }

@@ -71,7 +71,7 @@
    "notes": "• Discuss: tiny magnetized regions pass under a coil and change its flux.\n• Ask: why must the disk spin? (No change, no emf.)\n• Simply: moving magnets, small emfs.",
    "body": [
     {
-     "text": "Hard drive: magnetized spots on a spinning disk pass a small coil; each change of flux gives an emf pulse that is read as data.",
+     "text": "Older hard drives: magnetized spots on a spinning disk pass a small coil; each change of flux gives an emf pulse that is read as data. (Newer drives read with magnetoresistance; they still write with a coil.)",
      "claim": "data"
     },
     {

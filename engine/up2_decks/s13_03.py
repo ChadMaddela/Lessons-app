@@ -48,12 +48,13 @@ def spec() -> dict:
               ("the induced current makes its own field that opposes the change in flux.", "if the flux grows, which "
                "way does the induced field point? (Against the original field.)", "oppose the change."),
               [T("The induced current flows so that its own magnetic field opposes the change in flux.", "lenz"),
-               T("Flux growing: induced field opposite to $\\vec{B}$. Flux shrinking: induced field along "
-                 "$\\vec{B}$.", "lenz")], diagram="d_lenz"),
+               T("Flux growing: the induced field points against the original field B.", "lenz"),
+               T("Flux shrinking: the induced field points along B.", "lenz")], diagram="d_lenz"),
         slide("k02", "concepts", "Using it", 2,
               ("three steps every time.", "what does the right hand tell you in step three? (The current's "
                "direction.)", "change, oppose, right hand."),
-              [T("1. Which way does $\\vec{B}$ point through the loop, and is the flux growing or shrinking?", "lenz"),
+              [T("1. Which way does the field B point through the loop, and is the flux growing or shrinking?",
+                 "lenz"),
                T("2. Choose the induced field that opposes that change.", "lenz"),
                T("3. Right hand: thumb along the induced field; fingers give the current.", "lenz")]),
 
@@ -62,19 +63,21 @@ def spec() -> dict:
                "follow the three steps."),
               [T("A bar magnet moves toward a loop, N pole first (as in the picture)."),
                T("Which way does the induced current flow, seen from the magnet? And when the magnet moves away?")],
-              diagram="d_lenz"),
+              diagram="d_lenzq"),
         slide("e1b", "example", "Example 1: solution", 2,
               ("approaching: the loop acts like a magnet facing N back at the magnet, so it repels.", "which case "
                "attracts the magnet? (Moving away.)", "oppose the motion."),
-              [T("Approaching: flux toward the loop grows, so the induced field points back at the magnet: "
-                 "counter-clockwise, seen from the magnet.", "lenz"),
-               T("Moving away: the flux shrinks, so the induced field points along the magnet's field: clockwise.",
-                 "lenz")]),
+              [T("Approaching: the magnet's field through the loop (pointing away from the magnet) grows, so the "
+                 "induced field points back at the magnet: counter-clockwise, seen from the magnet.", "lenz"),
+               T("Moving away (picture): that field shrinks, so the induced field points along it: clockwise.",
+                 "lenz")], diagram="d_lenza"),
         slide("e2a", "example", "Example 2: a fading field", 1,
               ("the book's example.", "is the flux growing or shrinking? (Shrinking.)", "fading B."),
-              [T(f"A coil of radius {dc['r']} m and resistance {dc['R']} Ω lies in a field out of the page, "
-                 f"$B = B_0 e^{{-\\alpha t}}$, with $B_0$ = {dc['B0']} T and α = {dc['a']} s⁻¹."),
-               T(f"Find the emf and current at $t$ = {t[0]}, {t[1]} and {t[2]} s, and the current's direction.")]),
+              [T(f"A coil of radius {dc['r']} m and resistance {dc['R']} Ω lies in a field out of the page that "
+                 "fades with time:"),
+               EQ(f"B = B_0 e^{{-\\alpha t}}, \\qquad B_0 = {dc['B0']}\\;\\mathrm{{T}}, \\quad \\alpha = {dc['a']}"
+                  "\\;\\mathrm{s^{-1}}"),
+               T(f"Find the emf and current at {t[0]}, {t[1]} and {t[2]} s, and the current's direction.")]),
         slide("e2b", "example", "Example 2: solution", 3,
               ("differentiate the exponential: the emf fades the same way.", "why counter-clockwise? (The induced "
                "field must point out of the page, to oppose the loss.)", "emf follows the field."),
@@ -87,14 +90,15 @@ def spec() -> dict:
         slide("y01", "example", "Your turn: a coil in a solenoid", 2,
               ("the book's example.", "what field is inside the solenoid? (mu0 n I.)", "solenoid field changes."),
               [T(f"A long solenoid has {sc['n']} turns/m; its current grows at {sc['dI']} A/s."),
-               T(f"A small coil of {sc['N']} turns and diameter {sc['d']} cm sits inside, facing along the axis. "
-                 "Find the emf in the coil.")]),
+               T(f"A small coil of {sc['N']} turns and diameter {sc['d']} cm sits inside, with its axis along the "
+                 "solenoid's. Find the emf in the coil.")]),
         slide("y02", "example", "Your turn: answer", 2,
               ("the flux through the small coil is the solenoid field times the coil's area.", "would a bigger "
                "solenoid change the answer? (No: only n matters.)", "mu0 n times rate times area."),
               [EQ(f"|\\varepsilon| = N\\mu_0 n\\,\\frac{{\\pi d^2}}{{4}}\\,\\frac{{dI}}{{dt}} = ({sc['N']})({sc['mu']})"
                   f"({sc['n']})\\frac{{\\pi({sc['ds']})^2}}{{4}}({sc['dI']}) = {sc['emf']}\\;\\mathrm{{V}}",
-                  answer=True)]),
+                  answer=True),
+               T(f"$\\mu_0 = {sc['mu']}$ T·m/A.")]),
 
         slide("z01", "close", "Summary", 2,
               ("next: emf from a conductor moving through a field.", "what does the induced current oppose? (The "
@@ -102,7 +106,7 @@ def spec() -> dict:
               [T("Lenz: the induced current opposes the change in flux."),
                T("Size from Faraday's law; direction from Lenz and the right hand.")], layout="summary"),
         slide("z02", "close", "References", 1,
-              ("text is our own, from the LibreTexts copy (CC BY 4.0); example 2 and the exercise are the book's "
+              ("text is our own, from the LibreTexts copy (CC BY 4.0); example 2 and the your-turn example are the book's "
                "(the book rounds the flux before differentiating); example 1 is ours.", "where can you read more? "
                "(The section page.)", "anyone may reuse this book if they credit it."),
               layout="references"),
@@ -115,4 +119,10 @@ def spec() -> dict:
                                  "in flux that produced it.")],
                   [drawing("d_lenz", "m_induct", "A bar magnet moving N pole first toward a loop; the induced current "
                                                  "makes a field pointing back at the magnet.", mode="lenz",
-                           labels=["$\\vec{v}$", "$I$", "$\\vec{B}_{\\mathrm{ind}}$"])])
+                           labels=["$\\vec{v}$", "$I$", "$\\vec{B}_{\\mathrm{ind}}$", "$\\vec{B}$"]),
+                   drawing("d_lenzq", "m_induct", "A bar magnet moving N pole first toward a loop; its field passes "
+                                                  "through the loop.", mode="lenz",
+                           labels=["$\\vec{v}$", "", "", "$\\vec{B}$"]),
+                   drawing("d_lenza", "m_induct", "The magnet moving away: the induced current reverses and its field "
+                                                  "points along the magnet's field.", mode="lenz", away=True,
+                           labels=["$\\vec{v}$", "$I$", "$\\vec{B}_{\\mathrm{ind}}$", "$\\vec{B}$"])])

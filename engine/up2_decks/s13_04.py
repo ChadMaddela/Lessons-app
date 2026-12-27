@@ -54,19 +54,22 @@ def spec() -> dict:
               ("the loop's area grows as the rod moves, so the flux grows.", "what happens if the rod stops? (No "
                "emf.)", "length times speed times field."),
               [EQ("\\varepsilon = Blv, \\qquad I = \\frac{Blv}{R}"),
-               T("$l$: rod length between the rails; $v$: speed, perpendicular to $\\vec{B}$ and the rod.", "rod"),
-               T("Lenz: the current makes a force $IlB$ that opposes the motion.", "rod")], diagram="d_rails"),
+               T("$l$: rod length between the rails; $v$: speed, perpendicular to the field B and to the rod.", "rod"),
+               T("Lenz: the current makes a force $IlB$ that opposes the motion.", "rod"),
+               T("Run the other way, a current pushes the rod: that is a rail gun.", "rod")], diagram="d_rails"),
         slide("k02", "concepts", "A spinning rod", 2,
               ("points far from the pivot move faster; the average speed is half the tip speed.", "where does the rod "
                "move fastest? (At the tip.)", "half B omega l squared."),
               [EQ("\\varepsilon = \\tfrac{1}{2}B\\omega l^2"),
-               T("A rod of length $l$ turning at ω about one end, in a field along the axis of turning.", "spin")]),
+               T("A rod of length $l$ turning at ω about one end, in a field along the axis of turning.", "spin"),
+               T("Speed grows from zero at the pivot to $\\omega l$ at the tip; the average is $\\omega l/2$, so "
+                 "$\\varepsilon = Bl(\\omega l/2)$.", "spin")]),
 
         slide("e1a", "example", "Example 1: a wire in orbit", 1,
               ("the book's example: a long conductor hanging from a satellite.", "is Earth's field strong? (No, but "
                "the wire is long and fast.)", "huge l and v."),
               [T(f"A {th['l']} km conductor moves at {th['v']} km/s through Earth's field, "
-                 f"${th['B']}$ T, perpendicular to both."),
+                 f"${th['B']}$ T; the conductor, its velocity and the field are mutually perpendicular."),
                T("Find the emf between its ends.")]),
         slide("e1b", "example", "Example 1: solution", 1,
               ("convert kilometres to metres first.", "could this power something? (Yes, it has been tried.)",
@@ -86,12 +89,16 @@ def spec() -> dict:
               [EQ(f"\\varepsilon = Blv = ({rl['B']})({rl['l']})({rl['v']}) = {rl['emf']}\\;\\mathrm{{V}}, \\qquad "
                   f"I = \\frac{{{rl['emf']}}}{{{rl['R']}}} = {rl['I']}\\;\\mathrm{{A}}", answer=True),
                EQ(f"F = IlB = ({rl['I']})({rl['l']})({rl['B']}) = {rl['F']}\\;\\mathrm{{N}}", answer=True),
-               EQ(f"P = Fv = {rl['Fv']}\\;\\mathrm{{W}} = I^2 R", answer=True)]),
-        slide("e3a", "example", "Example 3: a spinning rod", 2,
+               EQ(f"P = Fv = ({rl['F']})({rl['v']}) = {rl['Fv']}\\;\\mathrm{{W}}", answer=True),
+               EQ(f"\\text{{check: }} I^2 R = ({rl['I']}^2)({rl['R']}) = {rl['P']}\\;\\mathrm{{W}}")]),
+        slide("e3a", "example", "Example 3: a spinning rod", 1,
               ("our own example.", "which formula? (Half B omega l squared.)", "spinning, not sliding."),
               [T(f"A {sp['l']} m rod turns at {sp['w']} rad/s about one end, in a {sp['B']} T field along the "
-                 "turning axis. Find the emf between its ends."),
-               EQ(f"\\varepsilon = \\tfrac{{1}}{{2}}B\\omega l^2 = \\tfrac{{1}}{{2}}({sp['B']})({sp['w']})"
+                 "turning axis. Find the emf between its ends.")]),
+        slide("e3b", "example", "Example 3: solution", 1,
+              ("use the average speed, half the tip speed.", "and twice as long? (Four times the emf.)",
+               "half B omega l squared."),
+              [EQ(f"\\varepsilon = \\tfrac{{1}}{{2}}B\\omega l^2 = \\tfrac{{1}}{{2}}({sp['B']})({sp['w']})"
                   f"({sp['l']})^2 = {sp['emf']}\\;\\mathrm{{V}}", answer=True)]),
 
         slide("y01", "example", "Your turn: a short rod", 1,
@@ -119,9 +126,10 @@ def spec() -> dict:
                    "Discuss examples that use motional emf, such as a rail gun and a tethered satellite."],
                   slides,
                   [claim("rod", "A rod of length l moving at speed v perpendicular to B has emf B l v; the induced "
-                                "current I gives a force I l B opposing the motion."),
+                                "current I gives a force I l B opposing the motion; a current driven through the rod "
+                                "pushes it instead (rail gun)."),
                    claim("spin", "A rod of length l turning at omega about one end in a field along the axis has emf "
-                                 "B omega l^2 / 2.")],
+                                 "B omega l^2 / 2, since the average speed along it is omega l / 2.")],
                   [drawing("d_rails", "m_induct", "A rod sliding right on rails joined by a resistor, in a field into "
                                                   "the page; the induced current runs up the rod.", mode="rails",
                            labels=["$\\vec{B}$", "$\\vec{v}$", "$l$", "$R$", "$I$"])])

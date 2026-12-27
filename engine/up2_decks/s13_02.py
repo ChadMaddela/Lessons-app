@@ -58,7 +58,8 @@ def spec() -> dict:
               ("a changing flux makes an emf; more turns, more emf.", "name three ways to change the flux. (Change B, "
                "A or the angle.)", "faster change, bigger emf."),
               [EQ("\\varepsilon = -N\\,\\frac{d\\Phi_m}{dt}"),
-               T("$N$: number of turns. The flux can change through $B$, $A$ or θ.", "law"),
+               T("ε: emf, the voltage that drives current round the loop (V). $N$: number of turns.", "law"),
+               T("The flux can change through $B$, $A$ or θ.", "law"),
                T("The minus sign gives the direction (Lenz's law, next section).", "law")]),
 
         slide("e1a", "example", "Example 1: flux through a loop", 1,

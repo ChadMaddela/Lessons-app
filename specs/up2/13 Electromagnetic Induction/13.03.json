@@ -75,7 +75,11 @@
      "claim": "lenz"
     },
     {
-     "text": "Flux growing: induced field opposite to $\\vec{B}$. Flux shrinking: induced field along $\\vec{B}$.",
+     "text": "Flux growing: the induced field points against the original field B.",
+     "claim": "lenz"
+    },
+    {
+     "text": "Flux shrinking: the induced field points along B.",
      "claim": "lenz"
     }
    ],
@@ -90,7 +94,7 @@
    "notes": "• Discuss: three steps every time.\n• Ask: what does the right hand tell you in step three? (The current's direction.)\n• Simply: change, oppose, right hand.",
    "body": [
     {
-     "text": "1. Which way does $\\vec{B}$ point through the loop, and is the flux growing or shrinking?",
+     "text": "1. Which way does the field B point through the loop, and is the flux growing or shrinking?",
      "claim": "lenz"
     },
     {
@@ -118,25 +122,26 @@
      "text": "Which way does the induced current flow, seen from the magnet? And when the magnet moves away?"
     }
    ],
-   "diagram": "d_lenz"
+   "diagram": "d_lenzq"
   },
   {
    "id": "e1b",
    "section": "example",
    "title": "Example 1: solution",
    "minutes": 2,
-   "layout": "content",
+   "layout": "content_diagram",
    "notes": "• Discuss: approaching: the loop acts like a magnet facing N back at the magnet, so it repels.\n• Ask: which case attracts the magnet? (Moving away.)\n• Simply: oppose the motion.",
    "body": [
     {
-     "text": "Approaching: flux toward the loop grows, so the induced field points back at the magnet: counter-clockwise, seen from the magnet.",
+     "text": "Approaching: the magnet's field through the loop (pointing away from the magnet) grows, so the induced field points back at the magnet: counter-clockwise, seen from the magnet.",
      "claim": "lenz"
     },
     {
-     "text": "Moving away: the flux shrinks, so the induced field points along the magnet's field: clockwise.",
+     "text": "Moving away (picture): that field shrinks, so the induced field points along it: clockwise.",
      "claim": "lenz"
     }
-   ]
+   ],
+   "diagram": "d_lenza"
   },
   {
    "id": "e2a",
@@ -147,10 +152,13 @@
    "notes": "• Discuss: the book's example.\n• Ask: is the flux growing or shrinking? (Shrinking.)\n• Simply: fading B.",
    "body": [
     {
-     "text": "A coil of radius 0.50 m and resistance 10 Ω lies in a field out of the page, $B = B_0 e^{-\\alpha t}$, with $B_0$ = 1.5 T and α = 5.0 s⁻¹."
+     "text": "A coil of radius 0.50 m and resistance 10 Ω lies in a field out of the page that fades with time:"
     },
     {
-     "text": "Find the emf and current at $t$ = 0, 0.050 and 1.0 s, and the current's direction."
+     "eq": "B = B_0 e^{-\\alpha t}, \\qquad B_0 = 1.5\\;\\mathrm{T}, \\quad \\alpha = 5.0\\;\\mathrm{s^{-1}}"
+    },
+    {
+     "text": "Find the emf and current at 0, 0.050 and 1.0 s, and the current's direction."
     }
    ]
   },
@@ -191,7 +199,7 @@
      "text": "A long solenoid has 2000 turns/m; its current grows at 3.0 A/s."
     },
     {
-     "text": "A small coil of 20 turns and diameter 1.0 cm sits inside, facing along the axis. Find the emf in the coil."
+     "text": "A small coil of 20 turns and diameter 1.0 cm sits inside, with its axis along the solenoid's. Find the emf in the coil."
     }
    ]
   },
@@ -206,6 +214,9 @@
     {
      "eq": "|\\varepsilon| = N\\mu_0 n\\,\\frac{\\pi d^2}{4}\\,\\frac{dI}{dt} = (20)(4\\pi\\times 10^{-7})(2000)\\frac{\\pi(0.010)^2}{4}(3.0) = 1.2 \\times 10^{-5}\\;\\mathrm{V}",
      "answer": true
+    },
+    {
+     "text": "$\\mu_0 = 4\\pi\\times 10^{-7}$ T·m/A."
     }
    ]
   },
@@ -231,7 +242,7 @@
    "title": "References",
    "minutes": 1,
    "layout": "references",
-   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 2 and the exercise are the book's (the book rounds the flux before differentiating); example 1 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
+   "notes": "• Discuss: text is our own, from the LibreTexts copy (CC BY 4.0); example 2 and the your-turn example are the book's (the book rounds the flux before differentiating); example 1 is ours.\n• Ask: where can you read more? (The section page.)\n• Simply: anyone may reuse this book if they credit it."
   }
  ],
  "claims": [
@@ -254,7 +265,37 @@
     "labels": [
      "$\\vec{v}$",
      "$I$",
-     "$\\vec{B}_{\\mathrm{ind}}$"
+     "$\\vec{B}_{\\mathrm{ind}}$",
+     "$\\vec{B}$"
+    ]
+   }
+  },
+  {
+   "id": "d_lenzq",
+   "kind": "concept:m_induct",
+   "caption": "A bar magnet moving N pole first toward a loop; its field passes through the loop.",
+   "params": {
+    "mode": "lenz",
+    "labels": [
+     "$\\vec{v}$",
+     "",
+     "",
+     "$\\vec{B}$"
+    ]
+   }
+  },
+  {
+   "id": "d_lenza",
+   "kind": "concept:m_induct",
+   "caption": "The magnet moving away: the induced current reverses and its field points along the magnet's field.",
+   "params": {
+    "mode": "lenz",
+    "away": true,
+    "labels": [
+     "$\\vec{v}$",
+     "$I$",
+     "$\\vec{B}_{\\mathrm{ind}}$",
+     "$\\vec{B}$"
     ]
    }
   }
@@ -277,7 +318,7 @@
    "kind": "web",
    "authors": [],
    "year": null,
-   "title": "University physics: Volume 2, section 13.3, lenz's law",
+   "title": "University physics: Volume 2, section 13.3, Lenz's law",
    "publisher": "OpenStax",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.03%3A_Lenz's_Law",
    "label": "open",

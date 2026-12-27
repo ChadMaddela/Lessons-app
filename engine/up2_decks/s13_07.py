@@ -24,7 +24,7 @@ def motor() -> dict:
     p = data(13)["motor"]
     i0, i = p["V"] / p["R"], (p["V"] - p["back"]) / p["R"]
     return {"R": sf(p["R"], 3), "V": sf(p["V"], 3), "eb": sf(p["back"], 3), "I0": sf(i0, 3), "P0": sci(i0 ** 2 * p["R"], 3),
-            "dV": sf(p["V"] - p["back"], 2), "I": sf(i, 3), "P": sf(i ** 2 * p["R"], 3)}
+            "dV": sf(p["V"] - p["back"], 2), "I": sf(i, 2), "P": sci(i ** 2 * p["R"], 2)}
 
 
 def series() -> dict:
@@ -58,7 +58,8 @@ def spec() -> dict:
               ("a turning motor coil is also a generator; its emf pushes against the supply.", "why does a motor "
                "draw a big current at start-up? (No back emf yet.)", "back emf limits the current."),
               [EQ("I = \\frac{V - \\varepsilon_b}{R}"),
-               T("$\\varepsilon_b$: back emf, which grows with speed; $R$: coil resistance.", "back"),
+               T("$V$: supply voltage; $\\varepsilon_b$: back emf, which grows with speed; $R$: coil resistance.",
+                 "back"),
                T("At start-up $\\varepsilon_b$ = 0, so the current is largest.", "back")]),
 
         slide("e1a", "example", "Example 1: a generator coil", 1,
@@ -86,7 +87,7 @@ def spec() -> dict:
                EQ(f"\\text{{running: }} I = \\frac{{{mo['dV']}}}{{{mo['R']}}} = {mo['I']}\\;\\mathrm{{A}}, \\qquad "
                   f"I^2R = {mo['P']}\\;\\mathrm{{W}}", answer=True)]),
 
-        slide("y01", "example", "Your turn: a series motor", 2,
+        slide("y01", "example", "Your turn: a motor's power balance", 2,
               ("the book's example.", "where does the supply's power go? (Into work and heat.)",
                "back emf, then powers."),
               [T(f"A motor with total resistance {se['R']} Ω runs on {se['V']} V and draws {se['I']} A at steady "
@@ -95,10 +96,11 @@ def spec() -> dict:
         slide("y02", "example", "Your turn: answer", 2,
               ("power out as work is back emf times current.", "do the powers add up? (Yes: work plus heat equals "
                "the supply.)", "energy balance."),
-              [EQ(f"\\varepsilon_b = V - IR = {se['emf']}\\;\\mathrm{{V}}, \\qquad P_m = \\varepsilon_b I = "
-                  f"{se['Pm']}\\;\\mathrm{{W}}", answer=True),
-               EQ(f"P_R = I^2 R = {se['PR']}\\;\\mathrm{{W}}, \\qquad P_S = VI = {se['PS']}\\;\\mathrm{{W}}",
-                  answer=True)]),
+              [EQ(f"\\varepsilon_b = V - IR = {se['V']} - ({se['I']})({se['R']}) = {se['emf']}\\;\\mathrm{{V}}",
+                  answer=True),
+               EQ(f"P_m = \\varepsilon_b I = ({se['emf']})({se['I']}) = {se['Pm']}\\;\\mathrm{{W}}", answer=True),
+               EQ(f"P_R = I^2 R = ({se['I']}^2)({se['R']}) = {se['PR']}\\;\\mathrm{{W}}, \\qquad "
+                  f"P_S = VI = ({se['V']})({se['I']}) = {se['PS']}\\;\\mathrm{{W}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: everyday uses of induction.", "peak emf of a generator? (N B A omega.)",
