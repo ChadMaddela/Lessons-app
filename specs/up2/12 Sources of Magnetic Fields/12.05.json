@@ -10,7 +10,7 @@
  "week": 12,
  "tag": "Section 12.5",
  "title": "Magnetic Field of a Current Loop",
- "minutes": 18,
+ "minutes": 21,
  "outcomes": [
   "Explain how the Biot-Savart law is used to determine the magnetic field due to a current in a loop of wire at a point along a line perpendicular to the plane of the loop.",
   "Determine the magnetic field of an arc of current."
@@ -29,7 +29,7 @@
   {
    "id": "example",
    "title": "Worked examples and practice",
-   "minutes": 7
+   "minutes": 10
   },
   {
    "id": "close",
@@ -98,6 +98,10 @@
     },
     {
      "eq": "B \\approx \\frac{\\mu_0 \\mu}{2\\pi y^3}, \\qquad \\mu = I\\pi R^2"
+    },
+    {
+     "text": "μ: the loop's magnetic dipole moment, in A·m².",
+     "claim": "dip"
     }
    ]
   },
@@ -147,7 +151,7 @@
    "notes": "• Discuss: the book's example.\n• Ask: opposite currents: add or subtract? (Subtract.)\n• Simply: two loops, one point.",
    "body": [
     {
-     "text": "Two loops on one axis carry 10 mA in opposite directions. Radii: 50 cm and 100 cm."
+     "text": "Two loops on one axis carry 10 mA in opposite directions. Radii: 0.50 m and 1.0 m."
     },
     {
      "text": "P lies on the axis, 0.25 m from the first loop and 0.75 m from the second. Find $B$ at P."
@@ -170,6 +174,37 @@
     },
     {
      "eq": "B = B_1 - B_2 = 5.77 \\times 10^{-9}\\;\\mathrm{T}",
+     "answer": true
+    },
+    {
+     "text": "Along the axis, the way the first (nearer, smaller) loop's field points.",
+     "claim": "axis"
+    }
+   ]
+  },
+  {
+   "id": "y01",
+   "section": "example",
+   "title": "Your turn: farther along",
+   "minutes": 2,
+   "layout": "content",
+   "notes": "• Discuss: our own exercise, using Example 1.\n• Ask: will it be a quarter of B0? (Less: about a tenth.)\n• Simply: same formula, y = 2R.",
+   "body": [
+    {
+     "text": "For the ring in Example 1, find $B$ on the axis at $y = 2R$."
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "section": "example",
+   "title": "Your turn: answer",
+   "minutes": 1,
+   "layout": "content",
+   "notes": "• Discuss: the bracket becomes five R squared to the three halves.\n• Ask: and far away? (Falls as one over y cubed.)\n• Simply: five to the three halves.",
+   "body": [
+    {
+     "eq": "B = \\frac{\\mu_0 I}{2 \\cdot 5^{3/2} R} = 1.1 \\times 10^{-6}\\;\\mathrm{T}",
      "answer": true
     }
    ]

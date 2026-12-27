@@ -61,18 +61,19 @@ def spec() -> dict:
         slide("k03", "concepts", "Circular arc", 2,
               ("at the centre of an arc every piece is the same distance away and at right angles.", "a full circle "
                "has what angle? (Two pi.)", "all pieces add."),
-              [T("At the centre of an arc of radius $R$ and angle θ (in radians):", "arc"),
-               EQ("B = \\frac{\\mu_0 I\\theta}{4\\pi R}, \\qquad \\text{full circle: } B = \\frac{\\mu_0 I}{2R}")]),
+              [T("At the centre of an arc of radius $R$ and angle φ (in radians):", "arc"),
+               EQ("B = \\frac{\\mu_0 I\\varphi}{4\\pi R}, \\qquad \\text{full circle: } B = \\frac{\\mu_0 I}{2R}")]),
 
         slide("e1a", "example", "Example 1: a short segment", 1,
               ("the book's example.", "is the segment short compared with the distance? (Yes.)",
                "one small piece."),
               [T(f"A {sg['L']} cm piece of wire carries {sg['I']} A upward."),
-               T(f"Find $B$ at a point {sg['x']} m away, level with the piece and perpendicular to it.")]),
+               T(f"Find $B$ at a point P {sg['x']} m to the right of the piece, level with its lower end.")]),
         slide("e1b", "example", "Example 1: solution", 2,
               ("the piece is so short that it acts as one small element.", "which way is B? (Up crossed with "
                "toward P: into the page.)", "one term of the law."),
-              [EQ(f"\\theta = {sg['th']}^{{\\circ}} \\approx 90^{{\\circ}}, \\qquad \\sin\\theta \\approx 1"),
+              [EQ(f"\\theta = 90^{{\\circ}} - \\tan^{{-1}}\\frac{{\\Delta l}}{{x}} = {sg['th']}^{{\\circ}}, \\qquad "
+                  "\\sin\\theta \\approx 1"),
                EQ(f"B = \\frac{{\\mu_0}}{{4\\pi}}\\,\\frac{{I\\,\\Delta l}}{{x^2}} = ({mk['k']})"
                   f"\\frac{{({sg['I']})({sg['Ls']})}}{{({sg['x']})^2}} = {sg['B']}\\;\\mathrm{{T}}", answer=True),
                T("Into the page.", "law")]),
@@ -81,8 +82,8 @@ def spec() -> dict:
               [T(f"A wire bent into a semicircle of radius {ar['R']} cm carries {ar['I']} A."),
                T("Find $B$ at the centre.")]),
         slide("e2b", "example", "Example 2: solution", 2,
-              ("theta equals pi for half a circle.", "how does it compare with a full loop? (Half.)",
-               "theta = pi."),
+              ("phi equals pi for half a circle.", "how does it compare with a full loop? (Half.)",
+               "phi = pi."),
               [EQ(f"B = \\frac{{\\mu_0 I\\pi}}{{4\\pi R}} = ({mk['k']})\\frac{{({ar['I']})\\pi}}{{{ar['Rs']}}} = {ar['B']}"
                   "\\;\\mathrm{T}", answer=True)]),
 
@@ -101,7 +102,7 @@ def spec() -> dict:
                "add up small pieces."),
               [T("$dB = \\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,dl\\sin\\theta}{r^2}$, perpendicular to $d\\vec{l}$ and "
                  "$\\hat{r}$."),
-               T("Arc centre: $B = \\mu_0 I\\theta/(4\\pi R)$; full loop $\\mu_0 I/(2R)$.")], layout="summary"),
+               T("Arc centre: $B = \\mu_0 I\\varphi/(4\\pi R)$; full loop $\\mu_0 I/(2R)$.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text is our own, from the LibreTexts copy (CC BY 4.0); example 1 and the exercise are the book's; "
                "example 2 is ours.", "where can you read more? (The section page.)",
@@ -115,8 +116,8 @@ def spec() -> dict:
                   slides,
                   [claim("law", "The Biot-Savart law gives the field of a current element as dB = (mu0/4pi) I dl x r-hat "
                                 "/ r^2, perpendicular to the element and to r-hat."),
-                   claim("arc", "At the centre of a circular arc of radius R and angle theta the field is "
-                                "mu0 I theta/(4 pi R); for a full circle mu0 I/(2R).")],
+                   claim("arc", "At the centre of a circular arc of radius R and angle phi the field is "
+                                "mu0 I phi/(4 pi R); for a full circle mu0 I/(2R).")],
                   [drawing("d_seg", "m_source", "A current element I dl, the vector r to the point P and the angle "
                                                 "theta between them.", mode="segment",
                            labels=["$I\\,d\\vec{l}$", "$\\vec{r}$", "$\\theta$", "P"])])

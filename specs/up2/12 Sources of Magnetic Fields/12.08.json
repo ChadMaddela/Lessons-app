@@ -97,11 +97,11 @@
      "claim": "kinds"
     },
     {
-     "text": "Diamagnetic: small χ < 0 (copper $-9.7 \\times 10^{-6}$, water $-9.1 \\times 10^{-6}$, bismuth $-1.7 \\times 10^{-5}$).",
+     "text": "Diamagnetic: small χ < 0 (bismuth $-1.7 \\times 10^{-5}$, water $-9.1 \\times 10^{-6}$).",
      "claim": "kinds"
     },
     {
-     "text": "Ferromagnetic: χ from $1 \\times 10^{3}$ to $1 \\times 10^{4}$ (iron, nickel, cobalt).",
+     "text": "Ferromagnetic: χ from $10^{3}$ to $10^{4}$ (iron, nickel, cobalt).",
      "claim": "kinds"
     }
    ]
@@ -136,7 +136,7 @@
      "text": "An atom has moment μ = $9.3 \\times 10^{-24}$ A·m² in a field of 1.0 T at 300 K."
     },
     {
-     "text": "Compare the energy to flip it ($2\\mu B$) with the thermal energy $k_B T$."
+     "text": "Compare the energy to flip it with the thermal energy $k_B T$ (Boltzmann constant $k_B$)."
     }
    ]
   },
@@ -148,6 +148,9 @@
    "layout": "content",
    "notes": "• Discuss: thermal jostling wins easily, so only a few atoms line up.\n• Ask: what would help alignment? (Lower temperature or stronger field.)\n• Simply: heat scrambles the atoms.",
    "body": [
+    {
+     "eq": "U = -\\vec{\\mu}\\cdot\\vec{B}: \\text{ aligned } -\\mu B, \\text{ opposed } +\\mu B"
+    },
     {
      "eq": "\\Delta U = 2\\mu B = 2(9.3 \\times 10^{-24})(1.0) = 1.9 \\times 10^{-23}\\;\\mathrm{J}"
     },
@@ -184,6 +187,9 @@
    "layout": "content",
    "notes": "• Discuss: divide the measured field by the empty-coil field.\n• Ask: how many times stronger with iron? (Thousands.)\n• Simply: B over B0, minus one.",
    "body": [
+    {
+     "eq": "n = 20\\;\\mathrm{turns/cm} = 2.0 \\times 10^{3}\\;\\mathrm{turns/m}"
+    },
     {
      "eq": "B_0 = \\mu_0 n I = (4\\pi\\times 10^{-7})(2.0 \\times 10^{3})(0.20) = 5.0 \\times 10^{-4}\\;\\mathrm{T}"
     },

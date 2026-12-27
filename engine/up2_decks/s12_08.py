@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import math
 
-from engine.up2_decks.common import EQ, T, claim, data, lesson, sci, sf, slide
+from engine.up2_decks.common import EQ, T, claim, data, lesson, p10, sci, sf, slide
 
 ID = "12.08"
 TITLE = "Magnetism in Matter"
@@ -38,7 +38,7 @@ def iron(i: int) -> dict:
 def chis() -> dict:
     c = data(12)["chi"]
     return {k: sci(v, 2) for k, v in c.items() if not k.startswith("ferro")} | {
-        "lo": sci(c["ferro_lo"], 1), "hi": sci(c["ferro_hi"], 1)}
+        "lo": p10(c["ferro_lo"]), "hi": p10(c["ferro_hi"])}
 
 
 def spec() -> dict:
@@ -65,7 +65,7 @@ def spec() -> dict:
                "which kind makes a permanent magnet? (Ferromagnetic.)", "weak, opposite, strong."),
               [T(f"Paramagnetic: small χ > 0 (aluminium ${ch['aluminum']}$, liquid oxygen ${ch['oxygen_liquid']}$).",
                  "kinds"),
-               T(f"Diamagnetic: small χ < 0 (copper ${ch['copper']}$, water ${ch['water']}$, bismuth ${ch['bismuth']}$).",
+               T(f"Diamagnetic: small χ < 0 (bismuth ${ch['bismuth']}$, water ${ch['water']}$).",
                  "kinds"),
                T(f"Ferromagnetic: χ from ${ch['lo']}$ to ${ch['hi']}$ (iron, nickel, cobalt).", "kinds")]),
         slide("k03", "concepts", "Domains and hysteresis", 2,
@@ -80,11 +80,12 @@ def spec() -> dict:
               ("the book's example: why paramagnetism is weak.", "which is bigger, magnetic or thermal energy? "
                "(Guess first.)", "compare two energies."),
               [T(f"An atom has moment μ = ${dp['mu']}$ A·m² in a field of {dp['B']} T at {dp['T']} K."),
-               T("Compare the energy to flip it ($2\\mu B$) with the thermal energy $k_B T$.")]),
+               T("Compare the energy to flip it with the thermal energy $k_B T$ (Boltzmann constant $k_B$).")]),
         slide("e1b", "example", "Example 1: solution", 2,
               ("thermal jostling wins easily, so only a few atoms line up.", "what would help alignment? (Lower "
                "temperature or stronger field.)", "heat scrambles the atoms."),
-              [EQ(f"\\Delta U = 2\\mu B = 2({dp['mu']})({dp['B']}) = {dp['dU']}\\;\\mathrm{{J}}"),
+              [EQ("U = -\\vec{\\mu}\\cdot\\vec{B}: \\text{ aligned } -\\mu B, \\text{ opposed } +\\mu B"),
+               EQ(f"\\Delta U = 2\\mu B = 2({dp['mu']})({dp['B']}) = {dp['dU']}\\;\\mathrm{{J}}"),
                EQ(f"k_B T = ({dp['kB']})({dp['T']}) = {dp['UT']}\\;\\mathrm{{J}}"),
                EQ(f"\\frac{{k_B T}}{{\\Delta U}} \\approx {dp['ratio']}", answer=True)]),
         slide("e2a", "example", "Example 2: an iron core", 1,
@@ -96,7 +97,8 @@ def spec() -> dict:
         slide("e2b", "example", "Example 2: solution", 2,
               ("divide the measured field by the empty-coil field.", "how many times stronger with iron? (Thousands.)",
                "B over B0, minus one."),
-              [EQ(f"B_0 = \\mu_0 n I = ({fe['mu']})({fe['n']})({fe['I']}) = {fe['B0']}\\;\\mathrm{{T}}"),
+              [EQ(f"n = {fe['ncm']}\\;\\mathrm{{turns/cm}} = {fe['n']}\\;\\mathrm{{turns/m}}"),
+               EQ(f"B_0 = \\mu_0 n I = ({fe['mu']})({fe['n']})({fe['I']}) = {fe['B0']}\\;\\mathrm{{T}}"),
                EQ(f"\\chi = \\frac{{B}}{{B_0}} - 1 = \\frac{{{fe['B']}}}{{{fe['B0']}}} - 1 = {fe['chi']}",
                   answer=True)]),
 

@@ -73,6 +73,11 @@
    "number": 12,
    "title": "Sources of Magnetic Fields",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields"
+  },
+  {
+   "number": 13,
+   "title": "Electromagnetic Induction",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction"
   }
  ],
  "sections": [
@@ -501,6 +506,48 @@
    "chapter": 12,
    "title": "Magnetism in Matter",
    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/12%3A_Sources_of_Magnetic_Fields/12.08%3A_Magnetism_in_Matter"
+  },
+  {
+   "id": "13.02",
+   "chapter": 13,
+   "title": "Faraday's Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.02%3A_Faradays_Law"
+  },
+  {
+   "id": "13.03",
+   "chapter": 13,
+   "title": "Lenz's Law",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.03%3A_Lenz's_Law"
+  },
+  {
+   "id": "13.04",
+   "chapter": 13,
+   "title": "Motional Emf",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.04%3A_Motional_Emf"
+  },
+  {
+   "id": "13.05",
+   "chapter": 13,
+   "title": "Induced Electric Fields",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.05%3A_Induced_Electric_Fields"
+  },
+  {
+   "id": "13.06",
+   "chapter": 13,
+   "title": "Eddy Currents",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.06%3A_Eddy_Currents"
+  },
+  {
+   "id": "13.07",
+   "chapter": 13,
+   "title": "Electric Generators and Back Emf",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.07%3A_Electric_Generators_and_Back_Emf"
+  },
+  {
+   "id": "13.08",
+   "chapter": 13,
+   "title": "Applications of Electromagnetic Induction",
+   "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/13%3A_Electromagnetic_Induction/13.08%3A_Applications_of_Electromagnetic_Induction"
   }
  ]
 }

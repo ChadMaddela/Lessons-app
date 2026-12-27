@@ -25,8 +25,8 @@ def loops() -> dict:
     """The book's example: two coaxial loops with opposite currents, P between them."""
     p = data(12)["loops"]
     b1, b2 = (_axis(p["I"], R, y) for R, y in zip(p["R"], p["y"]))
-    return {"I": sf(p["I"] * 1e3, 2), "Is": sci(p["I"], 2), "R1": sf(p["R"][0] * 100, 2),
-            "R2": sf(p["R"][1] * 100, 3), "R1s": sf(p["R"][0], 2), "R2s": sf(p["R"][1], 2),
+    return {"I": sf(p["I"] * 1e3, 2), "Is": sci(p["I"], 2), "R1": sf(p["R"][0], 2),
+            "R2": sf(p["R"][1], 2), "R1s": sf(p["R"][0], 2), "R2s": sf(p["R"][1], 2),
             "y1": sf(p["y"][0], 2), "y2": sf(p["y"][1], 2), "B1": sci(b1, 3), "B2": sci(b2, 3),
             "B": sci(b1 - b2, 3), "mu": _mu0()[1]}
 
@@ -36,7 +36,8 @@ def ring() -> dict:
     o = data(12)["own"]
     b0, b1 = _axis(o["ring_I"], o["ring_R"], 0.0), _axis(o["ring_I"], o["ring_R"], o["ring_R"])
     return {"R": sf(o["ring_R"] * 100, 2), "Rs": sf(o["ring_R"], 2), "I": sf(o["ring_I"], 2), "B0": sci(b0, 2),
-            "B1": sci(b1, 2), "ratio": sf(b0 / b1, 3), "mu": _mu0()[1]}
+            "B1": sci(b1, 2),
+            "B2": sci(_axis(o["ring_I"], o["ring_R"], 2 * o["ring_R"]), 2), "ratio": sf(b0 / b1, 3), "mu": _mu0()[1]}
 
 
 def spec() -> dict:
@@ -60,7 +61,8 @@ def spec() -> dict:
               ("far away the loop's field looks like a bar magnet's.", "which magnet does a loop act like? (A small "
                "bar magnet.)", "loop = dipole."),
               [T("Far away ($y \\gg R$) the field falls off as $1/y^3$, like a magnetic dipole.", "dip"),
-               EQ("B \\approx \\frac{\\mu_0 \\mu}{2\\pi y^3}, \\qquad \\mu = I\\pi R^2")]),
+               EQ("B \\approx \\frac{\\mu_0 \\mu}{2\\pi y^3}, \\qquad \\mu = I\\pi R^2"),
+               T("μ: the loop's magnetic dipole moment, in A·m².", "dip")]),
 
         slide("e1a", "example", "Example 1: one ring", 1,
               ("our own example.", "will B at y = R be half of B at the centre? (Guess first.)", "two points."),
@@ -75,8 +77,8 @@ def spec() -> dict:
                T(f"$B_0/B$ = {rg['ratio']}.")]),
         slide("e2a", "example", "Example 2: two loops", 1,
               ("the book's example.", "opposite currents: add or subtract? (Subtract.)", "two loops, one point."),
-              [T(f"Two loops on one axis carry {lp['I']} mA in opposite directions. Radii: {lp['R1']} cm and "
-                 f"{lp['R2']} cm."),
+              [T(f"Two loops on one axis carry {lp['I']} mA in opposite directions. Radii: {lp['R1']} m and "
+                 f"{lp['R2']} m."),
                T(f"P lies on the axis, {lp['y1']} m from the first loop and {lp['y2']} m from the second. Find $B$ "
                  "at P.")]),
         slide("e2b", "example", "Example 2: solution", 3,
@@ -86,7 +88,17 @@ def spec() -> dict:
                   f"\\right)^{{3/2}}}} = {lp['B1']}\\;\\mathrm{{T}}"),
                EQ(f"B_2 = \\frac{{({lp['mu']})({lp['Is']})({lp['R2s']}^2)}}{{2\\left({lp['y2']}^2 + {lp['R2s']}^2"
                   f"\\right)^{{3/2}}}} = {lp['B2']}\\;\\mathrm{{T}}"),
-               EQ(f"B = B_1 - B_2 = {lp['B']}\\;\\mathrm{{T}}", answer=True)]),
+               EQ(f"B = B_1 - B_2 = {lp['B']}\\;\\mathrm{{T}}", answer=True),
+               T("Along the axis, the way the first (nearer, smaller) loop's field points.", "axis")]),
+
+        slide("y01", "example", "Your turn: farther along", 2,
+              ("our own exercise, using Example 1.", "will it be a quarter of B0? (Less: about a tenth.)",
+               "same formula, y = 2R."),
+              [T("For the ring in Example 1, find $B$ on the axis at $y = 2R$.")]),
+        slide("y02", "example", "Your turn: answer", 1,
+              ("the bracket becomes five R squared to the three halves.", "and far away? (Falls as one over y "
+               "cubed.)", "five to the three halves."),
+              [EQ(f"B = \\frac{{\\mu_0 I}}{{2 \\cdot 5^{{3/2}} R}} = {rg['B2']}\\;\\mathrm{{T}}", answer=True)]),
 
         slide("z01", "close", "Summary", 2,
               ("next: Ampère's law, a shortcut for symmetric currents.", "B at the centre of a loop? (mu0 I over "

@@ -49,14 +49,15 @@ def spec() -> dict:
               ("wire 1's field at wire 2 is mu0 I1 over two pi r; the force on a length l of wire 2 is I2 l B.",
                "if both currents double? (Four times the force.)", "field of one times current of the other."),
               [EQ("\\frac{F}{l} = \\frac{\\mu_0 I_1 I_2}{2\\pi r}"),
+               EQ(f"\\frac{{\\mu_0}}{{2\\pi}} = {sci(2 * data(12)['const']['k_mu'], 1)}\\;\\mathrm{{T}}\\cdot\\mathrm{{m/A}}"),
                T("Same direction: the wires attract. Opposite directions: they repel.", "dir"),
                T("Each wire feels the same size of force (Newton's third law).", "dir")], diagram="d_pair"),
         slide("k02", "concepts", "The ampere", 2,
               ("the force between wires was once used to define the ampere.", "is the force between household "
                "wires large? (No, very small.)", "force defines current."),
-              [T("1 A is the current that, in two long parallel wires 1 m apart, gives a force of "
+              [T("1 A was defined as the current that, in two long parallel wires 1 m apart, gives a force of "
                  f"${sci(2 * _k(), 1)}$ N per metre.", "amp"),
-               T("Today the ampere is fixed by the charge of the electron instead.", "amp")]),
+               T("Today the ampere is fixed through the elementary charge $e$ instead (SI units).", "amp")]),
 
         slide("e1a", "example", "Example 1: two small currents", 1,
               ("the book's example.", "how far apart are the wires? (Use Pythagoras.)", "distance first."),

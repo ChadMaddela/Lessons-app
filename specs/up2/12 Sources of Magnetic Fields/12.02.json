@@ -113,11 +113,11 @@
    "notes": "• Discuss: at the centre of an arc every piece is the same distance away and at right angles.\n• Ask: a full circle has what angle? (Two pi.)\n• Simply: all pieces add.",
    "body": [
     {
-     "text": "At the centre of an arc of radius $R$ and angle θ (in radians):",
+     "text": "At the centre of an arc of radius $R$ and angle φ (in radians):",
      "claim": "arc"
     },
     {
-     "eq": "B = \\frac{\\mu_0 I\\theta}{4\\pi R}, \\qquad \\text{full circle: } B = \\frac{\\mu_0 I}{2R}"
+     "eq": "B = \\frac{\\mu_0 I\\varphi}{4\\pi R}, \\qquad \\text{full circle: } B = \\frac{\\mu_0 I}{2R}"
     }
    ]
   },
@@ -133,7 +133,7 @@
      "text": "A 1.0 cm piece of wire carries 2.0 A upward."
     },
     {
-     "text": "Find $B$ at a point 1.0 m away, level with the piece and perpendicular to it."
+     "text": "Find $B$ at a point P 1.0 m to the right of the piece, level with its lower end."
     }
    ]
   },
@@ -146,7 +146,7 @@
    "notes": "• Discuss: the piece is so short that it acts as one small element.\n• Ask: which way is B? (Up crossed with toward P: into the page.)\n• Simply: one term of the law.",
    "body": [
     {
-     "eq": "\\theta = 89.4^{\\circ} \\approx 90^{\\circ}, \\qquad \\sin\\theta \\approx 1"
+     "eq": "\\theta = 90^{\\circ} - \\tan^{-1}\\frac{\\Delta l}{x} = 89.4^{\\circ}, \\qquad \\sin\\theta \\approx 1"
     },
     {
      "eq": "B = \\frac{\\mu_0}{4\\pi}\\,\\frac{I\\,\\Delta l}{x^2} = (10^{-7})\\frac{(2.0)(0.010)}{(1.0)^2} = 2.0 \\times 10^{-9}\\;\\mathrm{T}",
@@ -180,7 +180,7 @@
    "title": "Example 2: solution",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: theta equals pi for half a circle.\n• Ask: how does it compare with a full loop? (Half.)\n• Simply: theta = pi.",
+   "notes": "• Discuss: phi equals pi for half a circle.\n• Ask: how does it compare with a full loop? (Half.)\n• Simply: phi = pi.",
    "body": [
     {
      "eq": "B = \\frac{\\mu_0 I\\pi}{4\\pi R} = (10^{-7})\\frac{(3.0)\\pi}{0.050} = 1.9 \\times 10^{-5}\\;\\mathrm{T}",
@@ -227,7 +227,7 @@
      "text": "$dB = \\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,dl\\sin\\theta}{r^2}$, perpendicular to $d\\vec{l}$ and $\\hat{r}$."
     },
     {
-     "text": "Arc centre: $B = \\mu_0 I\\theta/(4\\pi R)$; full loop $\\mu_0 I/(2R)$."
+     "text": "Arc centre: $B = \\mu_0 I\\varphi/(4\\pi R)$; full loop $\\mu_0 I/(2R)$."
     }
    ]
   },
@@ -251,7 +251,7 @@
   },
   {
    "id": "arc",
-   "text": "At the centre of a circular arc of radius R and angle theta the field is mu0 I theta/(4 pi R); for a full circle mu0 I/(2R).",
+   "text": "At the centre of a circular arc of radius R and angle phi the field is mu0 I phi/(4 pi R); for a full circle mu0 I/(2R).",
    "sources": [
     "up2_section"
    ],

@@ -49,14 +49,15 @@ def spec() -> dict:
         slide("k01", "concepts", "Long straight wire", 3,
               ("adding Biot-Savart pieces along a very long wire gives this.", "at double the distance? (Half the "
                "field.)", "one over R."),
-              [EQ("B = \\frac{\\mu_0 I}{2\\pi R}"),
-               T("$R$: distance from the wire. The field lines are circles around the wire.", "wire"),
+              [EQ("B = \\frac{\\mu_0 I}{2\\pi r}"),
+               EQ(f"\\frac{{\\mu_0}}{{2\\pi}} = {sci(2 * data(12)['const']['k_mu'], 1)}\\;\\mathrm{{T}}\\cdot\\mathrm{{m/A}}"),
+               T("$r$: distance from the wire. The field lines are circles around the wire.", "wire"),
                T("Right hand: thumb along $I$, fingers curl the way $\\vec{B}$ goes.", "rhr")],
               diagram="d_wire"),
         slide("k02", "concepts", "Several wires", 2,
               ("fields are vectors: find each one, then add them as vectors.", "two equal fields at right angles "
                "add to what? (Root two times one.)", "add as vectors."),
-              [T("Find each wire's field at the point: size from $\\mu_0 I/(2\\pi R)$, direction by the right-hand "
+              [T("Find each wire's field at the point: size from $\\mu_0 I/(2\\pi r)$, direction by the right-hand "
                  "rule.", "super"),
                T("Add the fields as vectors.", "super")]),
 
@@ -65,9 +66,9 @@ def spec() -> dict:
               [T(f"A long wire carries {hs['I']} A. Find $B$ at {hs['r']} cm from it."),
                T(f"Compare it with Earth's field, about ${hs['E']}$ T.")]),
         slide("e1b", "example", "Example 1: solution", 2,
-              ("mu0 over two pi is two times ten to the minus seven.", "why can a wire disturb a compass? (Its field "
+              ("substitute mu0 over two pi from the concept slide.", "why can a wire disturb a compass? (Its field "
                "is bigger than Earth's.)", "close to a wire, B beats Earth's."),
-              [EQ(f"B = \\frac{{\\mu_0 I}}{{2\\pi R}} = \\frac{{({hs['k2']})({hs['I']})}}{{{hs['rs']}}} = "
+              [EQ(f"B = \\frac{{\\mu_0 I}}{{2\\pi r}} = \\frac{{({hs['k2']})({hs['I']})}}{{{hs['rs']}}} = "
                   f"{hs['B']}\\;\\mathrm{{T}}", answer=True),
                T(f"That is {hs['ratio']} times Earth's field.")]),
         slide("e2a", "example", "Example 2: three wires", 1,
@@ -84,7 +85,7 @@ def spec() -> dict:
                EQ(f"B_2 = \\frac{{\\mu_0 I}}{{2\\pi\\sqrt{{2}}\\,a}} = {th['B2']}\\;\\mathrm{{T}}"),
                EQ(f"B = \\sqrt{{2}}\\,B_1 + B_2 = {th['B13']} + {th['B2']} = {th['B']}\\;\\mathrm{{T}}",
                   answer=True),
-               T("Along the diagonal, away from wire 2.", "super")]),
+               T("Down and to the right: parallel to the line from wire 1 to wire 3, along $\\vec{B}_2$ and $\\vec{B}_1 + \\vec{B}_3$.", "super")]),
 
         slide("y01", "example", "Your turn: cancel the field", 2,
               ("the book's exercise, using Example 2.", "which wire can cancel the other two? (Wire 2, on the "
@@ -101,7 +102,7 @@ def spec() -> dict:
         slide("z01", "close", "Summary", 2,
               ("next: the force between two parallel wires.", "how does B fall off from a wire? (One over R.)",
                "circles around the wire."),
-              [T("Long wire: $B = \\mu_0 I/(2\\pi R)$, in circles around the wire (right-hand rule)."),
+              [T("Long wire: $B = \\mu_0 I/(2\\pi r)$, in circles around the wire (right-hand rule)."),
                T("Several wires: add the fields as vectors.")], layout="summary"),
         slide("z02", "close", "References", 1,
               ("text is our own, from the LibreTexts copy (CC BY 4.0); example 2 and the exercise are the book's; "
@@ -116,13 +117,13 @@ def spec() -> dict:
                    "from it and the current flowing in the wire.",
                    "Sketch the magnetic field created from a thin, straight wire by using the second right-hand rule."],
                   slides,
-                  [claim("wire", "A long straight wire carrying I makes B = mu0 I/(2 pi R) at distance R, in circles "
+                  [claim("wire", "A long straight wire carrying I makes B = mu0 I/(2 pi r) at distance r, in circles "
                                  "around the wire."),
                    claim("rhr", "With the right thumb along the current, the fingers curl in the direction of B."),
                    claim("super", "The fields of several wires add as vectors.")],
                   [drawing("d_wire", "m_source", "A wire with current out of the page; field lines circle it "
-                                                 "counter-clockwise and B is tangent at distance R.", mode="wirefield",
-                           labels=["$I$", "$\\vec{B}$", "$R$"]),
+                                                 "counter-clockwise and B is tangent at distance r.", mode="wirefield",
+                           labels=["$I$", "$\\vec{B}$", "$r$"]),
                    drawing("d_sq", "m_source", "Wires 1, 2 and 3 at three corners of a square of side a, all with "
                                                "current into the page, and their fields at the fourth corner P.",
                            mode="square", labels=["$a$", "P"])])

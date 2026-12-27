@@ -75,6 +75,9 @@
      "eq": "\\frac{F}{l} = \\frac{\\mu_0 I_1 I_2}{2\\pi r}"
     },
     {
+     "eq": "\\frac{\\mu_0}{2\\pi} = 2 \\times 10^{-7}\\;\\mathrm{T}\\cdot\\mathrm{m/A}"
+    },
+    {
      "text": "Same direction: the wires attract. Opposite directions: they repel.",
      "claim": "dir"
     },
@@ -94,11 +97,11 @@
    "notes": "• Discuss: the force between wires was once used to define the ampere.\n• Ask: is the force between household wires large? (No, very small.)\n• Simply: force defines current.",
    "body": [
     {
-     "text": "1 A is the current that, in two long parallel wires 1 m apart, gives a force of $2 \\times 10^{-7}$ N per metre.",
+     "text": "1 A was defined as the current that, in two long parallel wires 1 m apart, gives a force of $2 \\times 10^{-7}$ N per metre.",
      "claim": "amp"
     },
     {
-     "text": "Today the ampere is fixed by the charge of the electron instead.",
+     "text": "Today the ampere is fixed through the elementary charge $e$ instead (SI units).",
      "claim": "amp"
     }
    ]

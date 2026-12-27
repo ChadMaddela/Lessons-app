@@ -39,8 +39,9 @@ def sf(v: float, digits: int = 3) -> str:
 
 def sci(v: float, digits: int = 3) -> str:
     """LaTeX scientific notation with `digits` significant figures, e.g. 1.80 \\times 10^{8}."""
+    v = float(f"{v:.12g}")  # float noise (0.99999999... x 10^-4) must not lower the exponent
     exp = math.floor(math.log10(abs(v)))
-    mant = sf(v / 10 ** exp, digits)
+    mant = sf(float(f"{v / 10 ** exp:.12g}"), digits)
     if mant.startswith("10"):  # rounding carried into the next power, e.g. 9.996 -> 1.00 x 10^(exp+1)
         exp, mant = exp + 1, "1" + ("." + "0" * (digits - 1) if digits > 1 else "")
     return mant if exp == 0 else f"{mant} \\times 10^{{{exp}}}"

@@ -72,10 +72,13 @@
    "notes": "• Discuss: adding Biot-Savart pieces along a very long wire gives this.\n• Ask: at double the distance? (Half the field.)\n• Simply: one over R.",
    "body": [
     {
-     "eq": "B = \\frac{\\mu_0 I}{2\\pi R}"
+     "eq": "B = \\frac{\\mu_0 I}{2\\pi r}"
     },
     {
-     "text": "$R$: distance from the wire. The field lines are circles around the wire.",
+     "eq": "\\frac{\\mu_0}{2\\pi} = 2 \\times 10^{-7}\\;\\mathrm{T}\\cdot\\mathrm{m/A}"
+    },
+    {
+     "text": "$r$: distance from the wire. The field lines are circles around the wire.",
      "claim": "wire"
     },
     {
@@ -94,7 +97,7 @@
    "notes": "• Discuss: fields are vectors: find each one, then add them as vectors.\n• Ask: two equal fields at right angles add to what? (Root two times one.)\n• Simply: add as vectors.",
    "body": [
     {
-     "text": "Find each wire's field at the point: size from $\\mu_0 I/(2\\pi R)$, direction by the right-hand rule.",
+     "text": "Find each wire's field at the point: size from $\\mu_0 I/(2\\pi r)$, direction by the right-hand rule.",
      "claim": "super"
     },
     {
@@ -125,10 +128,10 @@
    "title": "Example 1: solution",
    "minutes": 2,
    "layout": "content",
-   "notes": "• Discuss: mu0 over two pi is two times ten to the minus seven.\n• Ask: why can a wire disturb a compass? (Its field is bigger than Earth's.)\n• Simply: close to a wire, B beats Earth's.",
+   "notes": "• Discuss: substitute mu0 over two pi from the concept slide.\n• Ask: why can a wire disturb a compass? (Its field is bigger than Earth's.)\n• Simply: close to a wire, B beats Earth's.",
    "body": [
     {
-     "eq": "B = \\frac{\\mu_0 I}{2\\pi R} = \\frac{(2 \\times 10^{-7})(10)}{2.0 \\times 10^{-2}} = 1.00 \\times 10^{-4}\\;\\mathrm{T}",
+     "eq": "B = \\frac{\\mu_0 I}{2\\pi r} = \\frac{(2 \\times 10^{-7})(10)}{2.0 \\times 10^{-2}} = 1.0 \\times 10^{-4}\\;\\mathrm{T}",
      "answer": true
     },
     {
@@ -172,7 +175,7 @@
      "answer": true
     },
     {
-     "text": "Along the diagonal, away from wire 2.",
+     "text": "Down and to the right: parallel to the line from wire 1 to wire 3, along $\\vec{B}_2$ and $\\vec{B}_1 + \\vec{B}_3$.",
      "claim": "super"
     }
    ]
@@ -220,7 +223,7 @@
    "notes": "• Discuss: next: the force between two parallel wires.\n• Ask: how does B fall off from a wire? (One over R.)\n• Simply: circles around the wire.",
    "body": [
     {
-     "text": "Long wire: $B = \\mu_0 I/(2\\pi R)$, in circles around the wire (right-hand rule)."
+     "text": "Long wire: $B = \\mu_0 I/(2\\pi r)$, in circles around the wire (right-hand rule)."
     },
     {
      "text": "Several wires: add the fields as vectors."
@@ -239,7 +242,7 @@
  "claims": [
   {
    "id": "wire",
-   "text": "A long straight wire carrying I makes B = mu0 I/(2 pi R) at distance R, in circles around the wire.",
+   "text": "A long straight wire carrying I makes B = mu0 I/(2 pi r) at distance r, in circles around the wire.",
    "sources": [
     "up2_section"
    ],
@@ -266,13 +269,13 @@
   {
    "id": "d_wire",
    "kind": "concept:m_source",
-   "caption": "A wire with current out of the page; field lines circle it counter-clockwise and B is tangent at distance R.",
+   "caption": "A wire with current out of the page; field lines circle it counter-clockwise and B is tangent at distance r.",
    "params": {
     "mode": "wirefield",
     "labels": [
      "$I$",
      "$\\vec{B}$",
-     "$R$"
+     "$r$"
     ]
    }
   },

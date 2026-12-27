@@ -96,6 +96,9 @@
      "eq": "B = \\frac{\\mu_0 N I}{2\\pi r}"
     },
     {
+     "eq": "\\frac{\\mu_0}{2\\pi} = 2 \\times 10^{-7}\\;\\mathrm{T}\\cdot\\mathrm{m/A}"
+    },
+    {
      "text": "$r$: distance from the centre of the ring. The field is inside the windings only.",
      "claim": "tor"
     }
@@ -130,7 +133,7 @@
      "eq": "n = \\frac{N}{L} = \\frac{300}{0.14\\;\\mathrm{m}} = 2.14 \\times 10^{3}\\;\\mathrm{turns/m}"
     },
     {
-     "eq": "B = \\mu_0 n I = (4\\pi\\times 10^{-7})(2.14 \\times 10^{3})(0.41) = 1.10 \\times 10^{-3}\\;\\mathrm{T}",
+     "eq": "B = \\mu_0 n I = (4\\pi\\times 10^{-7})(2.14 \\times 10^{3})(0.41) = 1.1 \\times 10^{-3}\\;\\mathrm{T}",
      "answer": true
     }
    ]
@@ -147,7 +150,7 @@
      "text": "A toroid has 500 turns and carries 2.0 A."
     },
     {
-     "text": "Find $B$ inside it, 10 cm from its centre."
+     "text": "Find $B$ inside the windings, 10 cm from its centre."
     }
    ]
   },
@@ -157,7 +160,7 @@
    "title": "Your turn: answer",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: mu0 over two pi is two times ten to the minus seven.\n• Ask: and at a larger r? (Smaller B.)\n• Simply: same as a long wire with N I.",
+   "notes": "• Discuss: substitute mu0 over two pi from the toroid slide.\n• Ask: and at a larger r? (Smaller B.)\n• Simply: same as a long wire with N I.",
    "body": [
     {
      "eq": "B = \\frac{\\mu_0 N I}{2\\pi r} = \\frac{(2 \\times 10^{-7})(500)(2.0)}{0.10} = 2.0 \\times 10^{-3}\\;\\mathrm{T}",

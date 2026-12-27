@@ -8,7 +8,7 @@ import math
 from pathlib import Path
 
 import numpy as np
-from matplotlib.patches import Circle, Ellipse, FancyArrowPatch, Rectangle
+from matplotlib.patches import Arc, Circle, Ellipse, FancyArrowPatch, Rectangle
 
 from engine import design as d
 from engine.diagrams import ANGLE_PT, LABEL_PT, Canvas, c
@@ -1149,6 +1149,13 @@ def _circ_arrow(cv: Canvas, cx: float, cy: float, r: float, deg: float, ccw: boo
     _arrow(cv, p0, p1, colour, 1.4, "-|>,head_length=8,head_width=3.2", 4)
 
 
+def _turn(cv: Canvas, x: float, y: float, wd: float, ht: float, lw: float) -> None:
+    """One turn of a coil seen at a slant: the near (left) half solid, the far (right) half thin and dashed."""
+    cv.ax.add_patch(Arc((x, y), wd, ht, theta1=90, theta2=270, color=c(d.INK), lw=lw, zorder=4))
+    cv.ax.add_patch(Arc((x, y), wd, ht, theta1=-90, theta2=90, color=c(d.GRAPHITE), lw=lw * 0.6, ls=(0, (3, 2)),
+                        zorder=3))
+
+
 def sources(box: d.Box, stem: Path, mode: str = "wirefield", labels: list | None = None) -> tuple[Path, Path]:
     """Fields made by currents (chapter 12). "segment": a short current element and a point P, with r-hat and the
     angle theta; labels = [I dl, r, theta, P]. "wirefield": a wire carrying I out of the page, circular field lines
@@ -1213,7 +1220,7 @@ def sources(box: d.Box, stem: Path, mode: str = "wirefield", labels: list | None
     elif mode == "ring":
         cx, cy, R = 1.6, h / 2, 1.5
         cv.line((0.3, cy), (w - 0.3, cy), d.GRAPHITE, 1.0, dashed=True)
-        cv.ax.add_patch(Ellipse((cx, cy), 0.9, 2 * R, fill=False, edgecolor=c(d.INK), lw=2.4, zorder=4))
+        _turn(cv, cx, cy, 0.9, 2 * R, 2.4)
         _arrow(cv, (cx - 0.35, cy + 0.75), (cx - 0.42, cy + 0.35), d.CARDINAL, 2.0, z=6)
         cv.label((cx - 0.6, cy + 0.65), lb[0], LABEL_PT, d.CARDINAL, ha="right")
         cv.line((cx, cy), (cx, cy + R), d.INK, 1.0)
@@ -1227,7 +1234,7 @@ def sources(box: d.Box, stem: Path, mode: str = "wirefield", labels: list | None
     elif mode == "solenoid":
         x0, x1, cy, R = 0.9, w - 0.9, h / 2, 1.1
         for x in np.linspace(x0, x1, 11):
-            cv.ax.add_patch(Ellipse((x, cy), 0.35, 2 * R, fill=False, edgecolor=c(d.INK), lw=1.6, zorder=4))
+            _turn(cv, x, cy, 0.35, 2 * R, 1.6)
         for y in (cy - 0.5, cy, cy + 0.5):
             _arrow(cv, (x0 - 0.3, y), (x1 + 0.4, y), d.BLUE, 1.6, z=5)
         cv.label((x1 + 0.2, cy + 0.85), lb[0], LABEL_PT, d.BLUE, ha="left")
@@ -1268,12 +1275,90 @@ def sources(box: d.Box, stem: Path, mode: str = "wirefield", labels: list | None
         for deg in (45, 165, 285):
             _circ_arrow(cv, cx, cy, rm, deg, True, d.BLUE)
         cv.label((cx + rm * 0.75, cy + rm * 0.75), lb[0], LABEL_PT, d.BLUE, ha="left")
+        # windings: current out of the page on the inner edge, into it on the outer edge (B counter-clockwise)
+        for deg in (20, 200):
+            a = math.radians(deg)
+            _in_out(cv, cx + (ri - 0.05) * math.cos(a), cy + (ri - 0.05) * math.sin(a), True, 0.13)
+            _in_out(cv, cx + (ro + 0.05) * math.cos(a), cy + (ro + 0.05) * math.sin(a), False, 0.13)
         cv.line((cx, cy), (cx - rm * 0.71, cy - rm * 0.71), d.INK, 1.0)
         cv.label((cx - rm * 0.25, cy - rm * 0.5), lb[1], LABEL_PT)
+    return cv.save(stem)
+
+
+def inductions(box: d.Box, stem: Path, mode: str = "rails", labels: list | None = None) -> tuple[Path, Path]:
+    """Induction pictures (chapter 13). "rails": a rod sliding right on two rails joined by a resistor, in a field
+    into the page; the induced current runs up the rod (counter-clockwise); labels = [B, v, l, R, I]. "lenz": a bar
+    magnet, N pole first, moving toward a loop; the induced current makes a field pointing back at the magnet;
+    labels = [v, I, B_ind]. "generator": a rectangular coil between N and S pole faces, turning about a vertical
+    axis; labels = [B, omega, coil]."""
+    w, h = box.width, box.height
+    cv = Canvas(w, h, origin=(0, 0))
+    lb = (labels or []) + [""] * 6
+    if mode == "rails":
+        x0, x1, yb, yt = 0.7, w - 0.4, 0.8, h - 0.8
+        _xgrid(cv, x0 + 0.3, x1 - 0.1, yb + 0.3, yt - 0.3)
+        cv.label((x1 - 0.1, yt + 0.35), lb[0] + " into page", LABEL_PT, d.BLUE, ha="right")
+        cv.line((x0, yb), (x1, yb), d.INK, 2.6, z=4)
+        cv.line((x0, yt), (x1, yt), d.INK, 2.6, z=4)
+        ym = (yb + yt) / 2
+        cv.line((x0, yb), (x0, ym - 0.45), d.INK, 2.0, z=4)
+        cv.line((x0, ym + 0.45), (x0, yt), d.INK, 2.0, z=4)
+        ys = np.linspace(ym + 0.45, ym - 0.45, 9)
+        xs = [x0] + [x0 + (0.18 if i % 2 else -0.18) for i in range(1, 8)] + [x0]
+        for a, b in zip(zip(xs, ys), list(zip(xs, ys))[1:]):
+            cv.line(a, b, d.INK, 1.8, z=5)
+        cv.label((x0 - 0.3, ym), lb[3], LABEL_PT, ha="right")
+        xr = x0 + 0.62 * (x1 - x0)
+        cv.line((xr, yb - 0.15), (xr, yt + 0.15), d.CARDINAL, 4.5, z=6)
+        _arrow(cv, (xr + 0.1, ym + 0.6), (xr + 1.0, ym + 0.6), d.INK, 2.4, z=7)
+        cv.label((xr + 0.6, ym + 0.9), lb[1], LABEL_PT)
+        _arrow(cv, (xr - 0.25, ym - 0.5), (xr - 0.25, ym + 0.3), d.CARDINAL, 2.2, z=7)
+        cv.label((xr - 0.4, ym - 0.1), lb[4], LABEL_PT, d.CARDINAL, ha="right")
+        _arrow(cv, (xr + 0.35, yb), (xr + 0.35, yt), d.INK, 1.0, BOTH, z=7)
+        cv.label((xr + 0.5, ym - 0.6), lb[2], LABEL_PT, ha="left")
+    elif mode == "lenz":
+        cy = h / 2
+        mx, half, thick = 1.5, 0.9, 0.3
+        cv.ax.add_patch(Rectangle((mx - half, cy - thick), half, 2 * thick, facecolor=c(d.MIST), edgecolor=c(d.INK),
+                                  lw=1.5, zorder=6))
+        cv.ax.add_patch(Rectangle((mx, cy - thick), half, 2 * thick, facecolor=c(d.CARDINAL), edgecolor=c(d.INK),
+                                  lw=1.5, zorder=6))
+        cv.label((mx - half / 2, cy), "S", LABEL_PT)
+        cv.label((mx + half / 2, cy), "N", LABEL_PT, d.MIST)
+        _arrow(cv, (mx - 0.4, cy + 0.65), (mx + 0.6, cy + 0.65), d.INK, 2.4)
+        cv.label((mx + 0.1, cy + 0.95), lb[0], LABEL_PT)
+        lx, R = w - 1.6, 1.3
+        cv.line((mx + half, cy), (w - 0.2, cy), d.GRAPHITE, 1.0, dashed=True, z=1)
+        cv.ax.add_patch(Ellipse((lx, cy), 0.8, 2 * R, fill=False, edgecolor=c(d.INK), lw=2.4, zorder=4))
+        # induced field points left (back at the N pole): the near (left) side carries the current upward
+        _arrow(cv, (lx - 0.4, cy + 0.2), (lx - 0.34, cy + 0.65), d.CARDINAL, 2.2, z=6)
+        cv.label((lx - 0.55, cy + 0.55), lb[1], LABEL_PT, d.CARDINAL, ha="right")
+        _arrow(cv, (lx + 0.9, cy - 0.45), (lx - 0.1, cy - 0.45), d.BLUE, 2.2, z=6)
+        cv.label((lx + 0.45, cy - 0.8), lb[2], LABEL_PT, d.BLUE)
+    elif mode == "generator":
+        cy, pw = h / 2, 0.8
+        cv.ax.add_patch(Rectangle((0.3, cy - 1.3), pw, 2.6, facecolor=c(d.CARDINAL), edgecolor=c(d.INK), lw=1.5,
+                                  zorder=3))
+        cv.ax.add_patch(Rectangle((w - 0.3 - pw, cy - 1.3), pw, 2.6, facecolor=c(d.MIST), edgecolor=c(d.INK),
+                                  lw=1.5, zorder=3))
+        cv.label((0.3 + pw / 2, cy), "N", LABEL_PT, d.MIST)
+        cv.label((w - 0.3 - pw / 2, cy), "S", LABEL_PT)
+        for y in (cy - 0.9, cy + 0.9):
+            _arrow(cv, (0.3 + pw + 0.05, y), (w - 0.35 - pw, y), d.BLUE, 1.3, z=2)
+        cv.label((w / 2 + 1.2, cy + 1.15), lb[0], LABEL_PT, d.BLUE)
+        cx = w / 2
+        cv.line((cx, cy - 1.7), (cx, cy + 1.7), d.GRAPHITE, 1.0, dashed=True, z=4)
+        pts = np.array([[cx - 0.7, cy - 0.8], [cx + 0.5, cy - 1.05], [cx + 0.5, cy + 0.75], [cx - 0.7, cy + 1.0],
+                        [cx - 0.7, cy - 0.8]])
+        cv.ax.plot(pts[:, 0], pts[:, 1], color=c(d.INK), lw=2.6, zorder=5)
+        cv.label((cx - 0.9, cy + 0.2), lb[2], LABEL_PT, ha="right")
+        cv.ax.add_patch(Ellipse((cx, cy + 1.45), 0.9, 0.28, fill=False, edgecolor=c(d.CARDINAL), lw=1.4, zorder=6))
+        _arrow(cv, (cx + 0.1, cy + 1.31), (cx + 0.3, cy + 1.33), d.CARDINAL, 1.6, z=7)
+        cv.label((cx + 0.6, cy + 1.55), lb[1], LABEL_PT, d.CARDINAL, ha="left")
     return cv.save(stem)
 
 
 DRAWERS = {"e_charges": charges, "e_field_lines": field_lines, "e_induction": induction,
            "e_distribution": distribution, "e_plates": plates, "e_dipole": dipole, "e_flux": flux,
            "e_gauss": gauss, "e_equip": equip, "e_caps": caps, "e_circuit": circuit,
-           "m_field": magnet, "m_source": sources}
+           "m_field": magnet, "m_source": sources, "m_induct": inductions}

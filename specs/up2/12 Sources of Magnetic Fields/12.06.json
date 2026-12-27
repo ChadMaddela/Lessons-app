@@ -93,7 +93,7 @@
    "notes": "• Discuss: choose a path where B is the same size everywhere and along the path.\n• Ask: why is it hard for a short wire? (No symmetry.)\n• Simply: needs symmetry.",
    "body": [
     {
-     "text": "Choose a path on which $B$ is constant and along $d\\vec{l}$; then $\\oint = B\\,\\times$ (path length).",
+     "text": "Choose a path on which $B$ is constant and along $d\\vec{l}$; then $\\oint \\vec{B}\\cdot d\\vec{l} = B\\,\\times$ (path length).",
      "claim": "use"
     },
     {
@@ -108,13 +108,13 @@
    "title": "Example 1: counting current",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: the book's example, part c.\n• Ask: which way is positive? (Down, by the path's direction.)\n• Simply: add with signs.",
+   "notes": "• Discuss: the book's example, part c.\n• Ask: which way is positive? (Into the page, by the path's direction.)\n• Simply: add with signs.",
    "body": [
     {
-     "text": "A closed path encloses three wires: 7 + 5 A going down through it and 3 A going up."
+     "text": "A closed path encloses wires carrying 7.0 A and 5.0 A into the page and 3.0 A out of it."
     },
     {
-     "text": "Down is the positive direction. Find $\\oint \\vec{B}\\cdot d\\vec{l}$."
+     "text": "The path runs counter-clockwise, so into the page counts as positive. Find $\\oint \\vec{B}\\cdot d\\vec{l}$."
     }
    ]
   },
@@ -127,10 +127,10 @@
    "notes": "• Discuss: subtract the current going the other way.\n• Ask: would the shape of the path change this? (No.)\n• Simply: net current times mu0.",
    "body": [
     {
-     "eq": "I_{\\mathrm{enc}} = 7 + 5 - 3 = 9\\;\\mathrm{A}"
+     "eq": "I_{\\mathrm{enc}} = 7.0 + 5.0 - 3.0 = 9.0\\;\\mathrm{A}"
     },
     {
-     "eq": "\\oint \\vec{B}\\cdot d\\vec{l} = (4\\pi\\times 10^{-7})(9) = 1.13 \\times 10^{-5}\\;\\mathrm{T}\\cdot\\mathrm{m}",
+     "eq": "\\oint \\vec{B}\\cdot d\\vec{l} = (4\\pi\\times 10^{-7})(9.0) = 1.13 \\times 10^{-5}\\;\\mathrm{T}\\cdot\\mathrm{m}",
      "answer": true
     }
    ]
@@ -163,13 +163,13 @@
    "notes": "• Discuss: B grows inside, peaks at the surface, then falls as one over r.\n• Ask: where is B largest? (At the surface.)\n• Simply: rises, then falls.",
    "body": [
     {
-     "text": "r = 1.0 mm: $B$ = $5.0 \\times 10^{-4}$ T (inside)"
+     "text": "$r$ = 1.0 mm: $B$ = $5.0 \\times 10^{-4}$ T (inside)"
     },
     {
-     "text": "r = 2.0 mm: $B$ = $1.0 \\times 10^{-3}$ T (inside)"
+     "text": "$r$ = 2.0 mm: $B$ = $1.0 \\times 10^{-3}$ T (at the surface)"
     },
     {
-     "text": "r = 4.0 mm: $B$ = $5.0 \\times 10^{-4}$ T (outside)"
+     "text": "$r$ = 4.0 mm: $B$ = $5.0 \\times 10^{-4}$ T (outside)"
     }
    ]
   },
@@ -182,13 +182,13 @@
    "notes": "• Discuss: the book's example, parts a and b.\n• Ask: do the wires outside count in b? (No.)\n• Simply: only enclosed current.",
    "body": [
     {
-     "text": "(a) A path encloses 2 + 5 A going down and 3 + 4 A going up."
+     "text": "(a) A path encloses 2.0 A and 5.0 A into the page and 3.0 A and 4.0 A out of it."
     },
     {
-     "text": "(b) A path encloses 2 A going down; wires of 5 and 3 A lie outside it."
+     "text": "(b) A path encloses 2.0 A into the page; wires of 5.0 A and 3.0 A lie outside it."
     },
     {
-     "text": "Find $\\oint \\vec{B}\\cdot d\\vec{l}$ for each (down is positive)."
+     "text": "Both paths run counter-clockwise (into the page positive). Find $\\oint \\vec{B}\\cdot d\\vec{l}$ for each."
     }
    ]
   },
@@ -201,11 +201,11 @@
    "notes": "• Discuss: net current only.\n• Ask: is B zero everywhere on path a? (Not necessarily; only the total is zero.)\n• Simply: count, then multiply.",
    "body": [
     {
-     "eq": "(a)\\; I_{\\mathrm{enc}} = 0\\;\\mathrm{A} \\;\\Rightarrow\\; \\oint = 0",
+     "eq": "(a)\\; I_{\\mathrm{enc}} = 0\\;\\mathrm{A} \\;\\Rightarrow\\; \\oint \\vec{B}\\cdot d\\vec{l} = 0",
      "answer": true
     },
     {
-     "eq": "(b)\\; \\oint = (4\\pi\\times 10^{-7})(2) = 2.51 \\times 10^{-6}\\;\\mathrm{T}\\cdot\\mathrm{m}",
+     "eq": "(b)\\; \\oint \\vec{B}\\cdot d\\vec{l} = (4\\pi\\times 10^{-7})(2.0) = 2.51 \\times 10^{-6}\\;\\mathrm{T}\\cdot\\mathrm{m}",
      "answer": true
     }
    ]

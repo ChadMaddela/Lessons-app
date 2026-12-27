@@ -316,3 +316,7 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - Ch 11: new drawer m_field (bar magnet, right-hand rule, circle, wire, loop, Hall strip, spectrometer, cyclotron).
   Book misprints are listed in ch11.json "source". Reviewer's extra velocity-selector and helix diagrams and minor
   label touch-ups were skipped (the slides read clearly without them).
+- Ch 12: new drawer m_source (segment, wire field, Amperian path, pair, ring, solenoid, square, toroid); coil turns
+  show the far half dashed so the current sense is readable. 12.6 path (c) shows mu0(9.0 A) = 1.13e-5 T m (the book
+  prints 5.65e-6). sci() now rounds to 12 s.f. before taking the exponent. Skipped: a three-panel dipole sketch for
+  12.8 and minor drawing touch-ups (r-hat arrowhead, extra crosses at wire 2).

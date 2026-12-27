@@ -21,7 +21,7 @@ def solenoid() -> dict:
     p, (m, ms) = data(12)["solenoid"], _mu0()
     n = p["N"] / (p["L_cm"] / 100)
     return {"N": p["N"], "d": sf(p["d_cm"], 2), "L": sf(p["L_cm"], 2), "Ls": sf(p["L_cm"] / 100, 2),
-            "I": sf(p["I"], 2), "n": sci(n, 3), "B": sci(m * n * p["I"], 3), "mu": ms}
+            "I": sf(p["I"], 2), "n": sci(n, 3), "B": sci(m * n * p["I"], 2), "mu": ms}
 
 
 def toroid() -> dict:
@@ -53,6 +53,7 @@ def spec() -> dict:
               ("a solenoid bent into a ring: the field circles inside the ring.", "is the field the same across the "
                "ring? (No: weaker on the outer side.)", "a solenoid in a circle."),
               [EQ("B = \\frac{\\mu_0 N I}{2\\pi r}"),
+               EQ(f"\\frac{{\\mu_0}}{{2\\pi}} = {sci(2 * data(12)['const']['k_mu'], 1)}\\;\\mathrm{{T}}\\cdot\\mathrm{{m/A}}"),
                T("$r$: distance from the centre of the ring. The field is inside the windings only.", "tor")],
               diagram="d_tor"),
 
@@ -70,9 +71,9 @@ def spec() -> dict:
         slide("y01", "example", "Your turn: a toroid", 2,
               ("our own exercise.", "which formula? (The toroid one.)", "mu0 N I over two pi r."),
               [T(f"A toroid has {tr['N']} turns and carries {tr['I']} A."),
-               T(f"Find $B$ inside it, {tr['r']} cm from its centre.")]),
+               T(f"Find $B$ inside the windings, {tr['r']} cm from its centre.")]),
         slide("y02", "example", "Your turn: answer", 1,
-              ("mu0 over two pi is two times ten to the minus seven.", "and at a larger r? (Smaller B.)",
+              ("substitute mu0 over two pi from the toroid slide.", "and at a larger r? (Smaller B.)",
                "same as a long wire with N I."),
               [EQ(f"B = \\frac{{\\mu_0 N I}}{{2\\pi r}} = \\frac{{({tr['k2']})({tr['N']})({tr['I']})}}{{{tr['rs']}}} = "
                   f"{tr['B']}\\;\\mathrm{{T}}", answer=True)]),

@@ -212,3 +212,8 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   numbers and directions confirmed). Fixes: dot/cross symbol key, field lines N to S outside the magnet, unit-vector
   rule, axes for the south-pointing force, N/A/n-hat and theta defined, substitution steps, Hall field defined,
   B0 notation and m2 > m1 in the spectrometer, eV conversion. Pushed; awaits approval.
+- 2026-12-28: Vol. 2 chapter 12 (12.02-12.08) built; all checks pass; renders viewed; lesson-reviewer run (all
+  numbers confirmed). Fixes: three-wire net field direction (down-right, not along the diagonal), sci() float-noise
+  rounding (1.00 -> 1.0; only 12.3 changed among all 182 decks), mu0/2pi shown, ampere wording, P placed in 12.2,
+  arc angle renamed phi, loop answer direction, mu and k_B defined, Ampere examples tied to into/out of page,
+  near/far halves on ring and solenoid turns, toroid winding currents, 12.5 your-turn added. Pushed; awaits approval.
