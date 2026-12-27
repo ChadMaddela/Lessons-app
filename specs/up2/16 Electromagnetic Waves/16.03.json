@@ -76,7 +76,7 @@
    "notes": "• Discuss: point to the picture: E swings up and down, B swings across, and the wave moves along the axis.\n• Ask: do E and B peak at the same place? (Yes: they are in phase.)\n• Simply: all three at right angles.",
    "body": [
     {
-     "text": "E, B and the direction of travel are all at right angles to each other.",
+     "text": "It travels along x at c; E, B and x are at right angles.",
      "claim": "dirs"
     },
     {
@@ -86,7 +86,7 @@
      "eq": "B_z = B_0\\cos(kx - \\omega t)"
     },
     {
-     "text": "$k = 2\\pi/\\lambda$: wave number; $\\lambda$: wavelength. E and B peak together.",
+     "text": "$k = 2\\pi/\\lambda$, $\\omega = 2\\pi f$ ($\\lambda$: wavelength; $f$: frequency). E and B peak together.",
      "claim": "dirs"
     }
    ],
@@ -281,7 +281,9 @@
     "labels": [
      "$E$",
      "$B$",
-     "$x$"
+     "$x$",
+     "$y$",
+     "$z$"
     ]
    }
   }

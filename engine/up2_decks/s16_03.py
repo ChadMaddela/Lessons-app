@@ -49,10 +49,11 @@ def spec() -> dict:
         slide("k01", "concepts", "A plane wave", 3,
               ("point to the picture: E swings up and down, B swings across, and the wave moves along the axis.",
                "do E and B peak at the same place? (Yes: they are in phase.)", "all three at right angles."),
-              [T("E, B and the direction of travel are all at right angles to each other.", "dirs"),
+              [T("It travels along x at c; E, B and x are at right angles.", "dirs"),
                EQ("E_y = E_0\\cos(kx - \\omega t)"),
                EQ("B_z = B_0\\cos(kx - \\omega t)"),
-               T("$k = 2\\pi/\\lambda$: wave number; $\\lambda$: wavelength. E and B peak together.", "dirs")],
+               T("$k = 2\\pi/\\lambda$, $\\omega = 2\\pi f$ ($\\lambda$: wavelength; $f$: frequency). E and B peak together.",
+                 "dirs")],
               diagram="d_wave"),
         slide("k02", "concepts", "The speed of light", 2,
               ("Maxwell's equations give a wave equation, and its speed comes out of two constants measured with "
@@ -121,4 +122,4 @@ def spec() -> dict:
                                     "typically about half a wavelength long.")],
                   [drawing("d_wave", "e_wave", "A plane wave moving along x: E (red) swings up and down, B (blue) "
                                                "swings at right angles to it, in step.",
-                           labels=["$E$", "$B$", "$x$"])])
+                           labels=["$E$", "$B$", "$x$", "$y$", "$z$"])])

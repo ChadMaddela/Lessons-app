@@ -93,11 +93,19 @@
    "notes": "• Discuss: currents in antennas make these; they carry our broadcasts and data.\n• Ask: why does a phone work inside a house? (Long waves pass through walls.)\n• Simply: antennas send them.",
    "body": [
     {
-     "text": "Radio: wavelengths longer than about 0.1 m, made by currents in antennas. AM uses 540-1600 kHz, FM uses 88-108 MHz.",
+     "text": "Radio: wavelengths longer than about 0.1 m, made by currents in antennas.",
      "claim": "radio"
     },
     {
-     "text": "Microwaves: about $10^{9}$ to $10^{12}$ Hz. Ovens, Wi-Fi, Bluetooth and radar use them.",
+     "text": "AM radio: 540–1600 kHz. FM radio: 88–108 MHz.",
+     "claim": "radio"
+    },
+    {
+     "text": "Microwaves: about $10^{9}$ to $10^{12}$ Hz, used by ovens, Wi-Fi and radar.",
+     "claim": "radio"
+    },
+    {
+     "text": "The bands overlap at their edges.",
      "claim": "radio"
     }
    ]
@@ -108,18 +116,18 @@
    "title": "Short waves: infrared to gamma",
    "minutes": 3,
    "layout": "content",
-   "notes": "• Discuss: warm and hot bodies, atoms and nuclei make these.\n• Ask: which band gives sunburn? (Ultraviolet.)\n• Simply: the shorter, the more energetic.",
+   "notes": "• Discuss: warm and hot bodies, atoms and nuclei make these.\n• Ask: which band gives sunburn? (Ultraviolet.)\n• Simply: short waves can harm living cells.",
    "body": [
     {
-     "text": "Infrared: given off by warm bodies; we feel it as heat.",
+     "text": "Infrared: between microwaves and red light, given off by warm bodies; we feel it as heat.",
      "claim": "short"
     },
     {
-     "text": "Visible: about 400 nm (violet) to 750 nm (red). Ultraviolet: about 10 nm to 400 nm.",
+     "text": "Visible: about 400 nm (violet) to 750 nm (red); nm: nanometre, $10^{-9}$ m. Ultraviolet: about 10–400 nm.",
      "claim": "short"
     },
     {
-     "text": "X-rays: about $10^{-8}$ to $10^{-12}$ m, from fast electrons hitting metal. Gamma rays, shorter still, come from nuclei.",
+     "text": "X-rays: about $10^{-8}$ to $10^{-12}$ m, from fast electrons hitting metal. Gamma rays come from nuclei; the two overlap and are named by their source.",
      "claim": "short"
     }
    ]
@@ -149,8 +157,11 @@
    "notes": "• Discuss: a few centimetres apart, which is why food heats unevenly without the turntable.\n• Ask: how many times a second does the field flip a water molecule? (Twice the frequency.)\n• Simply: c over two f.",
    "body": [
     {
-     "eq": "d = \\frac{\\lambda}{2} = \\frac{c}{2f} = \\frac{3.00 \\times 10^{8}}{2(2.45 \\times 10^{9})} = 6.12\\;\\mathrm{cm}",
+     "eq": "d = \\frac{\\lambda}{2} = \\frac{c}{2f} = \\frac{3.00 \\times 10^{8}}{2(2.45 \\times 10^{9})} = 0.0612\\;\\mathrm{m} = 6.12\\;\\mathrm{cm}",
      "answer": true
+    },
+    {
+     "text": "The book prints 6.02 cm, an arithmetic slip."
     },
     {
      "text": "The field reverses $4.90 \\times 10^{9}$ times a second, twisting water molecules back and forth; that heats the food."

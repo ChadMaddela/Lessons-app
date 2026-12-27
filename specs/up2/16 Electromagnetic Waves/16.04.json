@@ -76,6 +76,13 @@
     {
      "text": "$u$: energy per unit volume (J/m³). The electric and magnetic parts are equal.",
      "claim": "density"
+    },
+    {
+     "eq": "u_{\\mathrm{ave}} = \\tfrac{1}{2}\\varepsilon_0E_0^2"
+    },
+    {
+     "text": "Averaged over a cycle, with $E_0$ the amplitude.",
+     "claim": "density"
     }
    ]
   },
@@ -88,13 +95,13 @@
    "notes": "• Discuss: the energy moves at c, so the power through each square metre is u times c. Averaged over a cycle that gives the intensity.\n• Ask: what are the units of intensity? (Watts per square metre.)\n• Simply: brightness grows with the field squared.",
    "body": [
     {
-     "eq": "S = uc = \\frac{EB}{\\mu_0}"
+     "eq": "\\vec{S} = \\frac{1}{\\mu_0}\\vec{E}\\times\\vec{B}, \\qquad S = uc = \\frac{EB}{\\mu_0}"
     },
     {
      "eq": "I = S_{\\mathrm{ave}} = \\tfrac{1}{2}c\\varepsilon_0E_0^2 = \\frac{cB_0^2}{2\\mu_0}"
     },
     {
-     "text": "$S$: power per area at an instant (the Poynting vector points along the travel). $I$: its average, the intensity (W/m²).",
+     "text": "$S$: power per area at an instant (the Poynting vector points along the travel). $I$: its average, the intensity (W/m²); here $I$ is intensity, not current.",
      "claim": "flow"
     }
    ]
@@ -179,11 +186,11 @@
      "answer": true
     },
     {
-     "eq": "E_0 = \\sqrt{\\frac{2(4.42 \\times 10^{-2})}{(3.00 \\times 10^{8})(8.85 \\times 10^{-12})}} = 5.77\\;\\mathrm{N/C}",
+     "eq": "E_0 = \\sqrt{\\frac{2I}{c\\varepsilon_0}} = \\sqrt{\\frac{2(4.42 \\times 10^{-2})}{(3.00 \\times 10^{8})(8.85 \\times 10^{-12})}} = 5.77\\;\\mathrm{V/m}",
      "answer": true
     },
     {
-     "eq": "B_0 = \\frac{5.77}{3.00 \\times 10^{8}} = 1.92 \\times 10^{-8}\\;\\mathrm{T}",
+     "eq": "B_0 = \\frac{E_0}{c} = \\frac{5.77}{3.00 \\times 10^{8}} = 1.92 \\times 10^{-8}\\;\\mathrm{T}",
      "answer": true
     }
    ]

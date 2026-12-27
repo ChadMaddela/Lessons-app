@@ -1492,19 +1492,23 @@ def phasors(box: d.Box, stem: Path, vr: float = 1.0, vl: float = 1.0, vc: float 
 
 def em_wave(box: d.Box, stem: Path, waves: float = 1.0, labels: list | None = None) -> tuple[Path, Path]:
     """A plane electromagnetic wave travelling along x, drawn in an oblique view: E (red) swings up and down, B (blue)
-    swings along the slanted z axis, in phase with E. Thin stems join each curve to the axis. labels = [E, B, x]."""
+    swings along the slanted z axis, in phase with E. Thin stems join each curve to the axis; a dashed line joins the two
+    peaks to show they come together. labels = [E, B, x, y, z]."""
     w, h = box.width, box.height
     cv = Canvas(w, h, origin=(0, 0))
-    lb = (labels or []) + [""] * 3
-    ox, oy, length = 0.5, h / 2 + 0.15, w - 1.2
+    lb = (labels or []) + [""] * 5
+    ox, oy, length = 0.7, h / 2 + 0.15, w - 1.2
     zx, zy = -math.cos(math.radians(35)), -math.sin(math.radians(35))  # the z axis, drawn down to the left
     ae = h / 2 - 0.45
     ab = min(0.6 * ae, 0.9 * length / (2 * math.pi * waves * -zx))  # small enough that the B curve never loops
-    cv.line((ox, oy - ae - 0.1), (ox, oy + ae + 0.15), d.GRAPHITE, 0.8, z=1)
-    cv.line((ox - 0.75 * zx * ab * 1.3, oy - 0.75 * zy * ab * 1.3), (ox + zx * ab * 1.3, oy + zy * ab * 1.3),
-            d.GRAPHITE, 0.8, z=1)
+    cv.line((ox, oy - ae - 0.1), (ox, oy), d.GRAPHITE, 0.8, z=1)
+    _arrow(cv, (ox, oy), (ox, oy + ae + 0.25), d.GRAPHITE, 1.0, z=1)
+    cv.label((ox - 0.15, oy + ae + 0.2), lb[3], SMALL, ha="right")
+    cv.line((ox - 0.5 * zx * ab, oy - 0.5 * zy * ab), (ox, oy), d.GRAPHITE, 0.8, z=1)
+    _arrow(cv, (ox, oy), (ox + zx * ab * 1.35, oy + zy * ab * 1.35), d.GRAPHITE, 1.0, z=1)
+    cv.label((ox + zx * ab * 1.35 - 0.1, oy + zy * ab * 1.35 - 0.1), lb[4], SMALL, ha="right")
     _arrow(cv, (ox, oy), (ox + length + 0.45, oy), d.GRAPHITE, 1.2, z=3)
-    cv.label((ox + length + 0.55, oy), lb[2], SMALL, ha="left")
+    cv.label((ox + length + 0.45, oy + 0.22), lb[2], SMALL, ha="right")
     xs = np.linspace(0.0, length, 241)
     s = np.sin(2 * math.pi * waves * xs / length)
     cv.ax.plot(ox + xs, oy + ae * s, color=c(d.CARDINAL), lw=2.0, zorder=5)
@@ -1514,6 +1518,7 @@ def em_wave(box: d.Box, stem: Path, waves: float = 1.0, labels: list | None = No
         cv.line((ox + x, oy), (ox + x, oy + ae * v), d.CARDINAL, 0.6, z=3)
         cv.line((ox + x, oy), (ox + x + zx * ab * v, oy + zy * ab * v), d.BLUE, 0.6, z=2)
     q = length / (4 * waves)
+    cv.line((ox + q, oy + ae), (ox + q + zx * ab, oy + zy * ab), d.INK, 0.9, dashed=True, z=6)  # peaks together
     cv.label((ox + q, oy + ae + 0.2), lb[0], SMALL, d.CARDINAL)
     cv.label((ox + q + zx * ab + 0.12, oy + zy * ab - 0.22), lb[1], SMALL, d.BLUE, ha="left")
     return cv.save(stem)

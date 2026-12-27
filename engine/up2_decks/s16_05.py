@@ -18,7 +18,8 @@ def comet() -> dict:
     pr = float(f"{2 * i / k['c']:.2g}")
     return {"r": sci(p["r"], 2), "Ps": sci(p["Psun"], 2), "m": p["m"], "A": sci(p["A"], 2), "Ms": sci(p["Msun"], 2),
             "G": sci(k["G"], 3), "c": sci(k["c"], 3), "I": sci(i, 2), "p": sci(pr, 2), "F": sci(pr * p["A"], 2),
-            "Fg": sf(k["G"] * p["Msun"] * p["m"] / p["r"] ** 2, 2)}
+            "Fg": sf(k["G"] * p["Msun"] * p["m"] / p["r"] ** 2, 2),
+            "ratio": sci(float(sf(k["G"] * p["Msun"] * p["m"] / p["r"] ** 2, 2)) / (pr * p["A"]), 2)}
 
 
 def sail() -> dict:
@@ -33,7 +34,7 @@ def spec() -> dict:
     slides = [
         slide("s01", "intro", TITLE, 2,
               ("light carries momentum as well as energy, so it pushes on whatever it hits.",
-               "why does a comet's tail point away from the Sun? (Sunlight pushes the dust.)", "light pushes."),
+               "why does a comet's dust tail point away from the Sun? (Sunlight pushes the dust.)", "light pushes."),
               layout="title"),
         slide("s02", "intro", "What you will be able to do", 1,
               ("the push is tiny, but in space nothing else gets in the way.", "can you feel sunlight push you? "
@@ -46,11 +47,13 @@ def spec() -> dict:
                "which is pushed harder, a black sheet or a mirror? (The mirror.)", "absorb: one; reflect: two."),
               [EQ("p = \\frac{I}{c}\\;\\text{(absorbed)}, \\qquad p = \\frac{2I}{c}\\;\\text{(reflected)}"),
                EQ("F = pA"),
-               T("$p$: radiation pressure (N/m²); $I$: intensity; $A$: area facing the light.", "pressure")]),
+               T("A wave carrying energy $U$ also carries momentum $U/c$; that is the push.", "pressure"),
+               T("$p$: radiation pressure (N/m²), not momentum; $I$: intensity; $A$: area facing the light.",
+                 "pressure")]),
         slide("k02", "concepts", "Small but real", 2,
               ("dividing by c makes the pressure tiny, yet in space it acts all the time with no friction.",
                "what else could use this push? (A solar sail.)", "tiny push, long time."),
-              [T("Sunlight pushes dust from a comet into a tail that points away from the Sun.", "effects"),
+              [T("Sunlight pushes dust from a comet into a dust tail that points away from the Sun.", "effects"),
                T("A solar sail: a large, light mirror that sunlight slowly speeds up.", "effects")]),
 
         slide("e1a", "example", "Example 1: Halley's comet", 1,
@@ -74,7 +77,8 @@ def spec() -> dict:
               [EQ(f"F = pA = ({h['p']})({h['A']}) = {h['F']}\\;\\mathrm{{N}}", answer=True),
                EQ(f"F_g = \\frac{{GMm}}{{r^2}} = \\frac{{({h['G']})({h['Ms']})({h['m']})}}{{({h['r']})^2}} = "
                   f"{h['Fg']}\\;\\mathrm{{N}}", answer=True),
-               T("$G$: gravitational constant; $M$: the Sun's mass. Gravity is far larger.")]),
+               T(f"$G$: gravitational constant; $M$: the Sun's mass; $m$: the chunk's mass. Gravity is about "
+                 f"${h['ratio']}$ times larger.")]),
 
         slide("y01", "example", "Your turn: a light sail", 2,
               ("the book's example, as an exercise.", "absorbed or reflected? (Reflected: it is a mirror.)",

@@ -330,3 +330,8 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   Philippine mains example; book slips noted in ch15.json. sf() now handles rounding that carries to the next power
   (9.998 -> 10.0); a dump of all 201 specs showed only 10.5 and 15.5 changed. Skipped: transformer sketch, a circuit
   on 15.5, a phasor slide in 15.3 (objective reworded instead).
+- Ch 16: new drawer e_wave (oblique plane wave, B amplitude capped so the curve never loops). 16.2 has no book
+  numbers, so both its problems are ours; the Ampere-Maxwell law is written without the book's stray epsilon_0 I term.
+  16.6 shows the book's 6.02 cm slip on the slide. 16.4's photon objective dropped (photons come later). sentence_case
+  keeps "Maxwell". Skipped: antenna sketch, spectrum bar, answer-box padding and a licence line on reference slides
+  (both deck-wide; unchanged for consistency).

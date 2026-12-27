@@ -56,15 +56,17 @@ def spec() -> dict:
               ("both fields store energy, and in a wave they share it equally.", "which field stores more? "
                "(Neither: equal shares.)", "energy lives in E and B."),
               [EQ("u = \\tfrac{1}{2}\\varepsilon_0E^2 + \\frac{B^2}{2\\mu_0} = \\varepsilon_0E^2 = \\frac{B^2}{\\mu_0}"),
-               T("$u$: energy per unit volume (J/m³). The electric and magnetic parts are equal.", "density")]),
+               T("$u$: energy per unit volume (J/m³). The electric and magnetic parts are equal.", "density"),
+               EQ("u_{\\mathrm{ave}} = \\tfrac{1}{2}\\varepsilon_0E_0^2"),
+               T("Averaged over a cycle, with $E_0$ the amplitude.", "density")]),
         slide("k02", "concepts", "Energy flow and intensity", 3,
               ("the energy moves at c, so the power through each square metre is u times c. Averaged over a cycle "
                "that gives the intensity.", "what are the units of intensity? (Watts per square metre.)",
                "brightness grows with the field squared."),
-              [EQ("S = uc = \\frac{EB}{\\mu_0}"),
+              [EQ("\\vec{S} = \\frac{1}{\\mu_0}\\vec{E}\\times\\vec{B}, \\qquad S = uc = \\frac{EB}{\\mu_0}"),
                EQ("I = S_{\\mathrm{ave}} = \\tfrac{1}{2}c\\varepsilon_0E_0^2 = \\frac{cB_0^2}{2\\mu_0}"),
                T("$S$: power per area at an instant (the Poynting vector points along the travel). $I$: its average, "
-                 "the intensity (W/m²).", "flow")]),
+                 "the intensity (W/m²); here $I$ is intensity, not current.", "flow")]),
         slide("k03", "concepts", "Spreading out", 2,
               ("a small source sends its power over ever-larger spheres.", "twice as far: how much dimmer? "
                "(A quarter as bright.)", "inverse square."),
@@ -94,9 +96,9 @@ def spec() -> dict:
                "would the fields be bigger or smaller closer in? (Bigger.)", "sphere, then fields."),
               [EQ(f"I = \\frac{{P}}{{4\\pi r^2}} = \\frac{{{b['P']}}}{{4\\pi({b['r']}^2)}} = {b['I']}\\;"
                   f"\\mathrm{{W/m^2}}", answer=True),
-               EQ(f"E_0 = \\sqrt{{\\frac{{2({b['I']})}}{{({b['c']})({b['eps']})}}}} = {b['E0']}\\;\\mathrm{{N/C}}",
+               EQ(f"E_0 = \\sqrt{{\\frac{{2I}}{{c\\varepsilon_0}}}} = \\sqrt{{\\frac{{2({b['I']})}}{{({b['c']})({b['eps']})}}}} = {b['E0']}\\;\\mathrm{{V/m}}",
                   answer=True),
-               EQ(f"B_0 = \\frac{{{b['E0']}}}{{{b['c']}}} = {b['B0']}\\;\\mathrm{{T}}", answer=True)]),
+               EQ(f"B_0 = \\frac{{E_0}}{{c}} = \\frac{{{b['E0']}}}{{{b['c']}}} = {b['B0']}\\;\\mathrm{{T}}", answer=True)]),
 
         slide("y01", "example", "Your turn: radio range", 2,
               ("the book's example, as an exercise.", "if the satellite needs the same intensity, what must stay "

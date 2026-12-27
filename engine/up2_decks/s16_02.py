@@ -54,18 +54,21 @@ def spec() -> dict:
         slide("k02", "concepts", "Maxwell's equations: the electric field", 2,
               ("Gauss's law and Faraday's law are from earlier chapters.", "what makes an electric field? (Charges, "
                "and a changing magnetic field.)", "charges and changing B."),
-              [EQ("\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\mathrm{in}}}{\\varepsilon_0}"),
-               T("Gauss's law: field lines start and end on charges.", "maxwell"),
-               EQ("\\oint \\vec{E}\\cdot d\\vec{s} = -\\frac{d\\Phi_B}{dt}"),
-               T("Faraday's law: a changing magnetic flux makes a circling electric field.", "maxwell")]),
+              [EQ("\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\mathrm{in}}}{\\varepsilon_0}, \\qquad "
+                  "\\oint \\vec{E}\\cdot d\\vec{s} = -\\frac{d\\Phi_B}{dt}"),
+               T("Gauss's law (left): field lines start and end on charges.", "maxwell"),
+               T("Faraday's law (right): a changing magnetic flux makes a circling electric field.", "maxwell"),
+               T("$Q_{\\mathrm{in}}$: charge inside a closed surface; $dA$: a small patch of that surface; $ds$: a "
+                 "small step around a closed loop; $\\Phi_B$: magnetic flux.", "maxwell")]),
         slide("k03", "concepts", "Maxwell's equations: the magnetic field", 2,
               ("the second pair mirrors the first.", "is there a magnetic charge? (None has been found.)",
                "no magnetic charges; currents and changing E."),
-              [EQ("\\oint \\vec{B}\\cdot d\\vec{A} = 0"),
-               T("Gauss's law for magnetism: field lines have no ends (no magnetic charges).", "maxwell"),
-               EQ("\\oint \\vec{B}\\cdot d\\vec{s} = \\mu_0 I + \\mu_0\\varepsilon_0\\frac{d\\Phi_E}{dt}"),
-               T("Ampère-Maxwell law: currents and a changing electric flux make a circling magnetic field.",
-                 "maxwell")]),
+              [EQ("\\oint \\vec{B}\\cdot d\\vec{A} = 0, \\qquad "
+                  "\\oint \\vec{B}\\cdot d\\vec{s} = \\mu_0 I + \\mu_0\\varepsilon_0\\frac{d\\Phi_E}{dt}"),
+               T("Gauss's law for magnetism (left): field lines have no ends (no magnetic charges).", "maxwell"),
+               T("Ampère-Maxwell law (right): currents and a changing electric flux make a circling magnetic field.",
+                 "maxwell"),
+               T("$I$: current through the loop; $\\mu_0$: permeability of free space.", "maxwell")]),
         slide("k04", "concepts", "The prediction: electromagnetic waves", 3,
               ("each changing field makes the other, so the pair can keep going with no charges or wires.",
                "what speed did Maxwell find? (The measured speed of light.)", "fields that carry each other."),
@@ -74,14 +77,16 @@ def spec() -> dict:
                T("Maxwell found the wave's speed equals the speed of light: light is an electromagnetic wave.",
                  "wave"),
                T("Hertz later made and detected such waves with sparks from an LC circuit, tuned to "
-                 "$f_0 = 1/(2\\pi\\sqrt{LC})$.", "hertz")]),
+                 "$f_0 = 1/(2\\pi\\sqrt{LC})$ ($L$: inductance; $C$: capacitance).", "hertz")]),
 
         slide("e1a", "example", "Example 1: a charging capacitor", 1,
               ("our own example, with the book's set-up.", "when does the field between the plates change "
                "fastest? (Right after the switch closes.)", "the gap carries the same current as the wire."),
-              [T(f"A {a['V0']} V battery charges a capacitor through a {a['Rk']} kΩ resistor."),
+              [T(f"A battery of $V_0$ = {a['V0']} V charges a capacitor through a resistor $R$ = "
+                 f"{a['Rk']} kΩ."),
                T("The current falls as $I = (V_0/R)\\,e^{-t/RC}$, and $I_d$ in the gap equals it."),
-               T("Find $I_d$ just after the switch closes ($t = 0$) and one time constant later ($t = RC$).")]),
+               T("Find $I_d$ at $t=0$, just after the switch closes, and at $t=RC$, one time constant later. "
+                 "You do not need $C$ itself.")]),
         slide("e1b", "example", "Example 1: solution", 2,
               ("the field grows fastest at the start, so the displacement current and its magnetic field are "
                "largest then.", "what happens to the magnetic field in the gap when the capacitor is full? "
@@ -94,12 +99,12 @@ def spec() -> dict:
         slide("y01", "example", "Your turn: a growing field", 2,
               ("our own exercise.", "what is the flux through the plates? (E times the area.)",
                "epsilon zero, times area, times rate."),
-              [T(f"The field between two plates of area {p['A']} m² grows at a steady "
-                 f"${p['rate']}$ V/(m·s)."),
+              [T(f"The field between two plates of area $A$ = {p['A']} m² grows at a steady rate "
+                 f"$dE/dt = {p['rate']}$ V/(m·s)."),
                T("Find the displacement current between the plates.")]),
         slide("y02", "example", "Your turn: answer", 1,
               ("even a fast-changing field gives only a modest current.", "which constant makes it small? "
-               "(Epsilon zero.)", "the same as the wire current."),
+               "(Epsilon zero.)", "epsilon zero times area times rate."),
               [EQ(f"I_d = \\varepsilon_0 A\\frac{{dE}}{{dt}} = ({p['eps']})({p['A']})({p['rate']}) = "
                   f"{p['Id']}\\;\\mathrm{{A}}", answer=True)]),
 

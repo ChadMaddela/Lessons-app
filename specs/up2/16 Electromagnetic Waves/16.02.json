@@ -100,17 +100,18 @@
    "notes": "• Discuss: Gauss's law and Faraday's law are from earlier chapters.\n• Ask: what makes an electric field? (Charges, and a changing magnetic field.)\n• Simply: charges and changing B.",
    "body": [
     {
-     "eq": "\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\mathrm{in}}}{\\varepsilon_0}"
+     "eq": "\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\mathrm{in}}}{\\varepsilon_0}, \\qquad \\oint \\vec{E}\\cdot d\\vec{s} = -\\frac{d\\Phi_B}{dt}"
     },
     {
-     "text": "Gauss's law: field lines start and end on charges.",
+     "text": "Gauss's law (left): field lines start and end on charges.",
      "claim": "maxwell"
     },
     {
-     "eq": "\\oint \\vec{E}\\cdot d\\vec{s} = -\\frac{d\\Phi_B}{dt}"
+     "text": "Faraday's law (right): a changing magnetic flux makes a circling electric field.",
+     "claim": "maxwell"
     },
     {
-     "text": "Faraday's law: a changing magnetic flux makes a circling electric field.",
+     "text": "$Q_{\\mathrm{in}}$: charge inside a closed surface; $dA$: a small patch of that surface; $ds$: a small step around a closed loop; $\\Phi_B$: magnetic flux.",
      "claim": "maxwell"
     }
    ]
@@ -124,17 +125,18 @@
    "notes": "• Discuss: the second pair mirrors the first.\n• Ask: is there a magnetic charge? (None has been found.)\n• Simply: no magnetic charges; currents and changing E.",
    "body": [
     {
-     "eq": "\\oint \\vec{B}\\cdot d\\vec{A} = 0"
+     "eq": "\\oint \\vec{B}\\cdot d\\vec{A} = 0, \\qquad \\oint \\vec{B}\\cdot d\\vec{s} = \\mu_0 I + \\mu_0\\varepsilon_0\\frac{d\\Phi_E}{dt}"
     },
     {
-     "text": "Gauss's law for magnetism: field lines have no ends (no magnetic charges).",
+     "text": "Gauss's law for magnetism (left): field lines have no ends (no magnetic charges).",
      "claim": "maxwell"
     },
     {
-     "eq": "\\oint \\vec{B}\\cdot d\\vec{s} = \\mu_0 I + \\mu_0\\varepsilon_0\\frac{d\\Phi_E}{dt}"
+     "text": "Ampère-Maxwell law (right): currents and a changing electric flux make a circling magnetic field.",
+     "claim": "maxwell"
     },
     {
-     "text": "Ampère-Maxwell law: currents and a changing electric flux make a circling magnetic field.",
+     "text": "$I$: current through the loop; $\\mu_0$: permeability of free space.",
      "claim": "maxwell"
     }
    ]
@@ -156,7 +158,7 @@
      "claim": "wave"
     },
     {
-     "text": "Hertz later made and detected such waves with sparks from an LC circuit, tuned to $f_0 = 1/(2\\pi\\sqrt{LC})$.",
+     "text": "Hertz later made and detected such waves with sparks from an LC circuit, tuned to $f_0 = 1/(2\\pi\\sqrt{LC})$ ($L$: inductance; $C$: capacitance).",
      "claim": "hertz"
     }
    ]
@@ -170,13 +172,13 @@
    "notes": "• Discuss: our own example, with the book's set-up.\n• Ask: when does the field between the plates change fastest? (Right after the switch closes.)\n• Simply: the gap carries the same current as the wire.",
    "body": [
     {
-     "text": "A 12 V battery charges a capacitor through a 2.0 kΩ resistor."
+     "text": "A battery of $V_0$ = 12 V charges a capacitor through a resistor $R$ = 2.0 kΩ."
     },
     {
      "text": "The current falls as $I = (V_0/R)\\,e^{-t/RC}$, and $I_d$ in the gap equals it."
     },
     {
-     "text": "Find $I_d$ just after the switch closes ($t = 0$) and one time constant later ($t = RC$)."
+     "text": "Find $I_d$ at $t=0$, just after the switch closes, and at $t=RC$, one time constant later. You do not need $C$ itself."
     }
    ]
   },
@@ -207,7 +209,7 @@
    "notes": "• Discuss: our own exercise.\n• Ask: what is the flux through the plates? (E times the area.)\n• Simply: epsilon zero, times area, times rate.",
    "body": [
     {
-     "text": "The field between two plates of area 0.010 m² grows at a steady $1.0 \\times 10^{12}$ V/(m·s)."
+     "text": "The field between two plates of area $A$ = 0.010 m² grows at a steady rate $dE/dt = 1.0 \\times 10^{12}$ V/(m·s)."
     },
     {
      "text": "Find the displacement current between the plates."
@@ -220,7 +222,7 @@
    "title": "Your turn: answer",
    "minutes": 1,
    "layout": "content",
-   "notes": "• Discuss: even a fast-changing field gives only a modest current.\n• Ask: which constant makes it small? (Epsilon zero.)\n• Simply: the same as the wire current.",
+   "notes": "• Discuss: even a fast-changing field gives only a modest current.\n• Ask: which constant makes it small? (Epsilon zero.)\n• Simply: epsilon zero times area times rate.",
    "body": [
     {
      "eq": "I_d = \\varepsilon_0 A\\frac{dE}{dt} = (8.85 \\times 10^{-12})(0.010)(1.0 \\times 10^{12}) = 8.9 \\times 10^{-2}\\;\\mathrm{A}",

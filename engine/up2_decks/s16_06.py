@@ -21,6 +21,7 @@ def oven() -> dict:
     k, p = data(16)["const"], data(16)["oven"]
     d = k["c"] / (2 * p["f"])
     return {"f": sf(p["f"] / 1e9, 3), "fs": sci(p["f"], 3), "c": sci(k["c"], 3), "d": sf(100 * d, 3),
+            "dm": sf(d, 3), "book": sf(p["book"]["d_cm"], 3),
             "flips": sci(2 * p["f"], 3)}
 
 
@@ -53,18 +54,20 @@ def spec() -> dict:
         slide("k02", "concepts", "Long waves: radio and microwaves", 3,
               ("currents in antennas make these; they carry our broadcasts and data.", "why does a phone work inside a "
                "house? (Long waves pass through walls.)", "antennas send them."),
-              [T(f"Radio: wavelengths longer than about {b['radio']} m, made by currents in antennas. AM uses "
-                 f"{b['am'][0]}-{b['am'][1]} kHz, FM uses {b['fm'][0]}-{b['fm'][1]} MHz.", "radio"),
-               T(f"Microwaves: about ${b['mic'][0]}$ to ${b['mic'][1]}$ Hz. Ovens, Wi-Fi, Bluetooth and radar use "
-                 "them.", "radio")]),
+              [T(f"Radio: wavelengths longer than about {b['radio']} m, made by currents in antennas.", "radio"),
+               T(f"AM radio: {b['am'][0]}–{b['am'][1]} kHz. FM radio: {b['fm'][0]}–{b['fm'][1]} MHz.",
+                 "radio"),
+               T(f"Microwaves: about ${b['mic'][0]}$ to ${b['mic'][1]}$ Hz, used by ovens, Wi-Fi and radar.",
+                 "radio"),
+               T("The bands overlap at their edges.", "radio")]),
         slide("k03", "concepts", "Short waves: infrared to gamma", 3,
               ("warm and hot bodies, atoms and nuclei make these.", "which band gives sunburn? (Ultraviolet.)",
-               "the shorter, the more energetic."),
-              [T("Infrared: given off by warm bodies; we feel it as heat.", "short"),
-               T(f"Visible: about {v['lo']} nm (violet) to {v['hi']} nm (red). Ultraviolet: about {b['uv'][0]} nm to "
-                 f"{b['uv'][1]} nm.", "short"),
-               T(f"X-rays: about ${b['xr'][0]}$ to ${b['xr'][1]}$ m, from fast electrons hitting metal. Gamma rays, "
-                 "shorter still, come from nuclei.", "short")]),
+               "short waves can harm living cells."),
+              [T("Infrared: between microwaves and red light, given off by warm bodies; we feel it as heat.", "short"),
+               T(f"Visible: about {v['lo']} nm (violet) to {v['hi']} nm (red); nm: nanometre, $10^{{-9}}$ m. "
+                 f"Ultraviolet: about {b['uv'][0]}–{b['uv'][1]} nm.", "short"),
+               T(f"X-rays: about ${b['xr'][0]}$ to ${b['xr'][1]}$ m, from fast electrons hitting metal. Gamma "
+                 "rays come from nuclei; the two overlap and are named by their source.", "short")]),
 
         slide("e1a", "example", "Example 1: a microwave oven", 1,
               ("the book's example: waves bounce between the walls and make hot spots half a wavelength apart.",
@@ -76,7 +79,8 @@ def spec() -> dict:
                "how many times a second does the field flip a water molecule? (Twice the frequency.)",
                "c over two f."),
               [EQ(f"d = \\frac{{\\lambda}}{{2}} = \\frac{{c}}{{2f}} = \\frac{{{o['c']}}}{{2({o['fs']})}} = "
-                  f"{o['d']}\\;\\mathrm{{cm}}", answer=True),
+                  f"{o['dm']}\\;\\mathrm{{m}} = {o['d']}\\;\\mathrm{{cm}}", answer=True),
+               T(f"The book prints {o['book']} cm, an arithmetic slip."),
                T(f"The field reverses ${o['flips']}$ times a second, twisting water molecules back and forth; that "
                  "heats the food.")]),
 

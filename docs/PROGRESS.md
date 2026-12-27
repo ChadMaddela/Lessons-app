@@ -231,3 +231,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   answers confirmed). Fixes: Philippine mains example (220 V rms, 60 Hz) in 15.2, power factor slide in 15.5,
   resonance graph with the half-power width in 15.6, line loss compared with the power sent in 15.7, split EQs,
   substitutions shown, phi defined. Pushed; awaits approval.
+- 2026-12-28: Vol. 2 chapter 16 (16.02-16.06) built; all checks pass; renders viewed; lesson-reviewer run (all
+  answers confirmed). Fixes: plane-wave sketch with labelled axes and a peak guide, symbols defined (Maxwell's
+  equations, omega, f, m, nm), V/m throughout, average energy density and the Poynting vector form, momentum U/c,
+  gravity-to-light force ratio, 0.0612 m = 6.12 cm with the book slip noted, band overlap. Pushed; awaits approval.
