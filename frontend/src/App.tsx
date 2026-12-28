@@ -5,6 +5,7 @@ import DraftPage from './pages/DraftPage.tsx'
 import { OutgoingPage, SourcesPage } from './pages/OutgoingPage.tsx'
 import LessonPage from './pages/LessonPage.tsx'
 import { LessonQuestionsPage, RatePage } from './pages/QuestionsPage.tsx'
+import { QuizPage, TosPage } from './pages/QuizPage.tsx'
 import LibraryPage, { CitationCheckPage, LessonPagesPage, LibraryDocPage } from './pages/LibraryPage.tsx'
 import ExamPage from './pages/ExamPage.tsx'
 import OutlinePage from './pages/OutlinePage.tsx'
@@ -20,6 +21,10 @@ function Screen({ path }: { path: string }) {
   if (course) return <CoursePage id={Number(course[1])} />
   const draft = path.match(/^\/lessons\/(\d+)\/draft\/?$/)
   if (draft) return <DraftPage key={draft[1]} lessonId={Number(draft[1])} />
+  const quiz = path.match(/^\/lessons\/(\d+)\/quiz\/?$/)
+  if (quiz) return <QuizPage key={quiz[1]} lessonId={Number(quiz[1])} />
+  const tos = path.match(/^\/courses\/(\d+)\/tos\/?$/)
+  if (tos) return <TosPage key={tos[1]} courseId={Number(tos[1])} />
   const lq = path.match(/^\/lessons\/(\d+)\/questions\/?$/)
   if (lq) return <LessonQuestionsPage key={lq[1]} lessonId={Number(lq[1])} />
   const lr = path.match(/^\/lessons\/(\d+)\/rate\/?$/)

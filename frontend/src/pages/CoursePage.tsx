@@ -28,6 +28,9 @@ export default function CoursePage({ id }: { id: number }) {
             <Link className="button" href={`/courses/${c.id}/outlines`}>
               Outline review
             </Link>
+            <Link className="button" href={`/courses/${c.id}/tos`}>
+              Table of specifications
+            </Link>
           </p>
           <h2>Lessons</h2>
           {c.lessons.length === 0 ? (

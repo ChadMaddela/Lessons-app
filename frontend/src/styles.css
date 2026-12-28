@@ -548,3 +548,6 @@ fieldset.draftslide .itemgrid input {
 .qlist li {
   margin: 0.35rem 0;
 }
+
+ul.plain { list-style: none; padding-left: 0; }
+td .tag { margin-left: 0.4rem; }
