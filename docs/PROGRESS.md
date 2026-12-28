@@ -244,3 +244,5 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   (claim beside page image, accept/reject), See also on the references slide, Citation check screen (20 samples).
   Tests: core suite passes (Tesseract test skipped). UI check `scripts/ui_check_library.mjs`: PASS on fake data.
   Acceptance (20 sampled citations point to the correct printed page) is Chad's check on his own books.
+- 2026-12-28: Tesseract 5.4.0 installed (winget, UB-Mannheim.TesseractOCR, English). Real-OCR test passes; the fake
+  book's scanned page is read and printed p. 21 is found for the couple claim.
