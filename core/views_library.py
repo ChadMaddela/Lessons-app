@@ -17,6 +17,7 @@ from core.models import LABELS, LibraryDoc, LibraryPage, Lesson, PageMatch
 from core.safe_errors import SafeError
 from core.views import _valid
 
+NOT_ALLOWED = {"invalid_choice": "Not an allowed value."}  # never echo what was sent
 IMAGE_SCALE = 1.6  # page image for the review screen (about 115 dpi)
 
 
@@ -53,7 +54,7 @@ class DocIn(serializers.Serializer):
     publisher = serializers.CharField(max_length=120, required=False, allow_blank=True)
     licence = serializers.CharField(max_length=80, required=False, allow_blank=True)
     credit = serializers.CharField(max_length=300, required=False, allow_blank=True)
-    label = serializers.ChoiceField(choices=[x for x, _ in LABELS], required=False)
+    label = serializers.ChoiceField(choices=[x for x, _ in LABELS], required=False, error_messages=NOT_ALLOWED)
 
 
 class DocEditIn(DocIn):
@@ -97,7 +98,10 @@ def library_doc(request, pk: int):
             setattr(doc, key, value)
         if (doc.page_offset is None) != (doc.offset_from is None):
             raise SafeError("Give both the offset and the PDF page it starts from, or neither.")
+        old_label = LibraryDoc.objects.get(pk=pk).label
         doc.save()
+        if doc.label != old_label:
+            library.relabel(doc)
         if doc.page_offset is not None:
             library.apply_offset(doc)
         else:  # offset removed: read the numbers again from the file
@@ -185,8 +189,9 @@ def lesson_pages_apply(request, pk: int):
 
 
 class DecideIn(serializers.Serializer):
-    status = serializers.ChoiceField(choices=["suggested", "accepted", "rejected"], required=False)
-    checked = serializers.ChoiceField(choices=["", "right", "wrong"], required=False)
+    status = serializers.ChoiceField(choices=["suggested", "accepted", "rejected"], required=False,
+                                     error_messages=NOT_ALLOWED)
+    checked = serializers.ChoiceField(choices=["", "right", "wrong"], required=False, error_messages=NOT_ALLOWED)
 
 
 @api_view(["PUT"])

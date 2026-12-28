@@ -354,3 +354,7 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - pypdfium2 is not thread-safe (rendering two page images at once crashed the server): every pdfium call goes
   through one lock in `core/library.py`.
 - Uploads stream to `<app dir>/uploads` (not the system temp folder), limit 400 MB.
+- Privacy test fixes: changing a book's label updates every lesson that cites it (new spec version, lesson made at
+  least as strict). `program_window` allows only `tesseract.exe` by name, on a local fixed drive (no UNC or device
+  paths), on the thread that opened it. Office files are unpacked in chunks to count real sizes. Bad choices are
+  not echoed in errors. File names drop control and bidi characters.

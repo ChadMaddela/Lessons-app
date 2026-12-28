@@ -23,6 +23,7 @@ _BAD = re.compile(r'[<>"/\\|?*\x00-\x1f]')
 def safe_name(text: str, max_len: int = MAX_NAME) -> str:
     """A folder or file name Windows accepts: no reserved characters or device names, no trailing dot or space."""
     s = unicodedata.normalize("NFC", text)
+    s = "".join(ch for ch in s if unicodedata.category(ch) not in ("Cc", "Cf"))  # no bidi or control characters
     s = s.replace(":", " -")
     s = _BAD.sub(" ", s)
     s = re.sub(r"\s+", " ", s).strip(" .")

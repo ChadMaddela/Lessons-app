@@ -16,7 +16,7 @@ from django.conf import settings
 
 from core.safe_errors import SafeError
 from lessons_site.config import app_dir, env_value
-from privacy_gate.guard import program_window
+from privacy_gate.guard import local_program, program_window
 
 DEFAULT_EXE = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
 TIMEOUT_SECONDS = 120
@@ -26,7 +26,7 @@ def executable() -> Path | None:
     """The Tesseract program, if installed: TESSERACT_PATH in .env, else its usual install folder."""
     configured = env_value("TESSERACT_PATH")
     path = Path(configured) if configured else DEFAULT_EXE
-    return path if path.is_absolute() and path.is_file() else None
+    return path if local_program(str(path)) else None
 
 
 def available() -> bool:

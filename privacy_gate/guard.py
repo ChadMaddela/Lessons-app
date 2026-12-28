@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import ipaddress
 import os
+import threading
 import socket
 import sys
 import weakref
@@ -27,7 +28,8 @@ LOOPBACK_PORTS = frozenset({11434})  # Ollama on 127.0.0.1; nothing else local i
 PROXY_VARS = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "FTP_PROXY", "NO_PROXY")
 
 _allowed: ContextVar[str | None] = ContextVar("privacy_gate_allowed", default=None)
-_program: ContextVar[str | None] = ContextVar("privacy_gate_program", default=None)  # one exe, by full path
+_program: ContextVar[tuple[str, int] | None] = ContextVar("privacy_gate_program", default=None)  # (exe, thread)
+PROGRAMS = {"tesseract.exe"}  # the only programs program_window() will ever allow, by file name
 _resolved: ContextVar[frozenset[str]] = ContextVar("privacy_gate_resolved", default=frozenset())
 _installed = False
 _orig_getaddrinfo = socket.getaddrinfo
@@ -121,9 +123,10 @@ def _check_startfile(args: tuple) -> None:
 
 def _check_process(event: str, args: tuple) -> None:
     """Only the program named by program_window(), started with that exact path as its executable."""
-    allowed = _program.get()
-    if allowed is None:
+    window_ = _program.get()
+    if window_ is None or window_[1] != threading.get_ident():  # a context copied out to another thread: no
         raise ProcessBlocked()
+    allowed = window_[0]
     if event == "subprocess.Popen":
         executable = args[0] if args else None
     elif event == "_winapi.CreateProcess":
@@ -219,13 +222,31 @@ def installed() -> bool:
     return _installed
 
 
+def local_program(executable: str) -> bool:
+    """True for an absolute path like C:\\...\\tesseract.exe to an existing file on a local fixed drive."""
+    if not isinstance(executable, str) or os.path.abspath(executable) != executable:
+        return False
+    drive, _ = os.path.splitdrive(executable)
+    if len(drive) != 2 or drive[1] != ":" or not drive[0].isalpha():  # refuses \\server\share, \\?\, \\.\
+        return False
+    if os.path.basename(executable).lower() not in PROGRAMS:
+        return False
+    if sys.platform == "win32":
+        import ctypes
+
+        if ctypes.windll.kernel32.GetDriveTypeW(drive + "\\") != 3:  # DRIVE_FIXED
+            return False
+    return os.path.isfile(executable)
+
+
 @contextmanager
 def program_window(executable: str):
-    """Allow starting this one program (an absolute path to an existing .exe) inside the block, and nothing else."""
-    path = os.path.abspath(executable)
-    if path != executable or not os.path.isfile(path) or not path.lower().endswith(".exe"):
+    """Allow starting this one program inside the block, on this thread, and nothing else. It must be a listed
+    program (PROGRAMS) given as an absolute path on a local drive letter: no UNC, device or relative paths."""
+    if not local_program(executable):
         raise ProcessBlocked()
-    token = _program.set(path)
+    path = os.path.abspath(executable)
+    token = _program.set((path, threading.get_ident()))
     try:
         yield path
     finally:

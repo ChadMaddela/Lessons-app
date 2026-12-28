@@ -27,6 +27,7 @@ KIND_FOLDERS = {"book": "Reference PDFs", "deck": "Old Materials/Decks", "module
 KIND_TYPES = {"book": {"pdf"}, "deck": {"pptx"}, "module": {"pdf", "docx"}, "exam": {"pdf", "docx"}}
 MAGIC = {"pdf": b"%PDF-", "pptx": b"PK", "docx": b"PK"}
 MAX_UNZIPPED = 500 * 1024 * 1024  # an Office file larger than this unpacked is refused (zip bomb guard)
+MAX_RATIO = 200  # nor a member that unpacks to over 200 times its packed size (past the first 1 MB)
 MIN_TEXT = 40  # a PDF page with fewer characters than this is treated as scanned and sent to OCR
 OCR_DPI = 300
 PART_WORDS = 350  # a Word file has no pages: it is indexed in parts of about this many words
@@ -53,11 +54,22 @@ def _check_upload(upload, kind: str) -> str:
 
 
 def _check_office(path: Path) -> None:
+    """Unpack every member in chunks and count the real bytes: the sizes a zip declares can lie."""
+    too_big = SafeError("This Office file unpacks to an unusually large size, so it was not read.")
     try:
         with zipfile.ZipFile(path) as z:
             if sum(i.file_size for i in z.infolist()) > MAX_UNZIPPED:
-                raise SafeError("This Office file unpacks to an unusually large size, so it was not read.")
-    except zipfile.BadZipFile as exc:
+                raise too_big
+            total = 0
+            for info in z.infolist():
+                seen = 0
+                with z.open(info) as member:
+                    while chunk := member.read(1 << 20):
+                        seen += len(chunk)
+                        total += len(chunk)
+                        if total > MAX_UNZIPPED or seen > max(MAX_RATIO * info.compress_size, 1 << 20):
+                            raise too_big
+    except (zipfile.BadZipFile, zipfile.LargeZipFile, EOFError, OSError) as exc:
         raise SafeError("This Office file is damaged, so it was not read.") from exc
 
 
@@ -493,6 +505,29 @@ def inherit_label(lesson: Lesson, matches: dict[str, list[PageMatch]]) -> None:
     if label != lesson.label:
         lesson.label = label
         lesson.save(update_fields=["label", "updated_at"])
+
+
+def relabel(doc: LibraryDoc) -> int:
+    """After a book's label changes: every lesson whose spec cites it gets a spec version with the new label on that
+    reference, and the lesson becomes at least as strict as the book. Returns the number of lessons changed."""
+    from core.specs import save_spec
+    from privacy_gate.labels import strictest
+
+    ref_id = book_reference(doc)["id"]
+    changed = 0
+    for lesson in Lesson.objects.exclude(spec=None):
+        refs = (lesson.spec or {}).get("references", [])
+        if not any(r.get("id") == ref_id for r in refs):
+            continue
+        spec = {**lesson.spec, "references": [{**r, "label": doc.label} if r.get("id") == ref_id else r for r in refs]}
+        save_spec(lesson.pk, spec, note=f"label of a cited book changed to {doc.label}")
+        lesson.refresh_from_db()
+        label = strictest(lesson.label, doc.label)
+        if label != lesson.label:
+            lesson.label = label
+            lesson.save(update_fields=["label", "updated_at"])
+        changed += 1
+    return changed
 
 
 def apply_to_spec(lesson: Lesson) -> dict:

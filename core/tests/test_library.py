@@ -160,7 +160,8 @@ class GuardProgramTests(TempRootTestCase):
 
     def test_window_allows_only_that_program(self):
         other = Path(r"C:\Windows\System32\where.exe")
-        with guard.program_window(sys.executable) as exe:
+        python = Path(sys.executable).name.lower()
+        with mock.patch.object(guard, "PROGRAMS", {python, "where.exe"}), guard.program_window(sys.executable) as exe:
             done = subprocess.run([exe, "-c", "print(1)"], executable=exe, capture_output=True)
             self.assertEqual(done.returncode, 0)
             if other.is_file():
@@ -172,10 +173,68 @@ class GuardProgramTests(TempRootTestCase):
             subprocess.run([sys.executable, "-c", "pass"], executable=sys.executable)
 
     def test_window_needs_an_absolute_existing_exe(self):
-        for bad in ("python.exe", r"C:\nope\missing.exe", __file__):
+        for bad in ("python.exe", r"C:\nope\missing.exe", __file__, sys.executable, r"C:\Windows\System32\cmd.exe",
+                    r"\\127.0.0.1\c$\Program Files\Tesseract-OCR\tesseract.exe",
+                    r"\\?\C:\Program Files\Tesseract-OCR\tesseract.exe", r"C:/Program Files/Tesseract-OCR/tesseract.exe"):
             with self.assertRaises(guard.ProcessBlocked):
                 with guard.program_window(bad):
                     pass
+
+
+    def test_window_does_not_leak_to_another_thread(self):
+        import contextvars
+        import threading
+
+        python = Path(sys.executable).name.lower()
+        with mock.patch.object(guard, "PROGRAMS", {python}):
+            with guard.program_window(sys.executable):
+                ctx = contextvars.copy_context()
+            errors = []
+
+            def start():
+                try:
+                    subprocess.run([sys.executable, "-c", "pass"], executable=sys.executable)
+                except guard.ProcessBlocked:
+                    errors.append("blocked")
+
+            t = threading.Thread(target=lambda: ctx.run(start))
+            t.start()
+            t.join()
+        self.assertEqual(errors, ["blocked"])
+
+    def test_ocr_uses_only_tesseract_by_name(self):
+        with mock.patch.object(ocr, "env_value", return_value=r"C:\Windows\System32\cmd.exe"):
+            self.assertIsNone(ocr.executable())
+        with mock.patch.object(ocr, "env_value", return_value=r"\\127.0.0.1\c$\x\tesseract.exe"):
+            self.assertIsNone(ocr.executable())
+
+
+class HardeningTests(LibraryBase):
+    def test_zip_with_lying_sizes_is_refused(self):
+        import struct
+        import zipfile
+
+        path = self.work / "liar.pptx"
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("ppt/big.bin", b"\0" * (60 * 1024 * 1024))
+        data = bytearray(path.read_bytes())
+        data[22:26] = struct.pack("<I", 100)  # local header: uncompressed size
+        cd = data.find(b"PK\x01\x02")
+        data[cd + 24:cd + 28] = struct.pack("<I", 100)  # central directory: uncompressed size
+        path.write_bytes(bytes(data))
+        with self.assertRaises(library.SafeError):
+            library._check_office(path)
+
+    def test_bidi_characters_are_dropped_from_file_names(self):
+        from core.folders import safe_name
+
+        self.assertEqual(safe_name("\u202eexe.fdp"), "exe.fdp")
+
+    def test_bad_choice_is_not_echoed(self):
+        path = fakedocs.make_textbook(self.work / "b.pdf")
+        resp = _upload(self.client, path, "book", label="CANARY-7f3a")
+        self.assertEqual(resp.status_code, 400)
+        self.assertNotIn(b"CANARY", resp.content)
 
 
 class MatchTests(LibraryBase):
@@ -236,6 +295,24 @@ class MatchTests(LibraryBase):
         for t in threads:
             t.join()
         self.assertEqual((errors, len(sizes)), ([], 12))
+
+    def test_stricter_book_label_reaches_lessons_that_cite_it(self):
+        self.doc.label = "open"
+        self.doc.save()
+        self.lesson.label = "open"
+        self.lesson.save()
+        self.client.post(f"/api/lessons/{self.lesson.pk}/pages")
+        library.decide(PageMatch.objects.filter(claim_id="c1").first(), "accepted")
+        self.client.post(f"/api/lessons/{self.lesson.pk}/pages/apply")
+        self.lesson.refresh_from_db()
+        self.assertEqual(self.lesson.label, "open")
+        resp = self.client.put(f"/api/library/{self.doc.pk}", {"title": "Fake Statics", "label": "no_ai"},
+                               content_type="application/json")
+        self.assertEqual(resp.status_code, 200, resp.content[:300])
+        self.lesson.refresh_from_db()
+        self.assertEqual(self.lesson.label, "no_ai")
+        ref = next(r for r in self.lesson.spec["references"] if r["id"] == f"lib{self.doc.pk}")
+        self.assertEqual(ref["label"], "no_ai")
 
     def test_changed_claim_text_drops_its_accepted_page(self):
         self.client.post(f"/api/lessons/{self.lesson.pk}/pages")

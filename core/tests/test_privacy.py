@@ -241,7 +241,7 @@ class GuardTests(TempRootTestCase):
         banned_calls = {"system", "popen", "startfile", "spawnl", "spawnv", "execv", "execl", "__import__"}
         allowed = {  # file: the one thing it may use, and why
             "privacy_gate/gate.py": {"http.client", "ssl"},  # the gate itself
-            "privacy_gate/guard.py": {"socket", "asyncio", "_overlapped"},  # the guard itself (wraps asyncio's proactor)
+            "privacy_gate/guard.py": {"socket", "asyncio", "_overlapped", "ctypes"},  # the guard itself (wraps asyncio's proactor; ctypes only asks GetDriveTypeW)
             "engine/render.py": {"win32com", "pythoncom"},  # PowerPoint renders slides on this PC
             "core/views.py": {"startfile"},  # "Open lesson folder" in Explorer
             "core/ocr.py": {"subprocess"},  # Tesseract by full path, only inside guard.program_window()
