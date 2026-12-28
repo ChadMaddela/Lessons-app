@@ -238,7 +238,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
 - 2026-12-28: Chad approved Vol. 2 chapters 13-16. Vol. 2 chapters 1-12 still await approval.
 - 2026-12-28: Chad approved Vol. 2 chapters 1-12. University Physics Vol. 2 is complete and approved (chapters 1-16).
 
-## Phase 6: my PDFs and old decks (built, awaiting approval)
+## Phase 6: my PDFs and old decks (approved 2026-12-28)
 - 2026-12-28: library import (textbooks, decks, modules, past exams), page-by-page index with printed page numbers,
   Tesseract OCR adapter (not installed yet: scanned pages wait for it), claim-to-page matching, Book pages screen
   (claim beside page image, accept/reject), See also on the references slide, Citation check screen (20 samples).
@@ -246,3 +246,6 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   Acceptance (20 sampled citations point to the correct printed page) is Chad's check on his own books.
 - 2026-12-28: Tesseract 5.4.0 installed (winget, UB-Mannheim.TesseractOCR, English). Real-OCR test passes; the fake
   book's scanned page is read and printed p. 21 is found for the couple claim.
+- 2026-12-28: Chad approved Phase 6.
+
+## Phase 7: offline AI and quizzes (started 2026-12-28)
