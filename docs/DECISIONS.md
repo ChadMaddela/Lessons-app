@@ -361,3 +361,13 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
 - University Physics decks in the app: one course per chapter (a course holds at most 18 weeks), one lesson per
   section, labelled open, spec v1 from specs/<book>/, deck copied in as "Slides v1.pptx" (unapproved until Chad
   approves it in the app). `scripts/import_up_decks.py`, safe to re-run.
+
+## Phase 7: offline AI and quizzes
+- Ollama 0.40.26 (MIT) with qwen3.5:4b and qwen3.5:9b (Apache-2.0). Cloud off by OLLAMA_NO_CLOUD=1 and
+  `~/.ollama/server.json`. The app's adapter (`privacy_gate/local_ai.py`) fixes the host to 127.0.0.1:11434
+  (ignores OLLAMA_HOST), allows only those two models and the app's fixed task instructions, refuses no_ai, logs
+  sizes and labels only, and caches replies. Private text may go to the local model; it never leaves the PC.
+- Rewordings are checked by code (`engine/problems/reword.py`): same quantities, labels and givens, and each number
+  and given stays with the same labels sentence by sentence. Strict on purpose; a reject uses the original text.
+- Models (see docs/PHASE7_MODELS.md): 4B for rewording, 9B for conceptual questions. The GPU is 8 GB (PROMPT said
+  4 GB), so 9B runs mostly on the GPU and can be used in the day.
