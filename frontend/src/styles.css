@@ -513,3 +513,38 @@ fieldset.draftslide .itemgrid input {
   max-width: none;
   box-sizing: border-box;
 }
+/* Conceptual question rating */
+.rate fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+.rate .choice {
+  display: flex;
+  flex-direction: row;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink);
+  align-items: baseline;
+  padding: 0.45rem 0.6rem;
+  border-left: 4px solid transparent;
+  cursor: pointer;
+}
+.rate .choice input {
+  width: auto;
+  flex: none;
+}
+.rate .choice:hover {
+  background: var(--wash);
+}
+.rate .choice.picked {
+  border-left-color: var(--cardinal);
+  background: var(--wash);
+}
+.rate h2:focus {
+  outline: none;
+}
+.qlist li {
+  margin: 0.35rem 0;
+}

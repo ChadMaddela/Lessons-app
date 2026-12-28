@@ -20,7 +20,9 @@ HOST, PORT = "127.0.0.1", int(os.environ.get("LESSONS_PORT", "8000"))  # local o
 def main() -> int:
     manage = [sys.executable, str(ROOT / "manage.py")]
     subprocess.run([*manage, "migrate", "--noinput", "-v", "0"], check=True, cwd=ROOT)
-    worker = subprocess.Popen([*manage, "run_worker"], cwd=ROOT)
+    # stdin is a pipe this process holds open and never writes: if this process dies, even in a crash, the pipe
+    # closes and the worker stops with it (no orphan worker running old code)
+    worker = subprocess.Popen([*manage, "run_worker", "--with-parent"], cwd=ROOT, stdin=subprocess.PIPE)
     try:
         from waitress import serve
 

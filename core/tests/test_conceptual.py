@@ -63,6 +63,7 @@ class ConceptualTests(TempRootTestCase):
             {**GOOD, "stem": "Why is a body at rest in equilibrium?!"},  # repeat of GOOD
         ]
         fake = self.draft([[GOOD, *bad], [{**GOOD, "stem": "What does a free-body diagram show?"}]])
+        self.assertIn(GOOD["stem"], fake.calls[1]["messages"][1]["content"])  # second batch is told what exists
         sent = fake.calls[0]
         self.assertEqual(sent["model"], "qwen3.5:9b")
         self.assertIn(SECRET, sent["messages"][1]["content"])  # private lesson text may go to the LOCAL model

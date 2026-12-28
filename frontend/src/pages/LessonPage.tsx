@@ -72,6 +72,9 @@ function Build({ lesson, onFinished }: { lesson: LessonDetail; onFinished: () =>
         <Link href={`/lessons/${lesson.id}/pages`} className="button">
           Book pages
         </Link>
+        <Link href={`/lessons/${lesson.id}/questions`} className="button">
+          Conceptual questions
+        </Link>
         <button type="button" onClick={openFolder}>
           Open lesson folder
         </button>

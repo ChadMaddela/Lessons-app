@@ -371,3 +371,9 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   and given stays with the same labels sentence by sentence. Strict on purpose; a reject uses the original text.
 - Models (see docs/PHASE7_MODELS.md): 4B for rewording, 9B for conceptual questions. The GPU is 8 GB (PROMPT said
   4 GB), so 9B runs mostly on the GPU and can be used in the day.
+- Conceptual questions: 9B drafts from the lesson's own slide text (spec, else outline), 5 per call, and is shown
+  the lesson's existing questions so it writes new ones. Code drops bad forms (not 4 different choices, key out of
+  range, a number to compute) and exact repeats. The model's key is only proposed: a question is usable once Chad
+  keeps it with the key he confirms; rejections need a reason. The rating screen counts the share kept (target 50).
+- The worker started by run_app gets a pipe on stdin and stops when it closes, so a crash of the web process can no
+  longer leave an old worker running old code (it happened once today).

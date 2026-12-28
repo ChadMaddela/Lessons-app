@@ -21,6 +21,7 @@ from privacy_gate.labels import Text
 PER_CALL = 5
 MAX_PER_REQUEST = 20
 MATERIAL_CHARS = 6000
+ALREADY = "Questions already written for this lesson. Do not repeat them or ask the same thing in new words:\n"
 _CALC = re.compile(r"\d+(?:\.\d+)?\s*(?:N|kN|kg|m|cm|mm|s|J|W|Pa|°)\b")
 
 
@@ -69,20 +70,26 @@ def draft(lesson_id: int, count: int = 10) -> dict:
         raise SafeError("This lesson has too little text to write questions from. Give it a spec or outline first.")
     count = max(1, min(int(count), MAX_PER_REQUEST))
     model = settings.LOCAL_MODELS["conceptual"]
-    seen = {_norm(s) for s in lesson.concept_questions.values_list("stem", flat=True)}
+    seen_stems = list(lesson.concept_questions.values_list("stem", flat=True))
+    seen = {_norm(x) for x in seen_stems}
     seed = lesson.concept_questions.count() + 1
     made = dropped = 0
     calls = 0
     while made < count and calls < (count + PER_CALL - 1) // PER_CALL + 2:
         calls += 1
         want = min(PER_CALL, count - made)
-        out = local_ai.ask(local_ai.task("conceptual", model, (Text(text, lesson.label, f"lesson:{lesson.pk}"),),
+        inputs = (Text(text, lesson.label, f"lesson:{lesson.pk}"),)
+        if seen_stems:  # the lesson's existing questions, so the model writes new ones
+            inputs += (Text(ALREADY + "\n".join(f"- {x}" for x in seen_stems[-30:]), lesson.label,
+                            f"lesson:{lesson.pk}"),)
+        out = local_ai.ask(local_ai.task("conceptual", model, inputs,
                                          lesson_id=lesson.pk, count=want, seed=seed + calls * 101, temperature=0.4))
         for q in (out["reply"].get("questions") or [])[:want]:
             if not isinstance(q, dict) or form_issues(q) or _norm(q["stem"]) in seen:
                 dropped += 1
                 continue
             seen.add(_norm(q["stem"]))
+            seen_stems.append(q["stem"].strip())
             ConceptQuestion.objects.create(
                 lesson=lesson, stem=q["stem"].strip(), choices=[c.strip() for c in q["choices"]],
                 proposed=q["answer"], why=str(q.get("why", ""))[:500], label=lesson.label, model=model,
