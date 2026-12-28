@@ -23,7 +23,14 @@ HANDLERS: dict[str, Callable[[dict], dict]] = {
     "build_exam": lambda p: build_exam(int(p["exam_id"]), new_numbers=bool(p.get("new_numbers", False))),
     "draft_lesson": lambda p: _draft(int(p["draft_id"])),
     "index_library": lambda p: _index(int(p["doc_id"])),
+    "draft_questions": lambda p: _questions(int(p["lesson_id"]), int(p.get("count", 10))),
 }
+
+
+def _questions(lesson_id: int, count: int) -> dict:
+    from core.conceptual import draft
+
+    return draft(lesson_id, count)
 
 
 def _index(doc_id: int) -> dict:

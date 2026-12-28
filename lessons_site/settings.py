@@ -90,3 +90,7 @@ LOGGING = {
         "PIL": {"level": "ERROR"},
     },
 }
+
+# Offline AI (Ollama on 127.0.0.1) by task; both must be in privacy_gate.local_ai.OLLAMA_MODELS.
+# See docs/PHASE7_MODELS.md: 4B rewords fast (code rejects any change); 9B writes better conceptual questions.
+LOCAL_MODELS = {"reword": "qwen3.5:4b", "conceptual": "qwen3.5:9b"}

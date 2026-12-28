@@ -286,3 +286,31 @@ class PageMatch(models.Model):
         ordering = ["lesson", "claim_id", "rank"]
         constraints = [models.UniqueConstraint(fields=["lesson", "claim_id", "claim_hash", "page"],
                                                name="page_match_unique")]
+
+
+class ConceptQuestion(models.Model):
+    """A conceptual multiple-choice question drafted by the offline model from a lesson's text. The model only
+    proposes the key; nothing is usable until Chad keeps it (with the key he confirms)."""
+
+    STATUSES = [("draft", "draft"), ("kept", "kept"), ("rejected", "rejected")]
+    REASONS = [("", ""), ("wrong key", "wrong key"), ("two right answers", "two right answers"),
+               ("unclear", "unclear"), ("too easy", "too easy"), ("off topic", "off topic"),
+               ("not conceptual", "not conceptual"), ("duplicate", "duplicate")]
+
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="concept_questions")
+    stem = models.TextField()
+    choices = models.JSONField()  # exactly 4 strings
+    proposed = models.PositiveSmallIntegerField()  # the model's key (0-3), never trusted on its own
+    why = models.TextField(blank=True)  # the model's one-line reason
+    answer = models.PositiveSmallIntegerField(null=True, blank=True)  # the key Chad confirmed when keeping it
+    label = models.CharField(max_length=10, choices=LABELS, default="private")  # inherits the lesson's label
+    model = models.CharField(max_length=40)
+    seed = models.IntegerField(default=1)
+    spec_version = models.PositiveIntegerField(default=0)  # the lesson text it came from
+    status = models.CharField(max_length=10, choices=STATUSES, default="draft", db_index=True)
+    reason = models.CharField(max_length=30, choices=REASONS, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["lesson", "created_at", "id"]
