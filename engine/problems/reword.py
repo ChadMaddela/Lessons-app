@@ -20,7 +20,7 @@ GIVENS = {
     "pin": ("pin", "pinned", "hinge", "hinged"),
     "roller": ("roller",),
     "fixed": ("fixed", "built-in", "cantilever"),
-    "uniform": ("uniform", "uniformly"),
+    "uniform": ("uniform", "uniformly", "evenly distributed", "distributed evenly"),
     "left": ("left",),
     "right": ("right",),
     "up": ("up", "upward", "upwards"),
@@ -31,15 +31,31 @@ GIVENS = {
     "counterclockwise": ("counterclockwise", "anticlockwise", "counter-clockwise"),
     "equilibrium": ("equilibrium", "at rest", "balanced"),
     "slip": ("slip", "slipping", "slide", "sliding"),
-    "ignore weight": ("ignore the weight", "neglect the weight", "weightless", "massless"),
+    "ignore weight": ("ignore the weight", "neglect the weight", "do not include the weight", "weightless",
+                      "massless"),
 }
 _DEG = {"deg": "°", "degrees": "°"}
 
 
+# unit words the model may write out, and the symbol each means (longer phrases first)
+_UNIT_WORDS = [
+    (r"(?:kilonewtons?|kN) per met(?:er|re)", "kN/m"), (r"(?:newtons?|N) per met(?:er|re)", "N/m"),
+    (r"kilonewtons?", "kN"), (r"newtons?", "N"), (r"millimet(?:er|re)s?", "mm"), (r"centimet(?:er|re)s?", "cm"),
+    (r"kilomet(?:er|re)s?", "km"), (r"met(?:er|re)s?", "m"), (r"kilograms?", "kg"), (r"seconds?", "s"),
+]
+
+
+def _unit_words(text: str) -> str:
+    for words, unit in _UNIT_WORDS:
+        text = re.sub(r"(?<=\d)\s*(?:" + words + r")\b", " " + unit, text, flags=re.I)
+    return text
+
+
 def quantities(text: str) -> Counter:
-    """Every number with its unit, normalised: "30°" and "30 degrees" are the same; "5.50" equals "5.5"."""
+    """Every number with its unit, normalised: "30°" and "30 degrees" are the same; "5.50" equals "5.5"; "3 meters"
+    equals "3 m"."""
     out: Counter = Counter()
-    for num, unit in _QTY.findall(text.replace("°", "°")):
+    for num, unit in _QTY.findall(_unit_words(text)):
         out[(float(num), _DEG.get(unit or "", unit or ""))] += 1
     return out
 
