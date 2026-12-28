@@ -30,7 +30,9 @@ class RewordTests(SimpleTestCase):
             "number added": CABLE.replace("The ring", "The 2 kg ring"),
             "angle dropped": CABLE.replace(" at 60° above the horizontal", " above the horizontal"),
             "angles swapped": CABLE.replace("65°", "XX").replace("60°", "65°").replace("XX", "60°"),
-            "label changed": CABLE.replace("Cable AC", "Cable AD"),
+            "directions swapped": CABLE.replace("the left", "XX").replace("the right", "the left").replace(
+                "XX", "the right"),
+            "label changed":CABLE.replace("Cable AC", "Cable AD"),
             "smooth became rough": LADDER.replace("smooth", "rough"),
             "given dropped": LADDER.replace("rough floor", "floor"),
             "given added": LADDER.replace("Its foot A rests", "Its pinned foot A rests"),
