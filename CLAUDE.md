@@ -63,6 +63,7 @@ The full approved design is in `PROMPT.md`. Follow it; if it has a serious probl
 - Phase 5: `scripts\phase5_seed.py lesson` then `scripts\phase5_seed.py draft <id>` (fake network); `node scripts\ui_check_draft.mjs dev-data\phase5\ui`; privacy tests are in `core/tests/test_privacy.py`
 - Phase 6: `scripts\phase6_seed.py book` / `lessons 3`; `node scripts\ui_check_library.mjs dev-data\phase6\ui`
 - University Physics decks: `scripts\build_up1.py [12.02 ...]` (one module per section in `engine/up1_decks/`); Vol. 2: `--book up2` (`engine/up2_decks/`)
+- Put those decks in the app: `scripts\import_up_decks.py` (one course per chapter; safe to re-run)
 - Long Python runs: wrap in `Start-Job` + `Wait-Job -Timeout` so a hang is noticed
 
 ## Design

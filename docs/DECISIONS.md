@@ -358,3 +358,6 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   least as strict). `program_window` allows only `tesseract.exe` by name, on a local fixed drive (no UNC or device
   paths), on the thread that opened it. Office files are unpacked in chunks to count real sizes. Bad choices are
   not echoed in errors. File names drop control and bidi characters.
+- University Physics decks in the app: one course per chapter (a course holds at most 18 weeks), one lesson per
+  section, labelled open, spec v1 from specs/<book>/, deck copied in as "Slides v1.pptx" (unapproved until Chad
+  approves it in the app). `scripts/import_up_decks.py`, safe to re-run.
