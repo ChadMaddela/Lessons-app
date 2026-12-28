@@ -23,8 +23,15 @@ HANDLERS: dict[str, Callable[[dict], dict]] = {
     "build_exam": lambda p: build_exam(int(p["exam_id"]), new_numbers=bool(p.get("new_numbers", False))),
     "draft_lesson": lambda p: _draft(int(p["draft_id"])),
     "index_library": lambda p: _index(int(p["doc_id"])),
+    "build_quiz": lambda p: _quiz(int(p["lesson_id"])),
     "draft_questions": lambda p: _questions(int(p["lesson_id"]), int(p.get("count", 10))),
 }
+
+
+def _quiz(lesson_id: int) -> dict:
+    from core.quizzes import build_quiz
+
+    return build_quiz(lesson_id)
 
 
 def _questions(lesson_id: int, count: int) -> dict:

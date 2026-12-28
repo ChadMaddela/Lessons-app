@@ -103,3 +103,48 @@ def fill(topics: list[Topic], total_items: int, split: dict[str, float] | None =
     return {"rows": rows, "levels": list(LEVELS), "columns": dict(zip(LEVELS, col_totals)),
             "total_items": total_items, "total_hours": s_h, "points_each": round(each, 2),
             "total_points": round(total_points if total_points else total_items, 2)}
+
+
+def write_docx(head: dict, table: dict, path) -> object:
+    """The filled table as a Word file (landscape-friendly widths, Table Grid)."""
+    from engine.exams.docx_writer import _base_document, _para, _widths
+
+    doc = _base_document()
+    _para(doc, head["course"], bold=True, size=14, keep=True)
+    _para(doc, f"Table of specifications: {head['name']}", bold=True, size=13, keep=True)
+    _para(doc, " · ".join(x for x in (head.get("term", ""), head.get("instructor", "")) if x.strip()), keep=True)
+    split = table["columns"]
+    _para(doc, f"{table['total_items']} items, {table['total_points']:g} points ({table['points_each']:g} each). "
+               f"Easy {split['easy']}, average {split['average']}, difficult {split['difficult']}.")
+    cols = ["Topic", "Hours", "%", "Items", "Easy", "Average", "Difficult", "Points", "Item numbers"]
+    t = doc.add_table(rows=1, cols=len(cols))
+    t.style = "Table Grid"
+    for cell, text in zip(t.rows[0].cells, cols):
+        cell.text = text
+        cell.paragraphs[0].runs[0].bold = True
+    for r in table["rows"]:
+        nums = "; ".join(f"{lv[0].upper()} {_ranges(r.numbers[lv])}" for lv in LEVELS if r.numbers[lv])
+        for cell, v in zip(t.add_row().cells, [r.name, f"{r.hours:g}", f"{r.percent:g}", r.items, r.cells["easy"],
+                                               r.cells["average"], r.cells["difficult"], f"{r.points:g}", nums]):
+            cell.text = str(v)
+    for cell, v in zip(t.add_row().cells, ["Total", f"{table['total_hours']:g}", "100", table["total_items"],
+                                           split["easy"], split["average"], split["difficult"],
+                                           f"{table['total_points']:g}", ""]):
+        cell.text = str(v)
+    _widths(t, [1.6, 0.5, 0.45, 0.5, 0.5, 0.65, 0.65, 0.55, 1.5])
+    _para(doc, "E = easy, A = average, D = difficult. Items per topic follow the hours; every row and column adds up.",
+          italic=True)
+    doc.save(str(path))
+    return path
+
+
+def _ranges(numbers: list[int]) -> str:
+    """[1, 2, 3, 7] -> "1-3, 7"."""
+    out, start = [], None
+    for i, n in enumerate(numbers):
+        if start is None:
+            start = n
+        if i == len(numbers) - 1 or numbers[i + 1] != n + 1:
+            out.append(f"{start}" if start == n else f"{start}-{n}")
+            start = None
+    return ", ".join(out)

@@ -62,7 +62,8 @@ class SpecVersion(models.Model):
 class OutputFile(models.Model):
     """One generated file. Its hash tells whether the user edited it since; generated files are never overwritten."""
 
-    KINDS = [("slides", "Slides"), ("exam", "Exam"), ("key", "Answer key")]
+    KINDS = [("slides", "Slides"), ("exam", "Exam"), ("key", "Answer key"), ("quiz", "Quiz"), ("quiz_key", "Quiz key"),
+             ("tos", "Table of specifications")]
 
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, null=True, blank=True, related_name="outputs")
     exam = models.ForeignKey("Exam", on_delete=models.CASCADE, null=True, blank=True, related_name="outputs")
@@ -314,3 +315,22 @@ class ConceptQuestion(models.Model):
 
     class Meta:
         ordering = ["lesson", "created_at", "id"]
+
+
+class TableOfSpecs(models.Model):
+    """Chad's inputs for one table of specifications (topics with hours, items, points, difficulty split). The
+    filled table is computed by engine.tos; each saved Word copy is listed in `files`, never overwritten."""
+
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="tables_of_specs")
+    name = models.CharField(max_length=80)  # "Midterm", used in the file name
+    topics = models.JSONField()  # [{"lesson_id", "name", "hours"}]
+    total_items = models.PositiveIntegerField()
+    total_points = models.FloatField()
+    split = models.JSONField()  # {"easy": 30, "average": 50, "difficult": 20}
+    files = models.JSONField(default=list)  # [{"version", "filename", "sha256"}]
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["course", "-updated_at"]
+        constraints = [models.UniqueConstraint(fields=["course", "name"], name="tos_course_name")]
