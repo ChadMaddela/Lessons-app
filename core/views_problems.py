@@ -156,5 +156,6 @@ def exam_detail(request, pk: int):
 def exam_build(request, pk: int):
     exam = get_object_or_404(Exam, pk=pk)
     job = jobs.active_exam_job(exam.pk) or jobs.enqueue(
-        "build_exam", {"exam_id": exam.pk, "new_numbers": bool(request.data.get("new_numbers", False))})
+        "build_exam", {"exam_id": exam.pk, "new_numbers": bool(request.data.get("new_numbers", False)),
+                       "reword": bool(request.data.get("reword", False))})
     return Response(job_row(job), status=status.HTTP_202_ACCEPTED)

@@ -15,6 +15,7 @@ from django.utils import timezone
 from core import folders
 from core.models import Exam, OutputFile, ProblemUse
 from core.problem_templates import is_approved
+from core.rewording import reword, summary
 from core.safe_errors import SafeError
 from core.versioning import sha256_file
 from engine.exams.docx_writer import write_exam, write_key
@@ -44,7 +45,7 @@ def next_version(exam: Exam, folder: Path) -> int:
     return max([recorded, *on_disk]) + 1
 
 
-def build_exam(exam_id: int, new_numbers: bool = False) -> dict:
+def build_exam(exam_id: int, new_numbers: bool = False, reworded: bool = False) -> dict:
     exam = Exam.objects.select_related("course").get(pk=exam_id)
     blocked = [i["template"] for i in exam.items if not is_approved(i["template"])]
     if blocked:
@@ -60,6 +61,13 @@ def build_exam(exam_id: int, new_numbers: bool = False) -> dict:
                 .exclude(exam=exam).values_list("key", flat=True))
     spec = spec_for(exam)
     sets = build_sets(spec, avoid)
+    wording = []
+    if reworded:  # an exam is course-wide, so its text is treated as private (never no_ai: templates are code)
+        for items in sets.values():
+            for x in items:
+                r = reword(x.problem.text, "private", x.seed)
+                x.problem.text = r.text
+                wording.append(r)
     tos = table_of_specifications(spec, sets)
 
     folder = folders.resolve(exam.folder)
@@ -98,4 +106,4 @@ def build_exam(exam_id: int, new_numbers: bool = False) -> dict:
             for label, items in sets.items() for x in items])
     return {"skipped": False, "version": version, "files": [o.filename for o in outputs],
             "message": f"Built Set {' and Set '.join(sets)} v{version}. Every key was re-checked from the saved "
-                       "files: no wrong key."}
+                       "files: no wrong key." + summary(wording)}

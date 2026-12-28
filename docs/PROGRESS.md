@@ -253,3 +253,7 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   checker, 4B vs 9B comparison (docs/PHASE7_MODELS.md: 4B rewords, 9B writes questions). Conceptual questions:
   drafting job, rating screen (keep with confirmed key / reject with reason, undo, totals). Tests: 126 pass. UI check
   with the real 9B model: PASS. University Physics decks imported into the app (33 chapter courses, 206 lessons).
+- 2026-12-28: Quizzes (kept questions + signed-off problems into the lesson spec; quiz and separate key, key re-read
+  from the files) and course table of specifications (hours, split, exact totals, Word file). Problem rewording by
+  the 4B model at exam and quiz build (option, on by default); code check or any failure keeps the original. Live:
+  7 of 9 fake problems reworded. Tests: all pass. UI check (quiz + table): PASS.

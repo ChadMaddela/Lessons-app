@@ -73,7 +73,8 @@ def lesson_quiz_build(request, pk: int):
     lesson = get_object_or_404(Lesson, pk=pk)
     if not (lesson.spec or {}).get("quiz_items"):
         raise SafeError("Save the quiz items first.")
-    job = jobs.active_job(lesson, "build_quiz") or jobs.enqueue("build_quiz", {"lesson_id": lesson.pk}, lesson=lesson)
+    job = jobs.active_job(lesson, "build_quiz") or jobs.enqueue(
+        "build_quiz", {"lesson_id": lesson.pk, "reword": bool(request.data.get("reword", False))}, lesson=lesson)
     return Response(job_row(job))
 
 

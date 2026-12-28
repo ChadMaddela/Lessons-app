@@ -17,6 +17,7 @@ from django.db.models import Max
 from core import folders
 from core.models import ConceptQuestion, Lesson, OutputFile
 from core.problem_templates import is_approved
+from core.rewording import reword, summary
 from core.safe_errors import SafeError
 from core.specs import save_spec
 from core.versioning import sha256_file
@@ -95,7 +96,7 @@ def next_version(lesson: Lesson, folder: Path) -> int:
     return max([recorded, *on_disk]) + 1
 
 
-def build_quiz(lesson_id: int) -> dict:
+def build_quiz(lesson_id: int, reworded: bool = False) -> dict:
     lesson = Lesson.objects.select_related("course").get(pk=lesson_id)
     quiz_items = (lesson.spec or {}).get("quiz_items") or []
     if not quiz_items:
@@ -104,6 +105,13 @@ def build_quiz(lesson_id: int) -> dict:
         if it["kind"] == "problem" and not is_approved(it["template"]):
             raise SafeError("A problem type in this quiz is no longer signed off; choose the items again.")
     items = render_items(quiz_items)
+    wording = []
+    if reworded:
+        for it in items:
+            if it["kind"] == "problem":
+                r = reword(it["text"], lesson.label, it["seed"], lesson_id=lesson.pk)
+                it["text"] = r.text
+                wording.append(r)
     head = {"course": lesson.course.name, "week": lesson.week, "title": lesson.title, "term": lesson.course.term,
             "instructor": lesson.course.instructor, "minutes": quiz_minutes(lesson)}
     folder = folders.make_lesson_folder(lesson.folder)
@@ -127,4 +135,4 @@ def build_quiz(lesson_id: int) -> dict:
                                               spec_version=lesson.spec_version, slide_count=0, checks=[]))
     return {"skipped": False, "version": version, "files": [o.filename for o in made],
             "message": f"Built Quiz v{version} and its key ({len(items)} items). The key was re-checked from the "
-                       "saved files."}
+                       "saved files." + summary(wording)}

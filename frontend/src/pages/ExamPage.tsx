@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { type ExamDetail } from '../api.ts'
 import { ErrorBox, Loading, useLoad } from '../common.tsx'
 import { JobStatus, useJob } from '../jobs.tsx'
@@ -138,6 +139,7 @@ function Build({ exam, onFinished }: { exam: ExamDetail; onFinished: () => Promi
   const { job, error, active, waitedLong, start } = useJob(exam.jobs[0], onFinished)
   const blocked = exam.tos.filter((r) => r.status !== 'approved')
   const built = exam.outputs.length > 0
+  const [reword, setReword] = useState(true)
 
   return (
     <div className="actions">
@@ -150,12 +152,19 @@ function Build({ exam, onFinished }: { exam: ExamDetail; onFinished: () => Promi
           Sign off {blocked.map((r) => r.template).join(', ')} before building.
         </p>
       )}
+      <label className="check">
+        <input type="checkbox" checked={reword} onChange={(e) => setReword(e.target.checked)} />
+        <span>
+          Reword the problem text with the offline model. Code rejects any change to a number, unit, label or given, and
+          then the original text is printed.
+        </span>
+      </label>
       <div className="buttons">
         <button
           type="button"
           className="primary"
           disabled={active || blocked.length > 0}
-          onClick={() => start(`exams/${exam.id}/build`, { new_numbers: false })}
+          onClick={() => start(`exams/${exam.id}/build`, { new_numbers: false, reword })}
         >
           {built ? 'Build again with the same numbers' : 'Build Set A and Set B'}
         </button>
@@ -163,7 +172,7 @@ function Build({ exam, onFinished }: { exam: ExamDetail; onFinished: () => Promi
           <button
             type="button"
             disabled={active || blocked.length > 0}
-            onClick={() => start(`exams/${exam.id}/build`, { new_numbers: true })}
+            onClick={() => start(`exams/${exam.id}/build`, { new_numbers: true, reword })}
           >
             Build with new numbers
           </button>

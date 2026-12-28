@@ -377,3 +377,8 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   keeps it with the key he confirms; rejections need a reason. The rating screen counts the share kept (target 50).
 - The worker started by run_app gets a pipe on stdin and stops when it closes, so a crash of the web process can no
   longer leave an old worker running old code (it happened once today).
+- Rewording happens when an exam or quiz is built (checkbox, on by default), in `core/rewording.py`. The 4B model
+  proposes; `check_reword` decides. A rejection, an error or Ollama being off prints the original text, and the build
+  message says how many were reworded. Exam text is sent as `private` (exams are course-wide); quiz text carries the
+  lesson's label, so no_ai lessons are never reworded. The same text and seed hit the gate cache: a rebuild with the
+  same numbers prints the same wording. Numbers, answers and keys never come from the model.

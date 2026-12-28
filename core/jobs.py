@@ -20,18 +20,19 @@ MAX_ATTEMPTS = 3
 
 HANDLERS: dict[str, Callable[[dict], dict]] = {
     "build_slides": lambda p: build_slides(int(p["lesson_id"]), force=bool(p.get("force", False))),
-    "build_exam": lambda p: build_exam(int(p["exam_id"]), new_numbers=bool(p.get("new_numbers", False))),
+    "build_exam": lambda p: build_exam(int(p["exam_id"]), new_numbers=bool(p.get("new_numbers", False)),
+                                      reworded=bool(p.get("reword", False))),
     "draft_lesson": lambda p: _draft(int(p["draft_id"])),
     "index_library": lambda p: _index(int(p["doc_id"])),
-    "build_quiz": lambda p: _quiz(int(p["lesson_id"])),
+    "build_quiz": lambda p: _quiz(int(p["lesson_id"]), bool(p.get("reword", False))),
     "draft_questions": lambda p: _questions(int(p["lesson_id"]), int(p.get("count", 10))),
 }
 
 
-def _quiz(lesson_id: int) -> dict:
+def _quiz(lesson_id: int, reworded: bool = False) -> dict:
     from core.quizzes import build_quiz
 
-    return build_quiz(lesson_id)
+    return build_quiz(lesson_id, reworded=reworded)
 
 
 def _questions(lesson_id: int, count: int) -> dict:

@@ -35,6 +35,7 @@ export function QuizPage({ lessonId }: { lessonId: number }) {
   const [error, setError] = useState<ApiError | null>(null)
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
+  const [reword, setReword] = useState(true)
 
   useEffect(() => {
     if (load.data) setPicked(new Set(load.data.in_quiz.length ? load.data.in_quiz : load.data.kept.map((k) => k.id)))
@@ -164,9 +165,18 @@ export function QuizPage({ lessonId }: { lessonId: number }) {
               ))}
             </ol>
           )}
+          {d.items.some((x) => x.kind === 'problem') && (
+            <label className="check">
+              <input type="checkbox" checked={reword} onChange={(e) => setReword(e.target.checked)} />
+              <span>
+                Reword the problem text with the offline model. Code rejects any change to a number, unit, label or
+                given, and then the original text is printed.
+              </span>
+            </label>
+          )}
           <div className="buttons">
             <button type="button" className="primary" disabled={run.active || d.items.length === 0}
-              onClick={() => run.start(`lessons/${lessonId}/quiz/build`, {})}>
+              onClick={() => run.start(`lessons/${lessonId}/quiz/build`, { reword })}>
               {run.active ? 'Building…' : 'Build quiz and key'}
             </button>
           </div>
