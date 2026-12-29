@@ -86,6 +86,8 @@ def draft(lesson_id: int, count: int = 10) -> dict:
             raise SafeError("This lesson is now labelled no_ai, so drafting stopped.")
         text = material(lesson)
         inputs = (Text(text, label, f"lesson:{lesson.pk}"),)
+        if "no_ai" in lesson.concept_questions.values_list("label", flat=True):
+            raise SafeError("A question of this lesson is labelled no_ai, so no AI may read the lesson's questions.")
         if seen_stems:  # the lesson's existing questions, so the model writes new ones (at their strictest label)
             old_labels = lesson.concept_questions.values_list("label", flat=True)
             inputs += (Text(ALREADY + "\n".join(f"- {x}" for x in seen_stems[-30:]), strictest(label, *old_labels),

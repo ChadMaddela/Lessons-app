@@ -261,3 +261,5 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   147 pass. Quiz UI check PASS; question drafting through the locked worker works (4 made in 291 s).
 - 2026-12-29: Privacy test of Phase 7 (offline AI, questions, rewording, quizzes, table, workers): 4 local leaks of
   fake text and 5 weaknesses found, all fixed with regression tests. Tests: 156 pass.
+- 2026-12-29: Privacy re-test: all 9 findings hold, 0 leaks. Leftovers fixed: a bad cached reply is checked when read
+  and asked again; a no_ai question in a lesson stops drafting with a clear message. Tests: 157 pass.

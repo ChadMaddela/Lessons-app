@@ -67,7 +67,7 @@ class Phase7PrivacyTests(TempRootTestCase):
         ConceptQuestion.objects.create(lesson=self.lesson, stem=f"Old {NOAI}?", choices=list("abcd"), proposed=0,
                                        label="no_ai", model="qwen3.5:9b")
         fake = FakeOllama([[GOOD]])
-        with mock.patch.object(local_ai, "_post", fake), self.assertRaises(local_ai.LocalRefused):
+        with mock.patch.object(local_ai, "_post", fake), self.assertRaises(SafeError):
             conceptual.draft(self.lesson.pk, 5)
         self.assertEqual(fake.calls, [])
 
@@ -92,6 +92,18 @@ class Phase7PrivacyTests(TempRootTestCase):
                 with self.assertRaises(local_ai.LocalError):
                     local_ai.ask(local_ai.task("conceptual", "qwen3.5:9b", (Text("x" * 100, "open", "app"),)))
         self.assertEqual(GateCache.objects.count(), 0)
+
+    def test_a_bad_cached_reply_is_asked_again(self):  # re-test leftover
+        t = local_ai.task("reword", "qwen3.5:4b", (Text("A 10 N box rests.", "open", "app"),))
+        import hashlib
+        raw = json.dumps(local_ai.body(t), sort_keys=True, ensure_ascii=False).encode("utf-8")
+        GateCache.objects.create(key=hashlib.sha256(b"ollama|/api/chat|" + raw).hexdigest(), service="ollama",
+                                 reply={"reply": {"text": 5}})
+        good = json.dumps({"message": {"content": json.dumps({"text": "A 10 N box sits."})}, "done": True}).encode()
+        with mock.patch.object(local_ai, "_post", return_value=(200, good)) as post:
+            out = local_ai.ask(t)
+        post.assert_called_once()
+        self.assertEqual(out["reply"]["text"], "A 10 N box sits.")
 
     def test_build_bodies_are_validated(self):  # finding 7
         url = f"/api/lessons/{self.lesson.pk}/quiz/build"

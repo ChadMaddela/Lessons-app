@@ -128,6 +128,10 @@ def ask(t: LocalTask) -> dict:
     raw = json.dumps(body(t), sort_keys=True, ensure_ascii=False).encode("utf-8")
     key = hashlib.sha256(b"ollama|/api/chat|" + raw).hexdigest()
     hit = GateCache.objects.filter(key=key).first()
+    if hit is not None and not (isinstance(hit.reply, dict) and isinstance(hit.reply.get("reply"), dict)
+                                and _shape_ok(t.kind, hit.reply["reply"])):
+        hit.delete()  # a bad reply stored before the shape check: ask again
+        hit = None
     if hit is not None:
         _log(kind, t, "cached", "", label=label)
         return {**hit.reply, "cached": True}
