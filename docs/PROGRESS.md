@@ -263,3 +263,5 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   fake text and 5 weaknesses found, all fixed with regression tests. Tests: 156 pass.
 - 2026-12-29: Privacy re-test: all 9 findings hold, 0 leaks. Leftovers fixed: a bad cached reply is checked when read
   and asked again; a no_ai question in a lesson stops drafting with a clear message. Tests: 157 pass.
+- 2026-12-29: Acceptance evidence: Chad rated 52 conceptual questions (9B, lessons 12.02-12.06): 52 kept, 0
+  rejected (share kept 100%); Chad changed the model's proposed key on 13 (25%). Waiting for Phase 7 approval.
