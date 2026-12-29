@@ -5,6 +5,7 @@ import threading
 from django.core.management.base import BaseCommand
 
 from core.jobs import work
+from privacy_gate import guard
 
 
 def _exit_with_parent() -> None:
@@ -21,11 +22,15 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--once", action="store_true")
         parser.add_argument("--with-parent", action="store_true", help="stop when stdin closes (used by run_app)")
+        parser.add_argument("--queue", choices=["main", "local"],
+                            help="local: exam and PDF work, network locked to Ollama on 127.0.0.1; main: the rest")
 
-    def handle(self, *args, once=False, with_parent=False, **options):
+    def handle(self, *args, once=False, with_parent=False, queue=None, **options):
+        if queue == "local":
+            guard.lock_local_only()  # before any job runs; cannot be undone in this process
         if with_parent:
             threading.Thread(target=_exit_with_parent, daemon=True).start()
         if not once:
             self.stdout.write("Worker running. Press Ctrl+C to stop.")
-        n = work(once=once)
+        n = work(once=once, queue=queue)
         self.stdout.write(f"Ran {n} job(s).")

@@ -257,3 +257,5 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   from the files) and course table of specifications (hours, split, exact totals, Word file). Problem rewording by
   the 4B model at exam and quiz build (option, on by default); code check or any failure keeps the original. Live:
   7 of 9 fake problems reworded. Tests: all pass. UI check (quiz + table): PASS.
+- 2026-12-29: Separate exam/PDF worker, network locked to Ollama on 127.0.0.1; web server locked the same way. Tests:
+  147 pass. Quiz UI check PASS; question drafting through the locked worker works (4 made in 291 s).

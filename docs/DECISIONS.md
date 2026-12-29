@@ -382,3 +382,8 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   message says how many were reworded. Exam text is sent as `private` (exams are course-wide); quiz text carries the
   lesson's label, so no_ai lessons are never reworded. The same text and seed hit the gate cache: a rebuild with the
   same numbers prints the same wording. Numbers, answers and keys never come from the model.
+- Two workers (PROMPT: exam and PDF work in a separate worker that reaches only Ollama). `run_worker --queue local`
+  runs build_exam, build_quiz, index_library and draft_questions, and first calls `guard.lock_local_only()`: no
+  privacy_gate window, no host but 127.0.0.1:11434, and it cannot be undone in that process. `--queue main` runs the
+  rest (slides; drafting with Gemini, the only internet job). The web server is locked local-only too: it never sends
+  anything out. Each worker requeues and claims only its own kinds. run_app starts both.

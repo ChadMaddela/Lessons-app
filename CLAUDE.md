@@ -55,7 +55,7 @@ The full approved design is in `PROMPT.md`. Follow it; if it has a serious probl
 - Build + render + check sample deck: `.venv\Scripts\python scripts\build_sample.py` (outputs in `dev-data/phase1`)
 - Preview: `.venv\Scripts\python scripts\preview_server.py` -> http://127.0.0.1:8765 (auto-reloads)
 - Screens: `cd frontend; npm install; npm run build` (Vite 7 + rollup wasm: Smart App Control blocks Vite 8's rolldown)
-- App: `.venv\Scripts\python scripts\run_app.py` -> http://127.0.0.1:8000 (web + worker; migrates first)
+- App: `.venv\Scripts\python scripts\run_app.py` -> http://127.0.0.1:8000 (web + workers `main` and `local`; migrates first)
 - Dev data: `$env:TEACHING_ROOT="$PWD\dev-data\Teaching"` before every app/test command, then `manage.py seed_dev`
 - Tests: `.venv\Scripts\python manage.py test core`; acceptance: `scripts\phase2_acceptance.py`, `node scripts\ui_check.mjs`
 - Phase 3: `node scripts\ui_check_exam.mjs 1 dev-data\phase3\ui`; `scripts\phase3_problems.py` (20 problems for `statics-checker`)

@@ -32,6 +32,7 @@ _program: ContextVar[tuple[str, int] | None] = ContextVar("privacy_gate_program"
 PROGRAMS = {"tesseract.exe"}  # the only programs program_window() will ever allow, by file name
 _resolved: ContextVar[frozenset[str]] = ContextVar("privacy_gate_resolved", default=frozenset())
 _installed = False
+_local_only = False  # set once by lock_local_only(); there is no way to clear it
 _orig_getaddrinfo = socket.getaddrinfo
 _bound: weakref.WeakSet = weakref.WeakSet()  # sockets this process bound (to find its own loopback ports)
 
@@ -61,6 +62,8 @@ def check_lookup(host) -> None:
     """A name lookup: loopback names, or exactly the host of the open window."""
     if _loopback_name(host):
         return
+    if _local_only:
+        raise NetworkBlocked()
     window = _allowed.get()
     name = host.decode() if isinstance(host, bytes) else host
     if window is None or name != window:
@@ -77,7 +80,7 @@ def check_address(address) -> None:
         if port in LOOPBACK_PORTS or port in _own_ports():
             return  # Ollama, or a socket of this same process (waitress wakes itself through one)
         raise NetworkBlocked()
-    if _allowed.get() is None or str(address[0]) not in _resolved.get():
+    if _local_only or _allowed.get() is None or str(address[0]) not in _resolved.get():
         raise NetworkBlocked()
 
 
@@ -218,6 +221,18 @@ def install() -> None:
     _installed = True
 
 
+def lock_local_only() -> None:
+    """From now on this process may reach only Ollama on 127.0.0.1 (and its own sockets): no privacy_gate window,
+    no other host. Used by the exam/PDF worker and the web server. It cannot be undone in this process."""
+    global _local_only
+    install()
+    _local_only = True
+
+
+def local_only() -> bool:
+    return _local_only
+
+
 def installed() -> bool:
     return _installed
 
@@ -256,6 +271,8 @@ def program_window(executable: str):
 @contextmanager
 def window(host: str):
     """Allow connections to this one host (and only the addresses it resolves to) inside the block."""
+    if _local_only:
+        raise NetworkBlocked()
     token_a = _allowed.set(host)
     token_r = _resolved.set(frozenset())
     try:

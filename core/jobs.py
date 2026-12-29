@@ -13,6 +13,7 @@ from core.models import Job, Lesson
 from core.safe_errors import code_location, safe_message
 from core.exam_build import build_exam
 from core.versioning import build_slides
+from privacy_gate import guard
 from privacy_gate.gate import QuotaWait
 
 log = logging.getLogger("core.worker")
@@ -27,6 +28,12 @@ HANDLERS: dict[str, Callable[[dict], dict]] = {
     "build_quiz": lambda p: _quiz(int(p["lesson_id"]), bool(p.get("reword", False))),
     "draft_questions": lambda p: _questions(int(p["lesson_id"]), int(p.get("count", 10))),
 }
+
+
+# Exam and PDF work (and the offline model) runs in a separate worker that may reach only Ollama on 127.0.0.1
+# (run_worker --local locks its network guard). Everything else, including drafting with Gemini, runs in the main one.
+LOCAL_KINDS = frozenset({"build_exam", "build_quiz", "index_library", "draft_questions"})
+QUEUES = {"local": LOCAL_KINDS, "main": frozenset(HANDLERS) - LOCAL_KINDS}
 
 
 def _quiz(lesson_id: int, reworded: bool = False) -> dict:
@@ -68,10 +75,14 @@ def active_job(lesson: Lesson, kind: str) -> Job | None:
     return lesson.jobs.filter(kind=kind, status__in=["queued", "running"]).order_by("created_at").first()
 
 
-def requeue_interrupted() -> int:
-    """Jobs left 'running' by a worker that stopped: try again, up to MAX_ATTEMPTS."""
+def _jobs(kinds: frozenset[str] | None):
+    return Job.objects.all() if kinds is None else Job.objects.filter(kind__in=kinds)
+
+
+def requeue_interrupted(kinds: frozenset[str] | None = None) -> int:
+    """Jobs of these kinds left 'running' by a worker that stopped: try again, up to MAX_ATTEMPTS."""
     n = 0
-    for job in Job.objects.filter(status="running"):
+    for job in _jobs(kinds).filter(status="running"):
         if job.attempts < MAX_ATTEMPTS:
             job.status, job.started_at = "queued", None
         else:
@@ -81,11 +92,11 @@ def requeue_interrupted() -> int:
     return n
 
 
-def claim_next() -> Job | None:
-    """Take the oldest queued job. The conditional UPDATE makes the claim safe if two workers ever run."""
-    Job.objects.filter(status="waiting", run_after__lte=timezone.now()).update(status="queued")  # quota reset
+def claim_next(kinds: frozenset[str] | None = None) -> Job | None:
+    """Take the oldest queued job of these kinds. The conditional UPDATE makes the claim safe with two workers."""
+    _jobs(kinds).filter(status="waiting", run_after__lte=timezone.now()).update(status="queued")  # quota reset
     with transaction.atomic():
-        job = Job.objects.filter(status="queued").order_by("created_at", "id").first()
+        job = _jobs(kinds).filter(status="queued").order_by("created_at", "id").first()
         if job is None:
             return None
         claimed = Job.objects.filter(pk=job.pk, status="queued").update(
@@ -114,12 +125,16 @@ def run_job(job: Job) -> Job:
     return job
 
 
-def work(once: bool = False, poll_seconds: float = 1.0) -> int:
-    """Run jobs until stopped (or until the queue is empty when once=True). Returns the number run."""
-    requeue_interrupted()
+def work(once: bool = False, poll_seconds: float = 1.0, queue: str | None = None) -> int:
+    """Run jobs until stopped (or until the queue is empty when once=True). Returns the number run.
+    queue: "local" (exam/PDF work: needs the local-only network lock), "main", or None for every kind (tests)."""
+    kinds = QUEUES[queue] if queue is not None else None
+    if queue == "local" and not guard.local_only():
+        raise RuntimeError("The exam/PDF worker must lock its network guard to local-only first.")
+    requeue_interrupted(kinds)
     done = 0
     while True:
-        job = claim_next()
+        job = claim_next(kinds)
         if job is None:
             if once:
                 return done

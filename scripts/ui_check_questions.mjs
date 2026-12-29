@@ -67,7 +67,7 @@ check('Ollama and the 9B model are ready', await run(`!/Ollama is not answering/
 const before = await run(`Number(($text().match(/([0-9]+) questions ·/) || [0, 0])[1])`)
 await run(`document.querySelector('select').value = '5'; document.querySelector('select').dispatchEvent(new Event('change', { bubbles: true })); true`)
 await run(`$click('Draft questions')`)
-check('drafting finishes', await waitFor(`/Drafted [0-9]+ question/.test($text())`, 240000))
+check('drafting finishes', await waitFor(`/Drafted [0-9]+ question/.test($text())`, 480000))
 await waitFor(`Number(($text().match(/([0-9]+) questions ·/) || [0, 0])[1]) > ${before}`)
 const after = await run(`Number(($text().match(/([0-9]+) questions ·/) || [0, 0])[1])`)
 check(`new drafts listed (${after - before})`, after > before)
