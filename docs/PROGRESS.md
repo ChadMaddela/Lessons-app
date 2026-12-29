@@ -259,3 +259,5 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   7 of 9 fake problems reworded. Tests: all pass. UI check (quiz + table): PASS.
 - 2026-12-29: Separate exam/PDF worker, network locked to Ollama on 127.0.0.1; web server locked the same way. Tests:
   147 pass. Quiz UI check PASS; question drafting through the locked worker works (4 made in 291 s).
+- 2026-12-29: Privacy test of Phase 7 (offline AI, questions, rewording, quizzes, table, workers): 4 local leaks of
+  fake text and 5 weaknesses found, all fixed with regression tests. Tests: 156 pass.

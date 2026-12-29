@@ -387,3 +387,9 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   privacy_gate window, no host but 127.0.0.1:11434, and it cannot be undone in that process. `--queue main` runs the
   rest (slides; drafting with Gemini, the only internet job). The web server is locked local-only too: it never sends
   anything out. Each worker requeues and claims only its own kinds. run_app starts both.
+- Phase 7 privacy test (4 leaks of fake text, none off the PC; 5 weaknesses), all fixed with a test each in
+  `core/tests/test_privacy_phase7.py`: question drafting and quiz rewording use `lesson_label()` (syllabus label
+  included) and re-read it before every model call; the "already asked" list takes the strictest stem label; a
+  crafted task kind is never logged; unknown labels are refused; only replies of the expected shape are cached;
+  build requests are validated; `run_worker` needs `--queue`; Ollama is reachable on 127.0.0.1 only. Known limits of
+  an audit hook (direct ctypes socket calls; Tesseract runs as a child outside the guard) are accepted.

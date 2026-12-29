@@ -22,7 +22,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--once", action="store_true")
         parser.add_argument("--with-parent", action="store_true", help="stop when stdin closes (used by run_app)")
-        parser.add_argument("--queue", choices=["main", "local"],
+        parser.add_argument("--queue", choices=["main", "local"], required=True,
                             help="local: exam and PDF work, network locked to Ollama on 127.0.0.1; main: the rest")
 
     def handle(self, *args, once=False, with_parent=False, queue=None, **options):

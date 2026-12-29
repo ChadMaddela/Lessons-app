@@ -38,7 +38,9 @@ class DraftIn(serializers.Serializer):
 def lesson_questions(request, pk: int):
     lesson = get_object_or_404(Lesson.objects.select_related("course"), pk=pk)
     if request.method == "POST":
-        if lesson.label == "no_ai":
+        from core.syllabus import lesson_label
+
+        if lesson_label(lesson) == "no_ai":
             raise SafeError("This lesson is labelled no_ai, so no AI may read it.")
         body = _valid(DraftIn, request.data)
         job = jobs.active_job(lesson, "draft_questions") or jobs.enqueue(

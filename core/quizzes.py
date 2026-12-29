@@ -107,9 +107,12 @@ def build_quiz(lesson_id: int, reworded: bool = False) -> dict:
     items = render_items(quiz_items)
     wording = []
     if reworded:
+        from core.syllabus import lesson_label
+
+        label = lesson_label(lesson)
         for it in items:
             if it["kind"] == "problem":
-                r = reword(it["text"], lesson.label, it["seed"], lesson_id=lesson.pk)
+                r = reword(it["text"], label, it["seed"], lesson_id=lesson.pk)
                 it["text"] = r.text
                 wording.append(r)
     head = {"course": lesson.course.name, "week": lesson.week, "title": lesson.title, "term": lesson.course.term,

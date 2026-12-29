@@ -17,7 +17,7 @@ import time
 from dataclasses import dataclass
 
 from core.safe_errors import SafeError
-from privacy_gate.labels import Text, strictest
+from privacy_gate.labels import LABELS, Text, strictest
 
 HOST, PORT = "127.0.0.1", 11434
 OLLAMA_MODELS = ("qwen3.5:4b", "qwen3.5:9b")  # ollama.com/library/qwen3.5, Apache-2.0; checked 2026-12-28
@@ -93,7 +93,7 @@ def check(t: LocalTask) -> str:
     for x in t.inputs:
         if type(x) is not Text or any(type(v) is not str for v in (x.value, x.label, x.origin)):
             raise LocalRefused("The task has a value of the wrong type.")
-        if x.label == "no_ai":
+        if x.label not in LABELS or x.label == "no_ai":
             raise LocalRefused("The task holds text labelled no_ai.")
     if sum(len(x.value) for x in t.inputs) > MAX_INPUT_CHARS:
         raise LocalRefused("The task's material is too long.")
@@ -118,7 +118,8 @@ def ask(t: LocalTask) -> dict:
     """{"reply": <the JSON object>, "seconds", "tokens", "tokens_per_second", "cached"}."""
     from privacy_gate.models import GateCache
 
-    kind = f"Local:{getattr(t, 'kind', '?')}"[:40]
+    k = getattr(t, "kind", None)
+    kind = f"Local:{k}" if type(k) is str and k in TASKS else "Local:?"  # never log a crafted kind
     try:
         label = check(t)
     except LocalRefused as exc:
@@ -142,6 +143,8 @@ def ask(t: LocalTask) -> dict:
         raise LocalError(f"Ollama answered with an error ({status}). Is the model downloaded?")
     try:
         reply = _parse(data)
+        if not _shape_ok(t.kind, reply["reply"]):
+            raise LocalError("Ollama's reply did not have the fields that were asked for, so it was not kept.")
     except LocalError as exc:
         _finish(row, "failed", str(exc), status, len(data))
         raise
@@ -149,6 +152,13 @@ def ask(t: LocalTask) -> dict:
     reply["seconds"] = round(time.perf_counter() - started, 2)
     GateCache.objects.create(key=key, service="ollama", reply=reply)
     return {**reply, "cached": False}
+
+
+def _shape_ok(kind: str, reply: dict) -> bool:
+    """The top-level shape of the task's schema: only such replies are cached (a bad one would stick)."""
+    if kind == "reword":
+        return isinstance(reply.get("text"), str)
+    return isinstance(reply.get("questions"), list)
 
 
 def _post(raw: bytes) -> tuple[int, bytes]:

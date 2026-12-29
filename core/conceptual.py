@@ -16,7 +16,7 @@ from django.utils import timezone
 from core.models import ConceptQuestion, Lesson
 from core.safe_errors import SafeError
 from privacy_gate import local_ai
-from privacy_gate.labels import Text
+from privacy_gate.labels import Text, strictest
 
 PER_CALL = 5
 MAX_PER_REQUEST = 20
@@ -62,8 +62,10 @@ def _norm(stem: str) -> str:
 
 def draft(lesson_id: int, count: int = 10) -> dict:
     """Ask the offline model for `count` questions on the lesson; store the well-formed, new ones as drafts."""
+    from core.syllabus import lesson_label  # the lesson's label made stricter by its syllabus
+
     lesson = Lesson.objects.get(pk=lesson_id)
-    if lesson.label == "no_ai":
+    if lesson_label(lesson) == "no_ai":
         raise SafeError("This lesson is labelled no_ai, so no AI may read it.")
     text = material(lesson)
     if len(text) < 80:
@@ -78,13 +80,20 @@ def draft(lesson_id: int, count: int = 10) -> dict:
     while made < count and calls < (count + PER_CALL - 1) // PER_CALL + 2:
         calls += 1
         want = min(PER_CALL, count - made)
-        inputs = (Text(text, lesson.label, f"lesson:{lesson.pk}"),)
-        if seen_stems:  # the lesson's existing questions, so the model writes new ones
-            inputs += (Text(ALREADY + "\n".join(f"- {x}" for x in seen_stems[-30:]), lesson.label,
+        lesson.refresh_from_db()  # read the label again before every call: a relabel mid-job stops it
+        label = lesson_label(lesson)
+        if label == "no_ai":
+            raise SafeError("This lesson is now labelled no_ai, so drafting stopped.")
+        text = material(lesson)
+        inputs = (Text(text, label, f"lesson:{lesson.pk}"),)
+        if seen_stems:  # the lesson's existing questions, so the model writes new ones (at their strictest label)
+            old_labels = lesson.concept_questions.values_list("label", flat=True)
+            inputs += (Text(ALREADY + "\n".join(f"- {x}" for x in seen_stems[-30:]), strictest(label, *old_labels),
                             f"lesson:{lesson.pk}"),)
         out = local_ai.ask(local_ai.task("conceptual", model, inputs,
                                          lesson_id=lesson.pk, count=want, seed=seed + calls * 101, temperature=0.4))
-        for q in (out["reply"].get("questions") or [])[:want]:
+        reply = out["reply"].get("questions")
+        for q in (reply if isinstance(reply, list) else [])[:want]:
             if not isinstance(q, dict) or form_issues(q) or _norm(q["stem"]) in seen:
                 dropped += 1
                 continue
@@ -92,7 +101,7 @@ def draft(lesson_id: int, count: int = 10) -> dict:
             seen_stems.append(q["stem"].strip())
             ConceptQuestion.objects.create(
                 lesson=lesson, stem=q["stem"].strip(), choices=[c.strip() for c in q["choices"]],
-                proposed=q["answer"], why=str(q.get("why", ""))[:500], label=lesson.label, model=model,
+                proposed=q["answer"], why=str(q.get("why", ""))[:500], label=strictest(label, lesson.label), model=model,
                 seed=seed + calls * 101, spec_version=lesson.spec_version)
             made += 1
     return {"made": made, "dropped": dropped,

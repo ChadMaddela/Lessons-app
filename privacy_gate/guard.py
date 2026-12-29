@@ -77,7 +77,7 @@ def check_address(address) -> None:
     ip = _ip(address[0])
     port = address[1] if len(address) > 1 else None
     if ip is not None and ip.is_loopback:
-        if port in LOOPBACK_PORTS or port in _own_ports():
+        if (str(ip) == "127.0.0.1" and port in LOOPBACK_PORTS) or port in _own_ports():
             return  # Ollama, or a socket of this same process (waitress wakes itself through one)
         raise NetworkBlocked()
     if _local_only or _allowed.get() is None or str(address[0]) not in _resolved.get():

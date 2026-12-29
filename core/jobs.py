@@ -1,4 +1,4 @@
-"""Background jobs: a table in SQLite and one worker process (python manage.py run_worker). No Celery or Redis."""
+"""Background jobs: a table in SQLite and two worker processes (manage.py run_worker --queue main|local). No Celery or Redis."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ HANDLERS: dict[str, Callable[[dict], dict]] = {
 
 
 # Exam and PDF work (and the offline model) runs in a separate worker that may reach only Ollama on 127.0.0.1
-# (run_worker --local locks its network guard). Everything else, including drafting with Gemini, runs in the main one.
+# (run_worker --queue local locks its network guard). Everything else, including drafting with Gemini, runs in the main one.
 LOCAL_KINDS = frozenset({"build_exam", "build_quiz", "index_library", "draft_questions"})
 QUEUES = {"local": LOCAL_KINDS, "main": frozenset(HANDLERS) - LOCAL_KINDS}
 

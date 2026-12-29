@@ -45,6 +45,10 @@ def quiz_view(lesson: Lesson) -> dict:
             "job": job and job_row(job)}
 
 
+class BuildIn(serializers.Serializer):
+    reword = serializers.BooleanField(default=False)
+
+
 class ProblemIn(serializers.Serializer):
     template = serializers.CharField(max_length=60)
     count = serializers.IntegerField(min_value=1, max_value=5)
@@ -73,8 +77,9 @@ def lesson_quiz_build(request, pk: int):
     lesson = get_object_or_404(Lesson, pk=pk)
     if not (lesson.spec or {}).get("quiz_items"):
         raise SafeError("Save the quiz items first.")
+    body = _valid(BuildIn, request.data)
     job = jobs.active_job(lesson, "build_quiz") or jobs.enqueue(
-        "build_quiz", {"lesson_id": lesson.pk, "reword": bool(request.data.get("reword", False))}, lesson=lesson)
+        "build_quiz", {"lesson_id": lesson.pk, "reword": body["reword"]}, lesson=lesson)
     return Response(job_row(job))
 
 

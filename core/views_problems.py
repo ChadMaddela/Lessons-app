@@ -94,6 +94,11 @@ class ItemIn(serializers.Serializer):
     points = serializers.IntegerField(min_value=1, max_value=100)
 
 
+class ExamBuildIn(serializers.Serializer):
+    new_numbers = serializers.BooleanField(default=False)
+    reword = serializers.BooleanField(default=False)
+
+
 class ExamIn(serializers.Serializer):
     name = serializers.CharField(max_length=80)
     kind = serializers.ChoiceField(choices=[k for k, _ in Exam.KINDS])
@@ -155,7 +160,7 @@ def exam_detail(request, pk: int):
 @api_view(["POST"])
 def exam_build(request, pk: int):
     exam = get_object_or_404(Exam, pk=pk)
+    body = _valid(ExamBuildIn, request.data)
     job = jobs.active_exam_job(exam.pk) or jobs.enqueue(
-        "build_exam", {"exam_id": exam.pk, "new_numbers": bool(request.data.get("new_numbers", False)),
-                       "reword": bool(request.data.get("reword", False))})
+        "build_exam", {"exam_id": exam.pk, "new_numbers": body["new_numbers"], "reword": body["reword"]})
     return Response(job_row(job), status=status.HTTP_202_ACCEPTED)
