@@ -54,6 +54,7 @@ api = [
     path("questions/rate", vq.rate),
     path("lessons/<int:pk>/quiz", vz.lesson_quiz),
     path("lessons/<int:pk>/quiz/build", vz.lesson_quiz_build),
+    path("quiz-files/<int:pk>/release", vz.quiz_release),
     path("courses/<int:pk>/tos", vz.course_tos),
     path("courses/<int:pk>/tos/fill", vz.course_tos_fill),
     path("courses/<int:pk>/tos/save", vz.course_tos_save),

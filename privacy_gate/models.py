@@ -9,7 +9,7 @@ class OutgoingLog(models.Model):
     """One row per request the gate handled: sent, answered from cache, refused, failed, or held for the quota.
     Field names, labels and sizes only; never the text (it may be private)."""
 
-    STATUSES = [(s, s) for s in ("sending", "sent", "cached", "refused", "failed", "waiting")]
+    STATUSES = [(s, s) for s in ("sending", "sent", "cached", "refused", "failed", "waiting", "released")]
 
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     service = models.CharField(max_length=20)  # "gemini"

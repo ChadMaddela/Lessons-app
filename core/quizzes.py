@@ -20,13 +20,22 @@ from core.problem_templates import is_approved
 from core.rewording import reword, summary
 from core.safe_errors import SafeError
 from core.specs import save_spec
-from core.versioning import sha256_file
+from core.versioning import file_state, sha256_file
 from engine.problems import REGISTRY
+from engine.forms_script import FormsError, form_items, write_forms_script
+from engine.forms_script import verify as verify_forms
+from engine.moodle_xml import verify as verify_moodle
+from engine.moodle_xml import write_moodle
 from engine.quiz_docx import verify, write_key, write_quiz
 from lessons_site.config import app_dir
 
 MAX_ITEMS = 40
-QUIZ_NAME = re.compile(r"^Quiz(?: Key)? v(\d+)\.docx$", re.I)
+QUIZ_NAME = re.compile(r"^Quiz(?: Key)? v(\d+)(?:\.docx| Moodle\.xml| Google Forms\.gs)$", re.I)
+
+
+def quiz_files(version: int) -> dict[str, str]:
+    return {"quiz": f"Quiz v{version}.docx", "quiz_key": f"Quiz Key v{version}.docx",
+            "moodle": f"Quiz v{version} Moodle.xml", "forms": f"Quiz v{version} Google Forms.gs"}
 
 
 def quiz_minutes(lesson: Lesson) -> int:
@@ -84,14 +93,16 @@ def render_items(quiz_items: list[dict]) -> list[dict]:
         for k, stage in enumerate(problem.stages):
             choices = problem.choices(stage.target, rng)
             parts.append({"letter": "abcdefgh"[k], "question": stage.question, "work": stage.work,
+                          "value": problem.answers[stage.target], "unit": problem.targets[stage.target].unit,
                           "choices": [c.text for c in choices],
                           "answer": next(i for i, c in enumerate(choices) if c.correct)})
-        out.append({**it, "number": n, "text": problem.text, "params": problem.params, "parts": parts})
+        out.append({**it, "number": n, "text": problem.text, "params": problem.params, "parts": parts,
+                    "title": REGISTRY[it["template"]].title})
     return out
 
 
 def next_version(lesson: Lesson, folder: Path) -> int:
-    recorded = lesson.outputs.filter(kind__in=["quiz", "quiz_key"]).aggregate(m=Max("version"))["m"] or 0
+    recorded = lesson.outputs.filter(kind__in=["quiz", "quiz_key", "moodle", "forms"]).aggregate(m=Max("version"))["m"] or 0
     on_disk = [int(m.group(1)) for p in folder.iterdir() if (m := QUIZ_NAME.match(p.name))] if folder.is_dir() else []
     return max([recorded, *on_disk]) + 1
 
@@ -126,16 +137,91 @@ def build_quiz(lesson_id: int, reworded: bool = False) -> dict:
     if problems:
         raise SafeError("The answer-key check failed, so nothing was saved: " + "; ".join(problems[:5]))
     version = next_version(lesson, folder)
-    while (folder / f"Quiz v{version}.docx").exists() or (folder / f"Quiz Key v{version}.docx").exists():
+    while any((folder / n).exists() for n in quiz_files(version).values()):
         version += 1
+    head["version"] = version
+    moodle_tmp = write_moodle(head, items, work / "moodle.xml", work / "figures")
+    problems = verify_moodle(items, moodle_tmp)
+    if problems:
+        raise SafeError("The Moodle file check failed, so nothing was saved: " + "; ".join(problems[:5]))
+    record = {"head": head, "items": items}  # what was printed, so Moodle and Google Forms match the paper quiz
+    names = quiz_files(version)
     made = []
-    for kind, tmp, name in (("quiz", quiz_tmp, f"Quiz v{version}.docx"), ("quiz_key", key_tmp,
-                                                                       f"Quiz Key v{version}.docx")):
-        final = folder / name
+    for kind, tmp in (("quiz", quiz_tmp), ("quiz_key", key_tmp), ("moodle", moodle_tmp)):
+        final = folder / names[kind]
         os.rename(tmp, final)  # refuses to replace an existing file on Windows
-        made.append(OutputFile.objects.create(lesson=lesson, kind=kind, version=version, filename=name,
+        made.append(OutputFile.objects.create(lesson=lesson, kind=kind, version=version, filename=names[kind],
                                               sha256=sha256_file(final), size=final.stat().st_size,
-                                              spec_version=lesson.spec_version, slide_count=0, checks=[]))
+                                              spec_version=lesson.spec_version, slide_count=0, checks=[],
+                                              record=record if kind == "quiz" else {}))
     return {"skipped": False, "version": version, "files": [o.filename for o in made],
-            "message": f"Built Quiz v{version} and its key ({len(items)} items). The key was re-checked from the "
-                       "saved files." + summary(wording)}
+            "message": f"Built Quiz v{version}, its key and the Moodle file ({len(items)} items). Every key was "
+                       "re-checked from the saved files." + summary(wording)}
+
+
+# ---------- "OK to release": the only way a quiz may leave the PC (Google Forms) ----------
+
+def _released_quiz(output_id: int) -> OutputFile:
+    out = OutputFile.objects.select_related("lesson").filter(pk=output_id, kind="quiz", lesson__isnull=False).first()
+    if out is None:
+        raise SafeError("Only a built quiz can be released.")
+    if not out.record.get("items"):
+        raise SafeError("This quiz was built before releases existed. Build it again, then release the new version.")
+    if file_state(out) != "unchanged":
+        raise SafeError("The Word quiz was edited or moved after it was built, so Google Forms would not match it. "
+                        "Build the quiz again and release the new version.")
+    return out
+
+
+def release_preview(output_id: int) -> dict:
+    """Exactly what Google Forms would hold: every question, choice, right answer and point, and the figures."""
+    out = _released_quiz(output_id)
+    work = app_dir(folders.root()) / "work" / f"forms-{out.pk}"
+    try:
+        items = form_items(out.record, work)
+    except FormsError as exc:
+        raise SafeError(str(exc)) from None
+    return {"quiz": out.filename, "version": out.version, "released_at": out.released_at and out.released_at.isoformat(),
+            "items": [{**{k: v for k, v in q.items() if k not in ("image", "imageName", "imageTitle")},
+                       "has_figure": "image" in q} for q in items]}
+
+
+def release_quiz(output_id: int) -> dict:
+    """Mark the quiz OK to release and write its Google Forms script into the lesson folder (checked from disk).
+    The app sends nothing: Chad runs the script at script.google.com. The release is logged."""
+    from django.utils import timezone
+
+    from privacy_gate.models import OutgoingLog
+
+    out = _released_quiz(output_id)
+    lesson = out.lesson
+    folder = folders.make_lesson_folder(lesson.folder)
+    name = quiz_files(out.version)["forms"]
+    existing = lesson.outputs.filter(kind="forms", version=out.version).first()
+    if existing is not None and (folder / name).is_file():
+        return {"filename": name, "id": existing.pk, "message": "Already released; the script is in the lesson folder."}
+    work = app_dir(folders.root()) / "work" / f"forms-{out.pk}"
+    try:
+        tmp = write_forms_script(out.record, work / "forms.gs", work)
+    except FormsError as exc:
+        raise SafeError(str(exc)) from None
+    problems = verify_forms(out.record, tmp)
+    if problems:
+        raise SafeError("The Google Forms script check failed, so nothing was saved: " + "; ".join(problems[:5]))
+    final = folder / name
+    if final.exists():
+        raise SafeError(f"{name} is already in the lesson folder and is not the app's; it was left alone.")
+    os.rename(tmp, final)
+    made = OutputFile.objects.create(lesson=lesson, kind="forms", version=out.version, filename=name,
+                                     sha256=sha256_file(final), size=final.stat().st_size,
+                                     spec_version=out.spec_version, slide_count=0, checks=[])
+    out.released_at = timezone.now()
+    out.save(update_fields=["released_at"])
+    n = len(out.record["items"])
+    OutgoingLog.objects.create(service="google_forms", kind="QuizRelease", lesson_id=lesson.pk, status="released",
+                               reason="Marked OK to release by you. The app sends nothing; you run the script.",
+                               fields={"quiz_items": {"label": "released", "items": n}},
+                               bytes_out=final.stat().st_size)
+    return {"filename": name, "id": made.pk,
+            "message": f"Released Quiz v{out.version}: {name} is in the lesson folder. Paste it at "
+                       "script.google.com and run makeQuiz."}

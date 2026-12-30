@@ -57,7 +57,8 @@ class QuizTests(TempRootTestCase):
             self.client.post(f"/api/lessons/{self.lesson.pk}/quiz/build")
             jobs.work(once=True)
         names = sorted(OutputFile.objects.filter(lesson=self.lesson).values_list("filename", flat=True))
-        self.assertEqual(names, ["Quiz Key v1.docx", "Quiz Key v2.docx", "Quiz v1.docx", "Quiz v2.docx"])
+        self.assertEqual(names, ["Quiz Key v1.docx", "Quiz Key v2.docx", "Quiz v1 Moodle.xml", "Quiz v1.docx",
+                                 "Quiz v2 Moodle.xml", "Quiz v2.docx"])
         folder = self.root / self.lesson.folder
         key = read_key(folder / "Quiz Key v1.docx")
         self.assertEqual(key[(1, "")][1], self.kept[0].choices[self.kept[0].answer])

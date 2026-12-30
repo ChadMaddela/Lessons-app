@@ -63,7 +63,7 @@ class OutputFile(models.Model):
     """One generated file. Its hash tells whether the user edited it since; generated files are never overwritten."""
 
     KINDS = [("slides", "Slides"), ("exam", "Exam"), ("key", "Answer key"), ("quiz", "Quiz"), ("quiz_key", "Quiz key"),
-             ("tos", "Table of specifications")]
+             ("tos", "Table of specifications"), ("moodle", "Moodle XML"), ("forms", "Google Forms script")]
 
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, null=True, blank=True, related_name="outputs")
     exam = models.ForeignKey("Exam", on_delete=models.CASCADE, null=True, blank=True, related_name="outputs")
@@ -79,6 +79,9 @@ class OutputFile(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     approved_at = models.DateTimeField(null=True, blank=True)
     approved_sha256 = models.CharField(max_length=64, blank=True)  # the exact bytes that were approved
+    # quiz files: the items exactly as built (choices, keys, numbers, final wording), so exports match the paper quiz
+    record = models.JSONField(default=dict, blank=True)
+    released_at = models.DateTimeField(null=True, blank=True)  # quiz marked "OK to release" (Google Forms only)
 
     class Meta:
         ordering = ["lesson", "kind", "-version"]

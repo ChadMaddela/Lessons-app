@@ -12,7 +12,7 @@ from rest_framework.response import Response
 from core import folders, jobs
 from core.models import Course, Lesson, TableOfSpecs
 from core.problem_templates import is_approved
-from core.quizzes import quiz_minutes, render_items, set_quiz
+from core.quizzes import quiz_minutes, release_preview, release_quiz, render_items, set_quiz
 from core.safe_errors import SafeError
 from core.versioning import file_state, sha256_file
 from core.views import _valid, job_row
@@ -30,7 +30,7 @@ def _templates() -> list[dict]:
 
 def quiz_view(lesson: Lesson) -> dict:
     items = (lesson.spec or {}).get("quiz_items") or []
-    outs = lesson.outputs.filter(kind__in=["quiz", "quiz_key"]).order_by("-version", "kind")
+    outs = lesson.outputs.filter(kind__in=["quiz", "quiz_key", "moodle", "forms"]).order_by("-version", "kind")
     job = lesson.jobs.filter(kind="build_quiz").order_by("-created_at").first()
     return {"lesson": {"id": lesson.pk, "week": lesson.week, "title": lesson.title, "label": lesson.label,
                        "course_id": lesson.course_id, "course": lesson.course.name,
@@ -41,7 +41,8 @@ def quiz_view(lesson: Lesson) -> dict:
             "in_quiz": [x["question_id"] for x in items if x.get("kind") == "conceptual"],
             "templates": _templates(),
             "files": [{"id": o.pk, "kind": o.kind, "version": o.version, "filename": o.filename,
-                       "state": file_state(o), "created_at": o.created_at.isoformat()} for o in outs],
+                       "state": file_state(o), "created_at": o.created_at.isoformat(),
+                       "released_at": o.released_at and o.released_at.isoformat()} for o in outs],
             "job": job and job_row(job)}
 
 
@@ -81,6 +82,20 @@ def lesson_quiz_build(request, pk: int):
     job = jobs.active_job(lesson, "build_quiz") or jobs.enqueue(
         "build_quiz", {"lesson_id": lesson.pk, "reword": body["reword"]}, lesson=lesson)
     return Response(job_row(job))
+
+
+class ReleaseIn(serializers.Serializer):
+    confirm = serializers.BooleanField()
+
+
+@api_view(["GET", "POST"])
+def quiz_release(request, pk: int):
+    """GET: exactly what Google Forms would hold. POST {confirm: true}: mark OK to release, write the script."""
+    if request.method == "GET":
+        return Response(release_preview(pk))
+    if not _valid(ReleaseIn, request.data)["confirm"]:
+        raise SafeError("Tick the box to confirm this quiz may leave the PC for Google Forms.")
+    return Response(release_quiz(pk))
 
 
 # ---------- table of specifications ----------
