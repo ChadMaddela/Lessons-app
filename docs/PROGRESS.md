@@ -265,3 +265,8 @@ Waiting for: Chad's go-ahead for chapter 15.- 2026-12-24: Chapters 5-8 built, re
   and asked again; a no_ai question in a lesson stops drafting with a clear message. Tests: 157 pass.
 - 2026-12-29: Acceptance evidence: Chad rated 52 conceptual questions (9B, lessons 12.02-12.06): 52 kept, 0
   rejected (share kept 100%); Chad changed the model's proposed key on 13 (25%). Waiting for Phase 7 approval.
+
+## Phase 8: Moodle, Google Forms and videos (started 2026-12-30)
+- 2026-12-30: Moodle XML with every quiz build; OK to release + Google Forms Apps Script; YouTube suggestions
+  (confirmed words only, accept/reject, spec + Videos.html). Tests: 171 pass. Quiz UI check with release: PASS.
+  Not yet live: YouTube (key not set), Moodle import and Google Forms run (Chad's acceptance test).

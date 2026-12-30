@@ -62,6 +62,7 @@ The full approved design is in `PROMPT.md`. Follow it; if it has a serious probl
 - Phase 4: `scripts\make_fake_syllabi.py` then `scripts\score_syllabi.py`; `node scripts\ui_check_syllabus.mjs dev-data\syllabi\obe_table.pdf dev-data\phase4\ui`
 - Phase 5: `scripts\phase5_seed.py lesson` then `scripts\phase5_seed.py draft <id>` (fake network); `node scripts\ui_check_draft.mjs dev-data\phase5\ui`; privacy tests are in `core/tests/test_privacy.py`
 - Phase 6: `scripts\phase6_seed.py book` / `lessons 3`; `node scripts\ui_check_library.mjs dev-data\phase6\ui`
+- Phase 8: `node scripts\ui_check_quiz.mjs <lesson-id> dev-data\phase8\ui-quiz` (builds, releases); videos need YOUTUBE_API_KEY
 - Phase 7: `scripts\phase7_compare.py` (4B vs 9B); `node scripts\ui_check_questions.mjs <lesson-id> dev-data\phase7\ui` (needs Ollama); `node scripts\ui_check_quiz.mjs <lesson-id> dev-data\phase7\ui-quiz`
 - University Physics decks: `scripts\build_up1.py [12.02 ...]` (one module per section in `engine/up1_decks/`); Vol. 2: `--book up2` (`engine/up2_decks/`)
 - Put those decks in the app: `scripts\import_up_decks.py` (one course per chapter; safe to re-run)

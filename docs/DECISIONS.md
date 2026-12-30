@@ -393,3 +393,18 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   crafted task kind is never logged; unknown labels are refused; only replies of the expected shape are cached;
   build requests are validated; `run_worker` needs `--queue`; Ollama is reachable on 127.0.0.1 only. Known limits of
   an audit hook (direct ctypes socket calls; Tesseract runs as a child outside the guard) are accepted.
+
+## Phase 8
+- Moodle XML is written with every quiz build ("Quiz vN Moodle.xml") from the same record as the Word quiz, and read
+  back before it is kept. Conceptual items: single-answer multichoice. Problem parts: numerical, answer from code,
+  absolute tolerance = 1% of the answer (2 significant figures): the rounded answer always passes, every coded wrong
+  choice (at least 2% away) fails. Figures are embedded (`<file>` + `@@PLUGINFILE@@`). Format checked against
+  Moodle 4.5's importer source (docs page lacks tolerance/file details).
+- Google Forms (Chad's choice): the app writes an Apps Script ("Quiz vN Google Forms.gs") only for a quiz he marks
+  OK to release after reading exactly what goes out; he runs it at script.google.com. The app never signs in to
+  Google. Release is refused if the Word quiz was edited, or points are not whole numbers (Forms needs integers;
+  problem points are split over parts by largest remainder). The release is logged (service google_forms).
+- YouTube: `privacy_gate/youtube.py` sends only search words Chad confirmed for a lesson (a VideoSearch row, used
+  once) and video ids; key in the x-goog-api-key header; 100 searches a day (Pacific reset); search runs in the main
+  worker. Unaccepted suggestions are deleted after 30 days; accepted ones are refreshed after 25 days by the next
+  search (API terms). Accepted videos go into the spec and Videos.html (an edited page is never overwritten).
