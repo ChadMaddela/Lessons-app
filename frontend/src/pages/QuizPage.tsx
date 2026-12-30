@@ -9,7 +9,7 @@ import { Link } from '../router.tsx'
 type Kept = { id: number; stem: string; choices: string[]; answer: number | null }
 type Item = { number: number; kind: 'conceptual' | 'problem'; stem?: string; text?: string; template?: string; points: number; level: string; question_id?: number }
 type Template = { id: string; title: string; topic: string; difficulty: string; approved: boolean }
-type QuizFile = { id: number; kind: 'quiz' | 'quiz_key'; version: number; filename: string; state: string; created_at: string }
+type QuizFile = { id: number; kind: 'quiz' | 'quiz_key' | 'moodle' | 'forms'; version: number; filename: string; state: string; created_at: string; released_at: string | null }
 type QuizData = {
   lesson: { id: number; week: number; title: string; label: string; course_id: number; course: string; spec_version: number; has_spec: boolean; minutes: number }
   kept: Kept[]
@@ -36,6 +36,7 @@ export function QuizPage({ lessonId }: { lessonId: number }) {
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
   const [reword, setReword] = useState(true)
+  const [releasing, setReleasing] = useState<number | null>(null)
 
   useEffect(() => {
     if (load.data) setPicked(new Set(load.data.in_quiz.length ? load.data.in_quiz : load.data.kept.map((k) => k.id)))
@@ -210,6 +211,12 @@ export function QuizPage({ lessonId }: { lessonId: number }) {
                         <a className="button" href={`/api/outputs/${f.id}/download`}>
                           Download
                         </a>
+                        {f.kind === 'quiz' && !f.released_at && (
+                          <button type="button" onClick={() => setReleasing(f.id)}>
+                            OK to release…
+                          </button>
+                        )}
+                        {f.kind === 'quiz' && f.released_at && <span className="tag">released</span>}
                       </td>
                     </tr>
                   ))}
@@ -217,9 +224,88 @@ export function QuizPage({ lessonId }: { lessonId: number }) {
               </table>
             </div>
           )}
+          {d.files.some((f) => f.kind === 'moodle') && (
+            <p className="muted">
+              Moodle: in the course, Question bank, Import, choose Moodle XML, tick “Get category from file”, and upload
+              the Moodle file. Problem parts are typed numbers, marked right within 1%.
+            </p>
+          )}
+          {releasing !== null && (
+            <ReleasePanel
+              fileId={releasing}
+              onClose={() => setReleasing(null)}
+              onDone={async (msg) => {
+                setReleasing(null)
+                setNote(msg)
+                await reload()
+              }}
+            />
+          )}
         </>
       )}
     </section>
+  )
+}
+
+type ReleaseItem = { title: string; choices: string[]; answer: number; points: number; has_figure: boolean; imageText?: string }
+
+function ReleasePanel({ fileId, onClose, onDone }: { fileId: number; onClose: () => void; onDone: (msg: string) => void }) {
+  const load = useLoad<{ quiz: string; items: ReleaseItem[] }>(`quiz-files/${fileId}/release`)
+  const [ok, setOk] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<ApiError | null>(null)
+  async function release() {
+    setBusy(true)
+    setError(null)
+    try {
+      const r = await api<{ message: string }>(`quiz-files/${fileId}/release`, { json: { confirm: true } })
+      onDone(r.message)
+    } catch (e) {
+      setError(asError(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="panel" role="region" aria-label="Release for Google Forms">
+      <h2>OK to release {load.data?.quiz ?? ''} for Google Forms?</h2>
+      <p>
+        This is the only way a quiz leaves the PC. Everything below, with the right answers, goes into a script in the
+        lesson folder. You paste it at script.google.com and run it; the app itself sends nothing.
+      </p>
+      {load.loading && <Loading what="the release" />}
+      <ErrorBox error={load.error} title="This quiz cannot be released as it is." />
+      {load.data && (
+        <ul className="plain qlist">
+          {load.data.items.map((q, i) => (
+            <li key={i}>
+              {q.imageText && <p className="muted">{q.imageText} {q.has_figure ? '(with its figure)' : ''}</p>}
+              {q.title} <span className="muted">({q.points} pt)</span>
+              <ul className="plain">
+                {q.choices.map((c, k) => (
+                  <li key={k}>
+                    {'ABCD'[k]}. {c} {k === q.answer && <span className="tag">right answer</span>}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      )}
+      <label className="check">
+        <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
+        <span>I release this quiz: it may leave the PC for Google Forms.</span>
+      </label>
+      <div className="buttons">
+        <button type="button" className="primary" disabled={!ok || busy || !load.data} onClick={release}>
+          Release and write the script
+        </button>
+        <button type="button" onClick={onClose}>
+          Cancel
+        </button>
+      </div>
+      <ErrorBox error={error} />
+    </div>
   )
 }
 
