@@ -32,6 +32,13 @@ MAX_QUERY = 100
 DETAILS_DAILY_LIMIT = 500  # videos.list costs 1 unit from the shared 10,000: a generous cap
 
 
+def plain(text: str) -> bool:
+    """No control or format characters (newlines, DEL, bidi overrides, zero-width marks)."""
+    import unicodedata
+
+    return all(unicodedata.category(c) not in ("Cc", "Cf") for c in text)
+
+
 def search_daily_limit() -> int:
     raw = env_value("YOUTUBE_DAILY_LIMIT")
     return int(raw) if raw and raw.isdigit() else 100  # PROMPT section 5: 100 searches a day
@@ -56,6 +63,14 @@ def check(request) -> dict:
         if type(ids) is not tuple or not 1 <= len(ids) <= 50 or any(type(v) is not str or not VIDEO_ID.match(v)
                                                                    for v in ids):
             raise Refused("The video ids are not in the allowed form.")
+        from core.models import VideoSearch, VideoSuggestion
+
+        known = set(VideoSuggestion.objects.filter(lesson_id=request.lesson_id).values_list("video_id", flat=True))
+        for found in VideoSearch.objects.filter(lesson_id=request.lesson_id, found__isnull=False).values_list(
+                "found", flat=True):
+            known.update(v for v in found if isinstance(v, str))
+        if not set(ids) <= known:
+            raise Refused("Only video ids YouTube returned for this lesson may be sent.")
         return {"video_ids": {"label": "open", "items": len(ids), "chars": sum(map(len, ids))}}
     from core.models import VideoSearch
 
@@ -68,7 +83,7 @@ def check(request) -> dict:
     row = VideoSearch.objects.filter(pk=request.search_id, lesson_id=request.lesson_id).first()
     if row is None or row.sent_at is not None or q.origin != f"search:{row.pk}" or q.value != row.query:
         raise Refused("Only search words you confirmed for this lesson, once, may be sent.")
-    if not q.value.strip() or len(q.value) > MAX_QUERY or any(ord(c) < 32 for c in q.value):
+    if not q.value.strip() or len(q.value) > MAX_QUERY or not plain(q.value):
         raise Refused("The search words are empty, too long or hold control characters.")
     return {"query": {"label": "released", "items": 1, "chars": len(q.value)}}
 
@@ -126,6 +141,10 @@ def send(request) -> dict:
         _finish(row, "failed", str(exc), http_status=status, bytes_in=len(data))
         raise
     _finish(row, "sent", "", http_status=status, bytes_in=len(data))
+    if kind == "YouTubeSearch":  # the gate's own record of what YouTube returned: the only ids details may ask for
+        from core.models import VideoSearch
+
+        VideoSearch.objects.filter(pk=request.search_id).update(found=reply["video_ids"])
     return reply
 
 

@@ -92,6 +92,10 @@ class ExportTests(TempRootTestCase):
         again = self.client.post(url, {"confirm": True}, content_type="application/json").json()
         self.assertIn("Already released", again["message"])
         self.assertEqual(OutputFile.objects.filter(lesson=self.lesson, kind="forms").count(), 1)
+        (self.folder() / "Quiz v1 Google Forms.gs").unlink()  # Chad deletes the script: it can be written again
+        self.assertEqual(self.client.post(url, {"confirm": True}, content_type="application/json").status_code, 200)
+        self.assertTrue((self.folder() / "Quiz v1 Google Forms.gs").exists())
+        self.assertEqual(OutputFile.objects.filter(lesson=self.lesson, kind="forms").count(), 1)
 
     def test_an_edited_quiz_or_a_key_file_cannot_be_released(self):
         quiz = self.build()

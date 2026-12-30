@@ -346,6 +346,7 @@ class VideoSearch(models.Model):
     query = models.CharField(max_length=100)
     created_at = models.DateTimeField(auto_now_add=True)
     sent_at = models.DateTimeField(null=True, blank=True)  # set once: a search row is used for one request only
+    found = models.JSONField(null=True, blank=True)  # video ids YouTube returned (recorded by privacy_gate.youtube)
 
     class Meta:
         ordering = ["-created_at"]

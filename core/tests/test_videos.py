@@ -41,7 +41,7 @@ class FakeYouTube:
         return 200, json.dumps({"items": items}).encode()
 
 
-class VideoTests(TempRootTestCase):
+class VideoBase(TempRootTestCase):
     def setUp(self):
         super().setUp()
         self.client = Client()
@@ -64,6 +64,9 @@ class VideoTests(TempRootTestCase):
             jobs.work(once=True)
         return fake
 
+
+
+class VideoTests(VideoBase):
     def test_default_words_drop_the_section_number(self):
         self.assertEqual(videos.default_query(self.lesson), "Conditions for Static Equilibrium")
 
@@ -148,3 +151,50 @@ class VideoTests(TempRootTestCase):
 
     def test_search_job_runs_in_the_main_worker_only(self):
         self.assertIn("search_videos", jobs.QUEUES["main"])
+
+
+class VideoPrivacyFixTests(VideoBase):
+    """Phase 8 privacy test findings, each shown to hold now."""
+
+    def test_details_only_for_ids_youtube_returned_for_this_lesson(self):  # finding 1
+        with mock.patch.object(youtube, "_get") as get, self.assertRaises(Refused):
+            youtube.send(YouTubeDetails(self.lesson.pk, ("CANARY-PRIV",)))
+        get.assert_not_called()
+        self.search()
+        self.assertEqual(VideoSearch.objects.get().found, IDS)
+
+    def test_old_data_is_not_served_or_accepted(self):  # finding 2
+        self.search()
+        old = timezone.now() - timedelta(days=45)
+        a, b = VideoSuggestion.objects.order_by("id")
+        VideoSuggestion.objects.filter(pk=a.pk).update(fetched_at=old)
+        resp = self.client.put(f"/api/videos/{a.pk}", {"status": "accepted"}, content_type="application/json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertFalse(VideoSuggestion.objects.filter(pk=a.pk).exists())
+        self.client.put(f"/api/videos/{b.pk}", {"status": "accepted"}, content_type="application/json")
+        VideoSuggestion.objects.filter(pk=b.pk).update(fetched_at=old)
+        rows = self.client.get(f"/api/lessons/{self.lesson.pk}/videos").json()["videos"]
+        self.assertEqual(rows[0]["title"], "(details are being refreshed)")
+        self.assertEqual(rows[0]["channel"], "")
+        with mock.patch.object(youtube, "_get", FakeYouTube()):
+            jobs.work(once=True)  # the refresh job the GET queued
+        b.refresh_from_db()
+        self.assertGreater(b.fetched_at, timezone.now() - timedelta(minutes=5))
+
+    def test_a_search_resumed_after_a_quota_wait_is_not_sent_again(self):  # finding 4
+        fake = FakeYouTube()
+        with mock.patch.object(youtube, "_get", fake), \
+                mock.patch.object(youtube, "DETAILS_DAILY_LIMIT", 0):
+            self.post({"query": "torque", "confirm": True})
+            jobs.work(once=True)
+        self.assertEqual(len(fake.calls), 1)  # the search went; details waited
+        from core.models import Job
+        Job.objects.filter(kind="search_videos").update(status="queued", run_after=None)
+        with mock.patch.object(youtube, "_get", fake):
+            jobs.work(once=True)
+        self.assertEqual([c[1].split("?")[0] for c in fake.calls], ["/youtube/v3/search", "/youtube/v3/videos"])
+        self.assertEqual(VideoSuggestion.objects.count(), 2)
+
+    def test_control_and_bidi_characters_are_refused(self):
+        for q in ("torque\x7f", "torque‮", "tor​que"):
+            self.assertEqual(self.post({"query": q, "confirm": True}).status_code, 400)

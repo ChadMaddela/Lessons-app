@@ -28,7 +28,14 @@ HANDLERS: dict[str, Callable[[dict], dict]] = {
     "build_quiz": lambda p: _quiz(int(p["lesson_id"]), bool(p.get("reword", False))),
     "draft_questions": lambda p: _questions(int(p["lesson_id"]), int(p.get("count", 10))),
     "search_videos": lambda p: _videos(int(p["search_id"])),  # online (YouTube): main worker
+    "refresh_videos": lambda p: _refresh_videos(int(p["lesson_id"])),  # online (YouTube): main worker
 }
+
+
+def _refresh_videos(lesson_id: int) -> dict:
+    from core.videos import refresh
+
+    return refresh(lesson_id)
 
 
 def _videos(search_id: int) -> dict:

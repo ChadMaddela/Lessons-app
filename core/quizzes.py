@@ -212,9 +212,10 @@ def release_quiz(output_id: int) -> dict:
     if final.exists():
         raise SafeError(f"{name} is already in the lesson folder and is not the app's; it was left alone.")
     os.rename(tmp, final)
-    made = OutputFile.objects.create(lesson=lesson, kind="forms", version=out.version, filename=name,
-                                     sha256=sha256_file(final), size=final.stat().st_size,
-                                     spec_version=out.spec_version, slide_count=0, checks=[])
+    made, _ = OutputFile.objects.update_or_create(  # a script Chad deleted is written again under its old record
+        lesson=lesson, kind="forms", version=out.version,
+        defaults={"filename": name, "sha256": sha256_file(final), "size": final.stat().st_size,
+                  "spec_version": out.spec_version, "slide_count": 0, "checks": []})
     out.released_at = timezone.now()
     out.save(update_fields=["released_at"])
     n = len(out.record["items"])

@@ -49,8 +49,8 @@ def purge() -> int:
 def request_search(lesson: Lesson, query: str) -> VideoSearch:
     """Chad confirmed these words on the screen: store them and queue the search (main worker, online)."""
     query = " ".join(query.split())
-    if not query or len(query) > youtube.MAX_QUERY:
-        raise SafeError(f"Give search words of 1 to {youtube.MAX_QUERY} characters.")
+    if not query or len(query) > youtube.MAX_QUERY or not youtube.plain(query):
+        raise SafeError(f"Give search words of 1 to {youtube.MAX_QUERY} plain characters.")
     search = VideoSearch.objects.create(lesson=lesson, query=query)
     jobs.enqueue("search_videos", {"search_id": search.pk}, lesson=lesson)
     return search
@@ -60,9 +60,12 @@ def run_search(search_id: int) -> dict:
     search = VideoSearch.objects.select_related("lesson").get(pk=search_id)
     lesson = search.lesson
     purge()
-    found = youtube.send(YouTubeSearch(lesson_id=lesson.pk, search_id=search.pk,
-                                       query=Text(search.query, "private", f"search:{search.pk}"),
-                                       max_results=RESULTS))["video_ids"]
+    if search.sent_at is not None and search.found is not None:  # resumed after a quota wait: do not search again
+        found = list(search.found)
+    else:
+        found = youtube.send(YouTubeSearch(lesson_id=lesson.pk, search_id=search.pk,
+                                           query=Text(search.query, "private", f"search:{search.pk}"),
+                                           max_results=RESULTS))["video_ids"]
     stale = list(lesson.videos.filter(status="accepted", fetched_at__lt=timezone.now() - timedelta(days=REFRESH_DAYS))
                  .values_list("video_id", flat=True))
     ids = list(dict.fromkeys(found + stale))[:50]
@@ -89,9 +92,42 @@ def run_search(search_id: int) -> dict:
             "message": f"YouTube found {len(found)} video(s); {new} new to rate."}
 
 
+def refresh(lesson_id: int) -> dict:
+    """Fresh details for the lesson's accepted videos (YouTube API terms: refresh within 30 days)."""
+    lesson = Lesson.objects.get(pk=lesson_id)
+    ids = list(lesson.videos.filter(status="accepted").values_list("video_id", flat=True))[:50]
+    if not ids:
+        return {"message": "No accepted videos to refresh."}
+    by_id = {v["video_id"]: v for v in youtube.send(YouTubeDetails(lesson_id=lesson.pk, video_ids=tuple(ids)))["videos"]}
+    now = timezone.now()
+    for row in lesson.videos.filter(status="accepted"):
+        v = by_id.get(row.video_id)
+        if v is None or not v["public"]:
+            row.delete()  # gone or private on YouTube: dropped from the lesson
+            continue
+        row.title, row.channel, row.seconds, row.embeddable, row.fetched_at = (
+            v["title"], v["channel"], v["seconds"], v["embeddable"], now)
+        row.save(update_fields=["title", "channel", "seconds", "embeddable", "fetched_at"])
+    write_videos(lesson)
+    return {"message": f"Refreshed {len(by_id)} accepted video(s)."}
+
+
+def needs_refresh(lesson: Lesson) -> bool:
+    return lesson.videos.filter(status="accepted",
+                                fetched_at__lt=timezone.now() - timedelta(days=REFRESH_DAYS)).exists()
+
+
+def stale(row: VideoSuggestion) -> bool:
+    """Details older than 30 days must not be shown (API terms) until they are refreshed."""
+    return row.fetched_at < timezone.now() - timedelta(days=KEEP_DAYS)
+
+
 def decide(row: VideoSuggestion, status: str) -> dict:
     if status not in ("suggested", "accepted", "rejected"):
         raise SafeError("Unknown decision.")
+    if stale(row) and row.status != "accepted":
+        purge()
+        raise SafeError("This suggestion is more than 30 days old and was removed. Search again.")
     row.status, row.decided_at = status, (timezone.now() if status != "suggested" else None)
     row.save(update_fields=["status", "decided_at"])
     return write_videos(row.lesson)
@@ -109,8 +145,9 @@ def url(video_id: str) -> str:
 
 def _page(lesson: Lesson, accepted: list[VideoSuggestion]) -> str:
     rows = "\n".join(
-        f'<li><a href="{url(v.video_id)}">{html.escape(v.title)}</a> &middot; {html.escape(v.channel)} &middot; '
-        f"{length(v.seconds)}</li>" for v in accepted) or "<li>No videos accepted yet.</li>"
+        (f'<li><a href="{url(v.video_id)}">{url(v.video_id)}</a> (details are being refreshed)</li>' if stale(v) else
+         f'<li><a href="{url(v.video_id)}">{html.escape(v.title)}</a> &middot; {html.escape(v.channel)} &middot; '
+         f"{length(v.seconds)}</li>") for v in accepted) or "<li>No videos accepted yet.</li>"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Videos - Week {lesson.week}: {html.escape(lesson.title)}</title>
 <style>body{{font-family:Segoe UI,Arial,sans-serif;max-width:46rem;margin:2rem;line-height:1.5}}a{{color:#a6192e}}</style>
@@ -129,7 +166,8 @@ def write_videos(lesson: Lesson) -> dict:
     """Spec videos (new version, if they changed) and Videos.html: rewritten only if the app's last copy is untouched,
     otherwise the next version is written next to it."""
     accepted = list(lesson.videos.filter(status="accepted").order_by("decided_at", "id"))
-    videos = [{"video_id": v.video_id, "title": v.title, "channel": v.channel, "seconds": v.seconds,
+    videos = [{"video_id": v.video_id, "url": url(v.video_id)} if stale(v) else
+              {"video_id": v.video_id, "title": v.title, "channel": v.channel, "seconds": v.seconds,
                "url": url(v.video_id)} for v in accepted]
     if lesson.spec and lesson.spec.get("videos", []) != videos:
         save_spec(lesson.pk, {**lesson.spec, "videos": videos}, note=f"videos: {len(videos)} accepted")

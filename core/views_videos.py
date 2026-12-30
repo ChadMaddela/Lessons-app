@@ -7,7 +7,7 @@ from rest_framework import serializers
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from core import videos
+from core import jobs, videos
 from core.models import Lesson, VideoSuggestion
 from core.safe_errors import SafeError
 from core.views import _valid, job_row
@@ -16,6 +16,10 @@ from privacy_gate import youtube
 
 
 def video_row(v: VideoSuggestion) -> dict:
+    if videos.stale(v):  # API terms: no details older than 30 days
+        return {"id": v.pk, "video_id": v.video_id, "title": "(details are being refreshed)", "channel": "",
+                "seconds": 0, "length": "", "url": videos.url(v.video_id), "embeddable": v.embeddable,
+                "status": v.status, "fetched_at": v.fetched_at.isoformat()}
     return {"id": v.pk, "video_id": v.video_id, "title": v.title, "channel": v.channel, "seconds": v.seconds,
             "length": videos.length(v.seconds), "url": videos.url(v.video_id), "embeddable": v.embeddable,
             "status": v.status, "fetched_at": v.fetched_at.isoformat()}
@@ -40,6 +44,8 @@ def lesson_videos(request, pk: int):
         search = videos.request_search(lesson, body["query"])
         return Response(job_row(lesson.jobs.filter(kind="search_videos", payload__search_id=search.pk).get()))
     videos.purge()
+    if videos.needs_refresh(lesson) and env_value(youtube.KEY_NAME) and not jobs.active_job(lesson, "refresh_videos"):
+        jobs.enqueue("refresh_videos", {"lesson_id": lesson.pk}, lesson=lesson)
     job = lesson.jobs.filter(kind="search_videos").order_by("-created_at").first()
     files = lesson.outputs.filter(kind="videos").order_by("-version")
     return Response({

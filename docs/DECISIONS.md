@@ -408,3 +408,8 @@ credits). `omml.prepare_latex` now also lifts a power out of the middle of a uni
   once) and video ids; key in the x-goog-api-key header; 100 searches a day (Pacific reset); search runs in the main
   worker. Unaccepted suggestions are deleted after 30 days; accepted ones are refreshed after 25 days by the next
   search (API terms). Accepted videos go into the spec and Videos.html (an edited page is never overwritten).
+- Phase 8 privacy test (0 leaks): fixed with tests. Details requests carry only ids YouTube returned for that lesson
+  (the gate records each search's ids); suggestions older than 30 days can't be accepted, accepted ones older than
+  30 days are shown without details until a refresh job (queued when the Videos screen opens) renews them; a search
+  resumed after a quota wait reuses its ids instead of searching again; control and bidi characters are refused in
+  search words; a deleted Forms script can be released again.
