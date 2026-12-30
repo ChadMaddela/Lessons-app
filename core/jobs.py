@@ -27,7 +27,14 @@ HANDLERS: dict[str, Callable[[dict], dict]] = {
     "index_library": lambda p: _index(int(p["doc_id"])),
     "build_quiz": lambda p: _quiz(int(p["lesson_id"]), bool(p.get("reword", False))),
     "draft_questions": lambda p: _questions(int(p["lesson_id"]), int(p.get("count", 10))),
+    "search_videos": lambda p: _videos(int(p["search_id"])),  # online (YouTube): main worker
 }
+
+
+def _videos(search_id: int) -> dict:
+    from core.videos import run_search
+
+    return run_search(search_id)
 
 
 # Exam and PDF work (and the offline model) runs in a separate worker that may reach only Ollama on 127.0.0.1

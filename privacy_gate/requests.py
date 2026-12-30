@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from privacy_gate.labels import Text
 
 # Hosts the gate may connect to, by service. Nothing else is reachable from the app.
-HOSTS = {"gemini": "generativelanguage.googleapis.com"}
+HOSTS = {"gemini": "generativelanguage.googleapis.com", "youtube": "youtube.googleapis.com"}
 
 # Open sources: the LibreTexts copy of University Physics Volume 1 (CC BY 4.0), listed on this PC (engine/up1.py).
 # Not openstax.org: it now shows CC BY-NC-SA 4.0 and forbids AI use without permission.
@@ -50,3 +50,26 @@ ALLOWED = {
                   "minutes", "sources", "want_summary"),
 }
 SERVICE = {GeminiDraft: "gemini"}
+
+
+# YouTube (privacy_gate.youtube, not gate.send): only search words Chad confirmed for a lesson, and video ids.
+@dataclass(frozen=True)
+class YouTubeSearch:
+    """search.list for videos: the words Chad confirmed on the Videos screen (a VideoSearch row), nothing else."""
+
+    lesson_id: int
+    search_id: int  # the VideoSearch row holding the confirmed words
+    query: Text  # origin f"search:{search_id}"; must equal that row's words
+    max_results: int
+
+
+@dataclass(frozen=True)
+class YouTubeDetails:
+    """videos.list: title, channel, length and status for video ids the search returned (or Chad accepted)."""
+
+    lesson_id: int
+    video_ids: tuple[str, ...]
+
+
+YOUTUBE_ALLOWED = {YouTubeSearch: ("lesson_id", "search_id", "query", "max_results"),
+                   YouTubeDetails: ("lesson_id", "video_ids")}

@@ -1,7 +1,7 @@
 from django.urls import include, path, re_path
 from django.views.static import serve
 
-from core import views, views_drafts as vd, views_library as vl, views_problems as vp, views_questions as vq, views_quizzes as vz, views_syllabus as vs
+from core import views, views_drafts as vd, views_library as vl, views_problems as vp, views_questions as vq, views_quizzes as vz, views_videos as vv, views_syllabus as vs
 from lessons_site.settings import FRONTEND_DIST
 
 api = [
@@ -55,6 +55,8 @@ api = [
     path("lessons/<int:pk>/quiz", vz.lesson_quiz),
     path("lessons/<int:pk>/quiz/build", vz.lesson_quiz_build),
     path("quiz-files/<int:pk>/release", vz.quiz_release),
+    path("lessons/<int:pk>/videos", vv.lesson_videos),
+    path("videos/<int:pk>", vv.video_decide),
     path("courses/<int:pk>/tos", vz.course_tos),
     path("courses/<int:pk>/tos/fill", vz.course_tos_fill),
     path("courses/<int:pk>/tos/save", vz.course_tos_save),

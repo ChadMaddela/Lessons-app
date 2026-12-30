@@ -242,6 +242,7 @@ class GuardTests(TempRootTestCase):
         allowed = {  # file: the one thing it may use, and why
             "privacy_gate/gate.py": {"http.client", "ssl"},  # the gate itself
             "privacy_gate/local_ai.py": {"http.client"},  # Ollama on 127.0.0.1:11434 only (host fixed in code)
+            "privacy_gate/youtube.py": {"http.client", "ssl"},  # YouTube API host only, inside guard.window()
             "privacy_gate/guard.py": {"socket", "asyncio", "_overlapped", "ctypes"},  # the guard itself (wraps asyncio's proactor; ctypes only asks GetDriveTypeW)
             "engine/render.py": {"win32com", "pythoncom"},  # PowerPoint renders slides on this PC
             "core/views.py": {"startfile"},  # "Open lesson folder" in Explorer

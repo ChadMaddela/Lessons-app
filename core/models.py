@@ -63,7 +63,7 @@ class OutputFile(models.Model):
     """One generated file. Its hash tells whether the user edited it since; generated files are never overwritten."""
 
     KINDS = [("slides", "Slides"), ("exam", "Exam"), ("key", "Answer key"), ("quiz", "Quiz"), ("quiz_key", "Quiz key"),
-             ("tos", "Table of specifications"), ("moodle", "Moodle XML"), ("forms", "Google Forms script")]
+             ("tos", "Table of specifications"), ("moodle", "Moodle XML"), ("forms", "Google Forms script"), ("videos", "Videos page")]
 
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, null=True, blank=True, related_name="outputs")
     exam = models.ForeignKey("Exam", on_delete=models.CASCADE, null=True, blank=True, related_name="outputs")
@@ -337,3 +337,36 @@ class TableOfSpecs(models.Model):
     class Meta:
         ordering = ["course", "-updated_at"]
         constraints = [models.UniqueConstraint(fields=["course", "name"], name="tos_course_name")]
+
+
+class VideoSearch(models.Model):
+    """Search words Chad confirmed for a lesson's YouTube suggestions: the only lesson-related text that goes out."""
+
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="video_searches")
+    query = models.CharField(max_length=100)
+    created_at = models.DateTimeField(auto_now_add=True)
+    sent_at = models.DateTimeField(null=True, blank=True)  # set once: a search row is used for one request only
+
+    class Meta:
+        ordering = ["-created_at"]
+
+
+class VideoSuggestion(models.Model):
+    """A YouTube video found for a lesson. Not accepted within 30 days: deleted (YouTube API terms)."""
+
+    STATUSES = [("suggested", "Suggested"), ("accepted", "Accepted"), ("rejected", "Rejected")]
+
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="videos")
+    search = models.ForeignKey(VideoSearch, on_delete=models.SET_NULL, null=True, blank=True)
+    video_id = models.CharField(max_length=20)
+    title = models.CharField(max_length=300)
+    channel = models.CharField(max_length=200)
+    seconds = models.PositiveIntegerField(default=0)
+    embeddable = models.BooleanField(default=True)
+    status = models.CharField(max_length=10, choices=STATUSES, default="suggested")
+    fetched_at = models.DateTimeField()  # when YouTube last gave these details
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["lesson", "id"]
+        constraints = [models.UniqueConstraint(fields=["lesson", "video_id"], name="video_lesson_id")]
